@@ -15,7 +15,8 @@
   "dependencies": {
     "@napex/apex-model": "*",
     "@napex/apex-values": "*",
-    "@napex/formula": "*"
+    "@napex/formula": "*",
+    "pako": "1.0.11"
   },
   "description": "The simulated org: records, formulas, access, querying, saving and jobs."
 }

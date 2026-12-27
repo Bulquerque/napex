@@ -75,5 +75,6 @@ describe('takeFreeLock', () => {
     const child = await holding('a');
     expect(takeFreeLock(['a'], dir)).toBeUndefined();
     child.kill('SIGKILL');
+    await once(child, 'exit');
   });
 });

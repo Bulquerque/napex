@@ -1,6 +1,6 @@
 // Platform Cache capacity: what a value counts for, and what a put over the capacity evicts.
 
-import { deflateRawSync } from 'node:zlib';
+import pako from 'pako';
 import type { Value } from '@napex/apex-model';
 
 const BYTES_PER_MB = 1024 * 1024;
@@ -41,7 +41,7 @@ function collect(node: unknown, into: Contents): void {
 export function measure(value: NonNullable<Value>): { size: HeldSize; mayPassItemLimit: boolean } {
   const contents: Contents = { seen: new Set(), parts: [], classes: new Set(), structures: 0 };
   collect(value, contents);
-  const packed = deflateRawSync(Buffer.concat(contents.parts)).length;
+  const packed = pako.deflateRaw(Buffer.concat(contents.parts)).length;
   if (value.t === 'String') return { size: { low: packed * 0.99, high: packed * 1.06 + 60, mayBeEvicted: false }, mayPassItemLimit: packed + 150 > ITEM_LIMIT };
   const high = packed * 1.1 + 10 * contents.structures + 800 * (1 + contents.classes.size);
   return { size: { low: 0, high, mayBeEvicted: false }, mayPassItemLimit: high > ITEM_LIMIT };

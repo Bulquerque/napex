@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { basename, dirname, extname, relative } from 'node:path';
 import { ApexSyntaxError, TestRunError, linesThatCount, type TestMethodResult, type TestRun } from '@napex/apex-interpreter';
+import { slashed } from '@napex/schema';
 import { CASES_DIR, readJson, writeJson, type CaseKind } from './case.ts';
 import { runtimeForCase, sourceFilesIn } from './local/case-runtime.ts';
 import { compareCoverage, coveragePath, ownFiles, writeCoverage } from './record/coverage.ts';
@@ -35,7 +36,7 @@ function compareTests(recorded: TestRan, run: TestRan): string[] {
 function coverageOf(path: string, run: TestRun, files: string[]): UnitCoverage[] {
   return files.map((own) => {
     const kind = own.endsWith('.trigger') ? ('trigger' as const) : ('class' as const);
-    const file = relative(CASES_DIR, own);
+    const file = slashed(relative(CASES_DIR, own));
     const lines = linesThatCount(kind, readFileSync(own, 'utf8'), file);
     const hit = new Set(run.coverage?.[file]);
     return { name: basename(own, extname(own)), kind, covered: lines.filter((l) => hit.has(l)), uncovered: lines.filter((l) => !hit.has(l)) };
@@ -56,7 +57,7 @@ export const testKind: CaseKind<TestRecording, TestRan> = {
     const runtime = runtimeForCase(c, CASES_DIR);
     let run: TestRun;
     try {
-      for (const f of sourceFilesIn(dirname(c.path), '.cls')) runtime.loadClass(f.text, relative(CASES_DIR, f.path), undefined, f.apiVersion);
+      for (const f of sourceFilesIn(dirname(c.path), '.cls')) runtime.loadClass(f.text, slashed(relative(CASES_DIR, f.path)), undefined, f.apiVersion);
       run = runtime.runTests(basename(c.path, '.cls'));
     } catch (err) {
       if (!(err instanceof ApexSyntaxError) && !(err instanceof TestRunError)) throw err;

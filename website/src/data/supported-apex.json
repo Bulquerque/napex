@@ -3070,13 +3070,12 @@
     {
      "name": "Id",
      "runs": [
+      "addError",
       "getSObjectType",
       "to15",
       "valueOf"
      ],
-     "missing": [
-      "addError"
-     ],
+     "missing": [],
      "built": true
     },
     {
@@ -3475,13 +3474,13 @@
     },
     {
      "name": "Object",
-     "runs": [],
-     "missing": [
+     "runs": [
       "equals",
       "hashCode",
       "toString"
      ],
-     "built": false
+     "missing": [],
+     "built": true
     },
     {
      "name": "OrgLimit",
@@ -3982,6 +3981,7 @@
       "isQueueable",
       "isScheduled",
       "now",
+      "runAs",
       "schedule",
       "scheduleBatch",
       "today"
@@ -4001,7 +4001,6 @@
       "resetPasswordWithEmailTemplate",
       "resumeJobById",
       "resumeJobByName",
-      "runAs",
       "setPassword",
       "submit"
      ],

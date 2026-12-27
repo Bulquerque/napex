@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { runtimeFactory, type Runtime } from '@napex/apex-interpreter';
-import { diskFile, diskTree, flowDefinitionsUnder } from '@napex/schema';
+import { diskFile, diskTree, flowDefinitionsUnder, slashed } from '@napex/schema';
 import { apiVersionOf, connectedPorts, readComponents, readPages, readFeatureParameters, readLabels } from '@napex/project';
 import { builtInClasses, visualforceComponentsOf } from '@napex/apex-classes';
 import { CheckCache } from '@napex/apex-type-checker';
@@ -77,7 +77,7 @@ function factoryFor(c: Case, casesDir: string, unknown?: Knowledge): () => Runti
 export function runtimeForCase(c: Case, casesDir: string, unknown?: Knowledge): Runtime {
   const runtime = factoryFor(c, casesDir, unknown)();
   const namespace = variantNamespace(c.variant);
-  const nameOf = (path: string) => relative(casesDir, path);
+  const nameOf = (path: string) => slashed(relative(casesDir, path));
   for (const f of sourceFilesIn(ORG_TRIGGERS_DIR, '.trigger')) runtime.loadTrigger(f.text, nameOf(f.path));
   for (const f of sourceFilesIn(c.classesDir, '.cls')) runtime.loadClass(f.text, nameOf(f.path), namespace, f.apiVersion);
   for (const f of sourceFilesIn(c.classesDir, '.trigger')) runtime.loadTrigger(f.text, nameOf(f.path), f.apiVersion);

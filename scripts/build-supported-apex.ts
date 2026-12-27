@@ -7,7 +7,11 @@ import { namespaceOf, typeNameOf } from '../packages/cli/src/commands/docs/membe
 const OUT = new URL('../website/src/data/supported-apex.json', import.meta.url);
 const GUIDE = 'salesforce_apex_reference_guide';
 
-const ON_EVERY_ID = ['to15', 'getSObjectType'];
+const RUN_BY_THE_LANGUAGE = new Map([
+  ['id', ['to15', 'getSObjectType', 'addError']],
+  ['object', ['equals', 'hashCode', 'toString']],
+  ['system', ['runAs']],
+]);
 const SPLIT_IN_THE_GUIDE = new Map([['GroupStructures', 'describeDataCategoryGroupStructures']]);
 
 const native = new Map<string, NativeClassDef[]>();
@@ -33,7 +37,7 @@ function methodsOf(key: string): Set<string> {
     ...[def.statics, def.instance].flatMap((methods) => Object.entries(methods ?? {}).flatMap(([name, overloads]) => ([overloads].flat().every(alwaysRefuses) ? [] : [name]))),
     ...(def.superclass ? methodsOf(keyOf(def.superclass)) : []),
   ]);
-  return new Set([...names, ...(key === 'id' ? ON_EVERY_ID : [])].map((name) => name.toLowerCase()));
+  return new Set([...names, ...(RUN_BY_THE_LANGUAGE.get(key) ?? [])].map((name) => name.toLowerCase()));
 }
 
 const { index } = openDocs();
@@ -61,7 +65,7 @@ interface ClassSupport {
 }
 const namespaces = new Map<string, ClassSupport[]>();
 for (const { namespace, name, contract, methods } of documented.values()) {
-  const key = [keyOf(`${namespace}.${name}`), keyOf(`${namespace}.${name.split('.').at(-1)}`)].find((each) => native.has(each));
+  const key = [keyOf(`${namespace}.${name}`), keyOf(`${namespace}.${name.split('.').at(-1)}`)].find((each) => native.has(each) || RUN_BY_THE_LANGUAGE.has(each));
   const have = key ? methodsOf(key) : new Set<string>();
   const all = [...methods].sort();
   const runs = all.filter((method) => (key && contract) || have.has(method.toLowerCase()));
