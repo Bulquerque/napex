@@ -1,0 +1,55 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "emptyResponse",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set | callback 0  | callouts in callback 0 | returned null, callouts 0",
+      "stackTrace": "Class.Tst_ContinuationResponses.done: line 11, column 1\nClass.Tst_ContinuationResponses.emptyResponse: line 110, column 1"
+    },
+    {
+      "name": "labelBeforeItsRequest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set | Continuation-2 | callback null | callouts in callback 0 | returned null, callouts 0",
+      "stackTrace": "Class.Tst_ContinuationResponses.done: line 11, column 1\nClass.Tst_ContinuationResponses.labelBeforeItsRequest: line 118, column 1"
+    },
+    {
+      "name": "nullLabel",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.NullPointerException: Null label",
+      "stackTrace": "Class.Tst_ContinuationResponses.done: line 11, column 1\nClass.Tst_ContinuationResponses.nullLabel: line 96, column 1"
+    },
+    {
+      "name": "nullResponse",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.NullPointerException: Null response | callback null | callouts in callback 0 | returned null, callouts 0",
+      "stackTrace": "Class.Tst_ContinuationResponses.done: line 11, column 1\nClass.Tst_ContinuationResponses.nullResponse: line 103, column 1"
+    },
+    {
+      "name": "second",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set | set | callback 201 second | callouts in callback 0 | returned null, callouts 0",
+      "stackTrace": "Class.Tst_ContinuationResponses.done: line 11, column 1\nClass.Tst_ContinuationResponses.second: line 79, column 1"
+    },
+    {
+      "name": "threeInAnyOrder",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set | set | set | callback 200 a | callback 201 b | callback 202 c | callouts in callback 0 | returned null, callouts 0",
+      "stackTrace": "Class.Tst_ContinuationResponses.done: line 11, column 1\nClass.Tst_ContinuationResponses.threeInAnyOrder: line 127, column 1"
+    },
+    {
+      "name": "unknownLabel",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set",
+      "stackTrace": "Class.Tst_ContinuationResponses.done: line 11, column 1\nClass.Tst_ContinuationResponses.unknownLabel: line 85, column 1"
+    },
+    {
+      "name": "unknownLabelAlone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set",
+      "stackTrace": "Class.Tst_ContinuationResponses.done: line 11, column 1\nClass.Tst_ContinuationResponses.unknownLabelAlone: line 90, column 1"
+    }
+  ]
+}

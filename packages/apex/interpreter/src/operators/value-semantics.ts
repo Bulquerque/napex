@@ -1,10 +1,10 @@
 // Interpreter: value semantics — `+` with toString(), equality, hashCode, String.valueOf, truthiness.
 
 import type { Run } from '../run/run.ts';
-import { NotImplementedError, defaultObjectString, nullPointer, string, toApexString, sameSecond, blobOf, type Value, javaHash } from '@napex/apex-model';
-import { binary, looseEquals } from './ops.ts';
-import { enumConstant, typeOf } from './literals.ts';
-import { classOf } from '../program/classes.ts';
+import { NotImplementedError, defaultObjectString, nullPointer, string, toApexString, sameSecond, blobOf, type Value, javaHash, enumConstant, nullArgumentAt, sameBoxed, denotedType, formatType, type ApexObject } from '@napex/apex-model';
+import { binary, isNumber, looseEquals } from './ops.ts';
+import { typeOf } from './literals.ts';
+import { classOf, enumName, hasPlainName, isException } from '../program/classes.ts';
 import { stubString } from '../calls/stubs.ts';
 import { nativeMethod, callNative, invoke } from '../calls/frames.ts';
 import { findByArity } from '../program/dispatch.ts';
@@ -18,14 +18,46 @@ export function equals(rt: Run, a: Value, b: Value): boolean {
   if (a === null || b === null) return a === b;
   if (a.t !== 'Ref') return b.t === 'Ref' && a.t === 'String' && enumConstant(b.v) ? false : looseEquals(a, b);
   if (b.t === 'String' && enumConstant(a.v)) return false;
-  if (sameSecond(a, b) === undefined) {
-    const cls = classOf(rt.program, a.v);
-    const eq = cls && findByArity(rt.program, cls, 'equals', 1);
-    if (eq) return truthy(rt, invoke(rt, eq.m, [b], eq.owner, a.v));
-    const native = nativeMethod(rt, a, 'equals', [b]);
-    if (native) return truthy(rt, callNative(rt, native, a, [b], rt.here));
-  }
-  return looseEquals(a, b);
+  return (sameSecond(a, b) === undefined ? equalsMethod(rt, a, b) : undefined) ?? looseEquals(a, b);
+}
+
+export function equalsMethod(rt: Run, a: Value, b: Value): boolean | undefined {
+  if (a?.t !== 'Ref') return undefined;
+  const own = ownEquals(rt, a.v, b);
+  if (own !== undefined) return own;
+  const native = nativeMethod(rt, a, 'equals', [b]);
+  return native && truthy(rt, callNative(rt, native, a, [b], rt.here));
+}
+
+function ownEquals(rt: Run, self: ApexObject, other: Value): boolean | undefined {
+  const cls = classOf(rt.program, self);
+  const own = cls && findByArity(rt.program, cls, 'equals', 1);
+  return own && truthy(rt, invoke(rt, own.m, [other], own.owner, self));
+}
+
+export function systemEquals(rt: Run, a: Value, b: Value): boolean {
+  if (a === null) throw nullArgumentAt(1);
+  if (b === null) return a.t === 'Ref' && (ownEquals(rt, a.v, b) ?? false);
+  if (a.t === 'Double' && isNumber(b)) return Object.is(a.v, b.t === 'Decimal' ? b.v.toNumber() : Number(b.v));
+  if (a.t === 'String' && b.t === 'String' && differByCapitals(a.v, b.v)) throw new NotImplementedError('System.equals of texts equal in capitals only', rt.here);
+  refuseUnrecorded(rt, a, 'equals', [b]);
+  return sameBoxed(a, b) ?? equals(rt, a, b);
+}
+
+export function systemHashCode(rt: Run, v: Value): number {
+  if (v === null) throw nullArgumentAt(1);
+  if (v.t === 'Decimal') return javaDoubleHash(v.v.toNumber());
+  refuseUnrecorded(rt, v, 'hashCode', []);
+  const type = v.t === 'Ref' ? denotedType(v.v) : undefined;
+  if (type && !hasPlainName(rt.program, type)) throw new NotImplementedError(`System.hashCode of the Type ${formatType(type)}`, rt.here);
+  return hashCode(rt, v);
+}
+
+const differByCapitals = (a: string, b: string): boolean => a.toLowerCase() !== b.toLowerCase() && a.toUpperCase() === b.toUpperCase();
+
+function refuseUnrecorded(rt: Run, v: Exclude<Value, null>, method: string, args: Value[]): void {
+  if (v.t !== 'Ref' || classOf(rt.program, v.v) || enumConstant(v.v) || nativeMethod(rt, v, method, args)) return;
+  throw new NotImplementedError(`System.${method} of a ${typeOf(v)}`, rt.here);
 }
 
 export function stringify(rt: Run, v: Value): string {
@@ -38,7 +70,10 @@ export function stringify(rt: Run, v: Value): string {
   if (stub !== undefined) return stub;
   const cls = classOf(rt.program, v.v);
   const ts = cls && findByArity(rt.program, cls, 'tostring', 0);
-  if (ts) return toApexString(invoke(rt, ts.m, [], ts.owner, v.v));
+  if (ts) {
+    const own = toApexString(invoke(rt, ts.m, [], ts.owner, v.v));
+    return isException(rt.program, cls) ? `${own}: ${toApexString(rawMessage(rt, v))}` : own;
+  }
   if (printing.has(v.v)) return '(already output)';
   printing.add(v.v);
   try {
@@ -51,6 +86,10 @@ export function stringify(rt: Run, v: Value): string {
 }
 
 const printing = new Set<object>();
+
+function rawMessage(rt: Run, v: Value & { t: 'Ref' }): Value {
+  return callNative(rt, nativeMethod(rt, v, 'getMessage', [])!, v, [], rt.here);
+}
 
 export function hashCode(rt: Run, v: Value): number {
   if (v === null) return 0;
@@ -68,6 +107,8 @@ export function hashCode(rt: Run, v: Value): number {
     case 'Decimal':
       return (Math.imul(31, javaBigIntegerHash(v.v.unscaled)) + v.v.scale) | 0;
     case 'Ref': {
+      const constant = enumConstant(v.v);
+      if (constant) return enumHash(enumName(rt.program, v.v, rt.here), constant.ordinal);
       const cls = classOf(rt.program, v.v);
       const user = cls && findByArity(rt.program, cls, 'hashcode', 0);
       const native = !user && nativeMethod(rt, v, 'hashCode', []);
@@ -79,6 +120,8 @@ export function hashCode(rt: Run, v: Value): number {
     }
   }
 }
+
+const enumHash = (name: string, ordinal: number): number => (Math.imul(31, 31 + javaHash(name)) + ordinal) | 0;
 
 function javaDoubleHash(value: number): number {
   const bits = new DataView(new ArrayBuffer(8));

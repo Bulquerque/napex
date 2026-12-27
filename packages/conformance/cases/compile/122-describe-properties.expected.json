@@ -1,0 +1,21 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_DpUnknown","problem":{"message":"Variable does not exist: nope","line":4}},
+    {"name":"Sb_DpWithPrefix","problem":{"message":"Variable does not exist: isCustom","line":3}},
+    {"name":"Sb_DpAssignField","problem":{"message":"Variable is not visible: Schema.DescribeFieldResult.label","line":3}},
+    {"name":"Sb_DpAssignObject","problem":{"message":"Variable is not visible: Schema.DescribeSObjectResult.label","line":3}},
+    {"name":"Sb_DpAssignSet","problem":{"message":"Variable is not visible: Schema.FieldSet.label","line":3}},
+    {"name":"Sb_DpUnknownObject","problem":{"message":"Variable does not exist: nope","line":3}},
+    {"name":"Sb_DpUnknownSet","problem":{"message":"Variable does not exist: nope","line":3}},
+    {"name":"Sb_DpWrongType","problem":{"message":"Illegal assignment from String to Integer","line":3}},
+    {"name":"Sb_DpTyped","problem":null},
+    {"name":"Sb_DpEveryField","problem":null},
+    {"name":"Sb_DpEveryObject","problem":null},
+    {"name":"Sb_DpEveryChild","problem":null},
+    {"name":"Sb_DpUnknownRecordType","problem":{"message":"Variable does not exist: nope","line":3}},
+    {"name":"Sb_DpUnknownEntry","problem":{"message":"Variable does not exist: nope","line":3}},
+    {"name":"Sb_DpUnknownChild","problem":{"message":"Variable does not exist: nope","line":3}},
+    {"name":"Sb_DpUnknownMember","problem":{"message":"Variable does not exist: nope","line":3}}
+  ]
+}

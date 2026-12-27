@@ -1,0 +1,1 @@
+{"apiVersion":"68.0","classes":[{"name":"Sb_PlatformExceptionNull","problem":{"message":"Ambiguous method signature: void <init>(NULL)","line":3}},{"name":"Sb_PlatformExceptionTypedNull","problem":null}]}

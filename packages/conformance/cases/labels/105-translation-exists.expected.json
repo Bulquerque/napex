@@ -1,0 +1,328 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "en_US [true]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "es [false]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "null ns [true]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "case [true]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "unknown System.InvalidParameterValueException: Invalid or non-existent label: Sb_Nope"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "unknown es System.InvalidParameterValueException: Invalid or non-existent label: Sb_Nope"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "other ns System.InvalidParameterValueException: Invalid or non-existent label: Sb_Hello"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "xx [true]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "null lang System.NullPointerException: Argument 3 cannot be null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "empty lang [true]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "null name System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "empty name System.InvalidParameterValueException: Invalid or non-existent label: "
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ES false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "es_ES false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "es_MX false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "es_US false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "fr false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "fr_CA false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "de false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "it false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ja false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ko false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sv false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "da false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "fi false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ru false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "no false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "nl_NL false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "pt_BR false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "pt_PT false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "zh_CN false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "zh_TW false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "th false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "cs false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "pl false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "tr false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "hu false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "el false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "bg false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ro false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "vi false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "uk false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "in false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "iw false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "he false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "id false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ar false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "hr false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sk false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sl false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "en true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "en_GB false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "en_AU false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "en_IN false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "en-US true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": " es true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "zz true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "english true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Spanish true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument 3 cannot be null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Hello from the label"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "typed catch"
+    }
+  ],
+  "exception": null
+}

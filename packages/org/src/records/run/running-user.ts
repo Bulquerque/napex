@@ -26,6 +26,8 @@ export function runAs<T>({ user }: OrgRun, id: string | null, body: () => T): T 
   }
 }
 
+export const runAsUser = <T>(run: OrgRun, id: string, body: () => T): T => (id === runningUserId(run) ? body() : runAs(run, id, body));
+
 export function runningTimeZone(run: OrgRun, loc: SourceLoc): string {
   if (!run.user.runAs.length) return run.host.user().timeZone;
   const zone = userField(run, 'TimeZoneSidKey', 'getTimeZone', loc);

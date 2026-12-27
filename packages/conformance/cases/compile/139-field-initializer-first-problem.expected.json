@@ -1,0 +1,1 @@
+{"apiVersion":"68.0","classes":[{"name":"FieldBeforeMethod","problem":{"message":"Illegal assignment from String to Integer","line":3}},{"name":"MethodBeforeField","problem":{"message":"Illegal assignment from String to Integer","line":5}},{"name":"FieldAfterInitBlock","problem":{"message":"Illegal assignment from Integer to Boolean","line":3}}]}

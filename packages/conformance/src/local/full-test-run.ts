@@ -1,7 +1,7 @@
 // Vitest's global setup: a test run of every file holds the machine's full-run turn until it ends; a filtered or watching run takes none.
 
 import type { TestProject } from 'vitest/node';
-import { inFullRunTurn } from './full-run.ts';
+import { inFullRunTurn } from '@napex/project';
 
 export default async function takeFullRunTurn({ vitest }: TestProject): Promise<(() => Promise<void>) | undefined> {
   const { filenamePattern } = vitest as unknown as { filenamePattern?: string[] };

@@ -1,0 +1,208 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "p"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "p"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.ApexBaseException"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AnonymousBlock: line 2, column 1"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_SuperPlainException:[]: p"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "renamed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_SuperPlainException:[]: renamed"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "why"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Sb_SuperPlainException:[]: null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.ApexBaseException"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AnonymousBlock: line 2, column 1"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_SuperPlainException:[]: Script-thrown exception"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "renamed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_SuperPlainException:[]: renamed"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "why"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Sb_SuperPlainException:[]: null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.ApexBaseException"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AnonymousBlock: line 15, column 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "15"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Sb_SuperBuiltException:[]: Script-thrown exception"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "built"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Sb_SuperBuiltException:[]: built"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "why"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "built"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "built"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_SuperBuiltException:[]: built"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "why"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "System.TypeException: Cause has already been set"
+    }
+  ],
+  "exception": null
+}

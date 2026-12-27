@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "afterTheCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ok same true | 200 ok",
+      "stackTrace": "Class.Tst_ContinuationGetResponse.done: line 11, column 1\nClass.Tst_ContinuationGetResponse.afterTheCallback: line 97, column 1"
+    },
+    {
+      "name": "anotherContinuation",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: second same true",
+      "stackTrace": "Class.Tst_ContinuationGetResponse.done: line 11, column 1\nClass.Tst_ContinuationGetResponse.anotherContinuation: line 130, column 1"
+    },
+    {
+      "name": "anotherWithoutResponse",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null",
+      "stackTrace": "Class.Tst_ContinuationGetResponse.done: line 11, column 1\nClass.Tst_ContinuationGetResponse.anotherWithoutResponse: line 138, column 1"
+    },
+    {
+      "name": "beforeAResponse",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null",
+      "stackTrace": "Class.Tst_ContinuationGetResponse.done: line 11, column 1\nClass.Tst_ContinuationGetResponse.beforeAResponse: line 80, column 1"
+    },
+    {
+      "name": "beforeTheCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 200 ok",
+      "stackTrace": "Class.Tst_ContinuationGetResponse.done: line 11, column 1\nClass.Tst_ContinuationGetResponse.beforeTheCallback: line 88, column 1"
+    },
+    {
+      "name": "nullInCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null",
+      "stackTrace": "Class.Tst_ContinuationGetResponse.done: line 11, column 1\nClass.Tst_ContinuationGetResponse.nullInCallback: line 121, column 1"
+    },
+    {
+      "name": "nullOutside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null",
+      "stackTrace": "Class.Tst_ContinuationGetResponse.done: line 11, column 1\nClass.Tst_ContinuationGetResponse.nullOutside: line 107, column 1"
+    },
+    {
+      "name": "sameObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: changed after set same true",
+      "stackTrace": "Class.Tst_ContinuationGetResponse.done: line 11, column 1\nClass.Tst_ContinuationGetResponse.sameObject: line 147, column 1"
+    },
+    {
+      "name": "unknownInCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null",
+      "stackTrace": "Class.Tst_ContinuationGetResponse.done: line 11, column 1\nClass.Tst_ContinuationGetResponse.unknownInCallback: line 114, column 1"
+    },
+    {
+      "name": "unknownOutside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null",
+      "stackTrace": "Class.Tst_ContinuationGetResponse.done: line 11, column 1\nClass.Tst_ContinuationGetResponse.unknownOutside: line 102, column 1"
+    }
+  ]
+}

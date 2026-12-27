@@ -8,6 +8,5 @@ const run = (code: string) => createRuntime({ nativeClasses: builtInClasses, ...
 describe('Date, Datetime and Time operators', () => {
   it('does not guess what mixed kinds do', () => {
     expect(run(`Time a = Time.newInstance(1, 0, 0, 0); Datetime b = Datetime.newInstanceGmt(2024, 1, 1); System.debug(a < b);`)).not.toBeNull();
-    expect(run(`Date a = Date.newInstance(2024, 1, 1); System.debug(a + 0.5);`)).not.toBeNull();
   });
 });

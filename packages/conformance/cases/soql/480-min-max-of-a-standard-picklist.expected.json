@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Hot"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Cold"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Prospecting"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Closed Lost"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Hot"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Cold"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Omitted"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Closed"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "High"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Low"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Qualification / Qualification"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Prospecting / Closed Lost"
+    }
+  ],
+  "exception": null
+}

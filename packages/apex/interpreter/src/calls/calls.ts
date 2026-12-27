@@ -3,13 +3,13 @@
 import type { Frame, Calling } from '../program/scope.ts';
 import type { Run } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { NotImplementedError, boolean, defaultObjectString, integer, ref, string, typeNameOf, type ApexObject, type SourceLoc, type Value, type ApexType, typeValue } from '@napex/apex-model';
+import { NotImplementedError, boolean, defaultObjectString, integer, ref, string, typeNameOf, type ApexObject, type SourceLoc, type Value, type ApexType, typeValue, enumConstant, type EnumConstant } from '@napex/apex-model';
 import { looseEquals, isNumber, numericTag, widenCast } from '../operators/ops.ts';
 import { pickOverload } from '../program/registry.ts';
 import { isStatic, type UserClass } from '@napex/apex-type-checker';
-import { enumConstant, typeOf, type EnumConstant } from '../operators/literals.ts';
+import { typeOf } from '../operators/literals.ts';
 import { equals, stringify, hashCode } from '../operators/value-semantics.ts';
-import { superOf, nativeBase, classOf, asUserObject, lookupClass } from '../program/classes.ts';
+import { superOf, nativeBase, classOf, asUserObject, lookupClass, isException } from '../program/classes.ts';
 import { chosenMethod, implementation } from '../program/dispatch.ts';
 import { findMethod } from '../types/user-overloads.ts';
 import { stubProviderOf, stubbed, typeError } from './stubs.ts';
@@ -33,6 +33,7 @@ function enumMethod(rt: Run, constant: EnumConstant, self: Exclude<Value, null>,
   if (key === 'tostring' && !args.length) return string(constant.name);
   if (key === 'ordinal' && !args.length) return integer(constant.ordinal);
   if (key === 'equals' && args.length === 1) return boolean(equals(rt, self, args[0]!));
+  if (key === 'hashcode' && !args.length) return integer(hashCode(rt, self));
   throw new NotImplementedError(`${typeNameOf(self)}.${name}(${args.map(typeOf).join(', ')})`, loc);
 }
 
@@ -70,19 +71,39 @@ function returned(rt: Run, v: Value, t: A.TypeRef, owner: UserClass): Value {
   throw typeError(`Invalid conversion from runtime type ${v.t === 'Ref' ? formatTypeTight(v.v.type) : v.t} to ${formatTypeTight(apexType(rt.program, t, owner))}`);
 }
 
-export function callSuper(rt: Run, e: A.CallExpr, f: Frame, evaluate: () => Value[], calling: Calling): Value {
-  const parent = f.owner && f.self && superOf(rt.program, f.owner);
-  if (!parent) throw new NotImplementedError('super call outside a subclass instance method', e.loc);
+export function callSuper(rt: Run, e: A.CallExpr, f: Frame, evaluate: () => Value[], calling: Calling, method: A.MethodDecl | undefined): Value {
+  const { owner, self: object } = f;
+  const parent = owner && object && superOf(rt.program, owner);
+  const exception = !!owner && !!object && isException(rt.program, owner);
+  if (!owner || !object || (!parent && !exception)) throw new NotImplementedError('super call outside a subclass instance method', e.loc);
   const chosen = chosenMethod(rt.program, e);
   const args = evaluate();
   rt.at(e.loc);
-  const found = (chosen && implementation(rt.program, parent, chosen)) ?? findMethod(rt.program, parent, e.name, args, calling);
+  const key = e.name.toLowerCase();
+  const toString = key === 'tostring' && !args.length;
+  if (exception && toString && method?.name.toLowerCase() === 'tostring' && !method.params.length && !isStatic(method)) throw new NotImplementedError("super.toString() in an exception class's toString()", e.loc);
+  const found = parent && ((chosen && implementation(rt.program, parent, chosen)) ?? findMethod(rt.program, parent, e.name, args, calling));
   if (found && !found.m.body) throw new NotImplementedError(`super.${e.name}() on an abstract method`, e.loc);
-  if (found) return invoke(rt, found.m, args, found.owner, isStatic(found.m) ? undefined : f.self);
-  const self = ref(f.self!);
-  if (e.name.toLowerCase() === 'tostring' && !args.length) return string(defaultObjectString(f.self!, (x) => stringify(rt, x)));
-  if (e.name.toLowerCase() === 'equals' && args.length === 1) return boolean(looseEquals(self, args[0]!));
+  if (found) return invoke(rt, found.m, args, found.owner, isStatic(found.m) ? undefined : object);
+  const self = ref(object)!;
+  if (exception) return superOfException(rt, e, self, args, parent?.name ?? platformTypeName(rt, owner), calling);
+  if (toString) return string(defaultObjectString(object, (x) => stringify(rt, x)));
+  if (key === 'equals' && args.length === 1) return boolean(looseEquals(self, args[0]!));
   throw new NotImplementedError(`method 'super.${e.name}'`, e.loc);
+}
+
+function superOfException(rt: Run, e: A.CallExpr, self: Exclude<Value, null>, args: Value[], superName: string, calling: Calling): Value {
+  const key = e.name.toLowerCase();
+  if (key === 'tostring' && !args.length) return callMethod(rt, self, e.name, args, e.loc);
+  if (key === 'gettypename' && !args.length) return string(superName);
+  const m = nativeMethod(rt, self, e.name, args, calling);
+  if (!m) throw new NotImplementedError(`method 'super.${e.name}'`, e.loc);
+  return callNative(rt, m, self, args, e.loc);
+}
+
+function platformTypeName(rt: Run, cls: UserClass): string {
+  const base = nativeBase(rt.program, cls)!;
+  return base.name === 'Exception' ? 'System.ApexBaseException' : base.name;
 }
 
 export function callMethod(rt: Run, self: Exclude<Value, null>, name: string, args: Value[], loc: A.Loc, chosen?: A.MethodDecl, calling?: Calling): Value {

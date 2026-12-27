@@ -38,7 +38,7 @@ describe('localToUtc', () => {
 
 describe('a Datetime as text', () => {
   const ms = at('2024-03-31T00:30:15Z');
-  const written = (zone: string, locale: string) => formatPattern(localePattern('datetime', locale), ms, zone, locale);
+  const written = (zone: string, locale: string) => formatPattern(localePattern('datetime', locale), ms, zone, { locale, language: 'en_US' });
 
   it('is written in the zone and the locale given', () => {
     expect(written('Europe/Paris', 'da_DK')).toBe('31.03.2024 01.30');
@@ -47,7 +47,9 @@ describe('a Datetime as text', () => {
 
   it('leaves other locales and pattern letters as gaps', () => {
     expect(() => written('GMT', 'fr_FR')).toThrow('format in the locale fr_FR');
-    expect(() => formatPattern('EEE', ms, 'GMT', 'da_DK')).toThrow('the date pattern letter EEE');
+    expect(() => formatPattern('EEE', ms, 'GMT', { locale: 'da_DK', language: 'en_US' })).toThrow('the date pattern letter EEE');
+    expect(() => formatPattern('MMM', ms, 'GMT', { locale: 'fr_CA', language: 'fr' })).toThrow('the date pattern letter MMM in the locale fr_CA');
+    expect(() => formatPattern('MMM', ms, 'GMT', { locale: 'fr_FR', language: 'it' })).toThrow('and the language it');
     expect(() => parseLocaleDate('1/15/2024', 'fr_FR')).toThrow('Date.parse in the locale fr_FR');
     expect(() => parseLocaleDatetime('1/15/2024, 9:00 AM', 'fr_FR')).toThrow('Datetime.parse in the locale fr_FR');
   });

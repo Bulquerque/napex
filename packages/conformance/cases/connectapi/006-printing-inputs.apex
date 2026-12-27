@@ -1,0 +1,23 @@
+// What String.valueOf, toString and System.debug print for inputs, a secret included.
+ConnectApi.CredentialValueInput v = new ConnectApi.CredentialValueInput();
+System.debug(v);
+System.debug(String.valueOf(v));
+System.debug(v.toString());
+v.value = 'sb-dummy';
+v.encrypted = true;
+System.debug(v);
+System.debug(v.toString());
+ConnectApi.CredentialInput c = new ConnectApi.CredentialInput();
+c.externalCredential = 'Sb_Ec';
+c.principalType = ConnectApi.CredentialPrincipalType.NamedPrincipal;
+c.credentials = new Map<String, ConnectApi.CredentialValueInput>{ 'b' => v, 'a' => new ConnectApi.CredentialValueInput() };
+System.debug(c);
+System.debug(String.valueOf(c));
+System.debug('' + c);
+ConnectApi.ExternalCredentialInput e = new ConnectApi.ExternalCredentialInput();
+e.parameters = new List<ConnectApi.ExternalCredentialParameterInput>{ new ConnectApi.ExternalCredentialParameterInput() };
+System.debug(e);
+System.debug(new List<Object>{ v });
+System.debug(new ConnectApi.NamedCredentialInput());
+System.debug(ConnectApi.CredentialPrincipalType.NamedPrincipal);
+System.debug(new Set<ConnectApi.CredentialPrincipalType>{ ConnectApi.CredentialPrincipalType.PerUserPrincipal });

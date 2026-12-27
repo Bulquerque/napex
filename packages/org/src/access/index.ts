@@ -5,7 +5,7 @@ export { accessView, type AccessView } from './access-view.ts';
 export { BUILT_IN_PROFILE_SET, type ObjectOp, refuseUnrecordedGrants, SOURCE_PROFILE } from './permissions/object-and-field-access.ts';
 export { classEntry } from './permissions/class-entry.ts';
 export { noteFormerOwner } from './sharing/former-owners.ts';
-export { unseen } from './permissions/hidden-fields.ts';
+export { undescribed, unseen } from './permissions/hidden-fields.ts';
 export { takesFieldPermissions } from './permissions/permissionable-fields.ts';
 export type { RecordGrants } from './sharing/sharing.ts';
 export { ACCESS_TYPES, type AccessType, keepsField, keepsObject } from './permissions/inaccessible.ts';

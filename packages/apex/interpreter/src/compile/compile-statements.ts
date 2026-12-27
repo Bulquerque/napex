@@ -3,9 +3,9 @@
 import { type Frame, Names, type Build } from '../program/scope.ts';
 import { type Run, BREAK, NORMAL, RETURN, type Completion, type Exec } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { ApexException, NotImplementedError, nullPointer, ref, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, nullPointer, ref, type Value, enumConstant } from '@napex/apex-model';
 import { compileExpr, compileStmt } from './compile.ts';
-import { enumConstant, literal, typeOf } from '../operators/literals.ts';
+import { literal, typeOf } from '../operators/literals.ts';
 import { isUncatchable } from '../run/catchable.ts';
 import { isNumber, looseEquals } from '../operators/ops.ts';
 import { instanceCall } from './call-sites.ts';

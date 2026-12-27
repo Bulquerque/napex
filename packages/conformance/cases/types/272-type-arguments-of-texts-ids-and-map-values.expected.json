@@ -1,0 +1,248 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textList instanceof List<Id> System.StringException: Invalid id: x"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textList cast List<Id> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textList instanceof Iterable<Id> true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textList cast Iterable<Id> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textList instanceof Set<Id> false"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textList cast Set<Id> System.TypeException: Invalid conversion from runtime type List<String> to Set<Id>"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textListIt instanceof Iterator<Id> true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textListIt cast Iterator<Id> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textLists instanceof List<List<Id>> true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textLists cast List<List<Id>> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "idLists instanceof List<List<String>> true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "idLists cast List<List<String>> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textMap instanceof Map<String, Id> System.StringException: Invalid id: x"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textMap cast Map<String, Id> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textMap instanceof Map<Object, Id> System.StringException: Invalid id: x"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textMap cast Map<Object, Id> System.TypeException: Invalid conversion from runtime type Map<String,String> to Map<ANY,Id>"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textMap instanceof Map<String, Object> true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "textMap cast Map<String, Object> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "idMap instanceof Map<String, String> true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "idMap cast Map<String, String> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "idMap instanceof Map<Object, String> false"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "idMap cast Map<Object, String> System.TypeException: Invalid conversion from runtime type Map<String,Id> to Map<ANY,String>"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "listMap instanceof Map<String, List<Id>> true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "listMap cast Map<String, List<Id>> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "listMap instanceof Map<Id, List<Id>> false"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "listMap cast Map<Id, List<Id>> System.TypeException: Invalid conversion from runtime type Map<String,List<String>> to Map<Id,List<Id>>"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "setMap instanceof Map<String, Set<Id>> false"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "setMap cast Map<String, Set<Id>> System.TypeException: Invalid conversion from runtime type Map<String,Set<String>> to Map<String,Set<Id>>"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "longMap instanceof Map<String, Double> true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "longMap cast Map<String, Double> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "longMap instanceof Map<String, Integer> false"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "longMap cast Map<String, Integer> System.TypeException: Invalid conversion from runtime type Map<String,Long> to Map<String,Integer>"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "doubleMap instanceof Map<String, Decimal> true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "doubleMap cast Map<String, Decimal> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "childMap instanceof Map<String, Sb_TaTypes.Face> true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "childMap cast Map<String, Sb_TaTypes.Face> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "childMap instanceof Map<String, Sb_TaTypes.Base> true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "childMap cast Map<String, Sb_TaTypes.Base> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "facesOfChildren instanceof List<List<Sb_TaTypes.Face>> true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "facesOfChildren cast List<List<Sb_TaTypes.Face>> ok"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "accountsInLists instanceof List<List<SObject>> false"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "accountsInLists cast List<List<SObject>> System.TypeException: Invalid conversion from runtime type List<List<ANY>> to List<List<SObject>>"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "fresh list from Object ok 1"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "fresh map from Object ok 1"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "static list System.StringException: Invalid id: x"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "static map System.StringException: Invalid id: x"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "id texts in map true false true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "id texts in list true false"
+    }
+  ],
+  "exception": null
+}

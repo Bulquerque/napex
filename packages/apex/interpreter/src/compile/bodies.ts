@@ -45,7 +45,7 @@ const methods = new Compiled<A.MethodDecl, Method>();
 
 export function methodBody(mode: Mode, m: A.MethodDecl, owned: boolean): Method {
   return methods.of(mode, m, (mode) => ({
-    ...bodyOf(m.params, { owned, instance: owned && !m.modifiers.includes('static'), ...mode, ...(owned ? {} : { scriptMethod: true as const }) }, (b) => before(block(b, m.body!), probeOf(b, m))),
+    ...bodyOf(m.params, { owned, instance: owned && !m.modifiers.includes('static'), method: m, ...mode, ...(owned ? {} : { scriptMethod: true as const }) }, (b) => before(block(b, m.body!), probeOf(b, m))),
     future: m.annotations.some((a) => a.name.toLowerCase() === 'future'),
     gives: m.returnType ? converter(m.returnType.name) : undefined,
   }));

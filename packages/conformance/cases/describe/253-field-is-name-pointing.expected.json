@@ -1,0 +1,358 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Contact.AccountId targets=1 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Account.OwnerId targets=1 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Case.OwnerId targets=2 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Task.WhoId targets=2 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Task.OwnerId targets=2 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Event.WhoId targets=2 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AccountHistory.CreatedById targets=1 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Account.CreatedById targets=1 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FieldPermissions.ParentId targets=1 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "GroupMember.UserOrGroupId targets=2 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CampaignMember.LeadOrContactId targets=3 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Dashboard.FolderId targets=2 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "User.DelegatedApproverId targets=2 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AccountChangeEvent.OwnerId targets=1 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Account.Name targets=0 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Account.Id targets=0 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress targets=0 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Child__c.Parent__c targets=1 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.OwnerId targets=2 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.CreatedById targets=1 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.Name targets=0 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c.SetupOwnerId targets=3 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_List__c.SetupOwnerId targets=3 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Parent__Share.UserOrGroupId targets=2 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Parent__Share.ParentId targets=1 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Hist__History.CreatedById targets=1 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Hist__History.ParentId targets=1 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Event__e.CreatedById targets=1 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.LastModifiedById targets=1 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Parent__Share.LastModifiedById targets=1 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FlowExecutionErrorEvent.UserId targets=1 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FlowExecutionErrorEvent.InterviewStartedById targets=1 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FlowExecutionErrorEvent.CreatedById targets=1 false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Formula__c.OwnerId targets=2 true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_NpspItem__mdt.Group__c targets=1 false"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "Attempt to de-reference a null object"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Account "
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "AccountFeed CreatedById InsertedById"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "AccountShare UserOrGroupId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Asset "
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Attachment CreatedById LastModifiedById OwnerId ParentId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Campaign "
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Case OwnerId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "CaseComment CreatedById LastModifiedById"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Contact "
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "ContentDocumentLink LinkedEntityId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "ContentVersion FirstPublishLocationId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Contract "
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "EmailMessage RelatedToId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "EntitySubscription CreatedById ParentId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Event OwnerId WhatId WhoId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "FeedComment CreatedById"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "FeedItem CreatedById InsertedById ParentId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Group OwnerId RelatedId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Lead OwnerId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Note ParentId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "ObjectPermissions ParentId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Opportunity "
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Order OwnerId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "PermissionSetAssignment "
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "ProcessInstance TargetObjectId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "ProcessInstanceWorkitem ActorId OriginalActorId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "QueueSObject "
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "SetupEntityAccess ParentId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Task OwnerId WhatId WhoId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "TopicAssignment EntityId"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "User "
+    }
+  ],
+  "exception": null
+}

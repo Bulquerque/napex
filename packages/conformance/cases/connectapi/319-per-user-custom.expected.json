@@ -1,0 +1,18 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "make Sb_Val319 ConnectApi.ConnectApiException: The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): PerUserPrincipal. [INVALID_FIELD]"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Val319\" might not exist. [NOT_FOUND]"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,318 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "lower en_US i with dot above: [105,775,106,775]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "upper en_US i with dot above: [73,775,74,775]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "lower en_US lithuanian accents: [105,768,106,769,303,771,236,237,297]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "upper en_US lithuanian accents: [73,775,768,74,775,769,302,775,771]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lower en_US greek: [959,948,959,962,32,963]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "upper en_US greek: [902,916,927,931,32,913,921]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lower en_US expanding: [105,223]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "upper en_US expanding: [83,83,70,73,700,78]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lower en_US pairs: [55297,56360]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "upper en_US pairs: [55297,56320]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lower en_US empty: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "upper en_US empty: []"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "lower tr i with dot above: [105,106,775]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "upper tr i with dot above: [304,775,74,775]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "lower tr lithuanian accents: [305,768,106,769,303,771,236,237,297]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "upper tr lithuanian accents: [304,775,768,74,775,769,302,775,771]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "lower tr greek: [959,948,959,962,32,963]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "upper tr greek: [902,916,927,931,32,913,921]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "lower tr expanding: [105,223]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "upper tr expanding: [223,70,73,700,78]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "lower tr pairs: [55297,56360]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "upper tr pairs: [55297,56320]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "lower tr empty: []"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "upper tr empty: []"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "lower az i with dot above: [105,106,775]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "upper az i with dot above: [73,775,74,775]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "lower az lithuanian accents: [305,768,106,769,303,771,236,237,297]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "upper az lithuanian accents: [73,775,768,74,775,769,302,775,771]"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "lower az greek: [959,948,959,962,32,963]"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "upper az greek: [902,916,927,931,32,913,921]"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "lower az expanding: [105,223]"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "upper az expanding: [83,83,70,73,700,78]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "lower az pairs: [55297,56360]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "upper az pairs: [55297,56320]"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "lower az empty: []"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "upper az empty: []"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "lower lt i with dot above: [105,775,775,106,775,775]"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "upper lt i with dot above: [73,775,74,775]"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "lower lt lithuanian accents: [105,775,768,106,775,769,303,775,771,105,775,768,105,775,769,105,775,771]"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "upper lt lithuanian accents: [73,775,768,74,775,769,302,775,771]"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "lower lt greek: [959,948,959,962,32,963]"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "upper lt greek: [902,916,927,931,32,913,921]"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "lower lt expanding: [105,223]"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "upper lt expanding: [83,83,70,73,700,78]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "lower lt pairs: [55297,56360]"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "upper lt pairs: [55297,56320]"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "lower lt empty: []"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "upper lt empty: []"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "lower el i with dot above: [105,775,106,775]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "upper el i with dot above: [73,775,74,775]"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "lower el lithuanian accents: [105,768,106,769,303,771,236,237,297]"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "upper el lithuanian accents: [73,775,768,74,775,769,302,775,771]"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "lower el greek: [959,948,959,962,32,963]"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "upper el greek: [902,916,927,931,32,913,921]"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "lower el expanding: [105,223]"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "upper el expanding: [83,83,70,73,700,78]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "lower el pairs: [55297,56360]"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "upper el pairs: [55297,56320]"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "lower el empty: []"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "upper el empty: []"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "empty with a null locale: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "text: [HELLOhello]"
+    }
+  ],
+  "exception": null
+}

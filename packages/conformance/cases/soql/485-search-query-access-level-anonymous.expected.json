@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "user [] ok 1 0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "user [ WITH USER_MODE] System.SecurityException: Cannot use the WITH AccessLevel clause in dynamic queries that also specify an access level."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "user [ WITH SYSTEM_MODE] System.SecurityException: Cannot use the WITH AccessLevel clause in dynamic queries that also specify an access level."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "user [ WITH SECURITY_ENFORCED] System.QueryException: Invalid WITH SECURITY_ENFORCED clause"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "system [] System.SecurityException: Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "system [ WITH USER_MODE] System.SecurityException: Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "system [ WITH SYSTEM_MODE] System.SecurityException: Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "system [ WITH SECURITY_ENFORCED] System.SecurityException: Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "null [] System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "null [ WITH USER_MODE] System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "null [ WITH SYSTEM_MODE] System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "null [ WITH SECURITY_ENFORCED] System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "no level enforced System.QueryException: Invalid WITH SECURITY_ENFORCED clause"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "1 0 0"
+    }
+  ],
+  "exception": null
+}

@@ -1,9 +1,9 @@
 // Flow formulas: a flow's formula or entry condition written with merge fields (`{!$Record.Amount__c}`), evaluated by the formula engine over a record (docs/explanation/design/data.md). A merge field may also name another formula of the flow (inlined) or read `$Flow.CurrentDate` / `CurrentDateTime`.
 
-import { MS_PER_DAY, NotImplementedError, sobjectOf, type FieldDescribe, type FlowFormula, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
+import { findField, MS_PER_DAY, NotImplementedError, sobjectOf, string, type FieldDescribe, type FlowFormula, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
 import { ORGANIZATION_ID, runningTimeZone, type StoredFields } from '../records/index.ts';
 import { flowClock } from './flow-clock.ts';
-import { evaluate, fieldsSource } from './formula-eval.ts';
+import { evaluate, fieldsSource, type FormulaSource } from './formula-eval.ts';
 import type { FormulaHost } from './formula-host.ts';
 
 const FIELD_TYPE: Record<FlowFormulaType, string> = { boolean: 'boolean', string: 'string', number: 'double', date: 'date', datetime: 'datetime' };
@@ -65,33 +65,46 @@ function engineFormula(host: FormulaHost, f: FlowFormula, expression = f.express
     if (f.elements?.[lower] && path.length) return `$${lower}.${path.join('.')}`;
     if (lower === '$record' && path.length) return path.join('.');
     if (lower === '$setup' && path.length === 2) return ref;
-    if (lower === '$record__prior' && path.length === 1) {
-      if (!f.prior) throw new NotImplementedError(`${f.what}: ${ref}, as the record is new`, host.loc);
-      return `PRIORVALUE(${path[0]})`;
-    }
+    if (lower === '$record__prior' && path.length === 1) return ref;
     throw new NotImplementedError(`${f.what}: ${ref}`, host.loc);
   })
     .replace(BARE_API, (all, name: string) => apiUrl(host, name) ?? all)
     .replace(BARE_RECORD, (_all, prior: string | undefined, path: string) => {
       if (!prior) return path;
-      if (!f.prior) throw new NotImplementedError(`${f.what}: $Record__Prior.${path}, as the record is new`, host.loc);
-      return `PRIORVALUE(${path})`;
+      if (f.prior) return `PRIORVALUE(${path})`;
+      if (!f.entry || !blankWhileNew(f.object, path)) throw new NotImplementedError(`${f.what}: $Record__Prior.${path}, as the record is new`, host.loc);
+      return `${NEW_PRIOR}.${path}`;
     });
+}
+
+const NEW_PRIOR = '$record__prior';
+
+const TEXT_LIKE = new Set(['id', 'reference', 'string', 'textarea', 'picklist', 'email', 'phone', 'url']);
+
+const BLANK_WHILE_NEW = new Set([...TEXT_LIKE, 'multipicklist', 'double', 'currency', 'percent', 'boolean', 'date', 'datetime', 'time']);
+
+function blankWhileNew(object: SObjectDescribe | undefined, path: string): boolean {
+  const field = object && findField(object, path);
+  return !!field && BLANK_WHILE_NEW.has(field.type) && !field.formula && !field.rollup && field.name !== 'IsDeleted';
 }
 
 const BARE_RECORD = /\$Record(__Prior)?\.(\w+(?:\.\w+)*)/gi;
 
 const sourceOf = (host: FormulaHost, d: SObjectDescribe, r: FlowFormula['prior']) => fieldsSource(host, d, r ? (sobjectOf(r)!.fields as StoredFields) : new Map());
 
+const emptyTextSource = (src: FormulaSource): FormulaSource => ({ ...src, stored: (field) => src.stored(field) ?? (TEXT_LIKE.has(field.type) ? string('') : null) });
+
 const NO_OBJECT: SObjectDescribe = { name: '', fields: [] };
 
 export function evaluateFlowFormula(host: FormulaHost, f: FlowFormula) {
   const object = f.object ?? NO_OBJECT;
-  const record = sourceOf(host, object, f.record);
-  const prior = f.prior ? sourceOf(host, object, f.prior) : record;
+  const read = (r: FlowFormula['prior']) => (f.entry ? emptyTextSource(sourceOf(host, object, r)) : sourceOf(host, object, r));
+  const record = read(f.record);
+  const prior = f.prior ? read(f.prior) : record;
   const formula = engineFormula(host, f);
   const elements = Object.entries(f.elements ?? {});
   const sources = Object.fromEntries(elements.map(([name, e]) => [`$${name}`, sourceOf(host, e.object, e.record)]));
+  if (!f.prior && f.entry) sources[NEW_PRIOR] = read(undefined);
   const objects = [['', object] as const, ...elements.map(([name, e]) => [name, e.object] as const)];
   return evaluate(host, record, fieldOf(formula, f.type, formula, objects), 0, { prior, isNew: !f.prior, what: f.what, sources, flow: true });
 }

@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "executeBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.AsyncException: Script-thrown exception | cron=0 jobs=(BatchApex Failed) ran=() async=1 | after cron=0 jobs=(BatchApex Failed) ran=() async=0",
+      "stackTrace": "Class.Tst_UnserializableJobs.report: line 28, column 1\nClass.Tst_UnserializableJobs.executeBatch: line 43, column 1"
+    },
+    {
+      "name": "schedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: returned | cron=1 jobs=(ScheduledApex Failed) ran=() async=1 | stopTest System.SerializationException: null null=true | after cron=1 jobs=(ScheduledApex Failed) ran=() async=0",
+      "stackTrace": "Class.Tst_UnserializableJobs.report: line 28, column 1\nClass.Tst_UnserializableJobs.schedule: line 38, column 1"
+    },
+    {
+      "name": "scheduleBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: returned | cron=1 jobs=() ran=() async=1 | stopTest System.SerializationException: null null=true | after cron=1 jobs=() ran=() async=0",
+      "stackTrace": "Class.Tst_UnserializableJobs.report: line 28, column 1\nClass.Tst_UnserializableJobs.scheduleBatch: line 33, column 1"
+    }
+  ]
+}

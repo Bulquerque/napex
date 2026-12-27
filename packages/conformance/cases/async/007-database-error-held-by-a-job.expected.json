@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Database.Error"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "1 1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Database.UpsertResult"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "2 2"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Database.DeleteResult"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "3 3"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Database.Error"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "4 4"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Database.Error"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "5 5"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Database.Error"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "6 6"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: com/salesforce/api/fast/List$$lcom/salesforce/api/Database/Error$$r"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "7 7"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: com/salesforce/api/fast/List$$lcom/salesforce/api/Database/Error$$r"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "8 8"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: com/salesforce/api/fast/List$$lcom/salesforce/api/Database/UpsertResult$$r"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "9 9"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: com/salesforce/api/fast/List$$lcom/salesforce/api/Database/DeleteResult$$r"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "10 10"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Map<String,Database.Error>"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "11 11"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Set<Database.Error>"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "12 12"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "accepted"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "13 13"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "accepted"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "14 14"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "accepted"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "15 15"
+    }
+  ],
+  "exception": null
+}

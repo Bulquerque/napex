@@ -1,5 +1,10 @@
-import { type StatementHooks, type NativeClassDef, type NativeContext, type NativeConstructor, type NativeInstanceMethod, type NativeMethod, type NativeProperty, type ApexObject, type NativeClasses, type Query, type RenderedEmail, type SoslSearch, type Registry, type Value, type ValueTag, isId18 } from '@napex/apex-model';
+import { type StatementHooks, type NativeClassDef, type NativeContext, type NativeConstructor, type NativeInstanceMethod, type NativeMethod, type NativeProperty, type ApexObject, type NativeClasses, type Query, type RenderedEmail, type SoslSearch, type Registry, type Value, type ValueTag, type NativeSignature, asId, isId18 } from '@napex/apex-model';
 import { guarded } from './native-bug.ts';
+
+function answeringId<F>(impl: F): F {
+  const native = impl as (a: unknown, b: unknown, c: unknown) => Value;
+  return ((a: unknown, b: unknown, c: unknown) => asId(native(a, b, c))) as F;
+}
 
 export interface NativeClass {
   readonly name: string;
@@ -17,12 +22,16 @@ export interface NativeClass {
   readonly raised?: NativeClassDef['raised'];
   readonly namedArgument?: NativeClassDef['namedArgument'];
   readonly writeOnlyFields?: ReadonlySet<string>;
+  readonly unreadableFields?: ReadonlySet<string>;
   readonly copy?: NativeClassDef['copy'];
+  readonly notSerializable?: NativeClassDef['notSerializable'];
   readonly fields: ReadonlyMap<string, { name: string; type: string }>;
   readonly removedStatics?: ReadonlyMap<string, number>;
   readonly absentStatics?: ReadonlySet<string>;
   readonly documentedMethods?: ReadonlySet<string>;
+  readonly declaredNames?: ReadonlyMap<string, string>;
   readonly noInequality?: true;
+  readonly noClone?: true;
   readonly readOnlyFields: ReadonlySet<string>;
   readonly getters?: ReadonlyMap<string, NonNullable<NativeClassDef['getters']>[string]>;
   readonly properties: ReadonlyMap<string, NativeProperty>;
@@ -30,6 +39,7 @@ export interface NativeClass {
   readonly memberLookup?: NativeClassDef['memberLookup'];
   readonly written?: NativeClassDef['written'];
   readonly enumConstants?: readonly ApexObject[];
+  readonly nullNamesNoConstant?: true;
 }
 
 type Registering = { -readonly [K in keyof NativeClass]: NativeClass[K] } & {
@@ -47,6 +57,7 @@ export class NativeRegistry implements Registry {
   private readonly aliases = new Map<string, NativeClass>();
   readonly registered: string[] = [];
   private readonly lineages = new Map<NativeClass, readonly NativeClass[]>();
+  private readonly writtenWithNamespace = new Set<string>();
   private readonly assignableNames = new Map<NativeClass, ReadonlySet<string>>();
 
   use(classes: NativeClasses): this {
@@ -100,7 +111,7 @@ export class NativeRegistry implements Registry {
       cls.aliases.push(alias.toLowerCase());
     }
     const guard = <T extends { impl: (a: never, b: never, c: never) => unknown }>(member: string, impls: T | T[]): T[] =>
-      (Array.isArray(impls) ? impls : [impls]).map((o) => ({ ...o, impl: guarded(`${name}.${member}`, o.impl) }));
+      (Array.isArray(impls) ? impls : [impls]).map((o) => ({ ...o, impl: guarded(`${name}.${member}`, (o as Partial<NativeSignature>).returns === 'Id' && !(o as Partial<NativeSignature>).answersString ? answeringId(o.impl) : o.impl) }));
     for (const [m, impls] of Object.entries(def.statics ?? {})) addAll(cls.statics, m, guard(m, impls));
     for (const [m, impls] of Object.entries(def.instance ?? {})) addAll(cls.instance, m, guard(m, impls));
     cls.constructors.push(...guard('<init>', [...(def.constructors ?? [])]));
@@ -113,21 +124,28 @@ export class NativeRegistry implements Registry {
     if (def.extensible) cls.extensible = true;
     if (def.raised) cls.raised = def.raised;
     if (def.copy) cls.copy = def.copy;
+    if (def.notSerializable) cls.notSerializable = def.notSerializable;
+    if (def.namespaceRequired) this.writtenWithNamespace.add(name.slice(name.indexOf('.') + 1).toLowerCase());
+    const declared = [...Object.keys(def.statics ?? {}), ...Object.keys(def.instance ?? {})];
+    cls.declaredNames = new Map([...(cls.declaredNames ?? []), ...declared.map((m) => [m.toLowerCase(), m] as const)]);
     if (def.removedStatics) cls.removedStatics = new Map(Object.entries(def.removedStatics).map(([m, v]) => [m.toLowerCase(), v]));
     if (def.absentStatics) cls.absentStatics = new Set([...(cls.absentStatics ?? []), ...def.absentStatics.map((m) => m.toLowerCase())]);
     if (def.documentedMethods) cls.documentedMethods = new Set([...(cls.documentedMethods ?? []), ...def.documentedMethods.map((m) => m.toLowerCase())]);
     if (def.noInequality) cls.noInequality = true;
+    if (def.noClone) cls.noClone = true;
     if (def.staticLookup) cls.staticLookup = def.staticLookup;
     if (def.memberLookup) cls.memberLookup = def.memberLookup;
     if (def.written) cls.written = def.written;
     for (const [f, type] of Object.entries(def.fields ?? {})) cls.fields.set(f.toLowerCase(), { name: f, type });
     for (const f of def.readOnlyFields ?? []) cls.readOnlyFields.add(f.toLowerCase());
-    if (def.getters) cls.getters = new Map(Object.entries(def.getters).map(([p, g]) => [p.toLowerCase(), { type: g.type, get: guarded(`${name}.${p}`, g.get) }]));
+    if (def.getters) cls.getters = new Map(Object.entries(def.getters).map(([p, g]) => [p.toLowerCase(), { type: g.type, get: guarded(`${name}.${p}`, g.type === 'Id' ? answeringId(g.get) : g.get) }]));
     if (def.namedArgument) cls.namedArgument = def.namedArgument;
     if (def.writeOnlyFields) cls.writeOnlyFields = new Set(def.writeOnlyFields.map((f) => f.toLowerCase()));
-    for (const [p, { type, get, set }] of Object.entries(def.properties ?? {})) {
-      cls.properties.set(p.toLowerCase(), { type, get: guarded(`${name}.${p}`, get), ...(set && { set: guarded(`${name}.${p}`, set) }) });
+    if (def.unreadableFields) cls.unreadableFields = new Set(def.unreadableFields.map((f) => f.toLowerCase()));
+    for (const [p, { type, final, get, set }] of Object.entries(def.properties ?? {})) {
+      cls.properties.set(p.toLowerCase(), { type, ...(final && { final }), get: guarded(`${name}.${p}`, get), ...(set && { set: guarded(`${name}.${p}`, set) }) });
     }
+    if (def.nullNamesNoConstant) cls.nullNamesNoConstant = true;
     if (def.enumValues) {
       const type = { name, args: [] };
       cls.enumConstants = def.enumValues.map((constant, ordinal) => ({ type, fields: new Map(), native: { name: constant, ordinal } }));
@@ -172,6 +190,15 @@ export class NativeRegistry implements Registry {
   hidesObject(name: string): boolean {
     const key = name.toLowerCase();
     return !key.includes('.') && this.findClass(key)?.name.toLowerCase() === `system.${key}`;
+  }
+
+  isNamespace(name: string): boolean {
+    const prefix = `${name.toLowerCase()}.`;
+    return [...this.aliases.keys()].some((key) => key.startsWith(prefix));
+  }
+
+  namespaceRequired(written: string): boolean {
+    return this.writtenWithNamespace.has(written.toLowerCase().replace(/^system\./, ''));
   }
 
   findClass(dottedName: string): NativeClass | undefined {

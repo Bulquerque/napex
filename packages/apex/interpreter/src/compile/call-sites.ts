@@ -3,9 +3,8 @@
 import type { Frame, CallSite } from '../program/scope.ts';
 import type { Run, Method } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { sobjectOf, type ApexObject, type NativeInstanceMethod, type NativeMethod, type Value } from '@napex/apex-model';
+import { sobjectOf, type ApexObject, type NativeInstanceMethod, type NativeMethod, type Value, enumConstant } from '@napex/apex-model';
 import { isStatic, type UserClass } from '@napex/apex-type-checker';
-import { enumConstant } from '../operators/literals.ts';
 import type { FoundMethod, ClassInfo, World } from '../program/world.ts';
 import { implementation } from '../program/dispatch.ts';
 import type { NativeClass } from '../program/registry.ts';
@@ -92,7 +91,7 @@ export function instanceCall(name: string, arity: number, loc: A.Loc, site?: Cal
     const of = self.t !== 'Ref' ? self.t : sobjectOf(self.v) ? 'SObject' : self.v.type.name;
     if (of !== type || world !== rt.program.world) linkNative(rt, of);
     if (method === undefined || (own && self.t !== 'Ref') || !takesAll(rt, method.params, args)) return callMethod(rt, self, name, args, loc, chosen, calling);
-    if (typed !== undefined && self.t === 'Ref') args = asTypeArgs(rt, self.v.type.args, typed, args);
+    if (typed !== undefined && self.t === 'Ref') args = asTypeArgs(rt, self.v.type.args, typed, args, method.takesTextAsWritten);
     rt.descend();
     try {
       return method.impl(rt.context(loc), self, args) ?? null;
@@ -112,7 +111,7 @@ export function nativeStaticCall(overloads: readonly NativeMethod[], arity: numb
     rt.calledFrom({ f, b: site.b });
     rt.descend();
     try {
-      return m.impl(rt.context(loc, undefined, calling), args) ?? null;
+      return m.impl(rt.context(loc), args) ?? null;
     } finally {
       rt.ascend();
     }

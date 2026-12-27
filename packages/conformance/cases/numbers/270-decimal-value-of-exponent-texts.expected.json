@@ -1,0 +1,253 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E2 => 1E+2 | scale -2 precision 1 valueOf 1E+2 plain 100 format 100"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1e2 => 1E+2 | scale -2 precision 1 valueOf 1E+2 plain 100 format 100"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E+2 => 1E+2 | scale -2 precision 1 valueOf 1E+2 plain 100 format 100"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1e+2 => 1E+2 | scale -2 precision 1 valueOf 1E+2 plain 100 format 100"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E-2 => 0.01 | scale 2 precision 1 valueOf 0.01 plain 0.01 format 0.01"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1e-2 => 0.01 | scale 2 precision 1 valueOf 0.01 plain 0.01 format 0.01"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E0 => 1 | scale 0 precision 1 valueOf 1 plain 1 format 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E+0 => 1 | scale 0 precision 1 valueOf 1 plain 1 format 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E-0 => 1 | scale 0 precision 1 valueOf 1 plain 1 format 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-1E2 => -1E+2 | scale -2 precision 1 valueOf -1E+2 plain -100 format -100"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "+1E2 => 1E+2 | scale -2 precision 1 valueOf 1E+2 plain 100 format 100"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-1.5e-3 => -0.0015 | scale 4 precision 2 valueOf -0.0015 plain -0.0015 format -0.002"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "+1.5E+3 => 1.5E+3 | scale -2 precision 2 valueOf 1.5E+3 plain 1500 format 1,500"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "0E0 => 0 | scale 0 precision 1 valueOf 0 plain 0 format 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "0E5 => 0E+5 | scale -5 precision 1 valueOf 0E+5 plain 0 format 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "0E-5 => 0.00000 | scale 5 precision 1 valueOf 0.00000 plain 0.00000 format 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-0E2 => 0E+2 | scale -2 precision 1 valueOf 0E+2 plain 0 format 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "0.00E3 => 0E+1 | scale -1 precision 1 valueOf 0E+1 plain 0 format 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "0.00E1 => 0.0 | scale 1 precision 1 valueOf 0.0 plain 0.0 format 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "0.0E-3 => 0.0000 | scale 4 precision 1 valueOf 0.0000 plain 0.0000 format 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "000E2 => 0E+2 | scale -2 precision 1 valueOf 0E+2 plain 0 format 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1.5E3 => 1.5E+3 | scale -2 precision 2 valueOf 1.5E+3 plain 1500 format 1,500"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1.5E1 => 15 | scale 0 precision 2 valueOf 15 plain 15 format 15"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1.50E1 => 15.0 | scale 1 precision 3 valueOf 15.0 plain 15.0 format 15"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1.50E3 => 1.50E+3 | scale -1 precision 3 valueOf 1.50E+3 plain 1500 format 1,500"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1.5E0 => 1.5 | scale 1 precision 2 valueOf 1.5 plain 1.5 format 1.5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1.23456E2 => 123.456 | scale 3 precision 6 valueOf 123.456 plain 123.456 format 123.456"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1.23456E-2 => 0.0123456 | scale 7 precision 6 valueOf 0.0123456 plain 0.0123456 format 0.012"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": ".5E2 => 5E+1 | scale -1 precision 1 valueOf 5E+1 plain 50 format 50"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "5.E2 => 5E+2 | scale -2 precision 1 valueOf 5E+2 plain 500 format 500"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "100E-2 => 1.00 | scale 2 precision 3 valueOf 1.00 plain 1.00 format 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1200E2 => 1.200E+5 | scale -2 precision 4 valueOf 1.200E+5 plain 120000 format 120,000"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "10E-1 => 1.0 | scale 1 precision 2 valueOf 1.0 plain 1.0 format 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-2.50E1 => -25.0 | scale 1 precision 3 valueOf -25.0 plain -25.0 format -25"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "007E2 => 7E+2 | scale -2 precision 1 valueOf 7E+2 plain 700 format 700"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E007 => 1E+7 | scale -7 precision 1 valueOf 1E+7 plain 10000000 format 10,000,000"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E+002 => 1E+2 | scale -2 precision 1 valueOf 1E+2 plain 100 format 100"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "0001.5000E2 => 150.00 | scale 2 precision 5 valueOf 150.00 plain 150.00 format 150"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E-6 => 0.000001 | scale 6 precision 1 valueOf 0.000001 plain 0.000001 format 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E-7 => 1E-7 | scale 7 precision 1 valueOf 1E-7 plain 0.0000001 format 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1.0E-7 => 1.0E-7 | scale 8 precision 2 valueOf 1.0E-7 plain 0.00000010 format 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-12E-10 => -1.2E-9 | scale 10 precision 2 valueOf -1.2E-9 plain -0.0000000012 format -0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E10 => 1E+10 | scale -10 precision 1 valueOf 1E+10 plain 10000000000 format 10,000,000,000"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E20 => 1E+20 | scale -20 precision 1 valueOf 1E+20 plain 100000000000000000000 format 100,000,000,000,000,000,000"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "123456789E3 => 1.23456789E+11 | scale -3 precision 9 valueOf 1.23456789E+11 plain 123456789000 format 123,456,789,000"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1234567.891E1 => 12345678.91 | scale 2 precision 10 valueOf 12345678.91 plain 12345678.91 format 12,345,678.91"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "12345678901234567890E2 => 1.2345678901234567890E+21 | scale -2 precision 20 valueOf 1.2345678901234567890E+21 plain 1234567890123456789000 format 1,234,567,890,123,456,789,000"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "0.000000000000000000001E21 => 1 | scale 0 precision 1 valueOf 1 plain 1 format 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "9.999999999999999999999999999999999E33 => 1.00000000000000000000000000000000E+34 | scale -2 precision 33 valueOf 1.00000000000000000000000000000000E+34 plain 10000000000000000000000000000000000 format 10,000,000,000,000,000,000,000,000,000,000,000"
+    }
+  ],
+  "exception": null
+}

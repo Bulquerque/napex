@@ -4,14 +4,14 @@ import type { Frame, Calling } from '../program/scope.ts';
 import type { Run } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
 import { NotImplementedError, ref, type ApexObject, type Value, type SourceLoc, type StackFrame } from '@napex/apex-model';
-import type { UserClass } from '@napex/apex-type-checker';
+import type { ConstructorChoice, UserClass } from '@napex/apex-type-checker';
 import { typeOf } from '../operators/literals.ts';
 import { pickOverload, type NativeClass } from '../program/registry.ts';
 import { localsFor, nested } from './frames.ts';
-import { asUserObject, nativeBase, superOf } from '../program/classes.ts';
+import { asUserObject, isException, nativeBase, superOf } from '../program/classes.ts';
 import { chosenConstructor, fieldKeysOf } from '../program/dispatch.ts';
 import { nativeConstructors } from './native-objects.ts';
-import { pickBest } from '../types/user-overloads.ts';
+import { pickBest, takesAll } from '../types/user-overloads.ts';
 import { runInitializers } from './members.ts';
 import { takes } from '../program/accepts.ts';
 
@@ -20,7 +20,7 @@ interface Origin {
   stack: StackFrame[];
 }
 
-export function newUser(rt: Run, cls: UserClass, args: Value[], loc: A.Loc, chosen?: A.ConstructorDecl, calling?: Calling): Value {
+export function newUser(rt: Run, cls: UserClass, args: Value[], loc: A.Loc, chosen?: ConstructorChoice, calling?: Calling): Value {
   if (cls.decl.typeKind !== 'class' || cls.decl.modifiers.includes('abstract')) {
     throw new NotImplementedError(`new on ${cls.decl.typeKind === 'class' ? 'abstract class' : cls.decl.typeKind} ${cls.name}`, loc);
   }
@@ -36,23 +36,29 @@ export function blankUser(rt: Run, cls: UserClass): ApexObject {
   return asUserObject(rt.program, cls, { type: { name: cls.name, args: [] }, fields });
 }
 
-function constructNative(rt: Run, base: NativeClass, obj: ApexObject, args: Value[], loc: A.Loc, origin?: Origin): void {
-  const ctor = pickOverload(nativeConstructors(rt, base), args, (param, v) => takes(rt.program, param, v));
+function constructNative(rt: Run, base: NativeClass, obj: ApexObject, args: Value[], loc: A.Loc, origin?: Origin, signature?: readonly string[]): void {
+  const all = nativeConstructors(rt, base);
+  const named = signature?.length === args.length ? all.filter((c) => c.params.join() === signature.join()) : [];
+  const ctor = pickOverload(named.length ? named : all, args, (param, v) => takes(rt.program, param, v));
   if (!ctor) throw new NotImplementedError(`constructor ${obj.type.name}(${args.map(typeOf).join(', ')})`, loc);
   ctor.impl(rt.context(origin?.loc ?? loc, origin?.stack), obj, args);
 }
 
-function construct(rt: Run, cls: UserClass, obj: ApexObject, args: Value[], loc: A.Loc, origin?: Origin, chosen?: A.ConstructorDecl, calling?: Calling): void {
+function construct(rt: Run, cls: UserClass, obj: ApexObject, args: Value[], loc: A.Loc, origin?: Origin, chosen?: ConstructorChoice, calling?: Calling): void {
   const parent = superOf(rt.program, cls);
   const base = parent ? undefined : nativeBase(rt.program, cls);
   const ctors = cls.decl.constructors;
-  const ctor = chosen && ctors.includes(chosen) ? chosen : ctors.length ? pickBest(rt.program, ctors, args, calling, cls) : undefined;
+  const exception = !cls.stub && isException(rt.program, cls);
+  const signature = chosen?.kind === 'InheritedConstructor' ? chosen.signature : undefined;
+  const declared = chosen?.kind === 'Constructor' ? chosen : undefined;
+  const byValue = () => pickBest(rt.program, exception ? ctors.filter((c) => c.params.length === args.length && takesAll(rt.program, c.params, args, cls)) : ctors, args, calling, cls);
+  const ctor = signature ? undefined : declared && ctors.includes(declared) ? declared : ctors.length ? byValue() : undefined;
   const name = `Class.${cls.name}.<init>`;
   if (!ctor) {
     if ((ctors.length || args.length) && !nativeBase(rt.program, cls)) throw new NotImplementedError(`constructor ${cls.name}(${args.map(typeOf).join(', ')})`, loc);
     nested(rt, () => {
-      if (parent) construct(rt, parent, obj, args, loc, origin);
-      else if (base) constructNative(rt, base, obj, args, loc, origin);
+      if (parent) construct(rt, parent, obj, args, loc, origin, exception ? { kind: 'InheritedConstructor', signature: signature ?? [] } : undefined);
+      else if (base) constructNative(rt, base, obj, args, loc, origin, signature);
       runInitializers(rt, cls, obj);
       return null;
     }, name, cls);

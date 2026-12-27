@@ -78,13 +78,25 @@ export function cronRecord(run: OrgRun, loc: SourceLoc, id: Value, name: string,
     throw new ApexException('System.AsyncException', "Based on configured schedule, the given trigger 'SCHEDULED_APEX_JOB_TYPE.000000000000000' will never fire.");
   }
   if (next === null) throw new NotImplementedError(`the next fire time of the cron expression '${cron}'`, loc);
+  insertCron(run, id, name, cron, next);
+}
+
+export function delayedCronRecord(run: OrgRun, id: Value, name: string, minutes: number): void {
+  if (!run.host.sobject('CronTrigger') || !run.host.sobject('CronJobDetail')) return;
+  const start = Math.floor(nowMs() / 1000) * 1000 + minutes * 60_000;
+  insertCron(run, id, name, 'SimpleTrigger', start, [['StartTime', datetimeValue(start)]]);
+}
+
+function insertCron(run: OrgRun, id: Value, name: string, expression: string, next: number, more: [string, Value][] = []): void {
+  const trigger = run.host.sobject('CronTrigger')!;
+  const detail = run.host.sobject('CronJobDetail')!;
   const records = run.store.records;
   const detailId = records.mint('08a');
   records.insert(detail, fieldsOf([['Id', string(detailId)], ['Name', string(name)], ['JobType', string(SCHEDULED_APEX)]]), { id: detailId, asIs: true });
   records.insert(trigger, fieldsOf([
     ['Id', id],
     ['CronJobDetailId', string(detailId)],
-    ['CronExpression', string(cron)],
+    ['CronExpression', string(expression)],
     ['State', string('WAITING')],
     ['TimesTriggered', integer(0)],
     ['NextFireTime', datetimeValue(next)],
@@ -92,5 +104,6 @@ export function cronRecord(run: OrgRun, loc: SourceLoc, id: Value, name: string,
     ['CreatedById', string(runningUserId(run))],
     ['CreatedDate', datetimeValue(nowMs())],
     ['LastModifiedById', string(runningUserId(run))],
+    ...more,
   ]), { id: (id as { v: string }).v, asIs: true });
 }

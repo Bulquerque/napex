@@ -68,6 +68,22 @@ describe('zero-config napex', () => {
     expect(passed).toBe(false);
   });
 
+  it('stops with a Gap on the compound field of an AccountBrand address part', async () => {
+    const dir = sfdx({ [`${CLASSES}/GapTest.cls`]: '@IsTest class GapTest { @IsTest static void t() { AccountBrand.City.getDescribe().getCompoundFieldName(); } }' });
+    const { classes } = await testRun(dir, 'GapTest');
+    expect(classes[0]!.methods[0]!.notImplemented).toContain('the compound field of AccountBrand.City');
+  });
+
+  it('stops with a Gap on whether a lookup no recorded org has is name-pointing', async () => {
+    const dir = sfdx({
+      'force-app/main/default/objects/Account/fields/UnlistedId.field-meta.xml': '<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>UnlistedId</fullName><type>Lookup</type></CustomField>',
+      'force-app/main/default/objects/User/fields/Mentor__c.field-meta.xml': '<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>Mentor__c</fullName><type>Hierarchy</type></CustomField>',
+      [`${CLASSES}/GapTest.cls`]: '@IsTest class GapTest { @IsTest static void hierarchy() { User.Mentor__c.getDescribe().isNamePointing(); } @IsTest static void overlay() { AccountBrand.OwnerId.getDescribe().isNamePointing(); } @IsTest static void source() { Account.UnlistedId.getDescribe().isNamePointing(); } }',
+    });
+    const { classes } = await testRun(dir, 'GapTest');
+    expect(classes[0]!.methods.map((m) => m.notImplemented)).toEqual([expect.stringContaining('isNamePointing() of User.Mentor__c'), expect.stringContaining('isNamePointing() of AccountBrand.OwnerId'), expect.stringContaining('isNamePointing() of Account.UnlistedId')]);
+  });
+
   it('queries the custom metadata records of source, each with an Id', async () => {
     const dir = sfdx({
       'force-app/main/default/objects/Setting__mdt/Setting__mdt.object-meta.xml': '<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata"><label>Setting</label></CustomObject>',

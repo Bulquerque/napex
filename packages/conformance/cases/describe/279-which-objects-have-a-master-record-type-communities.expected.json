@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Account,AccountBrand,Address,AIInsightAction,AIInsightFeedback,AIInsightReason,AIInsightValue,AiJobRun,AIRecordInsight,AlternativePaymentMethod,AnalyticsUserAttrFuncTkn,Announcement,ApiAnomalyEventStore,AppAnalyticsQueryRequest,AppointmentTopicTimeSlot,ApptBundleAggrDurDnscale,ApptBundleAggrPolicy,ApptBundleConfig,ApptBundlePolicy,ApptBundlePolicySvcTerr"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "ApptBundlePropagatePolicy,ApptBundleRestrictPolicy,ApptBundleSortPolicy,Asset,AssetAccountParticipant,AssetAction,AssetActionSource,AssetContactParticipant,AssetDowntimePeriod,AssetRelationship,AssetStatePeriod,AssetWarranty,AssociatedLocation,AsyncOperationLog,AttributeDefinition,AttributePicklist,AttributePicklistValue,AuthorizationForm,AuthorizationFormConsent,AuthorizationFormDataUse"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "AuthorizationFormText,BusinessBrand,CalendarView,Campaign,CampaignMember,CardPaymentMethod,Case,ChannelProgram,ChannelProgramLevel,ChannelProgramMember,CollaborationGroup,CollaborationGroupRecord,CommSubscription,CommSubscriptionChannelType,CommSubscriptionConsent,CommSubscriptionTiming,ConsumptionRate,ConsumptionSchedule,Contact,ContactPointAddress"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "ContactPointConsent,ContactPointEmail,ContactPointOttSvc,ContactPointPhone,ContactPointTypeConsent,ContactRequest,ContentVersion,Contract,ContractLineItem,ContractLineOutcome,ContractLineOutcomeData,ConvEntryRelatedRecordCopy,ConversationApiLog,ConversationApiLogObjSum,ConversationEntryCopy,CredentialStuffingEventStore,CreditMemo,CreditMemoInvApplication,CreditMemoLine,Customer"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "DataMaskCustomValueLibrary,DataUseLegalBasis,DataUsePurpose,DelegatedAccount,DevopsActivityLog,DevopsEnvDeployment,DevopsEnvDeploymentMbr,DevopsEnvironment,DevopsRequestInfo,DigitalWallet,DuplicateRecordItem,DuplicateRecordSet,DynamicDataCapture,EngagementChannelType,Entitlement,EntitlementContact,EntityMilestone,Event,EventRelayFeedback,Expense"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "ExpenseReport,ExpenseReportEntry,ExpressionFilter,ExpressionFilterCriteria,ExtlRecShrStagedRecord,FileSearchActivity,FinanceBalanceSnapshot,FinanceTransaction,FlowOrchestration,FlowOrchestrationVersion,FlowRecord,FlowRecordElement,FlowRecordElementOccurrence,FlowRecordRelation,FlowRecordVersion,FlowRecordVersionOccurrence,FlowStageRelation,FlowTestResult,GeolocationBasedAction,GisPrvdCnctrJobObjRun"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "GuestUserAnomalyEventStore,Idea,Image,Individual,Invoice,InvoiceLine,JobProfile,Lead,LegalEntity,ListEmail,ListEmailIndividualRecipient,ListEmailRecipientSource,ListEmailSentResult,LiveAgentSession,LiveChatTranscript,Location,LocationGroup,LocationGroupAssignment,LoginAnomalyEventStore,Macro"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "MacroInstruction,MacroUsage,MaintenanceAsset,MaintenancePlan,MaintenanceWorkRule,MessagingEndUser,MessagingSession,MessagingSessionClient,MessagingSessionMetrics,MlFeatureValueMetric,MLModel,MLModelFactor,MLModelFactorComponent,MLModelMetric,NetworkFeedResponseMetric,NetworkUserHistoryRecent,ObjectMetadataTag,ObjectMilestonePauseTime,ObjectRelatedUrl,Opportunity"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Order,OrgMetric,OrgMetricScanSummary,OutboundEngagementTemplate,OutboundEngmtContentRsrc,PartnerFundAllocation,PartnerFundClaim,PartnerFundRequest,PartnerMarketingBudget,PartyConsent,PayGroup,Payment,PaymentAuthAdjustment,PaymentAuthorization,PaymentGateway,PaymentGatewayLog,PaymentGroup,PaymentLineInvoice,PayPeriod,Pricebook2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "PrivacyJobSession,PrivacyObjectSession,PrivacyPolicy,PrivacyRTBFRequest,PrivacySessionRecordFailure,ProcessException,Product2,ProductConsumed,ProductConsumptionSchedule,ProductItem,ProductRequest,ProductRequestLineItem,ProductRequired,ProductServiceCampaign,ProductServiceCampaignItem,ProductTransfer,ProductWarrantyTerm,PromptAction,PromptError,QuickText"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "QuickTextUsage,Recommendation,RecommendationResponse,RecordAction,RecordsetFltrCritMonitor,Refund,RefundLinePayment,ReportAnomalyEventStore,ReportHierarchyObjectField,ResourceAbsence,RetentionStoreUsage,ReturnOrder,ReturnOrderLineItem,SchedulingConstraint,SchedulingWorkspace,SchedulingWorkspaceTerritory,Scorecard,ScorecardAssociation,ScorecardMetric,SearchPromotionRule"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SecurityHealthCheckAlertRecipient,SecurityHealthCheckResult,Seller,SerializedProduct,SerializedProductTransaction,ServiceAppointment,ServiceAppointmentCapacityUsage,ServiceContract,ServiceCrew,ServiceCrewMember,ServiceResource,ServiceResourcePreference,ServiceSetupProvisioning,ServiceTerritory,ServiceTerritoryLocation,SessionHijackingEventStore,SetupAssistantStep,SfdcPartnerSbscrOffer,SfdcPartnerSbscrOfferItem,Shift"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "ShiftAllocationRequest,ShiftTemplate,Shipment,ShipmentItem,SiteMarketingDataExtensionMapping,Solution,TableauHostMapping,Task,TimeSheet,TimeSheetEntry,TravelMode,UnitOfMeasure,UniversalAnomalyEventStore,UnstructuredStorageSpace,UserEmailPreferredPerson,UserLocalWebServerIdentity,WarrantyTerm,WorkAccess,WorkBadge,WorkBadgeDefinition"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "WorkCapacityAvailability,WorkCapacityLimit,WorkCapacityUsage,WorkDemographic,WorkforceCapacity,WorkforceCapacityUnit,Workload,WorkloadUnit,WorkOrder,WorkOrderLineItem,WorkPlan,WorkPlanSelectionRule,WorkPlanTemplate,WorkPlanTemplateEntry,WorkStep,WorkStepTemplate,WorkThanks,WorkType,WorkTypeGroup,WorkTypeGroupMember"
+    }
+  ],
+  "exception": null
+}

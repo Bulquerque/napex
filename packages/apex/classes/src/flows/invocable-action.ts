@@ -3,13 +3,14 @@
 import { programOf } from '@napex/apex-model/host';
 import { entriesOf } from '../apex-host/index.ts';
 import { randomBytes } from 'node:crypto';
-import { ApexException, NotImplementedError, defineNativeClasses, ref, string, type ApexObject, type ApexType, type InvocableAction, type NativeContext, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, asString, defineNativeClasses, formatRuntimeType, isId, isIdText, ref, string, stringIn, type ApexObject, type ApexType, type InvocableAction, type NativeContext, type Value } from '@napex/apex-model';
 import { runnerOf } from './flow-interview.ts';
 import { failedResult, resultValue } from './invocable-results.ts';
 
 const TYPE = 'Invocable.Action';
 const RESULT = 'Invocable.Action.Result';
 const STRING: ApexType = { name: 'String', args: [] };
+const TEXT_TYPES = new Set(['id', 'string']);
 const OBJECT: ApexType = { name: 'Object', args: [] };
 const MAP_OF_OBJECTS: ApexType = { name: 'Map', args: [STRING, OBJECT] };
 
@@ -34,6 +35,10 @@ function misfit(inputs: InvocableAction['inputs'], className: string, request: R
   const declared = new Set(inputs.map((p) => p.name.toLowerCase()));
   const unknown = [...request.keys()].find((k) => !declared.has(k.toLowerCase()));
   if (unknown !== undefined) return { code: 'INVALID_INPUT', message: `An invocable variable wasn't found for Apex action ${className}: ${unknown}` };
+  for (const [key, v] of request) {
+    const type = inputs.find((p) => p.name === key)?.type;
+    if (isId(v) && type?.name === 'String') return { code: 'INVALID_INPUT', message: `Unable to convert value '${stringIn(v)}' to Apex type String for Apex action ${className} Variable ${key}` };
+  }
   const missing = inputs.find((p) => p.required && (request.get(p.name) ?? null) === null);
   return missing && { code: 'REQUIRED_FIELD_MISSING', message: `Missing required input parameter: ${missing.name}` };
 }
@@ -46,8 +51,26 @@ function requestOf(ctx: NativeContext, inputs: InvocableAction['inputs'], invoca
   }));
 }
 
+function listInput(ctx: NativeContext, className: string, { name, type }: InvocableAction['inputs'][number], v: Value): { value: Value } | { code: string; message: string } {
+  const element = type.name === 'List' ? type.args[0] : undefined;
+  if (!element || !TEXT_TYPES.has(element.name.toLowerCase()) || v?.t !== 'Ref' || v.v.type.name !== 'List') return { value: v };
+  const given = v.v.type.args[0]?.name;
+  if (given === 'Object') return { code: 'APEX_FAILED', message: `An Apex error occurred: System.TypeException: Invalid conversion from runtime type ${formatRuntimeType(v.v.type)} to ${formatRuntimeType(type)}` };
+  if (!given || !TEXT_TYPES.has(given.toLowerCase())) return { value: v };
+  const items = [...ctx.items(v)!];
+  if (element.name.toLowerCase() === 'id' && items.some((item) => item?.t === 'String' && item.v !== '' && !isIdText(item.v))) {
+    throw new NotImplementedError(`Invocable.Action of the type apex with a text that is no Id in ${className}'s List<Id> variable ${name}`, ctx.loc);
+  }
+  return { value: items.some(isId) ? ctx.listOf(STRING, items.map(asString)) : v };
+}
+
 function onlyOne(ctx: NativeContext, invocations: readonly Value[], what: string): void {
   if (invocations.length > 1) throw new NotImplementedError(`Invocable.Action of the type apex with several invocations when ${what}`, ctx.loc);
+}
+
+function asText(ctx: NativeContext, v: Value): Value {
+  if (v?.t !== 'Ref' || v.v.type.args[0]?.name !== 'Id') return asString(v);
+  return ctx.listOf(STRING, [...ctx.items(v)!].map(asString));
 }
 
 function invokeApex(ctx: NativeContext, name: string, invocations: readonly Value[]): Value[] {
@@ -59,10 +82,21 @@ function invokeApex(ctx: NativeContext, name: string, invocations: readonly Valu
     onlyOne(ctx, invocations, 'an input does not fit');
     return [failedResult(ctx, misfits[0]!.code, misfits[0]!.message)];
   }
+  for (const request of requests) {
+    for (const input of action.inputs) {
+      if (!request.has(input.name)) continue;
+      const held = listInput(ctx, name, input, request.get(input.name)!);
+      if (!('value' in held)) {
+        onlyOne(ctx, invocations, 'an input does not fit');
+        return [failedResult(ctx, held.code, held.message)];
+      }
+      request.set(input.name, held.value);
+    }
+  }
   try {
     const outputs = action.call(requests);
     if (!action.outputs.length) throw new NotImplementedError('Invocable.Action of the type apex over a method that returns nothing', ctx.loc);
-    return outputs.map((out) => resultValue(ctx, { success: true, errors: [], outputs: mapOf(ctx, out) }));
+    return outputs.map((out) => resultValue(ctx, { success: true, errors: [], outputs: mapOf(ctx, [...out].map(([k, v]): [string, Value] => [k, asText(ctx, v)])) }));
   } catch (e) {
     if (!(e instanceof ApexException) || e.uncatchable) throw e;
     onlyOne(ctx, invocations, 'the method throws');

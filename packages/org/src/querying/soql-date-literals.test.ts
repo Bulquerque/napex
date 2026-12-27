@@ -1,6 +1,6 @@
 // Datetime literals and relative date literals in a WHERE (SOQL and SOSL Reference, "Date Formats and Date Literals in WHERE").
 
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { unreadSettings, type SObjectDescribe } from '@napex/apex-model';
 import { readSeed } from '@napex/org/records';
 import { orgRuntime } from '@napex/project/org-kit';
@@ -17,12 +17,7 @@ const account: SObjectDescribe = {
 };
 const orgSettings = () => ({ ...unreadSettings(), personAccounts: false });
 const DAY = 86_400_000;
-const today = Math.floor(Date.now() / DAY);
 const iso = (day: number) => new Date(day * DAY).toISOString().slice(0, 10);
-const month = (n: number) => {
-  const now = new Date(today * DAY);
-  return Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + n, 1) / DAY;
-};
 
 function names(rows: [string, number | null][], where: string, time = '12:00:00'): string[] {
   const csv = `Name,Founded__c,Seen__c\n${rows.map(([name, day]) => `${name},${day === null ? '' : iso(day)},${day === null ? '' : `${iso(day)}T${time}Z`}`).join('\n')}\n`;
@@ -43,9 +38,25 @@ describe('datetime literals', () => {
   });
 });
 
-describe('relative date literals', () => {
+const EVERY_WEEKDAY = ['2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26'];
+const ENDS_OF_PERIODS = ['2026-12-31', '2027-01-01', '2027-03-31', '2028-02-29'];
+
+describe.each([...EVERY_WEEKDAY, ...ENDS_OF_PERIODS])('relative date literals on %s', (date) => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(`${date}T12:00:00Z`));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const today = Date.parse(date) / DAY;
+  const now = new Date(today * DAY);
+  const month = (n: number) => Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + n, 1) / DAY;
+  const sunday = today - now.getUTCDay();
   const days: [string, number | null][] = [['a-100', today - 100], ['b-1', today - 1], ['c0', today], ['d+1', today + 1], ['e+100', today + 100], ['none', null]];
   const months: [string, number][] = [['m-2', month(-2)], ['m-1', month(-1)], ['m0', month(0)], ['m+1', month(1)], ['m+2', month(2)]];
+  const weeks: [string, number][] = [['w-20', sunday - 140], ['w-1', sunday - 1], ['w0', sunday + 6], ['w+1', sunday + 7], ['w+20', sunday + 146], ['w+21', sunday + 147]];
   const both = (rows: [string, number | null][], literal: string, expected: string[], op = '=') => {
     expect(names(rows, `Founded__c ${op} ${literal}`), literal).toEqual(expected);
     expect(names(rows, `Seen__c ${op} ${literal}`, '00:00:00'), literal).toEqual(expected);
@@ -68,16 +79,16 @@ describe('relative date literals', () => {
     both(months, 'LAST_N_MONTHS:2', ['m-1', 'm-2']);
     both(months, 'NEXT_N_MONTHS:2', ['m+1', 'm+2']);
     both(months, 'N_MONTHS_AGO:2', ['m-2']);
-    both(days, 'N_WEEKS_AGO:20', []);
-    both(days, 'NEXT_N_WEEKS:20', ['e+100']);
+    both(weeks, 'N_WEEKS_AGO:20', ['w-20']);
+    both(weeks, 'NEXT_N_WEEKS:20', ['w+1', 'w+20']);
     expect(() => names(days, 'Founded__c = LAST_N_YEARS:1')).toThrow(/LAST_N_YEARS/);
     expect(() => names(days, 'Founded__c = THIS_FISCAL_YEAR')).toThrow(/THIS_FISCAL_YEAR/);
-    const year = new Date(today * DAY).getUTCFullYear();
+    const year = now.getUTCFullYear();
     const years: [string, number][] = [['y-1', Date.UTC(year - 1, 5, 1) / DAY], ['y0', Date.UTC(year, 5, 1) / DAY]];
     both(years, 'THIS_YEAR', ['y0']);
     both(years, 'LAST_YEAR', ['y-1']);
     both(years, 'N_YEARS_AGO:1', ['y-1']);
-    const quarter = Math.floor(new Date(today * DAY).getUTCMonth() / 3);
+    const quarter = Math.floor(now.getUTCMonth() / 3);
     const quarters: [string, number][] = [['q-1', Date.UTC(year, quarter * 3 - 1, 15) / DAY], ['q0', Date.UTC(year, quarter * 3, 15) / DAY]];
     both(quarters, 'THIS_QUARTER', ['q0']);
     both(quarters, 'LAST_QUARTER', ['q-1']);

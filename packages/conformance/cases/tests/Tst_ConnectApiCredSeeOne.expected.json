@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "credentials",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: external worked | get worked | create ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION] | update ConnectApi.ConnectApiException: There are no existing authentication credentials to update for the principal \"Sb_TstPrincipal\". Use the POST method to create them. [NOT_FOUND] | delete worked | auth url ConnectApi.ConnectApiException: The specified external credential developer name doesn't correspond to an External Credential with a valid configuration. [INVALID_API_INPUT] | delete external worked",
+      "stackTrace": "Class.Tst_ConnectApiCredSeeOne.done: line 12, column 1\nClass.Tst_ConnectApiCredSeeOne.credentials: line 228, column 1"
+    },
+    {
+      "name": "externalCredentials",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: get unknown ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstUnknown\" might not exist. [NOT_FOUND] | list worked | create worked | get worked | update worked | delete worked | get deleted ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstOneExt\" might not exist. [NOT_FOUND]",
+      "stackTrace": "Class.Tst_ConnectApiCredSeeOne.done: line 12, column 1\nClass.Tst_ConnectApiCredSeeOne.externalCredentials: line 134, column 1"
+    },
+    {
+      "name": "identityProviders",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: get unknown ConnectApi.ConnectApiException: The Sb_TstUnknown External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND] | create worked | get worked | create secret ConnectApi.ConnectApiException: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserExternalCredential, original object: ExtlAuthIdentityProvider [MIXED_DML_OPERATION] | get secret worked | update secret ConnectApi.ConnectApiException: There are no existing credentials to update for the External Auth Identity Provider \"Sb_TstOneIdp\". Use the POST method to create them. [NOT_FOUND] | delete worked",
+      "stackTrace": "Class.Tst_ConnectApiCredSeeOne.done: line 12, column 1\nClass.Tst_ConnectApiCredSeeOne.identityProviders: line 275, column 1"
+    },
+    {
+      "name": "namedCredentials",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: get unknown ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_TstUnknown\" might not exist. [NOT_FOUND] | external worked | create worked | get worked | update worked | delete worked | delete external worked",
+      "stackTrace": "Class.Tst_ConnectApiCredSeeOne.done: line 12, column 1\nClass.Tst_ConnectApiCredSeeOne.namedCredentials: line 181, column 1"
+    }
+  ]
+}

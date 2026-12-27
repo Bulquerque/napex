@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "argumentsByLocaleAndTimeZone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: da_DK|Europe/Copenhagen [1234567;-1234567.50;1234.5;2024-03-05 00:00:00;2024-03-05 14:07:09;14:07:09.045Z;(1000, 1.5, 2024-03-05 14:07:09)]\nda_DK|Europe/Copenhagen [{k=2024-03-05 14:07:09};Opportunity:{Amount=1000.5, CloseDate=2024-03-05 00:00:00}]\nde_DE|Asia/Kolkata [1234567;-1234567.50;1234.5;2024-03-05 00:00:00;2024-03-05 14:07:09;14:07:09.045Z;(1000, 1.5, 2024-03-05 14:07:09)]\nde_DE|Asia/Kolkata [{k=2024-03-05 14:07:09};Opportunity:{Amount=1000.5, CloseDate=2024-03-05 00:00:00}]\nar_EG|America/Los_Angeles [1234567;-1234567.50;1234.5;2024-03-05 00:00:00;2024-03-05 14:07:09;14:07:09.045Z;(1000, 1.5, 2024-03-05 14:07:09)]\nar_EG|America/Los_Angeles [{k=2024-03-05 14:07:09};Opportunity:{Amount=1000.5, CloseDate=2024-03-05 00:00:00}]\nbn_BD|GMT [1234567;-1234567.50;1234.5;2024-03-05 00:00:00;2024-03-05 14:07:09;14:07:09.045Z;(1000, 1.5, 2024-03-05 14:07:09)]\nbn_BD|GMT [{k=2024-03-05 14:07:09};Opportunity:{Amount=1000.5, CloseDate=2024-03-05 00:00:00}]\nen_US|Pacific/Auckland [1234567;-1234567.50;1234.5;2024-03-05 00:00:00;2024-03-05 14:07:09;14:07:09.045Z;(1000, 1.5, 2024-03-05 14:07:09)]\nen_US|Pacific/Auckland [{k=2024-03-05 14:07:09};Opportunity:{Amount=1000.5, CloseDate=2024-03-05 00:00:00}]",
+      "stackTrace": "Class.Tst_StringFormatLocale.argumentsByLocaleAndTimeZone: line 34, column 1"
+    }
+  ]
+}

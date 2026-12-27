@@ -1,0 +1,1 @@
+{"apiVersion":"68.0","classes":[{"name":"Sb_InheritedNullNew","problem":{"message":"Ambiguous method signature: void <init>(NULL)","line":4}},{"name":"Sb_InheritedNullSuper","problem":{"message":"Ambiguous method signature: void <init>(NULL)","line":5}},{"name":"Sb_InheritedCauseSuper","problem":null}]}

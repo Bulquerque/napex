@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.JSONException: Only output types from ConnectApi support serialization"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.JSONException: Only output types from ConnectApi support serialization"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.JSONException: Only output types from ConnectApi support serialization"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.JSONException: Only output types from ConnectApi support serialization"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.JSONException: Only output types from ConnectApi support serialization"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.JSONException: Only output types from ConnectApi support serialization"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.JSONException: Only output types from ConnectApi support serialization"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.JSONException: Only output types from ConnectApi support serialization"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.JSONException: Only output types from ConnectApi support serialization"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "list of id Id Id Id Id"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "indexed Id 001000000000001AAA"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "loop String"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list of string String String"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "list of object Id String Id String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "addAll String"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "set of id Id"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "set of id String"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "from set Id"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "set of string String"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "set of object Id"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "key String"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "value Id Id"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "built key String Id"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "text key String"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "text key String"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "object value String String"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "query map key String"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "list map key String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "putAll key String"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "list of string held as list of id Id String"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "added to it Id"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "cast list Id String"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "read into an id Id 001000000000001AAA"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "shown (001000000000002AAA, 001000000000003AAA, 001000000000001AAA) (001000000000001AAA, 001000000000001, 001000000000001AAA, 001000000000001)"
+    }
+  ],
+  "exception": null
+}

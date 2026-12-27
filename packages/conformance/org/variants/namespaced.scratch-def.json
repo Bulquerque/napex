@@ -1,0 +1,13 @@
+{
+  "orgName": "sandbar-conformance-namespaced",
+  "edition": "Developer",
+  "napexNamespace": "maxm",
+  "napexSettings": {
+    "personAccounts": false,
+    "multiCurrency": false,
+    "enhancedEmail": true,
+    "contactsToMultipleAccounts": false,
+    "productSchedules": false,
+    "leadConvertRequiresValidation": true
+  }
+}

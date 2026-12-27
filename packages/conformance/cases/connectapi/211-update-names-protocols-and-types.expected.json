@@ -1,0 +1,168 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run211\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run211 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run211\"}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "ec two = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run211two\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run211two label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run211two\"}"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "nc = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run211n\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run211\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run211 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run211\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run211n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run211n\"}"
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "unknown name ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run211nope\" might not exist."
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "null name ! ConnectApi.ConnectApiException [MISSING_ARGUMENT] Parameter required: developerName"
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "empty name ! ConnectApi.ConnectApiException [INVALID_API_INPUT] Parameter developerName is required."
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "null input ! ConnectApi.ConnectApiException [INVALID_API_INPUT] This operation requires a request body."
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "unknown name and null input ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run211nope\" might not exist."
+    },
+    {
+      "line": 218,
+      "level": "DEBUG",
+      "message": "name in another case = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run211\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run211 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run211n\",\"externalCredentials\":[],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run211n label\",\"parameters\":[],\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run211n\"}],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run211\"}"
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "developerName of another ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Full name for ID not found"
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "unknown name ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run211nope\" might not exist."
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "null name ! ConnectApi.ConnectApiException [MISSING_ARGUMENT] Parameter required: developerName"
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "empty name ! ConnectApi.ConnectApiException [INVALID_API_INPUT] Parameter developerName is required."
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "null input ! ConnectApi.ConnectApiException [INVALID_API_INPUT] This operation requires a request body."
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "unknown external credential ! ConnectApi.ConnectApiException [NOT_FOUND] The Sb_Run211nope External Credential doesn't exist."
+    },
+    {
+      "line": 225,
+      "level": "DEBUG",
+      "message": "another external credential = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run211n\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run211two\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run211two label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run211two\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run211n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run211n\"}"
+    },
+    {
+      "line": 344,
+      "level": "DEBUG",
+      "message": "protocol Custom to Basic = {\"authenticationProtocol\":\"Basic\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run211\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run211 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"NotConfigured\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run211\"}"
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "principal type changed to one Custom refuses ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): PerUserPrincipal."
+    },
+    {
+      "line": 344,
+      "level": "DEBUG",
+      "message": "principal type changed = {\"authenticationProtocol\":\"Basic\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run211\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run211 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"NotConfigured\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"PerUserPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run211\"}"
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "type changed ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The NamedCredentialType \"Standard\" requires the following Named Credential Parameter parameter types: StandardNamedCredentialType."
+    },
+    {
+      "line": 468,
+      "level": "DEBUG",
+      "message": "external renamed = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run211new\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run211new label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run211new\"}"
+    },
+    {
+      "line": 475,
+      "level": "DEBUG",
+      "message": "named renamed = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run211m\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run211two\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run211two label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run211two\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run211m label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run211m\"}"
+    },
+    {
+      "line": 488,
+      "level": "DEBUG",
+      "message": "Sb_Run211 read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run211\" might not exist."
+    },
+    {
+      "line": 546,
+      "level": "DEBUG",
+      "message": "Sb_Run211two read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run211two\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run211two label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run211m\",\"externalCredentials\":[],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run211m label\",\"parameters\":[],\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run211m\"}],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run211two\"}"
+    },
+    {
+      "line": 546,
+      "level": "DEBUG",
+      "message": "Sb_Run211new read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run211new\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run211new label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run211new\"}"
+    },
+    {
+      "line": 488,
+      "level": "DEBUG",
+      "message": "Sb_Run211n read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run211n\" might not exist."
+    },
+    {
+      "line": 553,
+      "level": "DEBUG",
+      "message": "Sb_Run211m read = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run211m\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run211two\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run211two label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run211two\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run211m label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run211m\"}"
+    },
+    {
+      "line": 604,
+      "level": "DEBUG",
+      "message": "clean Sb_Run211n ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run211n\" might not exist."
+    },
+    {
+      "line": 685,
+      "level": "DEBUG",
+      "message": "clean Sb_Run211m deleted"
+    },
+    {
+      "line": 604,
+      "level": "DEBUG",
+      "message": "clean Sb_Run211 ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run211\" might not exist."
+    },
+    {
+      "line": 677,
+      "level": "DEBUG",
+      "message": "clean Sb_Run211two deleted"
+    },
+    {
+      "line": 677,
+      "level": "DEBUG",
+      "message": "clean Sb_Run211new deleted"
+    }
+  ],
+  "exception": null
+}

@@ -1,6 +1,6 @@
 // What a stored value keeps of the value saved: a Datetime its whole seconds, a number no trailing zeros beyond its field's places (cases dates/114, numbers/155).
 
-import { Decimal, datetimeValue, decimal, findField, temporalOf, type SObjectDescribe, type Slot, type Value } from '@napex/apex-model';
+import { Decimal, datetimeValue, decimal, findField, pow10, temporalOf, type SObjectDescribe, type Slot, type Value } from '@napex/apex-model';
 
 function wholeSeconds(v: Value): Value {
   const t = v === null ? undefined : temporalOf(v);
@@ -15,6 +15,7 @@ export function trimToStored(d: SObjectDescribe, fields: Map<string, Slot>): voi
     if (v.t === 'Decimal') {
       const places = findField(d, slot.name)?.scale ?? v.v.scale;
       let { unscaled, scale } = v.v;
+      if (scale < 0) [unscaled, scale] = [unscaled * pow10(-scale), 0];
       while (scale > places && unscaled % 10n === 0n) [unscaled, scale] = [unscaled / 10n, scale - 1];
       if (scale !== v.v.scale) held = decimal(new Decimal(unscaled, scale));
     }

@@ -1,0 +1,27 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_SuperMissingException","problem":{"message":"Method does not exist or incorrect signature: void nope() from the type System.ApexBaseException","line":3}},
+    {"name":"Sb_SuperGetArgumentException","problem":{"message":"Method does not exist or incorrect signature: void getMessage(String) from the type System.ApexBaseException","line":3}},
+    {"name":"Sb_SuperSetNothingException","problem":{"message":"Method does not exist or incorrect signature: void setMessage() from the type System.ApexBaseException","line":3}},
+    {"name":"Sb_SuperSetNumberException","problem":{"message":"Method does not exist or incorrect signature: void setMessage(Integer) from the type System.ApexBaseException","line":3}},
+    {"name":"Sb_SuperCauseTextException","problem":{"message":"Method does not exist or incorrect signature: void initCause(String) from the type System.ApexBaseException","line":3}},
+    {"name":"Sb_SuperMessageNumberException","problem":{"message":"Illegal assignment from String to Integer","line":3}},
+    {"name":"Sb_SuperVoidValueException","problem":{"message":"Illegal assignment from void to String","line":3}},
+    {"name":"Sb_SuperTypeNumberException","problem":{"message":"Illegal assignment from String to Integer","line":3}},
+    {"name":"Sb_SuperStackNumberException","problem":{"message":"Illegal assignment from String to Integer","line":3}},
+    {"name":"Sb_SuperCauseNumberException","problem":{"message":"Illegal assignment from Exception to Integer","line":3}},
+    {"name":"Sb_SuperToStringNumberException","problem":{"message":"Illegal assignment from String to Integer","line":3}},
+    {"name":"Sb_SuperInStaticException","problem":{"message":"Super cannot be referenced in a static context","line":3}},
+    {"name":"Sb_SuperInStaticSetException","problem":{"message":"Super cannot be referenced in a static context","line":3}},
+    {"name":"Sb_SuperUpperCaseException","problem":null},
+    {"name":"Sb_LeafMissing","problem":{"message":"Method does not exist or incorrect signature: void nope() from the type Sb_LeafMissing.Sb_MiddleException","line":6}},
+    {"name":"Sb_WrongReturnException","problem":{"message":"Method return types clash: Integer vs String from the type Sb_WrongReturnException","line":2}},
+    {"name":"Sb_PrivateOverException","problem":{"message":"Cannot reduce the visibility of method: String Sb_PrivateOverException.getMessage()","line":2}},
+    {"name":"Sb_PlainOver","problem":null},
+    {"name":"Sb_PlainSuper","problem":null},
+    {"name":"Sb_PlainParent","problem":null},
+    {"name":"Sb_PlainStatic","problem":{"message":"Super cannot be referenced in a static context","line":3}},
+    {"name":"Sb_LeafNumber","problem":{"message":"Illegal assignment from String to Integer","line":5}}
+  ]
+}

@@ -1,0 +1,41 @@
+// instanceof and casts through Object of lists and sets of each element type, against each type argument of List, Set, Iterable, Iterator and Comparator.
+List<String> out = new List<String>();
+Map<String, Object> values = new Map<String, Object>();
+values.put('null', null);
+values.put('List<Object>', new List<Object>());
+values.put('List<SObject>', new List<SObject>());
+values.put('List<Account>', new List<Account>());
+values.put('List<Contact>', new List<Contact>());
+values.put('List<String>', new List<String>());
+values.put('List<Id>', new List<Id>());
+values.put('List<Integer>', new List<Integer>());
+values.put('List<Long>', new List<Long>());
+values.put('List<Decimal>', new List<Decimal>());
+values.put('List<Double>', new List<Double>());
+values.put('List<Base>', new List<Sb_TaTypes.Base>());
+values.put('List<Child>', new List<Sb_TaTypes.Child>());
+values.put('List<Face>', new List<Sb_TaTypes.Face>());
+values.put('Set<Object>', new Set<Object>());
+values.put('Set<SObject>', new Set<SObject>());
+values.put('Set<Account>', new Set<Account>());
+values.put('Set<Contact>', new Set<Contact>());
+values.put('Set<String>', new Set<String>());
+values.put('Set<Id>', new Set<Id>());
+values.put('Set<Integer>', new Set<Integer>());
+values.put('Set<Long>', new Set<Long>());
+values.put('Set<Decimal>', new Set<Decimal>());
+values.put('Set<Double>', new Set<Double>());
+values.put('Set<Base>', new Set<Sb_TaTypes.Base>());
+values.put('Set<Child>', new Set<Sb_TaTypes.Child>());
+values.put('Set<Face>', new Set<Sb_TaTypes.Face>());
+values.put('List<SObject> of an Account', new List<SObject>{ new Account(Name = 'a') });
+values.put('List<Object> of an Integer', new List<Object>{ 1 });
+values.put('List<Integer> of one', new List<Integer>{ 1 });
+values.put('a text', 'x');
+values.put('an Integer', 1);
+values.put('an Account', new Account(Name = 'a'));
+for (String label : values.keySet()) {
+  System.debug(label + ' ' + Sb_TaProbe.probe(values.get(label)));
+  System.debug(label + ' ' + Sb_TaProbe.cast(values.get(label)));
+}
+for (String n : Sb_TaProbe.names) System.debug(n);

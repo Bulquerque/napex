@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_H01","problem":{"message":"Illegal assignment from ConnectApi.ConnectApiException to ConnectApi.NotFoundException","line":4}},
+    {"name":"Sb_H02","problem":{"message":"Illegal assignment from ConnectApi.ConnectApiException to ConnectApi.RateLimitException","line":3}},
+    {"name":"Sb_H03","problem":null},
+    {"name":"Sb_H04","problem":{"message":"Illegal assignment from ConnectApi.NotFoundException to ConnectApi.ConnectApiException","line":3}},
+    {"name":"Sb_H05","problem":{"message":"Illegal assignment from ConnectApi.NotFoundException to ConnectApi.RateLimitException","line":3}},
+    {"name":"Sb_H06","problem":null},
+    {"name":"Sb_H07","problem":{"message":"Illegal assignment from ConnectApi.RateLimitException to ConnectApi.ConnectApiException","line":3}},
+    {"name":"Sb_H08","problem":{"message":"Illegal assignment from ConnectApi.RateLimitException to ConnectApi.NotFoundException","line":3}},
+    {"name":"Sb_H09","problem":null},
+    {"name":"Sb_H10","problem":{"message":"Illegal assignment from Exception to ConnectApi.ConnectApiException","line":3}},
+    {"name":"Sb_H11","problem":{"message":"Illegal assignment from Exception to ConnectApi.NotFoundException","line":3}},
+    {"name":"Sb_H12","problem":{"message":"Illegal assignment from Exception to ConnectApi.RateLimitException","line":3}},
+    {"name":"Sb_OopsException","problem":{"message":"Non-virtual and non-abstract type cannot be extended: ConnectApi.ConnectApiException","line":1}},
+    {"name":"Sb_LostException","problem":{"message":"Non-virtual and non-abstract type cannot be extended: ConnectApi.NotFoundException","line":1}},
+    {"name":"Sb_I1","problem":{"message":"Operation instanceof is always true since an instance of ConnectApi.NamedCredential is always an instance of ConnectApi.NamedCredential","line":3}},
+    {"name":"Sb_I2","problem":{"message":"Operation instanceof is always true since an instance of ConnectApi.CredentialValue is always an instance of Object","line":3}},
+    {"name":"Sb_I3","problem":{"message":"Operation instanceof is always true since an instance of ConnectApi.CredentialPrincipalType is always an instance of Object","line":3}},
+    {"name":"Sb_V56Variable","problem":{"message":"Method not added until version 58.0: createNamedCredential","line":4}}
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: (001000000000001AAA), Actual: (001000000000001)"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "short ne passes"
+    },
+    {
+      "line": 6,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: (001000000000001), Actual: (001000000000001AAA)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "short back ne passes"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "long eq passes"
+    },
+    {
+      "line": 12,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Same value: (001000000000001AAA)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "long back eq passes"
+    },
+    {
+      "line": 16,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Same value: (001000000000001AAA)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "bad eq System.StringException: Invalid id: x"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "bad ne passes"
+    },
+    {
+      "line": 22,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: (x), Actual: (001000000000001AAA)"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "bad back ne passes"
+    },
+    {
+      "line": 26,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: (001000000000001AAA), Actual: ()"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "empty ne passes"
+    },
+    {
+      "line": 30,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: (), Actual: (001000000000001AAA)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "empty back ne passes"
+    },
+    {
+      "line": 34,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: (001000000000001AAA), Actual: (null)"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "null ne passes"
+    },
+    {
+      "line": 38,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: (null), Actual: (001000000000001AAA)"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "null back ne passes"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "sizes eq System.StringException: Invalid id: x"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "sizes ne passes"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "set eq System.TypeException: Comparison arguments must be compatible types: Set<Id>, Set<String>"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "set ne System.TypeException: Comparison arguments must be compatible types: Set<Id>, Set<String>"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "set back eq System.TypeException: Comparison arguments must be compatible types: Set<String>, Set<Id>"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "set back ne System.TypeException: Comparison arguments must be compatible types: Set<String>, Set<Id>"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "set long eq System.TypeException: Comparison arguments must be compatible types: Set<Id>, Set<String>"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "set long ne System.TypeException: Comparison arguments must be compatible types: Set<Id>, Set<String>"
+    },
+    {
+      "line": 58,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: {a=001000000000001AAA}, Actual: {a=x}"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "map ne passes"
+    },
+    {
+      "line": 62,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: {a=x}, Actual: {a=001000000000001AAA}"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "map back ne passes"
+    },
+    {
+      "line": 66,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: {a=001000000000001AAA}, Actual: {a=001000000000001AAA}"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "map long ne passes"
+    }
+  ],
+  "exception": null
+}

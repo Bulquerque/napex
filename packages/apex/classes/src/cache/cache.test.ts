@@ -43,28 +43,105 @@ describe('a partition with capacity', () => {
     }
   });
 
-  it('stops with a Gap at a put that takes the partition over its capacity, and stores below it', () => {
+  const RANDOM = `static String random() {
+    List<String> parts = new List<String>();
+    for (Integer i = 0; i < 1163; i++) parts.add(EncodingUtil.base64Encode(Crypto.generateDigest('SHA-512', Blob.valueOf('' + Math.random()))).substring(0, 86));
+    return String.join(parts, '');
+  }`;
+
+  it('holds what fits, evicts the values used longest ago, and stops only at a read of one that may be evicted (tests/Tst_CacheEviction)', () => {
     expect(
       run(`@IsTest private class T {
-        static String random() {
-          List<String> parts = new List<String>();
-          for (Integer i = 0; i < 1500; i++) parts.add(EncodingUtil.base64Encode(Crypto.generateAesKey(256)) + EncodingUtil.base64Encode(Crypto.generateAesKey(256)));
-          return String.join(parts, '');
-        }
+        ${RANDOM}
+        static void fill(Integer last) { for (Integer i = 1; i <= last; i++) Cache.Org.put('local.Work.k' + i, random()); }
         @IsTest static void below() {
-          for (Integer i = 0; i < 10; i++) Cache.Org.put('local.Work.k' + i, random());
-          Cache.Org.put('local.Work.k0', random());
+          fill(12);
           Cache.Org.put('local.Work.repeats', 'x'.repeat(2000000));
-          System.assert(Cache.Org.contains('local.Work.repeats'));
+          System.assertEquals(13, Cache.Org.getPartition('local.Work').getKeys().size());
         }
-        @IsTest static void over() { for (Integer i = 0; i < 12; i++) Cache.Org.put('local.Work.k' + i, random()); }
-        @IsTest static void session() { for (Integer i = 0; i < 6; i++) Cache.Session.put('local.Work.k' + i, random()); }
+        @IsTest static void over() { fill(14); System.assert(!Cache.Org.contains('local.Work.k1')); System.assert(Cache.Org.contains('local.Work.k14')); }
+        @IsTest static void undecided() { fill(14); Cache.Org.contains('local.Work.k4'); }
+        @IsTest static void undecidedKeys() { fill(14); Cache.Org.getPartition('local.Work').getKeys(); }
+        @IsTest static void undecidedPutAgain() { fill(14); Cache.Org.put('local.Work.k4', 'v'); System.assertEquals('v', Cache.Org.get('local.Work.k4')); }
       }`),
     ).toEqual([
       ['below', 'Pass', null],
-      ['over', 'Fail', expect.stringContaining('over its capacity of 1 MB')],
-      ['session', 'Fail', expect.stringContaining('over its capacity of 1 MB')],
+      ['over', 'Pass', null],
+      ['undecided', 'Fail', expect.stringContaining('may have evicted')],
+      ['undecidedKeys', 'Fail', expect.stringContaining('may have evicted')],
+      ['undecidedPutAgain', 'Pass', null],
     ]);
+  });
+
+  it('stops with a Gap when a put needs the room of a value that has expired', () => {
+    let now = 0;
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => (now += 1000));
+    try {
+      expect(
+        run(`@IsTest private class T {
+          ${RANDOM}
+          @IsTest static void a() {
+            Cache.Session.put('local.Work.expires', random(), 300);
+            for (Integer i = 0; i < 400; i++) Datetime.now();
+            for (Integer i = 1; i <= 6; i++) Cache.Session.put('local.Work.k' + i, random());
+          }
+        }`),
+      ).toEqual([['a', 'Fail', expect.stringContaining('that holds an expired value')]]);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('stops with a Gap at a value the org may refuse for its size (cache/016)', () => {
+    expect(
+      run(`@IsTest private class T {
+        ${RANDOM}
+        @IsTest static void large() { Cache.Org.put('local.Work.k', random() + random()); }
+      }`),
+    ).toEqual([['large', 'Fail', expect.stringContaining('which the org may refuse')]]);
+  });
+
+  it('counts a value as it is at each put, whatever the class and the value held before', () => {
+    expect(
+      run(`@IsTest private class T {
+        ${RANDOM}
+        static Map<String, String> filled = new Map<String, String>();
+        public class Held { public String s = 'v'; }
+        static Set<String> keysAfterPuts() {
+          for (Integer i = 1; i <= 20; i++) Cache.Session.put('local.Work.k' + i, new Held());
+          return Cache.Session.getPartition('local.Work').getKeys();
+        }
+        @IsTest static void first() { System.assertEquals(20, keysAfterPuts().size()); }
+        @IsTest static void afterStaticsFilled() {
+          for (Integer i = 0; i < 20; i++) filled.put('s' + i, random());
+          System.assertEquals(20, keysAfterPuts().size());
+        }
+        @IsTest static void grown() {
+          List<String> grown = new List<String>();
+          Cache.Session.put('local.Work.grown', grown);
+          grown.add(random()); grown.add(random());
+          Cache.Session.put('local.Work.grown', grown);
+        }
+      }`),
+    ).toEqual([
+      ['afterStaticsFilled', 'Pass', null],
+      ['first', 'Pass', null],
+      ['grown', 'Fail', expect.stringContaining('which the org may refuse')],
+    ]);
+  });
+
+  it('counts what an object of a class holds, and not the code of the class', () => {
+    const code = Array.from({ length: 6000 }, (_, i) => `static Integer m${i}() { return ${i} * ${i + 7}; }`).join('\n');
+    expect(
+      run(`@IsTest private class T {
+        public class Held { public String s; }
+        ${code}
+        @IsTest static void small() {
+          for (Integer i = 0; i < 20; i++) { Held h = new Held(); h.s = 'v' + i; Cache.Org.put('local.Work.k' + i, h); }
+          System.assert(Cache.Org.contains('local.Work.k19'));
+        }
+      }`),
+    ).toEqual([['small', 'Pass', null]]);
   });
 
   it('keeps the org and session caches apart, and the reference that was put (cache/010)', () => {

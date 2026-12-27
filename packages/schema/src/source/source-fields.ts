@@ -26,7 +26,7 @@ export function systemFields(name: string): FieldSchema[] {
   return [
     id,
     { name: 'Name', label: 'Name', type: 'string', length: 80, nillable: true, createable: true, updateable: true, defaultedOnCreate: true, nameField: true, idLookup: true },
-    { name: 'OwnerId', label: 'Owner ID', type: 'reference', referenceTo: ['Group', 'User'], relationshipName: 'Owner', createable: true, updateable: true, defaultedOnCreate: true },
+    { name: 'OwnerId', label: 'Owner ID', type: 'reference', referenceTo: ['Group', 'User'], relationshipName: 'Owner', namePointing: true, createable: true, updateable: true, defaultedOnCreate: true },
     { name: 'IsDeleted', label: 'Deleted', type: 'boolean', defaultedOnCreate: true },
     ...createdBy,
     audit('LastModifiedById', 'Last Modified By ID', 'reference', 'User'),
@@ -43,12 +43,17 @@ export function locationParts(field: FieldSchema): FieldSchema[] {
   if (field.type !== 'location' || !field.name.endsWith('__c')) return [];
   const base = field.name.slice(0, -3);
   const scale = field.scale ?? 0;
-  const part = (axis: string): FieldSchema => compact({ name: `${base}__${axis}__s`, label: `${field.label} (${axis})`, type: 'double', precision: scale + 3, scale, nillable: true, createable: true, updateable: true, custom: true, fromSource: true });
+  const part = (axis: string): FieldSchema => compact({ name: `${base}__${axis}__s`, label: `${field.label} (${axis})`, type: 'double', precision: scale + 3, scale, nillable: true, createable: true, updateable: true, custom: true, fromSource: true, compoundFieldName: field.name });
   return [part('Latitude'), part('Longitude')];
 }
 
 export const SETUP_OWNER_ID: FieldSchema = {
-  name: 'SetupOwnerId', label: 'Location', type: 'reference', nillable: true, createable: true, updateable: true, referenceTo: ['Organization', 'Profile', 'User'], relationshipName: 'SetupOwner',
+  name: 'SetupOwnerId', label: 'Location', type: 'reference', nillable: true, createable: true, updateable: true, referenceTo: ['Organization', 'Profile', 'User'], relationshipName: 'SetupOwner', namePointing: true,
 };
+
+export const VIEWED_DATES: readonly FieldSchema[] = [
+  { name: 'LastViewedDate', label: 'Last Viewed Date', type: 'datetime', nillable: true },
+  { name: 'LastReferencedDate', label: 'Last Referenced Date', type: 'datetime', nillable: true },
+];
 
 export const LAST_ACTIVITY_DATE: FieldSchema = { name: 'LastActivityDate', label: 'Last Activity Date', type: 'date', nillable: true };

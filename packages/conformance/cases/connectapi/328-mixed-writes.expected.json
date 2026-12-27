@@ -1,0 +1,273 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- after an Account insert"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "Sb_Val328 Sb_A NamedPrincipal Custom null"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"one\" revision=1 id=length 18"
+    },
+    {
+      "line": 162,
+      "level": "DEBUG",
+      "message": "-- before an Account insert"
+    },
+    {
+      "line": 124,
+      "level": "DEBUG",
+      "message": "Sb_Val328 Sb_B NamedPrincipal Custom null"
+    },
+    {
+      "line": 125,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 130,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"one\" revision=1 id=length 18"
+    },
+    {
+      "line": 187,
+      "level": "DEBUG",
+      "message": "Account inserted after it"
+    },
+    {
+      "line": 238,
+      "level": "DEBUG",
+      "message": "-- before a SetupEntityAccess insert"
+    },
+    {
+      "line": 200,
+      "level": "DEBUG",
+      "message": "Sb_Val328 Sb_C NamedPrincipal Custom null"
+    },
+    {
+      "line": 201,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 206,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 211,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"one\" revision=1 id=length 18"
+    },
+    {
+      "line": 263,
+      "level": "DEBUG",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): SetupEntityAccess, original object: UserExternalCredential: []"
+    },
+    {
+      "line": 314,
+      "level": "DEBUG",
+      "message": "-- before an assignment insert"
+    },
+    {
+      "line": 276,
+      "level": "DEBUG",
+      "message": "Sb_Val328 Sb_D NamedPrincipal Custom null"
+    },
+    {
+      "line": 277,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 282,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 287,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"one\" revision=1 id=length 18"
+    },
+    {
+      "line": 339,
+      "level": "DEBUG",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): PermissionSetAssignment, original object: UserExternalCredential: []"
+    },
+    {
+      "line": 390,
+      "level": "DEBUG",
+      "message": "-- after a SetupEntityAccess insert"
+    },
+    {
+      "line": 394,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 382,
+      "level": "DEBUG",
+      "message": "-- read after that"
+    },
+    {
+      "line": 352,
+      "level": "DEBUG",
+      "message": "Sb_Val328 Sb_E NamedPrincipal Custom null"
+    },
+    {
+      "line": 353,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 358,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 467,
+      "level": "DEBUG",
+      "message": "-- after an assignment insert"
+    },
+    {
+      "line": 471,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 459,
+      "level": "DEBUG",
+      "message": "-- read after that"
+    },
+    {
+      "line": 429,
+      "level": "DEBUG",
+      "message": "Sb_Val328 Sb_F NamedPrincipal Custom null"
+    },
+    {
+      "line": 430,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 435,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 544,
+      "level": "DEBUG",
+      "message": "-- after a PermissionSet insert"
+    },
+    {
+      "line": 548,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 536,
+      "level": "DEBUG",
+      "message": "-- read after that"
+    },
+    {
+      "line": 506,
+      "level": "DEBUG",
+      "message": "Sb_Val328 Sb_G NamedPrincipal Custom null"
+    },
+    {
+      "line": 507,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 512,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "-- next transaction, E"
+    },
+    {
+      "line": 583,
+      "level": "DEBUG",
+      "message": "Sb_Val328 Sb_E NamedPrincipal Custom null"
+    },
+    {
+      "line": 584,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 589,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "-- next transaction, F"
+    },
+    {
+      "line": 583,
+      "level": "DEBUG",
+      "message": "Sb_Val328 Sb_F NamedPrincipal Custom null"
+    },
+    {
+      "line": 584,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 589,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "-- next transaction, G"
+    },
+    {
+      "line": 583,
+      "level": "DEBUG",
+      "message": "Sb_Val328 Sb_G NamedPrincipal Custom null"
+    },
+    {
+      "line": 584,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 589,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "System.CalloutException: Attempted to rollback in another transaction, probably after a callout."
+    },
+    {
+      "line": 98,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: There are no existing authentication credentials to update for the principal \"Sb_RefPerUser\". Use the POST method to create them."
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "rolled back"
+    },
+    {
+      "line": 133,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 137,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it."
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 157,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 164,
+      "level": "DEBUG",
+      "message": "rolled back"
+    },
+    {
+      "line": 168,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 188,
+      "level": "DEBUG",
+      "message": "Unknown"
+    },
+    {
+      "line": 192,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 199,
+      "level": "DEBUG",
+      "message": "rolled back"
+    },
+    {
+      "line": 203,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 223,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 227,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 235,
+      "level": "DEBUG",
+      "message": "rolled back"
+    },
+    {
+      "line": 239,
+      "level": "DEBUG",
+      "message": "0"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Sb_KinOnlies__r"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Under"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "acos Integer 0.0 true true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "acos Long 0.0 true true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "asin Integer 1.5707963267948966 true true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "asin Long 1.5707963267948966 true true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "atan Integer 0.7853981633974483 true true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "atan Long 0.7853981633974483 true true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cbrt Integer 1.0 true true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "cbrt Long 1.0 true true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "cos Integer 0.5403023058681398 true true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "cos Long 0.5403023058681398 true true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "cosh Integer 1.543080634815244 true true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "cosh Long 1.543080634815244 true true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "exp Integer 2.718281828459045 true true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "exp Long 2.718281828459045 true true"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "log Integer 0.0 true true"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "log Long 0.0 true true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "log10 Integer 0.0 true true"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "log10 Long 0.0 true true"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "signum Integer 1.0 true true"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "signum Long 1.0 true true"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "sin Integer 0.8414709848078965 true true"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "sin Long 0.8414709848078965 true true"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "sinh Integer 1.1752011936438014 true true"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "sinh Long 1.1752011936438014 true true"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "tan Integer 1.5574077246549023 true true"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "tan Long 1.5574077246549023 true true"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "tanh Integer 0.7615941559557649 true true"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "tanh Long 0.7615941559557649 true true"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "atan2 Integer 0.7853981633974483 true true"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "atan2 Long 0.7853981633974483 true true"
+    }
+  ],
+  "exception": null
+}

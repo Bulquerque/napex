@@ -1,0 +1,528 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<Id, Account> instanceof Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:1110000 Integer:0000000 Long:0000000 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<Id, Account> cast Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:1110000 Integer:0000000 Long:0000000 Decimal:0000000 from Map<Id,Account>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<Id, SObject> instanceof Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:1100000 Integer:0000000 Long:0000000 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<Id, SObject> cast Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:1100000 Integer:0000000 Long:0000000 Decimal:0000000 from Map<Id,SObject>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<String, Account> instanceof Object:0000000 SObject:0000000 Account:0000000 String:1110000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<String, Account> cast Object:0000000 SObject:0000000 Account:0000000 String:1110000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000 from Map<String,Account>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<String, Integer> instanceof Object:0000000 SObject:0000000 Account:0000000 String:1000011 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<String, Integer> cast Object:0000000 SObject:0000000 Account:0000000 String:1000011 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000 from Map<String,Integer>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<Integer, String> instanceof Object:0000100 SObject:0000100 Account:0000100 String:0000100 Id:0000100 Integer:1001100 Long:0000100 Decimal:0000100"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<Integer, String> cast Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:0000000 Integer:1001100 Long:0000000 Decimal:0000000 from Map<Integer,String>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<Id, String> instanceof Object:0000100 SObject:0000100 Account:0000100 String:0000100 Id:1001100 Integer:0000100 Long:0000100 Decimal:0000100"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<Id, String> cast Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:1001100 Integer:0000000 Long:0000000 Decimal:0000000 from Map<Id,String>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<String, Id> instanceof Object:0000000 SObject:0000000 Account:0000000 String:1001100 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<String, Id> cast Object:0000000 SObject:0000000 Account:0000000 String:1001100 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000 from Map<String,Id>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<Object, Object> instanceof Object:1000000 SObject:0000000 Account:0000000 String:0000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<Object, Object> cast Object:1000000 SObject:0000000 Account:0000000 String:0000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000 from Map<ANY,ANY>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<Account, Account> instanceof Object:0000000 SObject:0000000 Account:1110000 String:0000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<Account, Account> cast Object:0000000 SObject:0000000 Account:1110000 String:0000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000 from Map<Account,Account>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<SObject, SObject> instanceof Object:0000000 SObject:1100000 Account:0000000 String:0000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<SObject, SObject> cast Object:0000000 SObject:1100000 Account:0000000 String:0000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000 from Map<SObject,SObject>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<Long, Decimal> instanceof Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:0000000 Integer:0000000 Long:1000001 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<Long, Decimal> cast Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:0000000 Integer:0000000 Long:1000001 Decimal:0000000 from Map<Long,Decimal>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<String, Object> instanceof Object:0000000 SObject:0000000 Account:0000000 String:1000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<String, Object> cast Object:0000000 SObject:0000000 Account:0000000 String:1000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000 from Map<String,ANY>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<Decimal, Integer> instanceof Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:1000011"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<Decimal, Integer> cast Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:1000011 from Map<Decimal,Integer>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "null instanceof Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "null cast Object:1111111 SObject:1111111 Account:1111111 String:1111111 Id:1111111 Integer:1111111 Long:1111111 Decimal:1111111 from "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "List<Account> instanceof Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "List<Account> cast Object:0000000 SObject:0000000 Account:0000000 String:0000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000 from List<Account>"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Map<String, Object> of texts instanceof Object:0000000 SObject:0000000 Account:0000000 String:1000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<String, Object> of texts cast Object:0000000 SObject:0000000 Account:0000000 String:1000000 Id:0000000 Integer:0000000 Long:0000000 Decimal:0000000 from Map<String,ANY>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Object, Object> is printed Map<ANY,ANY>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Object, SObject> is printed Map<ANY,SObject>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Object, Account> is printed Map<ANY,Account>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Object, String> is printed Map<ANY,String>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Object, Id> is printed Map<ANY,Id>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Object, Integer> is printed Map<ANY,Integer>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Object, Decimal> is printed Map<ANY,Decimal>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<SObject, Object> is printed Map<SObject,ANY>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<SObject, SObject> is printed Map<SObject,SObject>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<SObject, Account> is printed Map<SObject,Account>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<SObject, String> is printed Map<SObject,String>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<SObject, Id> is printed Map<SObject,Id>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<SObject, Integer> is printed Map<SObject,Integer>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<SObject, Decimal> is printed Map<SObject,Decimal>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Account, Object> is printed Map<Account,ANY>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Account, SObject> is printed Map<Account,SObject>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Account, Account> is printed Map<Account,Account>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Account, String> is printed Map<Account,String>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Account, Id> is printed Map<Account,Id>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Account, Integer> is printed Map<Account,Integer>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Account, Decimal> is printed Map<Account,Decimal>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<String, Object> is printed Map<String,ANY>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<String, SObject> is printed Map<String,SObject>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<String, Account> is printed Map<String,Account>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<String, String> is printed Map<String,String>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<String, Id> is printed Map<String,Id>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<String, Integer> is printed Map<String,Integer>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<String, Decimal> is printed Map<String,Decimal>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Id, String> is printed Map<Id,String>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Id, Id> is printed Map<Id,Id>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Id, Integer> is printed Map<Id,Integer>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Id, Decimal> is printed Map<Id,Decimal>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Integer, Object> is printed Map<Integer,ANY>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Integer, SObject> is printed Map<Integer,SObject>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Integer, Account> is printed Map<Integer,Account>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Integer, String> is printed Map<Integer,String>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Integer, Id> is printed Map<Integer,Id>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Integer, Integer> is printed Map<Integer,Integer>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Integer, Decimal> is printed Map<Integer,Decimal>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Long, Object> is printed Map<Long,ANY>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Long, SObject> is printed Map<Long,SObject>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Long, Account> is printed Map<Long,Account>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Long, String> is printed Map<Long,String>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Long, Id> is printed Map<Long,Id>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Long, Integer> is printed Map<Long,Integer>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Long, Decimal> is printed Map<Long,Decimal>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Decimal, Object> is printed Map<Decimal,ANY>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Decimal, SObject> is printed Map<Decimal,SObject>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Decimal, Account> is printed Map<Decimal,Account>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Decimal, String> is printed Map<Decimal,String>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Decimal, Id> is printed Map<Decimal,Id>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Decimal, Integer> is printed Map<Decimal,Integer>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Decimal, Decimal> is printed Map<Decimal,Decimal>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Id, Account> is printed Map<Id,Account>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Id, Object> is printed Map<Id,ANY>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Map<Id, SObject> is printed Map<Id,SObject>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<Id, Account> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<Id, SObject> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, Account> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, Integer> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<Integer, String> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<Id, String> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, Id> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<Object, Object> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<Account, Account> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<SObject, SObject> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<Long, Decimal> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, Object> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<Decimal, Integer> instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<Account> instanceof List:1110000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, Object> of texts instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    }
+  ],
+  "exception": null
+}

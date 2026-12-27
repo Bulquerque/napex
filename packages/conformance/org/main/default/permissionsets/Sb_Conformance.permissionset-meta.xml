@@ -14,10 +14,6 @@
         <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords><object>Sb_Auto__c</object><viewAllRecords>false</viewAllRecords>
     </objectPermissions>
-    <fieldPermissions><editable>false</editable><field>Sb_Auto__c.Ref__c</field><readable>true</readable></fieldPermissions>
-    <fieldPermissions><editable>false</editable><field>Sb_Auto__c.Plain__c</field><readable>true</readable></fieldPermissions>
-    <fieldPermissions><editable>false</editable><field>Sb_Auto__c.Dated__c</field><readable>true</readable></fieldPermissions>
-    <fieldPermissions><editable>false</editable><field>Sb_Auto__c.Short__c</field><readable>true</readable></fieldPermissions>
     <objectPermissions>
         <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords><object>Sb_Trig__c</object><viewAllRecords>false</viewAllRecords>
@@ -57,6 +53,10 @@
     <objectPermissions>
         <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords><object>Sb_Entry__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_Prior__c</object><viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
         <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
@@ -106,7 +106,19 @@
         <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords><object>Sb_FiltEq__c</object><viewAllRecords>false</viewAllRecords>
     </objectPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Opportunity</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_OppKid__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
     <customPermissions><enabled>true</enabled><name>Sb_Perm</name></customPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Auto__c.Ref__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Auto__c.Plain__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Auto__c.Dated__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Auto__c.Short__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Sb_RollTop__c.Total__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Sb_RollTop__c.Rolls__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Sb_Roll__c.Kids__c</field><readable>true</readable></fieldPermissions>
@@ -180,6 +192,23 @@
     <fieldPermissions><editable>true</editable><field>Sb_Flow__c.Score__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Flowed__c.Level__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Flowed__c.Active__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Probe__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Hit__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.State__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Multi__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Text__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Memo__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Amount__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Money__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Rate__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Flag__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Day__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Clock__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Mail__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Phone__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Site__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Prior__c.Kin__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Entry__c.Amount__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Entry__c.Status__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Entry__c.OnCreate__c</field><readable>true</readable></fieldPermissions>
@@ -217,14 +246,6 @@
     <fieldPermissions><editable>true</editable><field>Sb_Changed__c.Seen__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Filt__c.Code__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_FiltEq__c.Code__c</field><readable>true</readable></fieldPermissions>
-    <objectPermissions>
-        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
-        <modifyAllRecords>false</modifyAllRecords><object>Opportunity</object><viewAllRecords>false</viewAllRecords>
-    </objectPermissions>
-    <objectPermissions>
-        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
-        <modifyAllRecords>false</modifyAllRecords><object>Sb_OppKid__c</object><viewAllRecords>false</viewAllRecords>
-    </objectPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_OppKid__c.Amount__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Opportunity.Sb_KidTotal__c</field><readable>true</readable></fieldPermissions>
     <recordTypeVisibilities><recordType>Sb_Parent__c.Sb_Alpha</recordType><visible>true</visible></recordTypeVisibilities>

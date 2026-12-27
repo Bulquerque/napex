@@ -82,11 +82,11 @@ put(
      insert new lib__Conf__c(SetupOwnerId = UserInfo.getOrganizationId(), lib__Flag__c = true);
      System.assertEquals(true, lib__Conf__c.getOrgDefaults().lib__Flag__c); System.assertEquals('main', lib__Rule__mdt.getInstance('Main').lib__Kind__c);
      System.assertEquals('hello', Label.lib.Greeting);`,
-    `Schema.SObjectType.lib__Thing__c.getLocalName();`,
-    `lib.Helper.localNames();`,
+    `System.assertEquals('lib__Thing__c', Schema.SObjectType.lib__Thing__c.getLocalName());`,
+    `System.assertEquals('Thing__c', lib.Helper.localNames());`,
     `System.assertEquals('Account', Schema.SObjectType.Account.getLocalName());`,
-    `lib.Helper.fieldLocalName();`,
-    `Schema.SObjectType.lib__Thing__c.fields.lib__Val__c.getLocalName();`,
+    `System.assertEquals('Val__c', lib.Helper.fieldLocalName());`,
+    `System.assertEquals('lib__Val__c', Schema.SObjectType.lib__Thing__c.fields.lib__Val__c.getLocalName());`,
   ),
 );
 put('force-app/objects/Mine__c/Mine__c.object-meta.xml', object());
@@ -104,6 +104,23 @@ put(
   ),
 );
 
+const refusingTrigger = (name: string, on: string) => put(`force-app/triggers/${name}.trigger`, `trigger ${name} on ${on} (before insert) { Trigger.new[0].addError('${name} ran'); }`);
+for (const name of ['Told__c', 'Hidden__c', 'Plain__c']) put(`force-app/objects/${name}/${name}.object-meta.xml`, object());
+refusingTrigger('ToldTrigger', 'own__Told__c');
+refusingTrigger('HiddenTrigger', 'own__Hidden__c');
+refusingTrigger('PlainTrigger', 'Plain__c');
+const assertRefusedBy = (record: string, by: string) => `Database.SaveResult r = Database.insert(${record}, false); System.assertEquals('${by} ran', r.isSuccess() ? 'saved' : r.getErrors()[0].getMessage());`;
+put(
+  'force-app/classes/TriggerTest.cls',
+  test(
+    'TriggerTest',
+    assertRefusedBy(`new Told__c(Name = 'a')`, 'ToldTrigger'),
+    assertRefusedBy(`new own__Told__c(Name = 'a')`, 'ToldTrigger'),
+    assertRefusedBy(`new own__Plain__c(Name = 'a')`, 'PlainTrigger'),
+    assertRefusedBy(`(SObject) Type.forName('Hid' + 'den__c').newInstance()`, 'HiddenTrigger'),
+  ),
+);
+
 const flags = { sources: [{ path: join(dir, 'pkg/src'), namespace: 'lib' }] };
 const outcomes = (cls: string) => {
   const r = openSession({ folder: dir, flags }).run(cls);
@@ -112,12 +129,14 @@ const outcomes = (cls: string) => {
 
 describe('a namespaced source folder', () => {
   it('serves the project the package under its prefix, with lib.Name for a class', () => {
-    const gap = expect.stringContaining('getLocalName() of the namespaced field lib__Val__c');
-    const object = expect.stringContaining('getLocalName() of the namespaced object lib__Thing__c');
-    expect(outcomes('OutsideTest')).toEqual(['m0: Pass', 'm1: Pass', gap, gap, 'm2: Pass', 'm3: Pass', 'm4: Pass', 'm5: Pass', 'm6: Pass', object, object, 'm9: Pass']);
+    expect(outcomes('OutsideTest')).toEqual(['m0: Pass', 'm1: Pass', 'm10: Pass', 'm11: Pass', 'm2: Pass', 'm3: Pass', 'm4: Pass', 'm5: Pass', 'm6: Pass', 'm7: Pass', 'm8: Pass', 'm9: Pass']);
   });
 
   it('lets the project name its own members with or without its own namespace', () => {
     expect(outcomes('OwnTest')).toEqual(['m0: Pass', 'm1: Pass']);
+  });
+
+  it('runs a trigger whose object is written with or without the own namespace, however the save names it', () => {
+    expect(outcomes('TriggerTest')).toEqual(['m0: Pass', 'm1: Pass', 'm2: Pass', 'm3: Pass']);
   });
 });

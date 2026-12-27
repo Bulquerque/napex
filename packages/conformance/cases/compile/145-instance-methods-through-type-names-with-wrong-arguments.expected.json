@@ -1,0 +1,17 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_WaLengthOne","problem":{"message":"Method does not exist or incorrect signature: void length(Integer) from the type String","line":4}},
+    {"name":"Sb_WaLeftNone","problem":{"message":"Method does not exist or incorrect signature: void left() from the type String","line":3}},
+    {"name":"Sb_WaLeftText","problem":{"message":"Method does not exist or incorrect signature: void left(String) from the type String","line":3}},
+    {"name":"Sb_WaLeftThree","problem":{"message":"Method does not exist or incorrect signature: void left(Integer, Integer, Integer) from the type String","line":3}},
+    {"name":"Sb_WaYearOne","problem":{"message":"Method does not exist or incorrect signature: void year(Integer) from the type Date","line":3}},
+    {"name":"Sb_WaAddDaysText","problem":{"message":"Method does not exist or incorrect signature: void addDays(String) from the type Date","line":3}},
+    {"name":"Sb_WaListSizeOne","problem":{"message":"Method does not exist or incorrect signature: void size(Integer) from the type List","line":3}},
+    {"name":"Sb_WaListGetText","problem":{"message":"Method does not exist or incorrect signature: void get(String) from the type List","line":3}},
+    {"name":"Sb_WaSetBodyInteger","problem":{"message":"Method does not exist or incorrect signature: void setBody(Integer) from the type System.HttpRequest","line":3}},
+    {"name":"Sb_WaBodyOne","problem":{"message":"Method does not exist or incorrect signature: void getBody(Integer) from the type System.HttpRequest","line":3}},
+    {"name":"Sb_WaPutNone","problem":{"message":"Method does not exist or incorrect signature: void put() from the type Map","line":3}},
+    {"name":"Sb_WaUnknown","problem":{"message":"Method does not exist or incorrect signature: void noSuchMethod() from the type String","line":3}}
+  ]
+}

@@ -1,7 +1,7 @@
 import { type AsyncKind, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
 import { createOrgRun, undoPoint } from '../records/index.ts';
-import { abortJob, enqueue, enqueueQueueable, jobsAtEnd, runQueued, schedule, startTest, stopTest, type JobHost } from './index.ts';
+import { abortJob, callFuture, enqueue, enqueueQueueable, jobsAtEnd, runQueued, schedule, startTest, stopTest, type JobHost } from './index.ts';
 import { fakeOrgHost } from '../../test/org-host.ts';
 
 const object = (name: string, keyPrefix: string) => ({ name, keyPrefix, fields: [] }) as unknown as SObjectDescribe;
@@ -15,7 +15,8 @@ function fakeRunner(throwing: string[] = []) {
   const host: JobHost = {
     run,
     loc: { file: 'T.cls', line: 1, col: 1 },
-    triggers: { on: () => [] },
+    runningTest: false,
+    delivery: { loc: { file: 'T.cls', line: 1, col: 1 }, triggers: { on: () => [] }, flows: undefined, freshStatics: () => {}, warn: () => {} },
     copy: (v) => v,
     instanceOf: () => false,
     newObject: instance,
@@ -44,6 +45,38 @@ describe('running the queue', () => {
     runQueued(host);
     expect(ran).toEqual(['running queueable', 'future', 'scheduled']);
     expect(run.jobs.running).toBeNull();
+  });
+
+  it('runs the futures a test calls before its Queueables', () => {
+    const { host, ran } = fakeRunner();
+    put(host, 'queueable', ran);
+    put(host, 'future', ran);
+    runQueued(host);
+    expect(ran).toEqual(['future', 'queueable']);
+  });
+
+  it('never runs a future that a Queueable calls in a test', () => {
+    const { host, run, ran } = fakeRunner();
+    const call = { className: 'T', method: 'later', params: '', args: [], callout: false, run: () => void ran.push('later') };
+    enqueue(host, { kind: 'queueable', name: 'first', run: (at) => void (ran.push('first'), callFuture(at, call)) });
+    runQueued(host);
+    expect([ran, queued({ host, run, ran })]).toEqual([['first'], []]);
+  });
+
+  it('runs 60 jobs that each queue the next, and stops with a Gap at the 61st', () => {
+    const chain = (links: number) => {
+      const { host, ran } = fakeRunner();
+      const link = (at: JobHost, n: number): void =>
+        enqueue(at, { kind: 'queueable', name: 'link', run: (next) => void (ran.push('link'), n < links && link(next, n + 1)) });
+      link(host, 1);
+      return { run: () => runQueued(host), ran };
+    };
+    const recorded = chain(60);
+    recorded.run();
+    expect(recorded.ran).toHaveLength(60);
+    const endless = chain(Infinity);
+    expect(endless.run).toThrow('more than 60 jobs that each queue the next in a test');
+    expect(endless.ran).toHaveLength(60);
   });
 
   it('runs a Queueable through the runner and completes its row', () => {

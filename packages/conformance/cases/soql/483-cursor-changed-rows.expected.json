@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "changed page: Sbchg-9/in, Sbchg-1/out, Sbchg-2/in, Sbchg-3/in next 0 deleted 0 records 4"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "changed fetch: Sbchg-9/in, Sbchg-1/out, Sbchg-2/in, Sbchg-3/in records 4"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "deleted page: Sbchg-9/in, Sbchg-1/out, Sbchg-3/in next 0 deleted 1 records 4"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "deleted fetch: Sbchg-9/in, Sbchg-1/out records 4"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "undeleted page: Sbchg-9/in, Sbchg-1/out, Sbchg-2/in, Sbchg-3/in next 0 deleted 0 records 4"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "undeleted fetch: Sbchg-9/in, Sbchg-1/out, Sbchg-2/in, Sbchg-3/in records 4"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "before rollback page: Sbchg-9/in, Sbchg-1/out, Sbchg-2/later next 0 deleted 1 records 4"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "before rollback fetch: Sbchg-9/in, Sbchg-1/out, Sbchg-2/later records 4"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "rolled back page: Sbchg-9/in, Sbchg-1/out, Sbchg-2/in, Sbchg-3/in next 0 deleted 0 records 4"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "rolled back fetch: Sbchg-9/in, Sbchg-1/out, Sbchg-2/in, Sbchg-3/in records 4"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "after the caller wrote: Sbchg-9/in, Sbchg-1/out"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "after the caller wrote: Sbchg-9/in, Sbchg-1/out"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "a result kept over a delete: Sbchg-9/in, Sbchg-1/out deleted 0"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "getRecords again: Sbchg-9/in, Sbchg-1/mine"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "parent field: Sbchg-renamed"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "all rows page: Sbbin-1/null, Sbbin-2/null next 0 deleted 1 records 3"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "all rows fetch: Sbbin-1/null, Sbbin-2/null records 3"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "all rows, then deleted page: Sbbin-2/null next 0 deleted 2 records 3"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "all rows, then deleted fetch:  records 3"
+    }
+  ],
+  "exception": null
+}

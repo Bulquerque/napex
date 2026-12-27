@@ -1,6 +1,6 @@
 // Operator semantics. Each rule here should be backed by a conformance case.
 
-import { ApexException, Decimal, NotImplementedError, boolean, decimal, double, integer, MS_PER_DAY, dateValue, datetimeValue, long, nullPointer, string, temporalEquals, temporalOf, datetimeOfDate, toApexString, type Value } from '@napex/apex-model';
+import { ApexException, Decimal, NotImplementedError, boolean, decimal, double, integer, MS_PER_DAY, dateValue, datetimeValue, long, nullPointer, pow10, string, temporalEquals, temporalOf, datetimeOfDate, toApexString, wholeOfDouble, type Value } from '@napex/apex-model';
 import { isBitwiseOp, type BinaryOp } from '@napex/apex-parser';
 import { divideDecimals } from './decimal-divide.ts';
 import { bitwise } from './bitwise.ts';
@@ -91,6 +91,7 @@ function compareNums(a: Num, b: Num): number {
 
 export function looseEquals(a: Value, b: Value): boolean {
   if (a === null || b === null) return a === b;
+  if (a.t === 'Double' && b.t === 'Double') return Object.is(a.v, b.v);
   if (isNum(a) && isNum(b)) return compareNums(a, b) === 0;
   if (a.t === 'String' && b.t === 'String') return a.v.toLowerCase() === b.v.toLowerCase();
   if (a.t === 'Boolean' && b.t === 'Boolean') return a.v === b.v;
@@ -128,9 +129,11 @@ function temporalArith(op: '+' | '-', a: Value, b: Value): Value | undefined {
     return dateValue(t.key + n);
   }
   const ms = n * MS_PER_DAY;
-  const whole = b.t === 'Decimal' ? (b.v.unscaled * BigInt(MS_PER_DAY)) % 10n ** BigInt(b.v.scale) === 0n : Math.abs(ms - Math.round(ms)) < 1e-6;
+  const whole = b.t === 'Decimal' ? b.v.scale <= 0 || (b.v.unscaled * BigInt(MS_PER_DAY)) % pow10(b.v.scale) === 0n : Math.abs(ms - Math.round(ms)) < 1e-6;
   if (!whole) throw new NotImplementedError(`Datetime ${op} ${b.t} of a fraction of a millisecond`);
-  return datetimeValue(t.key + Math.round(ms));
+  const moved = t.key + Math.round(ms);
+  if (Number.isNaN(new Date(moved).getTime())) throw new NotImplementedError(`Datetime ${op} a ${b.t} past the last Datetime`);
+  return datetimeValue(moved);
 }
 
 const stringOrder = new Intl.Collator('en', { sensitivity: 'accent' });
@@ -236,18 +239,7 @@ export function narrowCast(v: Num, to: 'Integer' | 'Long'): Num {
   let whole: bigint;
   if (v.t === 'Integer') whole = BigInt(v.v);
   else if (v.t === 'Long') whole = v.v;
-  else if (v.t === 'Decimal') whole = v.v.scale >= 0 ? v.v.unscaled / 10n ** BigInt(v.v.scale) : v.v.unscaled * 10n ** BigInt(-v.v.scale);
-  else {
-    if (Number.isNaN(v.v)) whole = 0n;
-    else {
-      const bits = to === 'Integer' ? 32 : 64;
-      const max = 2n ** BigInt(bits - 1);
-      if (!Number.isFinite(v.v)) whole = v.v > 0 ? max - 1n : -max;
-      else {
-        const t = BigInt(Math.trunc(v.v));
-        whole = t >= max ? max - 1n : t < -max ? -max : t;
-      }
-    }
-  }
+  else if (v.t === 'Decimal') whole = v.v.scale >= 0 ? v.v.unscaled / pow10(v.v.scale) : v.v.unscaled * pow10(-v.v.scale);
+  else whole = wholeOfDouble(v.v, to === 'Integer' ? 32 : 64);
   return (to === 'Integer' ? integer(Number(BigInt.asIntN(32, whole))) : long(BigInt.asIntN(64, whole))) as Num;
 }

@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Disabled"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Disabled"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "callout:Sb_CoStatus/path"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "System.CalloutException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_CoStatusExt\" might not exist."
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Enabled"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "Enabled"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Listing"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Sb Listing"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "The fields a listing shows (cases/describe/023)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Name | Sb Rec Name | false | false | STRING | Name"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Mode__c | Mode | true | false | STRING | Mode__c"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Note__c | Note | false | false | STRING | Note__c"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_Empty"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Sb Empty"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "No fields at all (cases/describe/023)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Kind__c | Kind | false | false | STRING | Kind__c"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Parent__c | Parent | false | true | REFERENCE | Parent__c"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Parent__r.Name | Sb Parent Name | false | false | STRING | Name"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Sb_Child__c | Parent__c | Children__r | true | false | false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Sb_Formula__c | Parent__c | Formulas__r | false | false | false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Sb_Rule__c | Parent__c | Rules__r | false | false | false"
+    }
+  ],
+  "exception": null
+}

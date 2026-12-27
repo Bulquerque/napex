@@ -3,6 +3,7 @@ import type { AnonymousMemberDeclarationContext, MemberDeclarationContext, Modif
 import type { ParserRuleContext } from 'antlr4';
 import type { AggregateFn } from '@napex/apex-model';
 import type * as A from '../ast.ts';
+import { reservedRefusal, type NamePlace, type WrittenType } from './reserved-names.ts';
 
 export type MemberLike = MemberDeclarationContext | AnonymousMemberDeclarationContext;
 
@@ -15,8 +16,25 @@ export interface BlockMember {
 export class Mapper {
   private readonly file: string;
 
-  constructor(file: string) {
+  readonly refusals: { line: number; col: number; message: string; org: true }[] = [];
+  readonly restored = new Set<string>();
+
+  private readonly reservedWords: ReadonlyMap<string, string> | undefined;
+
+  constructor(file: string, reservedWords?: ReadonlyMap<string, string>) {
     this.file = file;
+    this.reservedWords = reservedWords;
+  }
+
+  declared(id: ParserRuleContext, place: NamePlace = { kind: 'name' }, type?: ParserRuleContext): string {
+    const { line, col } = this.pos(id);
+    const key = `${line}:${col}`;
+    const original = this.reservedWords?.get(key);
+    if (original !== undefined) this.restored.add(key);
+    const name = original ?? id.getText();
+    const message = reservedRefusal(name, place, writtenType(type));
+    if (message) this.refusals.push({ line, col, message, org: true });
+    return name;
   }
 
   pos(ctx: ParserRuleContext) {
@@ -30,6 +48,13 @@ export class Mapper {
   unsupported(feature: string, ctx: ParserRuleContext): A.Unsupported {
     return { kind: 'Unsupported', feature, loc: this.loc(ctx) };
   }
+}
+
+function writtenType(type: ParserRuleContext | undefined): WrittenType {
+  const text = type?.getText() ?? '';
+  const base = text.split(/[<[]/)[0]!;
+  if (text.endsWith(']')) return { shape: 'array', base };
+  return { shape: text.endsWith('>') ? 'generic' : 'plain', base };
 }
 
 export function listOf(element: A.TypeRef, loc: A.Loc): A.TypeRef {

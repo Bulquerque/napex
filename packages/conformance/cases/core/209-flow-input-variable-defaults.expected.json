@@ -1,0 +1,203 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vTrue Boolean true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vFalse Boolean false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vNum0 Decimal 1 7.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vNum5 Decimal 1 1.5"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vNumTrail Decimal 1 2.5"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vNum2 Decimal 1 1.5"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vNumNeg Decimal 3 -7.125"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vNumWhole Decimal 1 3.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vCur Decimal 2 3.45"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vCurWhole Decimal 1 10.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vDate Datetime 2024-02-29 00:00:00"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vTime Datetime 2024-02-29 13:45:30"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not given vText String plain"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vTrue Boolean false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vFalse Boolean true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vNum0 Decimal 1 9.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vNum5 Decimal 2 2.25"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vNumTrail Decimal 1 8.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vNum2 Decimal 5 1.23456"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vNumNeg Decimal 1 0.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vNumWhole Decimal 1 4.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vCur Decimal 3 9.999"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vCurWhole Decimal 1 1.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vDate Datetime 2020-01-02 00:00:00"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vTime Datetime 2020-01-02 03:04:05"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "given vText String given"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vTrue none null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vFalse none null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vNum0 none null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vNum5 none null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vNumTrail none null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vNum2 none null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vNumNeg none null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vNumWhole none null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vCur none null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vCurWhole none null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vDate none null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vTime none null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null vText none null"
+    }
+  ],
+  "exception": null
+}

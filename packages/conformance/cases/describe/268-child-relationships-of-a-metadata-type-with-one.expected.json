@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_KinOnly__mdt"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Parent__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Sb_KinOnlies__r"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "()"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "()"
+    }
+  ],
+  "exception": null
+}

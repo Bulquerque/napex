@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "4.9E-324 4.9E-324 -4.9E-324"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "1E-323 9.9E-324 -9.9E-324"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "1.5E-323 1.5E-323 -1.5E-323"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "2E-323 2.0E-323 -2.0E-323"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "3E-323 3.0E-323 -3.0E-323"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "4E-323 4.0E-323 -4.0E-323"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "5E-323 4.9E-323 -4.9E-323"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "1E-322 9.9E-323 -9.9E-323"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "1E-320 1.0E-320 -1.0E-320"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "2E-310 2.0E-310 -2.0E-310"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "1E-300 1.0E-300 -1.0E-300"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "1E-5 1.0E-5 -1.0E-5"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "1E7 1.0E7 -1.0E7"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "2E23 2.0E23 -2.0E23"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "1E300 1.0E300 -1.0E300"
+    }
+  ],
+  "exception": null
+}

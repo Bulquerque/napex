@@ -1,0 +1,278 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CredentialInput: ConnectApi.CredentialInput[authenticationProtocol=null, authenticationProtocolVariant=null, credentials=null, externalCredential=null, principalName=null, principalType=null]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CredentialInput: ConnectApi.CredentialInput[authenticationProtocol=null, authenticationProtocolVariant=null, credentials=null, externalCredential=null, principalName=null, principalType=null]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CredentialInput: System.JSONException: Unrecognized field \"nope\" at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CredentialValueInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CredentialValueInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CredentialValueInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CredentialCustomHeaderInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CredentialCustomHeaderInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CredentialCustomHeaderInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ExternalCredentialInput: ConnectApi.ExternalCredentialInput[authenticationProtocol=null, authenticationProtocolVariant=null, customHeaders=null, developerName=null, masterLabel=null, parameters=null, principals=null]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ExternalCredentialInput: ConnectApi.ExternalCredentialInput[authenticationProtocol=null, authenticationProtocolVariant=null, customHeaders=null, developerName=null, masterLabel=null, parameters=null, principals=null]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalCredentialInput: System.JSONException: Unrecognized field \"nope\" at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalCredentialParameterInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalCredentialParameterInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalCredentialParameterInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalCredentialPrincipalInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalCredentialPrincipalInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalCredentialPrincipalInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput: ConnectApi.NamedCredentialInput[calloutOptions=null, calloutUrl=null, customHeaders=null, description=null, developerName=null, externalCredentials=null, masterLabel=null, networkConnection=null, parameters=null, type=null]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput: ConnectApi.NamedCredentialInput[calloutOptions=null, calloutUrl=null, customHeaders=null, description=null, developerName=null, externalCredentials=null, masterLabel=null, networkConnection=null, parameters=null, type=null]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput: System.JSONException: Unrecognized field \"nope\" at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "NamedCredentialCalloutOptionsInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "NamedCredentialCalloutOptionsInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "NamedCredentialCalloutOptionsInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "NamedCredentialParameterInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "NamedCredentialParameterInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "NamedCredentialParameterInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OAuthCredentialAuthUrlInput: ConnectApi.OAuthCredentialAuthUrlInput[externalCredential=null, principalName=null, principalType=null, returnUrl=null]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OAuthCredentialAuthUrlInput: ConnectApi.OAuthCredentialAuthUrlInput[externalCredential=null, principalName=null, principalType=null, returnUrl=null]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "OAuthCredentialAuthUrlInput: System.JSONException: Unrecognized field \"nope\" at [line:1, column:10]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput: ConnectApi.ExternalAuthIdentityProviderInput[authenticationFlow=null, authenticationProtocol=null, authorizeUrl=null, clientAuthentication=null, description=null, fullName=null, label=null, parameters=null, standardExternalIdentityProvider=null, tokenUrl=null, userInfoUrl=null]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput: ConnectApi.ExternalAuthIdentityProviderInput[authenticationFlow=null, authenticationProtocol=null, authorizeUrl=null, clientAuthentication=null, description=null, fullName=null, label=null, parameters=null, standardExternalIdentityProvider=null, tokenUrl=null, userInfoUrl=null]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput: System.JSONException: Unrecognized field \"nope\" at [line:1, column:10]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderCredentialsInput: ConnectApi.ExternalAuthIdentityProviderCredentialsInput[credentials=null]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderCredentialsInput: ConnectApi.ExternalAuthIdentityProviderCredentialsInput[credentials=null]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderCredentialsInput: System.JSONException: Unrecognized field \"nope\" at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderCredentialInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderCredentialInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderCredentialInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderParameterInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderParameterInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderParameterInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "NetworkConnectionInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "NetworkConnectionInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "NetworkConnectionInput: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CredentialInput: null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CredentialInput: ConnectApi.CredentialInput[authenticationProtocol=null, authenticationProtocolVariant=null, credentials=null, externalCredential=null, principalName=1, principalType=null]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CredentialInput: ConnectApi.CredentialInput[authenticationProtocol=null, authenticationProtocolVariant=null, credentials=null, externalCredential=null, principalName=null, principalType=null]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CredentialInput: System.JSONException: Value does not match expected type at [line:1, column:66]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CredentialInput: System.JSONException: Unrecognized field \"nope\" at [line:1, column:32]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CredentialInput: System.JSONException: Can not deserialize: unexpected array at [line:1, column:4]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "(ConnectApi.CredentialInput[authenticationProtocol=null, authenticationProtocolVariant=null, credentials=null, externalCredential=null, principalName=null, principalType=null])"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:2]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:1]"
+    }
+  ],
+  "exception": null
+}

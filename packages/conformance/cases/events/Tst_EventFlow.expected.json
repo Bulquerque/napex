@@ -1,0 +1,313 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "aCalloutWithoutAMock",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted callout System.TypeException: Methods defined as TestMethod do not support Web service callouts; before size=1 [main callout]; act size=1 [main callout]; after size=1 [main callout] | rows evf main callout | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.aCalloutWithoutAMock: line 414, column 1"
+    },
+    {
+      "name": "actionInATransactionOfItsOwnAtStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted one size=1 [split context] user=User User/Standard mark=unset trigger=false dml=0/0 queries=0/100 cpu=10000 async=false creator=User User; -- first | rows evf split context creator=User User | kept (first) seen 2 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.actionInATransactionOfItsOwnAtStopTest: line 343, column 1"
+    },
+    {
+      "name": "actionInATransactionOfItsOwnDeliveredBeforeStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted one size=1 [split]; -- first; -- second | rows evf split | kept (second) seen 3 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.actionInATransactionOfItsOwnDeliveredBeforeStopTest: line 353, column 1"
+    },
+    {
+      "name": "actionsInTransactionsOfTheirOwn",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted one size=1 [split context] user=User User/Standard mark=unset trigger=false dml=1/1 queries=0/100 cpu=10000 async=false creator=User User; -- first | rows evf split context creator=User User | kept () seen 2 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.actionsInTransactionsOfTheirOwn: line 172, column 1"
+    },
+    {
+      "name": "aFaultBesideATrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; -- second; trigger size=1 [throw] | rows ()",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.reportInAnyOrder: line 34, column 1\nClass.Tst_EventFlow.aFaultBesideATrigger: line 316, column 1"
+    },
+    {
+      "name": "aLargeBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=450 [main 0 to main 449]; act size=450 [main 0 to main 449]; after size=450 [main 0 to main 449]; -- first | rows 450 | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.aLargeBatch: line 125, column 1"
+    },
+    {
+      "name": "aMockedCallout",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted callout mocked; before size=1 [main callout]; act size=1 [main callout]; after size=1 [main callout] | rows evf main callout | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.aMockedCallout: line 398, column 1"
+    },
+    {
+      "name": "aMockedCalloutAtDeliver",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted callout System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out; before size=1 [main callout]; act size=1 [main callout]; after size=1 [main callout]; -- first | rows evf main callout | kept () seen 5 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.aMockedCalloutAtDeliver: line 406, column 1"
+    },
+    {
+      "name": "aRerunPublishesAgain",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main publish]; act size=1 [main publish]; after size=1 [main publish]; -- first; before size=2 [main second,main second]; act size=2 [main second,main second]; after size=2 [main second,main second]; -- second | rows evf main publish; evf main second; evf main second | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.aRerunPublishesAgain: line 371, column 1"
+    },
+    {
+      "name": "besideATrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; act size=1 [context] user=User User/Standard mark=unset trigger=false dml=1/1 queries=0/100 cpu=10000 async=false; trigger size=1 [context] user=Automated Process/AutomatedProcess mark=unset trigger=true dml=0/0 queries=0/100 cpu=10000 async=false | rows (evf context)",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.reportInAnyOrder: line 34, column 1\nClass.Tst_EventFlow.besideATrigger: line 291, column 1"
+    },
+    {
+      "name": "besideATriggerPublishedByAnother",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; act size=1 [context] user=User User/Standard mark=unset trigger=false dml=3/2 queries=1/100 cpu=10000 async=false; trigger size=1 [context] user=Automated Process/AutomatedProcess mark=unset trigger=true dml=0/0 queries=0/100 cpu=10000 async=false | rows (evf context)",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.reportInAnyOrder: line 34, column 1\nClass.Tst_EventFlow.besideATriggerPublishedByAnother: line 300, column 1"
+    },
+    {
+      "name": "besideATriggerThatThrows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; -- second; act size=1 [ttt]; trigger size=1 [ttt] | rows (evf ttt)",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.reportInAnyOrder: line 34, column 1\nClass.Tst_EventFlow.besideATriggerThatThrows: line 308, column 1"
+    },
+    {
+      "name": "deliveredWithinRunAs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main context] user=User User/Standard mark=unset trigger=false dml=3/2 queries=1/100 cpu=10000 async=false creator=User User; act size=1 [main context] user=User User/Standard mark=unset trigger=false dml=5/4 queries=2/100 cpu=10000 async=false creator=User User; after size=1 [main context] user=User User/Standard mark=unset trigger=false dml=6/5 queries=3/100 cpu=10000 async=false creator=User User | rows evf main context creator=User User | kept () seen 3 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.deliveredWithinRunAs: line 154, column 1"
+    },
+    {
+      "name": "eventsItPublishes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main publish]; act size=1 [main publish]; after size=1 [main publish]; -- first; before size=1 [main second]; act size=1 [main second]; after size=1 [main second]; -- second | rows evf main publish; evf main second | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.eventsItPublishes: line 259, column 1"
+    },
+    {
+      "name": "eventsItPublishesBeforeAFault",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; before size=1 [main second]; act size=1 [main second]; after size=1 [main second]; -- second | rows evf main second | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.eventsItPublishesBeforeAFault: line 267, column 1"
+    },
+    {
+      "name": "handledApexFault",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted caught size=2 [An Apex error occurred: System.IllegalArgumentException: boom handled throw\n,An Apex error occurred: System.IllegalArgumentException: boom handled throw\n]; -- first | rows evf handled a; evf handled throw | kept () seen 3 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.handledApexFault: line 228, column 1"
+    },
+    {
+      "name": "handledRetryableException",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted caught size=1 [An Apex error occurred: eventbus.RetryableException: again handled retry\n]; -- first; -- second | rows evf handled retry | kept (second) seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.handledRetryableException: line 251, column 1"
+    },
+    {
+      "name": "handledSaveFault",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted act size=1 [handled a]; after size=1 [handled a]; caught size=1 [This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.]; -- first | rows evf handled a; evf handled hsave | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.handledSaveFault: line 235, column 1"
+    },
+    {
+      "name": "jobsItQueuesAtDeliver",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main job]; act size=1 [main job]; after size=1 [main job]; -- first; job | rows evf main job | kept () seen 5 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.jobsItQueuesAtDeliver: line 284, column 1"
+    },
+    {
+      "name": "jobsItQueuesAtStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main job]; act size=1 [main job]; after size=1 [main job] | rows evf main job | kept () seen 3 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.jobsItQueuesAtStopTest: line 275, column 1"
+    },
+    {
+      "name": "jobsQueuedBeforeAFault",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first | rows  | kept () seen 3 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.jobsQueuedBeforeAFault: line 380, column 1"
+    },
+    {
+      "name": "jobsQueuedBeforeARerun",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main job]; act size=1 [main job]; after size=1 [main job]; -- first; job | rows evf main job | kept () seen 8 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.jobsQueuedBeforeARerun: line 389, column 1"
+    },
+    {
+      "name": "limitsAreItsOwn",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=2 [main context a,main context b] user=User User/Standard mark=unset trigger=false dml=2/3 queries=0/100 cpu=10000 async=false creator=User User; act size=2 [main context a,main context b] user=User User/Standard mark=unset trigger=false dml=4/6 queries=1/100 cpu=10000 async=false creator=User User; after size=2 [main context a,main context b] user=User User/Standard mark=unset trigger=false dml=5/7 queries=2/100 cpu=10000 async=false creator=User User; test counts 4 more, queries 3 | rows evf main context a creator=User User; evf main context b creator=User User; evf mine | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.limitsAreItsOwn: line 164, column 1"
+    },
+    {
+      "name": "limitsAtStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main context] user=User User/Standard mark=unset trigger=false dml=1/1 queries=0/100 cpu=10000 async=false creator=User User; act size=1 [main context] user=User User/Standard mark=unset trigger=false dml=3/3 queries=1/100 cpu=10000 async=false creator=User User; after size=1 [main context] user=User User/Standard mark=unset trigger=false dml=4/4 queries=2/100 cpu=10000 async=false creator=User User; after user=User User/Standard mark=unset trigger=false dml=5/5 queries=3/100 cpu=10000 async=false | rows evf main context creator=User User; evf mine | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.limitsAtStopTest: line 334, column 1"
+    },
+    {
+      "name": "onlyTheEventsItsDecisionTakes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=2 [main a,main b]; act size=2 [main a,main b]; after size=2 [main a,main b]; -- first | rows evf main a; evf main b | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.onlyTheEventsItsDecisionTakes: line 108, column 1"
+    },
+    {
+      "name": "publishedByAnother",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main context] user=EvtFlow/Standard mark=unset trigger=false dml=3/2 queries=1/100 cpu=10000 async=false creator=EvtFlow; act size=1 [main context] user=EvtFlow/Standard mark=unset trigger=false dml=5/4 queries=2/100 cpu=10000 async=false creator=EvtFlow; after size=1 [main context] user=EvtFlow/Standard mark=unset trigger=false dml=6/5 queries=3/100 cpu=10000 async=false creator=EvtFlow; -- first | rows evf main context creator=EvtFlow | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.publishedByAnother: line 134, column 1"
+    },
+    {
+      "name": "publishedByAnotherFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main a]; act size=1 [main a]; after size=1 [main a]; before size=1 [main b]; act size=1 [main b]; after size=1 [main b]; -- first | rows evf main a; evf main b | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.publishedByAnotherFirst: line 363, column 1"
+    },
+    {
+      "name": "publishedByATrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; -- second; act size=1 [chain]; act size=1 [main context] user=Automated Process/AutomatedProcess mark=unset trigger=false dml=6/6 queries=3/100 cpu=10000 async=false; after size=1 [main context] user=Automated Process/AutomatedProcess mark=unset trigger=false dml=7/7 queries=4/100 cpu=10000 async=false; before size=1 [main context] user=Automated Process/AutomatedProcess mark=unset trigger=false dml=4/4 queries=2/100 cpu=10000 async=false; trigger size=1 [chain] | rows (evf chain, evf main context)",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.reportInAnyOrder: line 34, column 1\nClass.Tst_EventFlow.publishedByATrigger: line 422, column 1"
+    },
+    {
+      "name": "publishedByTwo",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=2 [main context a,main context c] user=User User/Standard mark=unset trigger=false dml=5/4 queries=1/100 cpu=10000 async=false creator=User User; act size=2 [main context a,main context c] user=User User/Standard mark=unset trigger=false dml=7/7 queries=2/100 cpu=10000 async=false creator=User User; after size=2 [main context a,main context c] user=User User/Standard mark=unset trigger=false dml=8/8 queries=3/100 cpu=10000 async=false creator=User User; before size=1 [main context b] user=EvtFlow/Standard mark=unset trigger=false dml=9/9 queries=4/100 cpu=10000 async=false creator=EvtFlow; act size=1 [main context b] user=EvtFlow/Standard mark=unset trigger=false dml=11/11 queries=5/100 cpu=10000 async=false creator=EvtFlow; after size=1 [main context b] user=EvtFlow/Standard mark=unset trigger=false dml=12/12 queries=6/100 cpu=10000 async=false creator=EvtFlow; -- first | rows evf main context a creator=User User; evf main context b creator=EvtFlow; evf main context c creator=User User | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.publishedByTwo: line 145, column 1"
+    },
+    {
+      "name": "runsAtDeliver",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main context] user=User User/Standard mark=unset trigger=false dml=1/1 queries=0/100 cpu=10000 async=false creator=User User; act size=1 [main context] user=User User/Standard mark=unset trigger=false dml=3/3 queries=1/100 cpu=10000 async=false creator=User User; after size=1 [main context] user=User User/Standard mark=unset trigger=false dml=4/4 queries=2/100 cpu=10000 async=false creator=User User; -- first; -- second | rows evf main context creator=User User | kept (second) seen 5 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.runsAtDeliver: line 58, column 1"
+    },
+    {
+      "name": "runsAtNeither",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted  | rows  | kept (published) seen 0 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.runsAtNeither: line 76, column 1"
+    },
+    {
+      "name": "runsAtStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=2 [main before,main within]; act size=2 [main before,main within]; after size=2 [main before,main within] | rows evf main before; evf main within | kept () seen 3 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.runsAtStopTest: line 69, column 1"
+    },
+    {
+      "name": "severalPublishesAreOneBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=3 [main a,main b,main c]; act size=3 [main a,main b,main c]; after size=3 [main a,main b,main c]; -- first | rows evf main a; evf main b; evf main c | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.severalPublishesAreOneBatch: line 116, column 1"
+    },
+    {
+      "name": "staticsAfterADeliveryOfNothing",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first | rows  | kept (published, first) seen 1 mark by test",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.staticsAfterADeliveryOfNothing: line 84, column 1"
+    },
+    {
+      "name": "staticsAfterAFlowWithNothingToDo",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first | rows  | kept () seen 1 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.staticsAfterAFlowWithNothingToDo: line 92, column 1"
+    },
+    {
+      "name": "staticsOfTheFlow",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main mark]; act size=1 [main mark]; after size=1 [main mark]; -- first; before size=1 [main context] user=User User/Standard mark=unset trigger=false dml=7/7 queries=4/100 cpu=10000 async=false creator=User User; act size=1 [main context] user=User User/Standard mark=unset trigger=false dml=9/9 queries=5/100 cpu=10000 async=false creator=User User; after size=1 [main context] user=User User/Standard mark=unset trigger=false dml=10/10 queries=6/100 cpu=10000 async=false creator=User User; -- second | rows evf main context creator=User User; evf main mark | kept () seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.staticsOfTheFlow: line 101, column 1"
+    },
+    {
+      "name": "theEventAsInput",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted list size=2 note=list a replay=true uuid=true created=true by=User User id=null; list size=2 note=list b replay=true uuid=true created=true by=User User id=null; -- first | rows  | kept () seen 3 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.theEventAsInput: line 179, column 1"
+    },
+    {
+      "name": "twoEventTypes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; act size=1 [main]; act size=1 [two]; after size=1 [main]; before size=1 [main]; trigger size=1 [two] | rows (evf main, evf two)",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.reportInAnyOrder: line 34, column 1\nClass.Tst_EventFlow.twoEventTypes: line 324, column 1"
+    },
+    {
+      "name": "twoFlows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; -- second; act size=2 [also a,also b]; also size=2 [also a,also b]; trigger size=2 [also a,also b] | rows (also also a, also also b, evf also a, evf also b)",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.reportInAnyOrder: line 34, column 1\nClass.Tst_EventFlow.twoFlows: line 471, column 1"
+    },
+    {
+      "name": "twoFlowsOfWhichOneFails",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; -- second; also size=2 [also a,also throw]; trigger size=2 [also a,also throw] | rows (also also a, also also throw)",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.reportInAnyOrder: line 34, column 1\nClass.Tst_EventFlow.twoFlowsOfWhichOneFails: line 479, column 1"
+    },
+    {
+      "name": "twoFlowsOfWhichTheOtherFails",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; -- second; act size=2 [also a,also abad]; also size=1 [also a]; trigger size=2 [also a,also abad] | rows (also also a, evf also a, evf also abad)",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.reportInAnyOrder: line 34, column 1\nClass.Tst_EventFlow.twoFlowsOfWhichTheOtherFails: line 487, column 1"
+    },
+    {
+      "name": "unhandledApexFault",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; -- second | rows evf mine | kept (second) seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.unhandledApexFault: line 189, column 1"
+    },
+    {
+      "name": "unhandledApexFaultAtStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted  | rows  | kept () seen 2 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.unhandledApexFaultAtStopTest: line 197, column 1"
+    },
+    {
+      "name": "unhandledApexFaultBesideAnotherPath",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted act size=1 [handled a]; after size=1 [handled a]; -- first; -- second | rows evf handled a | kept (second) seen 8 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.unhandledApexFaultBesideAnotherPath: line 430, column 1"
+    },
+    {
+      "name": "unhandledApexFaultBesideOtherEvents",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; -- second | rows  | kept (second) seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.unhandledApexFaultBesideOtherEvents: line 205, column 1"
+    },
+    {
+      "name": "unhandledApexFaultOfOneUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main a]; act size=1 [main a]; after size=1 [main a]; -- first; -- second | rows evf main a | kept (second) seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.unhandledApexFaultOfOneUser: line 441, column 1"
+    },
+    {
+      "name": "unhandledApexFaultOfTheFirstUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main a]; act size=1 [main a]; after size=1 [main a]; -- first; -- second | rows evf main a | kept (second) seen 5 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.unhandledApexFaultOfTheFirstUser: line 452, column 1"
+    },
+    {
+      "name": "unhandledRetryableException",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; -- second | rows  | kept (second) seen 4 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.unhandledRetryableException: line 243, column 1"
+    },
+    {
+      "name": "unhandledSaveFault",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted -- first; -- second | rows  | kept (second) seen 3 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.unhandledSaveFault: line 214, column 1"
+    },
+    {
+      "name": "unhandledSaveFaultBesideOtherEvents",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=2 [main a,main b]; act size=2 [main a,main b]; after size=2 [main a,main b]; -- first | rows evf main a; evf main b | kept () seen 7 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.unhandledSaveFaultBesideOtherEvents: line 221, column 1"
+    },
+    {
+      "name": "unhandledSaveFaultOfOneUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [main a]; act size=1 [main a]; after size=1 [main a]; -- first; -- second | rows evf main a | kept (second) seen 3 mark unset",
+      "stackTrace": "External entry point\nClass.Tst_EventFlow.report: line 42, column 1\nClass.Tst_EventFlow.unhandledSaveFaultOfOneUser: line 463, column 1"
+    }
+  ]
+}

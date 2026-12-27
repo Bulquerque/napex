@@ -1,0 +1,188 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N)."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "UNKNOWN_EXCEPTION"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: There are no existing authentication credentials to update for the principal \"Sb_RefPerUser\". Use the POST method to create them."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "Unknown"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The credential couldn't be refreshed because it's associated with an external credential with the following authentication protocol: Basic"
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "METHOD_NOT_ALLOWED"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 143,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 163,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 167,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 171,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 147,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N)."
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "UNKNOWN_EXCEPTION"
+    },
+    {
+      "line": 167,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 176,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N)."
+    },
+    {
+      "line": 177,
+      "level": "DEBUG",
+      "message": "UNKNOWN_EXCEPTION"
+    },
+    {
+      "line": 196,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 218,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 222,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 227,
+      "level": "DEBUG",
+      "message": "setup insert worked"
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 253,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 233,
+      "level": "DEBUG",
+      "message": "System.CalloutException: Callout blocked for named credential. Be sure the Enabled for Callouts setting is enabled to allow usage of this credential."
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "Unknown"
+    },
+    {
+      "line": 253,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 1 callouts"
+    },
+    {
+      "line": 233,
+      "level": "DEBUG",
+      "message": "System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out"
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 253,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 1 callouts"
+    },
+    {
+      "line": 233,
+      "level": "DEBUG",
+      "message": "System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out"
+    }
+  ],
+  "exception": null
+}

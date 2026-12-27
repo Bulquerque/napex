@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run217\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run217 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run217\"}"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "nc = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run217n\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run217\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run217 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run217\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run217n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run217n\"}"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "before any write callout ! System.CalloutException [-] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run217\" might not exist."
+    },
+    {
+      "line": 376,
+      "level": "DEBUG",
+      "message": "account before inserted"
+    },
+    {
+      "line": 255,
+      "level": "DEBUG",
+      "message": "after account ! ConnectApi.ConnectApiException [MIXED_DML_OPERATION] DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): ExternalCredential, original object: Account"
+    },
+    {
+      "line": 510,
+      "level": "DEBUG",
+      "message": "permission set before inserted"
+    },
+    {
+      "line": 415,
+      "level": "DEBUG",
+      "message": "after permission set = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run217b\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run217b label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run217b\"}"
+    },
+    {
+      "line": 549,
+      "level": "DEBUG",
+      "message": "before account = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run217c\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run217c label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run217c\"}"
+    },
+    {
+      "line": 646,
+      "level": "DEBUG",
+      "message": "account after ! System.DmlException Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: ExternalCredential: []"
+    },
+    {
+      "line": 683,
+      "level": "DEBUG",
+      "message": "before permission set = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run217d\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run217d label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run217d\"}"
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "permission set after inserted"
+    },
+    {
+      "line": 817,
+      "level": "DEBUG",
+      "message": "before callout = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run217e\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run217e label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run217e\"}"
+    },
+    {
+      "line": 791,
+      "level": "DEBUG",
+      "message": "after create callout ! System.CalloutException [-] You have uncommitted work pending. Please commit or rollback before calling out"
+    },
+    {
+      "line": 998,
+      "level": "DEBUG",
+      "message": "before callout deleted"
+    },
+    {
+      "line": 925,
+      "level": "DEBUG",
+      "message": "after delete callout ! System.CalloutException [-] You have uncommitted work pending. Please commit or rollback before calling out"
+    },
+    {
+      "line": 1059,
+      "level": "DEBUG",
+      "message": "before the write callout ! System.CalloutException [-] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run217\" might not exist."
+    },
+    {
+      "line": 1085,
+      "level": "DEBUG",
+      "message": "after a callout = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run217f\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run217f label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run217f\"}"
+    },
+    {
+      "line": 1521,
+      "level": "DEBUG",
+      "message": "clean Sb_Run217n deleted"
+    },
+    {
+      "line": 1513,
+      "level": "DEBUG",
+      "message": "clean Sb_Run217 deleted"
+    },
+    {
+      "line": 1440,
+      "level": "DEBUG",
+      "message": "clean Sb_Run217a ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run217a\" might not exist."
+    },
+    {
+      "line": 1513,
+      "level": "DEBUG",
+      "message": "clean Sb_Run217b deleted"
+    },
+    {
+      "line": 1513,
+      "level": "DEBUG",
+      "message": "clean Sb_Run217c deleted"
+    },
+    {
+      "line": 1513,
+      "level": "DEBUG",
+      "message": "clean Sb_Run217d deleted"
+    },
+    {
+      "line": 1440,
+      "level": "DEBUG",
+      "message": "clean Sb_Run217e ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run217e\" might not exist."
+    },
+    {
+      "line": 1513,
+      "level": "DEBUG",
+      "message": "clean Sb_Run217f deleted"
+    }
+  ],
+  "exception": null
+}

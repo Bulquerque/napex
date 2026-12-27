@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "-- update with nothing stored"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: There are no existing authentication credentials to update for the principal \"Sb_P\". Use the POST method to create them. [NOT_FOUND]"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "-- after that update"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val315 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- create"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val315 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "b: encrypted=false value=\"two\" revision=1 id=length 18"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- create again, same transaction"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Authentication credentials for the principal \"Sb_P\" already exist. Use the PUT method to overwrite them. [CONFLICT]"
+    },
+    {
+      "line": 163,
+      "level": "DEBUG",
+      "message": "-- create again, next transaction"
+    },
+    {
+      "line": 167,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Authentication credentials for the principal \"Sb_P\" already exist. Use the PUT method to overwrite them. [CONFLICT]"
+    },
+    {
+      "line": 155,
+      "level": "DEBUG",
+      "message": "-- after"
+    },
+    {
+      "line": 125,
+      "level": "DEBUG",
+      "message": "Sb_Val315 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 126,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "b: encrypted=false value=\"two\" revision=1 id=length 18"
+    }
+  ],
+  "exception": null
+}

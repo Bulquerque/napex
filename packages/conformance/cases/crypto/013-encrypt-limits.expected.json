@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ok 1048592"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid data. Input data is 1048577 bytes, which exceeds the limit of 1048576 bytes."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ok 1048605"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid data. Input data is 1048577 bytes, which exceeds the limit of 1048576 bytes."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Given final block not properly padded. Such issues can arise if a bad key is used during decryption."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid data. Input data is 1048609 bytes, which exceeds the limit of 1048608 bytes."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid data. Input data is 1048624 bytes, which exceeds the limit of 1048608 bytes."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    }
+  ],
+  "exception": null
+}

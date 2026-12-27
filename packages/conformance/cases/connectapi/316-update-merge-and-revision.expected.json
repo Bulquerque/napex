@@ -1,0 +1,923 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- stored"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a1\" revision=1 id=length 18"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "b: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 176,
+      "level": "DEBUG",
+      "message": "-- update one key only"
+    },
+    {
+      "line": 130,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a2\" revision=1 id=length 18"
+    },
+    {
+      "line": 160,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 130,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a2\" revision=1 id=length 18"
+    },
+    {
+      "line": 176,
+      "level": "DEBUG",
+      "message": "-- update with a new key"
+    },
+    {
+      "line": 130,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": "c: encrypted=false value=\"c1\" revision=1 id=length 18"
+    },
+    {
+      "line": 160,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 130,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": "c: encrypted=false value=\"c1\" revision=1 id=length 18"
+    },
+    {
+      "line": 262,
+      "level": "DEBUG",
+      "message": "-- same keys before right revision"
+    },
+    {
+      "line": 216,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 217,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 222,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 227,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"kept\" revision=1 id=length 18"
+    },
+    {
+      "line": 246,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 216,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 217,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 222,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 227,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"kept\" revision=1 id=length 18"
+    },
+    {
+      "line": 262,
+      "level": "DEBUG",
+      "message": "-- right revision"
+    },
+    {
+      "line": 216,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 217,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 222,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 227,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a3\" revision=2 id=length 18"
+    },
+    {
+      "line": 246,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 216,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 217,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 222,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 227,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a3\" revision=2 id=length 18"
+    },
+    {
+      "line": 348,
+      "level": "DEBUG",
+      "message": "-- same keys before stale revision"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 303,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 308,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"kept\" revision=3 id=length 18"
+    },
+    {
+      "line": 332,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 303,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 308,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"kept\" revision=3 id=length 18"
+    },
+    {
+      "line": 348,
+      "level": "DEBUG",
+      "message": "-- stale revision"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 303,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 308,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a4\" revision=4 id=length 18"
+    },
+    {
+      "line": 332,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 303,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 308,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a4\" revision=4 id=length 18"
+    },
+    {
+      "line": 434,
+      "level": "DEBUG",
+      "message": "-- same keys before revision far ahead"
+    },
+    {
+      "line": 388,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 389,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 394,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 399,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"kept\" revision=5 id=length 18"
+    },
+    {
+      "line": 418,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 388,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 389,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 394,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 399,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"kept\" revision=5 id=length 18"
+    },
+    {
+      "line": 434,
+      "level": "DEBUG",
+      "message": "-- revision far ahead"
+    },
+    {
+      "line": 388,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 389,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 394,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 399,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a5\" revision=6 id=length 18"
+    },
+    {
+      "line": 418,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 388,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 389,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 394,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 399,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a5\" revision=6 id=length 18"
+    },
+    {
+      "line": 520,
+      "level": "DEBUG",
+      "message": "-- same keys before null revision"
+    },
+    {
+      "line": 474,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 475,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 480,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 485,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"kept\" revision=7 id=length 18"
+    },
+    {
+      "line": 504,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 474,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 475,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 480,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 485,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"kept\" revision=7 id=length 18"
+    },
+    {
+      "line": 520,
+      "level": "DEBUG",
+      "message": "-- null revision"
+    },
+    {
+      "line": 474,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 475,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 480,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 485,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a6\" revision=8 id=length 18"
+    },
+    {
+      "line": 504,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 474,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 475,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 480,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 485,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a6\" revision=8 id=length 18"
+    },
+    {
+      "line": 606,
+      "level": "DEBUG",
+      "message": "-- two keys"
+    },
+    {
+      "line": 560,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 561,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 566,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 571,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a0\" revision=1 id=length 18"
+    },
+    {
+      "line": 571,
+      "level": "DEBUG",
+      "message": "b: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 590,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 560,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 561,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 566,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 571,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a0\" revision=1 id=length 18"
+    },
+    {
+      "line": 571,
+      "level": "DEBUG",
+      "message": "b: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 606,
+      "level": "DEBUG",
+      "message": "-- two keys again"
+    },
+    {
+      "line": 560,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 561,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 566,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 571,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a0\" revision=2 id=length 18"
+    },
+    {
+      "line": 571,
+      "level": "DEBUG",
+      "message": "b: encrypted=true value=null revision=2 id=length 18"
+    },
+    {
+      "line": 590,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 560,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 561,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 566,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 571,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a0\" revision=2 id=length 18"
+    },
+    {
+      "line": 571,
+      "level": "DEBUG",
+      "message": "b: encrypted=true value=null revision=2 id=length 18"
+    },
+    {
+      "line": 606,
+      "level": "DEBUG",
+      "message": "-- one right and one stale"
+    },
+    {
+      "line": 560,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 561,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 566,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 571,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a7\" revision=3 id=length 18"
+    },
+    {
+      "line": 571,
+      "level": "DEBUG",
+      "message": "b: encrypted=true value=null revision=3 id=length 18"
+    },
+    {
+      "line": 590,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 560,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 561,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 566,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 571,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"a7\" revision=3 id=length 18"
+    },
+    {
+      "line": 571,
+      "level": "DEBUG",
+      "message": "b: encrypted=true value=null revision=3 id=length 18"
+    },
+    {
+      "line": 694,
+      "level": "DEBUG",
+      "message": "-- encrypted turned off"
+    },
+    {
+      "line": 648,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 649,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 654,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 659,
+      "level": "DEBUG",
+      "message": "b: encrypted=false value=\"b8\" revision=1 id=length 18"
+    },
+    {
+      "line": 678,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 648,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 649,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 654,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 659,
+      "level": "DEBUG",
+      "message": "b: encrypted=false value=\"b8\" revision=1 id=length 18"
+    },
+    {
+      "line": 694,
+      "level": "DEBUG",
+      "message": "-- null value"
+    },
+    {
+      "line": 698,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The \"encrypted\" attribute cannot be updated. [FIELD_INTEGRITY_EXCEPTION]"
+    },
+    {
+      "line": 678,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 648,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 649,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 654,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 659,
+      "level": "DEBUG",
+      "message": "b: encrypted=false value=\"b8\" revision=1 id=length 18"
+    },
+    {
+      "line": 694,
+      "level": "DEBUG",
+      "message": "-- null entry"
+    },
+    {
+      "line": 698,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 678,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 648,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 649,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 654,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 659,
+      "level": "DEBUG",
+      "message": "b: encrypted=false value=\"b8\" revision=1 id=length 18"
+    },
+    {
+      "line": 694,
+      "level": "DEBUG",
+      "message": "-- empty map"
+    },
+    {
+      "line": 648,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 649,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 654,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 678,
+      "level": "DEBUG",
+      "message": "-- read"
+    },
+    {
+      "line": 648,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 649,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 654,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 784,
+      "level": "DEBUG",
+      "message": "-- new key with a revision"
+    },
+    {
+      "line": 788,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: There are no existing authentication credentials to update for the principal \"Sb_P\". Use the POST method to create them. [NOT_FOUND]"
+    },
+    {
+      "line": 792,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 795,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 776,
+      "level": "DEBUG",
+      "message": "-- create with a revision"
+    },
+    {
+      "line": 738,
+      "level": "DEBUG",
+      "message": "Sb_Val316 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 739,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 744,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 749,
+      "level": "DEBUG",
+      "message": "r: encrypted=false value=\"r1\" revision=1 id=length 18"
+    }
+  ],
+  "exception": null
+}

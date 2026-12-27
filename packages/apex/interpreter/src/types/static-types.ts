@@ -23,6 +23,16 @@ export function declaredTypeOf(program: Program, expr: A.Expr, owner: UserClass 
   return type?.toLowerCase().replace(/^system\./, '');
 }
 
+export function declaredCollectionOf(program: Program, e: A.Expr, owner: UserClass | undefined, b: Build, script: CodeFrame | undefined): string | undefined {
+  const checked = program.types.get(e);
+  const type = checked?.kind === 'named' ? checked : e.kind === 'New' ? e.type : writtenType(program, e, owner, b, script);
+  if (!type) return undefined;
+  const base = type.name.toLowerCase().replace(/^system\./, '');
+  if (base !== 'list' && base !== 'map') return base;
+  const element = type.args[base === 'map' ? 1 : 0];
+  return element && 'name' in element ? `${base}<${element.name.toLowerCase()}>` : undefined;
+}
+
 export function argumentTypes(program: Program, { site, owner, script }: Calling, resolve: (ref: A.TypeRef) => Named): StaticType[] {
   return site.exprs.map((e) => {
     const checked = program.types.get(e);

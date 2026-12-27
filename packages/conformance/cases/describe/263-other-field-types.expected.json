@@ -1,0 +1,393 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ApexLog.Body no field"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Attachment.Body type=BASE64 property=BASE64"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Attachment.Body soapType=BASE64BINARY property=BASE64BINARY"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData type=BASE64 property=BASE64"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData soapType=BASE64BINARY property=BASE64BINARY"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Document.Body type=BASE64 property=BASE64"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Document.Body soapType=BASE64BINARY property=BASE64BINARY"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "StaticResource.Body type=BASE64 property=BASE64"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "StaticResource.Body soapType=BASE64BINARY property=BASE64BINARY"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "AsyncApexJob.State no field"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Event.Subject type=COMBOBOX property=COMBOBOX"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Event.Subject soapType=STRING property=STRING"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Task.Subject type=COMBOBOX property=COMBOBOX"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Task.Subject soapType=STRING property=STRING"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "OpportunityCompetitor.CompetitorName type=COMBOBOX property=COMBOBOX"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "OpportunityCompetitor.CompetitorName soapType=STRING property=STRING"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ActivityHistory.Subject type=COMBOBOX property=COMBOBOX"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ActivityHistory.Subject soapType=STRING property=STRING"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "OpenActivity.Subject type=COMBOBOX property=COMBOBOX"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "OpenActivity.Subject soapType=STRING property=STRING"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AlternativePaymentMethod.GatewayToken type=ENCRYPTEDSTRING property=ENCRYPTEDSTRING"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AlternativePaymentMethod.GatewayToken soapType=STRING property=STRING"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "EmailRelay.Password type=ENCRYPTEDSTRING property=ENCRYPTEDSTRING"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "EmailRelay.Password soapType=STRING property=STRING"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "DigitalWallet.GatewayTokenEncrypted type=ENCRYPTEDSTRING property=ENCRYPTEDSTRING"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "DigitalWallet.GatewayTokenEncrypted soapType=STRING property=STRING"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ApiEvent.Records type=JSON property=JSON"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ApiEvent.Records soapType=JSON property=JSON"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ListViewEvent.FilterCriteria type=JSON property=JSON"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ListViewEvent.FilterCriteria soapType=JSON property=JSON"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ListViewEvent.Records type=JSON property=JSON"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ListViewEvent.Records soapType=JSON property=JSON"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "PermissionSetEvent.PermissionList type=JSON property=JSON"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "PermissionSetEvent.PermissionList soapType=JSON property=JSON"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "PermissionSetEventStore.ParentIdList type=JSON property=JSON"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "PermissionSetEventStore.ParentIdList soapType=JSON property=JSON"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Location.Location type=LOCATION property=LOCATION"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Location.Location soapType=LOCATION property=LOCATION"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ServiceResource.LastKnownLocation type=LOCATION property=LOCATION"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ServiceResource.LastKnownLocation soapType=LOCATION property=LOCATION"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ContentDocument.ContentSizeLong type=LONG property=LONG"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ContentDocument.ContentSizeLong soapType=LONG property=LONG"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AttachedContentDocument.ContentSizeLong type=LONG property=LONG"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AttachedContentDocument.ContentSizeLong soapType=LONG property=LONG"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AppAnalyticsQueryRequest.DownloadSize type=LONG property=LONG"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AppAnalyticsQueryRequest.DownloadSize soapType=LONG property=LONG"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Contact.BuyerAttributes no field"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Idea.Categories type=MULTIPICKLIST property=MULTIPICKLIST"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Idea.Categories soapType=STRING property=STRING"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "QuickText.Channel type=MULTIPICKLIST property=MULTIPICKLIST"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "QuickText.Channel soapType=STRING property=STRING"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "FlowDefinitionView.Environments type=MULTIPICKLIST property=MULTIPICKLIST"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "FlowDefinitionView.Environments soapType=STRING property=STRING"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime type=TIME property=TIME"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime soapType=TIME property=TIME"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress type=ADDRESS property=ADDRESS"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress soapType=ADDRESS property=ADDRESS"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Contact.MailingAddress type=ADDRESS property=ADDRESS"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Contact.MailingAddress soapType=ADDRESS property=ADDRESS"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Organization.Address type=ADDRESS property=ADDRESS"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Organization.Address soapType=ADDRESS property=ADDRESS"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AccountHistory.OldValue type=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AccountHistory.OldValue soapType=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AccountHistory.NewValue type=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AccountHistory.NewValue soapType=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CaseHistory.OldValue type=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "CaseHistory.OldValue soapType=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CaseHistory.NewValue type=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "CaseHistory.NewValue soapType=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ContactHistory.OldValue type=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ContactHistory.OldValue soapType=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ContactHistory.NewValue type=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ContactHistory.NewValue soapType=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "OpportunityFieldHistory.OldValue type=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "OpportunityFieldHistory.OldValue soapType=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "OpportunityFieldHistory.NewValue type=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "OpportunityFieldHistory.NewValue soapType=ANYTYPE property=ANYTYPE"
+    }
+  ],
+  "exception": null
+}

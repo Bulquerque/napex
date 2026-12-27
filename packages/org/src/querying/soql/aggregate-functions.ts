@@ -1,4 +1,4 @@
-// What an aggregate query does with a group's values: the aggregate function, the HAVING test, and what makes two values one group (cases soql/049-061); SUM and AVG are worked out in decimals and then held as the nearest double (case soql/342).
+// What an aggregate query does with a group's values: the aggregate function, the HAVING test, and what makes two values one group and which spelling stands for them (cases soql/049-061, 488-490); SUM and AVG are worked out in decimals and then held as the nearest double (case soql/342).
 
 import { Decimal, decimal, integer, temporalOf, type AggregateFn, type QueryCondition, type Value } from '@napex/apex-model';
 import { compare } from '../ordering/order.ts';
@@ -18,10 +18,12 @@ export function aggregate(all: Value[], fn: AggregateFn, keyed: (v: Value) => Va
     }
     default: {
       if (!values.length) return null;
-      return values.reduce((best, v) => {
-        const c = compare(keyed(v), keyed(best))!;
-        return fn === 'min' ? (c < 0 ? v : best) : c > 0 ? v : best;
-      });
+      return values.map((v) => ({ v, key: keyed(v) })).reduce((best, next) => {
+        const { key: x } = next;
+        const { key: y } = best;
+        const c = x?.t === 'String' && y?.t === 'String' ? textOrder(x.v, y.v) : compare(x, y)!;
+        return (fn === 'min' ? c < 0 : c > 0) ? next : best;
+      }).v;
     }
   }
 }
@@ -43,13 +45,28 @@ export function groupMatches(c: QueryCondition, holds: (c: Extract<QueryConditio
   return c.kind === 'and' ? c.items.every((x) => groupMatches(x, holds)) : c.items.some((x) => groupMatches(x, holds));
 }
 
-export function keyOf(v: Value): string {
+function keyOf(v: Value): string {
   if (v === null) return 'null';
   const t = temporalOf(v);
   if (t) return `${t.kind}:${t.key}`;
   const n = number(v);
   return n !== undefined ? `n:${n}` : `${v.t}:${(v as { v: unknown }).v}`;
 }
+
+const foldAscii = (text: string): string => text.replace(/[A-Z]+/g, (upper) => upper.toLowerCase());
+
+export const groupKeyOf = (v: Value): string => (v?.t === 'String' ? `String:${foldAscii(v.v)}` : keyOf(v));
+
+export const differOnlyInCase = (values: readonly Value[]): boolean => new Set(values.map(groupKeyOf)).size < new Set(values.map(keyOf)).size;
+
+export const shownSpelling = (values: readonly Value[]): Value => values.reduce((shown, v) => (v?.t === 'String' && shown?.t === 'String' && v.v < shown.v ? v : shown), values[0] ?? null);
+
+const textOrder = (a: string, b: string): number => {
+  const x = foldAscii(a);
+  const y = foldAscii(b);
+  if (x !== y) return x < y ? -1 : 1;
+  return a < b ? -1 : a > b ? 1 : 0;
+};
 
 export function groupingSets(count: number, kind: 'rollup' | 'cube'): boolean[][] {
   const sets: boolean[][] = [];
@@ -59,16 +76,12 @@ export function groupingSets(count: number, kind: 'rollup' | 'cube'): boolean[][
   return [none, ...sets.filter((s) => s !== none)];
 }
 
-export function groupRecords<R>(records: readonly R[], sets: readonly (boolean[] | undefined)[], keyFor: (r: R, kept?: boolean[]) => string, caseClash: () => Error): { rows: R[]; kept?: boolean[] }[] {
+export function groupRecords<R>(records: readonly R[], sets: readonly (boolean[] | undefined)[], keyFor: (r: R, kept?: boolean[]) => string): { rows: R[]; kept?: boolean[] }[] {
   const groups: { rows: R[]; kept?: boolean[] }[] = [];
   for (const kept of sets) {
     const byKey = new Map<string, { rows: R[]; kept?: boolean[] }>();
-    const spelled = new Map<string, string>();
     for (const r of records) {
       const key = keyFor(r, kept);
-      const lower = key.toLowerCase();
-      if (spelled.get(lower) !== undefined && spelled.get(lower) !== key) throw caseClash();
-      spelled.set(lower, key);
       let g = byKey.get(key);
       if (!g) groups.push((g = kept ? { rows: [], kept } : { rows: [] })), byKey.set(key, g);
       g.rows.push(r);

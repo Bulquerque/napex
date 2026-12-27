@@ -1,7 +1,8 @@
 // Platform Cache as the org holds it: its partitions, what a key and a time to live may be, and the values of a run (cases cache/*, docs/explanation/design/project.md).
 
 import { ApexException, NotImplementedError, nowMs, type CachePartition, type Value } from '@napex/apex-model';
-import { refuseOverCapacity } from './capacity.ts';
+import { wasCarried } from '../carried-values.ts';
+import { capacityBytes, fatesAfterPut, measure } from './capacity.ts';
 import { revived, type CacheHost } from './carry.ts';
 
 const MIN_TTL = 300;
@@ -25,15 +26,32 @@ export const partitionName = ({ def }: Partition): string => `${def.namespace}.$
 const capacityOf = (p: Partition): number => (p.kind === 'org' ? p.def.orgCapacity : p.def.sessionCapacity);
 const partitionId = (p: Partition): string => `${p.kind}|${partitionName(p)}`.toLowerCase();
 
+const entryId = (p: Partition, key: string): string => `${partitionId(p)}|${key}`;
+
 const valuesOf = (host: CacheHost, p: Partition): Map<string, Value> => {
   const id = partitionId(p);
-  const store = host.run.cache.values;
-  if (!store.has(id)) store.set(id, new Map());
-  const held = store.get(id)!;
-  const expiries = host.run.cache.expiries;
-  for (const key of held.keys()) if ((expiries.get(`${id}|${key}`) ?? Infinity) <= nowMs()) held.delete(key);
+  const { values, expiries } = host.run.cache;
+  if (!values.has(id)) values.set(id, new Map());
+  const held = values.get(id)!;
+  for (const key of held.keys()) if ((expiries.get(entryId(p, key)) ?? Infinity) <= nowMs()) held.delete(key);
   return held;
 };
+
+function refuseUndecided(host: CacheHost, p: Partition, keys: Iterable<string>): void {
+  for (const key of keys) {
+    if (!host.run.cache.sizes.get(entryId(p, key))?.mayBeEvicted) continue;
+    throw new NotImplementedError(`reading a value that a put over the capacity of Platform Cache partition ${partitionName(p)} may have evicted`, host.loc);
+  }
+}
+
+function touched(host: CacheHost, p: Partition, key: string): Map<string, Value> {
+  const held = valuesOf(host, p);
+  if (!held.has(key)) return held;
+  refuseUndecided(host, p, [key]);
+  const value = held.get(key)!;
+  held.delete(key);
+  return held.set(key, value);
+}
 
 const fail = (type: string, message: string): never => {
   throw new ApexException(type, message);
@@ -93,21 +111,58 @@ export function resolveKey(host: CacheHost, kind: CacheKind, key: string | null)
 }
 
 export function cacheHas(host: CacheHost, p: Partition, key: string): boolean {
-  return capacityOf(p) > 0 && valuesOf(host, p).has(key);
+  return capacityOf(p) > 0 && touched(host, p, key).has(key);
 }
 
 export function cacheGet(host: CacheHost, p: Partition, key: string): Value {
-  const v = capacityOf(p) > 0 ? revived(host, valuesOf(host, p), key) : undefined;
+  const v = capacityOf(p) > 0 ? revived(host, touched(host, p, key), key) : undefined;
   return v === undefined ? null : v;
 }
 
-export const cacheRemove = (host: CacheHost, p: Partition, key: string): boolean => capacityOf(p) > 0 && valuesOf(host, p).delete(key);
+export const cacheRemove = (host: CacheHost, p: Partition, key: string): boolean => capacityOf(p) > 0 && drop(host, p, touched(host, p, key), key);
 
-export const cacheKeys = (host: CacheHost, p: Partition): string[] => (capacityOf(p) > 0 ? [...valuesOf(host, p).keys()] : []);
+export function cacheKeys(host: CacheHost, p: Partition): string[] {
+  if (capacityOf(p) <= 0) return [];
+  const keys = [...valuesOf(host, p).keys()];
+  refuseUndecided(host, p, keys);
+  return keys;
+}
 
 export function cacheUsed(host: CacheHost, p: Partition): number {
   if (capacityOf(p) > 0 && valuesOf(host, p).size > 0) throw new NotImplementedError('getCapacity() of a Platform Cache partition holding values', host.loc);
   return 0;
+}
+
+function expiredBytes(host: CacheHost, p: Partition, held: ReadonlyMap<string, Value>): number {
+  const prefix = entryId(p, '');
+  return [...host.run.cache.sizes].reduce((sum, [id, size]) => (id.startsWith(prefix) && !held.has(id.slice(prefix.length)) ? sum + size.high : sum), 0);
+}
+
+function drop(host: CacheHost, p: Partition, held: Map<string, Value>, key: string): boolean {
+  host.run.cache.sizes.delete(entryId(p, key));
+  return held.delete(key);
+}
+
+function putEvicting(host: CacheHost, p: Partition, key: string, value: NonNullable<Value>): void {
+  const { size, mayPassItemLimit } = measure(value);
+  if (mayPassItemLimit) throw new NotImplementedError('a Platform Cache value of about 100 KB compressed or more, which the org may refuse', host.loc);
+  const held = valuesOf(host, p);
+  const { sizes } = host.run.cache;
+  const olderKeys = [...held.keys()];
+  const oldestFirst = [...olderKeys.map((k) => sizes.get(entryId(p, k))!), size];
+  const capacity = capacityBytes(p.kind, capacityOf(p));
+  const refuse = (what: string) => { throw new NotImplementedError(`a put over the capacity of Platform Cache partition ${partitionName(p)} that holds ${what}`, host.loc); };
+  if (oldestFirst.reduce((sum, s) => sum + s.high, 0) + expiredBytes(host, p, held) > capacity) {
+    if (expiredBytes(host, p, held) > 0) refuse('an expired value');
+    if ([...held.values()].some((v) => v !== null && wasCarried(v))) refuse('a value of an earlier transaction');
+  }
+  fatesAfterPut(oldestFirst, capacity).slice(0, -1).forEach((fate, i) => {
+    if (fate === 'evicted') drop(host, p, held, olderKeys[i]!);
+    else if (fate === 'undecided') sizes.set(entryId(p, olderKeys[i]!), { ...oldestFirst[i]!, mayBeEvicted: true });
+  });
+  held.delete(key);
+  held.set(key, value);
+  sizes.set(entryId(p, key), size);
 }
 
 export function cachePut(host: CacheHost, p: Partition, key: string | null, value: Value | undefined, ttl: number | undefined): void {
@@ -115,10 +170,8 @@ export function cachePut(host: CacheHost, p: Partition, key: string | null, valu
   if (value === null || value === undefined) invalidParam('Value cannot be null');
   checkTtl(p.kind, checked, ttl);
   if (capacityOf(p) <= 0) return;
-  const held = valuesOf(host, p);
-  refuseOverCapacity(host.loc, p.kind, partitionName(p), capacityOf(p), held, checked, value!);
-  held.set(checked, value!);
-  const expiry = `${partitionId(p)}|${checked}`;
+  putEvicting(host, p, checked, value!);
+  const expiry = entryId(p, checked);
   if (ttl && ttl > 0) host.run.cache.expiries.set(expiry, nowMs() + ttl * 1000);
   else host.run.cache.expiries.delete(expiry);
 }

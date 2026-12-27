@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run216\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run216 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run216\"}"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "nc = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run216n\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run216\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run216 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run216\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run216n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run216n\"}"
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "50 updates: dml=50 rows=50"
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "100 updates: dml=100 rows=100"
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "150 updates: dml=150 rows=150"
+    },
+    {
+      "line": 234,
+      "level": "EXCEPTION",
+      "message": "System.LimitException: Too many DML statements: 151"
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "Sb_Run216n read = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run216n\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run216\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run216 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run216\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run216n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run216n\"}"
+    },
+    {
+      "line": 443,
+      "level": "DEBUG",
+      "message": "clean Sb_Run216n deleted"
+    },
+    {
+      "line": 435,
+      "level": "DEBUG",
+      "message": "clean Sb_Run216 deleted"
+    }
+  ],
+  "exception": null
+}

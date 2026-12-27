@@ -1,0 +1,298 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Long get Long"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Long remove Long"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Long index Long"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Long next Long"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Long held Long"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Long loop Long"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Long map get Long"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Long map remove Long"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Long map values Long"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Decimal get Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Decimal remove Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Decimal index Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Decimal next Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Decimal held Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Decimal loop Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Decimal map get Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Decimal map remove Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Decimal map values Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Double get Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Double remove Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Double index Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Double next Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Double held Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Double loop Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Double map get Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Double map remove Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Integer>Double map values Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Decimal get Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Decimal remove Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Decimal index Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Decimal next Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Decimal held Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Decimal loop Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Decimal map get Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Decimal map remove Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Decimal map values Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Double get Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Double remove Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Double index Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Double next Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Double held Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Double loop Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Double map get Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Double map remove Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Long>Double map values Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Decimal>Double get Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Decimal>Double remove Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Decimal>Double index Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Decimal>Double next Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Decimal>Double held Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Decimal>Double loop Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Decimal>Double map get Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Decimal>Double map remove Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Decimal>Double map values Double"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "set next Integer"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "null get null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "null next null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "null remove null"
+    }
+  ],
+  "exception": null
+}

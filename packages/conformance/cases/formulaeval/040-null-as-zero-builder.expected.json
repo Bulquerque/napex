@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true then false null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false then true true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "built before the change true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "built after the change null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "referenced {NumberOfEmployees}"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "another sobject true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "template n=0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null option -> System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

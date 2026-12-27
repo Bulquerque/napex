@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "plain",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: get external System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | list System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | get named System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | create external System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | create named System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | get credential System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | get provider System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | create provider System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | auth url System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredMock.done: line 12, column 1\nClass.Tst_ConnectApiCredMock.plain: line 157, column 1"
+    },
+    {
+      "name": "see",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: get external ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstUnknown\" might not exist. [NOT_FOUND] | list worked | get named ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_TstUnknown\" might not exist. [NOT_FOUND] | create external worked | create named worked | get credential worked | get provider ConnectApi.ConnectApiException: The Sb_TstUnknown External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND] | create provider worked | auth url ConnectApi.ConnectApiException: The specified external credential developer name doesn't correspond to an External Credential with a valid configuration. [INVALID_API_INPUT]",
+      "stackTrace": "Class.Tst_ConnectApiCredMock.done: line 12, column 1\nClass.Tst_ConnectApiCredMock.see: line 217, column 1"
+    }
+  ]
+}

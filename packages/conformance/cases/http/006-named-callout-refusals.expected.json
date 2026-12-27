@@ -1,0 +1,233 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:Sb_Missing/path"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException The callout couldn't access the endpoint. You might not have the required permissions, or the named credential \"Sb_Missing\" might not exist."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedOff/path"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_CredCustom\" might not exist."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException Expected scheme-specific part at index 8: callout:"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:/path"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException The named callout URL: 'callout:/path' is malformed"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CALLOUT:Sb_NamedFull/path"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_CredCustom\" might not exist."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "5"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:Sb NamedFull/path"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException Illegal character in opaque part at index 10: callout:Sb NamedFull/path"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "6"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedFull"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_CredCustom\" might not exist."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "7"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedFull?q=1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_CredCustom\" might not exist."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "8"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedFull/a b"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException Illegal character in opaque part at index 22: callout:Sb_NamedFull/a b"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "9"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedFull/path?q=1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_CredCustom\" might not exist."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "10"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:sb_namedfull/path"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException The callout couldn't access the endpoint. You might not have the required permissions, or the named credential \"sb_namedfull\" might not exist."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "11"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedBare/path"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_CredBasic\" might not exist."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "12"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedLegacy/path"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException, sent to the host"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "13"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "System.CalloutException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_CredBasic\" might not exist."
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "14"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.CalloutException Web service callout failed: The callout couldn't access the endpoint. You might not have the required permissions, or the named credential \"Sb_Missing\" might not exist."
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "15"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.CalloutException Web service callout failed: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_CredCustom\" might not exist."
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "16"
+    }
+  ],
+  "exception": null
+}

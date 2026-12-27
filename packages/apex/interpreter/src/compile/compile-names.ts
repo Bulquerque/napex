@@ -1,8 +1,9 @@
 // Interpreter: compiling reads — names, dotted names, `xs[i]`, and the links of a chain that `?.` or a null parent record cuts short.
 
+import { coerce, isNumber } from '../operators/ops.ts';
 import type { Run, Code, Probe } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { NotImplementedError, findField, findRelationship, idFromText, readFieldAsSource, readParent, sobjectOf, string, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { NotImplementedError, findField, findRelationship, asId, asString, idFromText, isIdText, toId, readFieldAsSource, readParent, sobjectOf, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { compileExpr } from './compile.ts';
 import { instanceCall } from './call-sites.ts';
 import { pastGaps } from '../run/past-gap.ts';
@@ -62,7 +63,7 @@ export function dotCode(b: Build, e: A.DotExpr, keep: boolean): Code {
 function staticDot(program: Program, b: Build, owner: UserClass | undefined, e: A.DotExpr, script: CodeFrame | undefined): Code | undefined {
   const label = labelValue(program, b, owner, e, script);
   if (label) return () => label.value;
-  const left = leftOfDot(program, b, owner, e.target, script);
+  const left = leftOfDot(program, b, owner, e, script);
   if ('value' in left) return undefined;
   if ('cls' in left) {
     const { cls } = left;
@@ -160,18 +161,43 @@ function viaPlace(rt: Run, v: Held, name: string, loc: A.Loc): Value {
   return place.get() ?? (place.parent ? NO_PARENT : null);
 }
 
+export function readingId(b: Build, code: Code, ...typedBy: A.Expr[]): Code {
+  const typed = linked(b, (program, owner, script) => {
+    const types = typedBy.map((e) => staticType(program, e, owner, b, script));
+    return types.includes('Id') ? 'Id' : types[0];
+  });
+  return (rt, f) => {
+    const v = code(rt, f);
+    if (isNumber(v)) return coerce(v, typed(rt, f) ?? '');
+    return v?.t === 'String' && !v.id && typed(rt, f) === 'Id' ? asId(v, idFromText) : v;
+  };
+}
+
+export function conditionalCode(b: Build, code: Code, then: A.Expr, otherwise: A.Expr): Code {
+  const typed = linked(b, (program, owner, script) => {
+    const [first, second] = [then, otherwise].map((e) => staticType(program, e, owner, b, script));
+    if (first !== undefined || (then.kind === 'Literal' && then.type === 'Null')) return first ?? second;
+    return second === 'Id' ? 'unknown' : undefined;
+  });
+  return (rt, f) => {
+    const v = code(rt, f);
+    if (v?.t !== 'String') return v;
+    const type = typed(rt, f);
+    if (type === 'unknown' && !v.id && !isIdText(v.v)) throw new NotImplementedError('a ternary of a text that is no Id and an Id, its first branch of unknown static type', then.loc);
+    if (type === 'Id') return toId(v);
+    return type === 'String' ? asString(v) : v;
+  };
+}
+
 export function indexCode(b: Build, e: A.IndexExpr): Code {
   const list = compileExpr(b, e.target);
   const index = compileExpr(b, e.index);
   const get = instanceCall('get', 1, e.loc);
-  const declared = linked(b, (program, owner, script) => staticType(program, e, owner, b, script));
-  return (rt, f) => {
+  return readingId(b, (rt, f) => {
     const on = list(rt, f);
     const at = index(rt, f);
     if (on === null) return nullAt(rt, e.loc);
     rt.at(e.loc);
-    const v = get(rt, on, [at]);
-    if (v !== null && v.t === 'String' && on.t === 'Ref' && on.v.type.args[0]?.name === 'String' && declared(rt, f) === 'Id') return string(idFromText(v.v));
-    return v;
-  };
+    return get(rt, on, [at]);
+  }, e);
 }

@@ -43,7 +43,7 @@ export function compileSubflow(b: Build, el: FlowElement): Element {
       if (callee.def.processType !== undefined && callee.def.processType !== 'AutoLaunchedFlow') throw flowGap(fr, el.name, `subflow ${flowName} of the process type ${callee.def.processType}, which the org does not deploy`);
       if (callee.def.start.triggerType !== undefined) throw flowGap(fr, el.name, `subflow ${flowName} is a ${callee.def.start.triggerType} flow, which the org does not deploy`);
       const given = new Map(inputs.map(({ name, read }) => [name, read(fr)]));
-      const call: Call = { callee: interviewFrame(fr.host, callee.compiled(), given) };
+      const call: Call = { callee: interviewFrame(fr.host, callee.compiled(), given, fr) };
       return { batch, request: call, then: next() };
     },
   };

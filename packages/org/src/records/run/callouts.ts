@@ -84,30 +84,3 @@ export function answeringWebServiceMock({ callouts }: OrgRun, loc: SourceLoc): N
 
 export const markDml = ({ callouts }: OrgRun): void => void (callouts.pendingDml = true);
 export const markSavepoint = ({ callouts }: OrgRun): void => void (callouts.savepoint = true);
-
-export function inJobCallouts<T>({ callouts: s }: OrgRun, run: () => T, refusal: Refusal | null = null): T {
-  const saved = { counts: s.counts, pendingDml: s.pendingDml, savepoint: s.savepoint, refusal: s.refusal };
-  s.refusal = refusal;
-  s.counts = [0];
-  s.pendingDml = false;
-  s.savepoint = false;
-  try {
-    return run();
-  } finally {
-    Object.assign(s, saved);
-  }
-}
-
-export function startTestCallouts(run: OrgRun): void {
-  const s = run.callouts;
-  s.counts.push(0);
-  s.pendingDml = false;
-  s.savepoint = false;
-}
-
-export function stopTestCallouts(run: OrgRun): void {
-  const s = run.callouts;
-  if (s.counts.length > 1) s.counts.pop();
-  s.pendingDml = false;
-  s.savepoint = false;
-}

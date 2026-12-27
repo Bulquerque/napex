@@ -6,12 +6,6 @@ const nothing: Phase = () => {};
 
 export const isBuilt = (phase: Phase): boolean => phase !== nothing;
 
-export const assignmentRules: Phase = nothing;
-export const autoResponseRules: Phase = nothing;
-
-export const escalationRules: Phase = nothing;
-export const processes: Phase = nothing;
-export const entitlements: Phase = nothing;
 export const criteriaBasedSharing: Phase = nothing;
 
 export const commit: Phase = nothing;

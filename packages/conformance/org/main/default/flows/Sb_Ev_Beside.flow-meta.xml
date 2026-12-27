@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Act_One</name>
+        <label>Act One</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <actionName>Evt_FlowAct</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Create_Row</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>tag</name>
+            <value>
+                <stringValue>act</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>text</name>
+            <value>
+                <elementReference>$Record.Note__c</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <apiVersion>68.0</apiVersion>
+    <interviewLabel>Sb Ev Beside {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Ev Beside</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Row</name>
+        <label>Create Row</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <inputAssignments>
+            <field>Mode__c</field>
+            <value>
+                <stringValue>evf</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Note__c</field>
+            <value>
+                <elementReference>$Record.Note__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Sb_Flow__c</object>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Act_One</targetReference>
+        </connector>
+        <flowRunAsUser>DefaultWorkflowUser</flowRunAsUser>
+        <object>Sb_Flow_Event2__e</object>
+        <triggerType>PlatformEvent</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

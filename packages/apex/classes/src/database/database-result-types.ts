@@ -19,23 +19,26 @@ const common = {
 
 const idList = (key: string) => ({
   params: [],
-  returns: 'List<Id>',
+  returns: 'List<String>',
   impl: (ctx: NativeContext, self: Value) => {
     const ids = result(self).lists?.[key];
-    return ids ? ctx.listOf('Id', ids.map(string)) : null;
+    return ids ? ctx.listOf('String', ids.map(string)) : null;
   },
 });
 
 export const databaseResultTypesClasses = defineNativeClasses({
   name: 'apex-classes/database-result-types',
   register(r) {
-    r.defineClass('EmptyRecycleBinResult', { namespace: 'Database', json: resultJson, instance: { ...common, getId: getter('id') } });
+    r.defineClass('EmptyRecycleBinResult', {
+      notSerializable: 'unrecorded', namespace: 'Database', json: resultJson, instance: { ...common, getId: getter('id') } });
     r.defineClass('MergeResult', {
+      notSerializable: 'unrecorded',
       namespace: 'Database',
       json: resultJson,
       instance: { ...common, getId: getter('id'), getMergedRecordIds: idList('mergedrecordids'), getUpdatedRelatedIds: idList('updatedrelatedids') },
     });
     r.defineClass('LeadConvertResult', {
+      notSerializable: 'unrecorded',
       namespace: 'Database',
       json: resultJson,
       instance: {

@@ -8,13 +8,15 @@ Every method runs in a new `Run`, so statics, limits and native-class state star
 
 ## Async jobs run at `Test.stopTest`
 
-`@future` calls, Queueables and batches wait in a queue of the run, which `org/jobs` owns. `Test.stopTest` runs them, and so does the end of the method. A job runs in the same interpreter, because the org's jobs share the test's statics, but on an empty call stack. It gets a deep copy of its arguments, made when it is queued.
+`@future` calls, Queueables and batches wait in a queue of the run, which `org/jobs` owns. `Test.stopTest` runs them, and so does the end of the method. A job runs in the same interpreter, because the org's jobs share the test's statics, but on an empty call stack. It gets a deep copy of its arguments, made when it is queued. A result the org cannot serialize (`notSerializable`) stops the copy. A queueable refuses the job, `executeBatch` throws and leaves a Failed row, and a scheduled job or batch fails at `Test.stopTest` (tests/Tst_UnserializableJobs, cases async/006, 007, 010, 013). A stateful batch in a test reads back a copy of itself after start and each execute, as the org serializes it: transient fields are lost and an AccessLevel or a SaveResult it kept no longer equals the original (tests/Tst_StatefulBatchKeeps, Tst_StatefulBatchEquality). Elsewhere the refusal stays a Gap.
 
+- A `@future` that a Queueable or its finalizer calls never runs in a test (tests/Tst_AsyncDropped). A chain of more than 60 jobs, each queued by the one before, is a Gap.
 - A job's exception comes out of `stopTest`. Its finalizer runs first, and DML the job did before it threw stays.
 - A batch runs one `execute`; more records than the batch size is the org's error.
 - Scheduled jobs never run in a test. Anonymous Apex never runs its jobs.
 - Mixed DML is tracked per job.
-- Platform events reach their triggers at `Test.getEventBus().deliver()` and at `stopTest`, after the jobs.
+- Platform events reach their triggers at `Test.getEventBus().deliver()` and at `stopTest`, after the jobs. A trigger that throws `EventBus.RetryableException` has its work undone and gets its events again at the next of these.
+- The flows of an event run at the same two points. Each flow is a subscriber of its own and starts with fresh statics, which the test then goes on with: what the test had put in a static is gone. It runs as the user who published the event, one batch for each, or as the default workflow user when its start says so. It counts in the limits of the test, at `stopTest` in those outside `startTest`. When an event ends in an unhandled fault, the whole batch is undone and runs again without that event, and the test hears nothing of it. An action in a new transaction ends the flow, as the org never runs the rest in a test (case events/Tst_EventFlow).
 
 ## A test that waits moves the clock
 

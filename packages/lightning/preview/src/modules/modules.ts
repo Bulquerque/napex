@@ -1,6 +1,6 @@
 // Serves component code as native ES modules: compiles each file on request and rewrites its imports to the URLs this server answers.
 
-import { init, parse } from 'es-module-lexer';
+import { init, parse } from 'es-module-lexer/minimal';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
@@ -173,7 +173,7 @@ export function moduleServer(host: ModuleHost): Modules {
   };
 
   return {
-    ready: init,
+    ready: init(),
     urlOf(name) {
       const component = host.components().get(name);
       const file = component && main(component.dir, name);

@@ -1,17 +1,7 @@
 // What a literal in the source denotes, and what a value says of itself.
 
 import type * as A from '@napex/apex-parser';
-import { type ApexObject, Decimal, type Value, decimal, double, integer, long, typeNameOf, string, boolean } from '@napex/apex-model';
-
-export interface EnumConstant {
-  name: string;
-  ordinal: number;
-}
-
-export function enumConstant(obj: ApexObject): EnumConstant | undefined {
-  const n = obj.native as Partial<EnumConstant> | undefined;
-  return n && typeof n.name === 'string' && typeof n.ordinal === 'number' ? (n as EnumConstant) : undefined;
-}
+import { Decimal, type Value, decimal, double, integer, long, typeNameOf, string, boolean } from '@napex/apex-model';
 
 export function typeOf(v: Value): string {
   return v === null ? 'null' : typeNameOf(v);

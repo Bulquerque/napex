@@ -1,5 +1,6 @@
 // Record Ids: the 15- and 18-character forms, their checksum and their key prefix (docs/explanation/design/data.md).
 import { ApexException } from './errors.ts';
+import { idValue, type Value } from './values.ts';
 
 const SUFFIX = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ012345';
 
@@ -29,17 +30,35 @@ export function isShortAndLongId(a: string, b: string): boolean {
   return short.length === 15 && long.length === 18 && isId18(long) && long.slice(0, 15) === short;
 }
 
+export const NO_ID = '0'.repeat(15);
+
 export const ID18 = /\b[0-9A-Za-z]{18}\b/g;
 
 export function isIdText(text: string): boolean {
-  return /^[0-9A-Za-z]{15}([0-9A-Za-z]{3})?$/.test(text) && isRecordKey(text.slice(0, 15));
+  return /^[0-9A-Za-z]{15}([0-9A-Za-z]{3})?$/.test(text) && text !== NO_ID && isRecordKey(text.slice(0, 15));
 }
 
 function isRecordKey(id15: string): boolean {
-  return !/^([A-Z]|0{15})/.test(id15) && (id15[4] === '0' || id15[6] === '0');
+  return !/^[A-Z]/.test(id15) && (id15[4] === '0' || id15[6] === '0');
 }
 
 export function idFromText(text: string): string {
   if (!isIdText(text)) throw new ApexException('System.StringException', `Invalid id: ${text}`);
   return text.length === 15 ? text + idSuffix(text) : text;
+}
+
+export function toId(v: Extract<Value, { t: 'String' }>): Value {
+  if (v.id && !isIdText(v.v)) return v;
+  const id = idFromText(v.v);
+  return v.id && id === v.v ? v : idValue(id);
+}
+
+export function readAsIds(values: Iterable<Value>, emptyToo = false): void {
+  for (const v of values) if (v?.t === 'String' && (emptyToo || v.v !== '')) idFromText(v.v);
+}
+
+export function validId18(text: string): string | undefined {
+  if ((text.length !== 15 && text.length !== 18) || !isIdText(text)) return undefined;
+  const id = idFromText(text);
+  return isId18(id) ? id : undefined;
 }

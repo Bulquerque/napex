@@ -5,7 +5,7 @@ import type { ApexException, NativeContext, SourceLoc, Value } from '@napex/apex
 import type { JobHost } from '@napex/org/jobs';
 import { type OrgRun } from '@napex/org/records';
 import { orgRun } from './apex-org-run.ts';
-import type { TriggerPort } from '@napex/org/saving';
+import type { DeliveryHost } from '@napex/org/saving';
 import { saveHost } from './apex-save-host.ts';
 
 class ApexJobHost implements JobHost {
@@ -19,8 +19,11 @@ class ApexJobHost implements JobHost {
   get loc(): SourceLoc {
     return this.ctx.loc;
   }
-  get triggers(): TriggerPort {
-    return saveHost(this.ctx).triggers;
+  get runningTest(): boolean {
+    return this.ctx.runningTest();
+  }
+  get delivery(): DeliveryHost {
+    return saveHost(this.ctx);
   }
   call(target: Value, method: string, args: Value[]): Value {
     return this.ctx.call(target, method, args);

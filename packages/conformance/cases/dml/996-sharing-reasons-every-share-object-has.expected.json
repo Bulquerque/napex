@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "string true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "custom Owner Manual Rule ImplicitChild ImplicitParent Team Territory"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "standard Owner Manual Rule ImplicitChild ImplicitParent Team Territory SurveyShare GuestRule ImplicitPerson"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "any case Owner Sb_Reason__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "32 PICKLIST Sb_Reason__c=Sb Reason|Owner=Owner|Manual=Manual Sharing default|Rule=Sharing Rule|ImplicitChild=Account Sharing|ImplicitParent=Associated record owner or sharing|ImplicitPerson=Person Contact|Team=Sales Team|Territory=Territory Assignment Rule|TerritoryManual=Territory Manual|Territory2AssociationManual=Territory Manual|TerritoryRule=Territory Sharing Rule|Territory2Forecast=Territory assignment for forecasting and reporting|Territory2SplitsForecast=Territory Splits Share|GuestRule=Guest User Sharing Rule|GuestParentImplicit=Associated guest user sharing|GuestPersonImplicit=Associated Guest User Sharing|SurveyShare=Survey Sharing Rule|CompliantDataSharing=Compliant Data Sharing|MfgTargetShare=Manufacturing Target Sharing Rule|SharingRecordCollection=Record Collection|ALMAssignmentSharing=Actionable List Member Sharing Rule|MktTacticAssigneeSharing=Marketing Tactic Assignee Share|LearningAssignment=Learning Assignment Share|LearningAssignmentImplicit=Learning Assignment Implicit Share|LearningItemAssignment=Learning Item Assignment Share|ObligationAssigneeShare=Obligation Assignee Share|LSC4CEAutoShare=Lifesciences Commercial Auto Share|RcmPolicy=RCM Policy|AcademicAccessManagement=Academic Access Management|ReviewAssigneeShare=Review Assignee Share|SalesPlanAccessShare=Sales Plan Access Share"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "31 PICKLIST Owner=Owner|Manual=Manual Sharing default|Rule=Sharing Rule|ImplicitChild=Account Sharing|ImplicitParent=Associated record owner or sharing|ImplicitPerson=Person Contact|Team=Sales Team|Territory=Territory Assignment Rule|TerritoryManual=Territory Manual|Territory2AssociationManual=Territory Manual|TerritoryRule=Territory Sharing Rule|Territory2Forecast=Territory assignment for forecasting and reporting|Territory2SplitsForecast=Territory Splits Share|GuestRule=Guest User Sharing Rule|GuestParentImplicit=Associated guest user sharing|GuestPersonImplicit=Associated Guest User Sharing|SurveyShare=Survey Sharing Rule|CompliantDataSharing=Compliant Data Sharing|MfgTargetShare=Manufacturing Target Sharing Rule|SharingRecordCollection=Record Collection|ALMAssignmentSharing=Actionable List Member Sharing Rule|MktTacticAssigneeSharing=Marketing Tactic Assignee Share|LearningAssignment=Learning Assignment Share|LearningAssignmentImplicit=Learning Assignment Implicit Share|LearningItemAssignment=Learning Item Assignment Share|ObligationAssigneeShare=Obligation Assignee Share|LSC4CEAutoShare=Lifesciences Commercial Auto Share|RcmPolicy=RCM Policy|AcademicAccessManagement=Academic Access Management|ReviewAssigneeShare=Review Assignee Share|SalesPlanAccessShare=Sales Plan Access Share"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "31 PICKLIST Owner=Owner|Manual=Manual Sharing default|Rule=Sharing Rule|ImplicitChild=Account Sharing|ImplicitParent=Associated record owner or sharing|ImplicitPerson=Person Contact|Team=Sales Team|Territory=Territory Assignment Rule|TerritoryManual=Territory Manual|Territory2AssociationManual=Territory Manual|TerritoryRule=Territory Sharing Rule|Territory2Forecast=Territory assignment for forecasting and reporting|Territory2SplitsForecast=Territory Splits Share|GuestRule=Guest User Sharing Rule|GuestParentImplicit=Associated guest user sharing|GuestPersonImplicit=Associated Guest User Sharing|SurveyShare=Survey Sharing Rule|CompliantDataSharing=Compliant Data Sharing|MfgTargetShare=Manufacturing Target Sharing Rule|SharingRecordCollection=Record Collection|ALMAssignmentSharing=Actionable List Member Sharing Rule|MktTacticAssigneeSharing=Marketing Tactic Assignee Share|LearningAssignment=Learning Assignment Share|LearningAssignmentImplicit=Learning Assignment Implicit Share|LearningItemAssignment=Learning Item Assignment Share|ObligationAssigneeShare=Obligation Assignee Share|LSC4CEAutoShare=Lifesciences Commercial Auto Share|RcmPolicy=RCM Policy|AcademicAccessManagement=Academic Access Management|ReviewAssigneeShare=Review Assignee Share|SalesPlanAccessShare=Sales Plan Access Share"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "owner rows (Owner)"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "others (Sb_Reason__c, Manual)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "ordered (Sb_Reason__c, Manual, Owner)"
+    }
+  ],
+  "exception": null
+}

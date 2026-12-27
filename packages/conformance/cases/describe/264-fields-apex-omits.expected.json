@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "RecordType businessprocessid,createdbyid,createddate,description,developername,id,isactive,lastmodifiedbyid,lastmodifieddate,name,namespaceprefix,sobjecttype,systemmodstamp"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ApexClass apiversion,body,bodycrc,createdbyid,createddate,id,isvalid,lastmodifiedbyid,lastmodifieddate,lengthwithoutcomments,name,namespaceprefix,status,systemmodstamp"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ApexLog application,durationmilliseconds,id,lastmodifieddate,location,loglength,loguserid,operation,request,requestidentifier,starttime,status,systemmodstamp"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AsyncApexJob apexclassid,completeddate,createdbyid,createddate,crontriggerid,extendedstatus,id,jobitemsprocessed,jobtype,lastprocessed,lastprocessedoffset,methodname,numberoferrors,parentjobid,status,totaljobitems"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "NamedCredential authproviderid,authtokenendpointurl,calloutoptionsallowmergefieldsinbody,calloutoptionsallowmergefieldsinheader,calloutoptionsgenerateauthorizationheader,createdbyid,createddate,description,developername,endpoint,id,isdeleted,jwtaudience,jwtformulasubject,jwtissuer,jwttextsubject,jwtvalidityperiodseconds,language,lastmodifiedbyid,lastmodifieddate,masterlabel,namespaceprefix,principaltype,systemmodstamp"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "StaticResource body,bodylength,cachecontrol,contenttype,createdbyid,createddate,description,id,lastmodifiedbyid,lastmodifieddate,name,namespaceprefix,systemmodstamp"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "EmailTemplate apiversion,body,brandtemplateid,createdbyid,createddate,description,developername,encoding,enhancedletterheadid,folderid,foldername,htmlvalue,id,isactive,isbuildercontent,lastmodifiedbyid,lastmodifieddate,lastuseddate,markup,name,namespaceprefix,ownerid,relatedentitytype,subject,systemmodstamp,templatestyle,templatetype,timesused,uitype"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,308 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "memory AnnualRevenue 1E+2 scale -2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "memory Sb_Num__c 1E+2 scale -2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "memory json \"Name\":\"scale\",\"AnnualRevenue\":1E+2,\"Sb_Num__c\":1E+2}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "put NumberOfEmployees System.SObjectException: Illegal assignment from Decimal to Integer"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "after insert AnnualRevenue 1E+2 scale -2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "after insert Sb_Num__c 1E+2 scale -2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "after insert json \"Name\":\"scale\",\"AnnualRevenue\":1E+2,\"Sb_Num__c\":1E+2,\"Id\":\"x\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "queried AnnualRevenue 100 scale 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "queried Sb_Num__c 100.00 scale 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "queried json \"AnnualRevenue\":100,\"Sb_Num__c\":100.00,\"Id\":\"x\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "updated AnnualRevenue 1500 scale 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "updated Sb_Num__c 100.00 scale 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "updated json \"AnnualRevenue\":1500,\"Sb_Num__c\":100.00,\"Id\":\"x\"}"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "bound 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "totals s 1500.0 scale 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "totals h 1500 scale 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "totals l 1500 scale 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "totals m 1500.0 scale 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "totals json \"s\":1500.0,\"h\":1500,\"l\":1500,\"m\":1500.0}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "opportunity Amount 100.00 scale 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "opportunity Probability 50 scale 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "opportunity ExpectedRevenue 50.00 scale 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "opportunity json \"Amount\":100.00,\"Probability\":50,\"ExpectedRevenue\":50.00,\"Id\":\"x\"}"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT 100.00 scale 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT 100.00 scale 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT 10.0 scale 1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT 100.00 scale 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT 100.00 scale 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT 10.0 scale 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "custom Amount__c 1E+2 scale -2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "custom Money__c 1E+2 scale -2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "custom Rate__c 1E+1 scale -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "custom json \"Name\":\"scale-seen\",\"Amount__c\":1E+2,\"Money__c\":1E+2,\"Rate__c\":1E+1,\"Id\":\"x\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "custom queried Amount__c 100.00 scale 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "custom queried Money__c 100.00 scale 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "custom queried Rate__c 10.0 scale 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "custom queried json \"Amount__c\":100.00,\"Money__c\":100.00,\"Rate__c\":10.0,\"Id\":\"x\"}"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE 1500.00 scale 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE 100.00 scale 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE 10.0 scale 1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE 1500.00 scale 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE 100.00 scale 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE 10.0 scale 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "custom updated Amount__c 1500.00 scale 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "custom updated Money__c 100.00 scale 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "custom updated Rate__c 10.0 scale 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "custom updated json \"Amount__c\":1500.00,\"Money__c\":100.00,\"Rate__c\":10.0,\"Id\":\"x\"}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT 1E+2 scale -2 [1E+2]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT 1E+2 scale -2 [1E+2]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "whole Amount__c 1E+2 scale -2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "whole json \"Name\":\"scale-seen\",\"Amount__c\":1E+2,\"Id\":\"x\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "whole queried Amount__c 100 scale 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "whole queried json \"Amount__c\":100,\"Id\":\"x\"}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE 1.5E+3 scale -2 [1.5E+3]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE 1.5E+3 scale -2 [1.5E+3]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "whole updated Amount__c 1500 scale 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "whole updated json \"Amount__c\":1500,\"Id\":\"x\"}"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "whole sum 1500.0"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "Annual Revenue: value outside of valid range on numeric field: the number 1E+20 is too large; please enter a value with no more than 18 digits and 0 decimal places"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "Amount__c: value outside of valid range on numeric field: the number 1E+20 is too large; please enter a value with no more than 8 digits and 2 decimal places"
+    }
+  ],
+  "exception": null
+}

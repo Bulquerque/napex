@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees INTEGER 8 8 0 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FiscalYear INTEGER 8 8 0 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AnnualRevenue CURRENCY 0 0 18 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Probability PERCENT 0 0 3 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BillingLatitude DOUBLE 0 0 18 15"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Name STRING 0 0 0 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "IsDeleted BOOLEAN 0 0 0 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CreatedDate DATETIME 0 0 0 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AccountId REFERENCE 0 0 0 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Name STRING 0 0 0 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Plain__c STRING 0 0 0 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Kind__c PICKLIST 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Parent__c REFERENCE 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Rate__c DOUBLE 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ReqPick__c PICKLIST 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Req__c STRING 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Status__c PICKLIST 0"
+    }
+  ],
+  "exception": null
+}

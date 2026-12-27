@@ -1,0 +1,338 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "r = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220r\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220r label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220r\"}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "u = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220u\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220u label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220u\"}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "n = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220n\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220n label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220n\"}"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "nc = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run220n\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run220n\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220n label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220n\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run220n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run220n\"}"
+    },
+    {
+      "line": 176,
+      "level": "DEBUG",
+      "message": "delete r deleted"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "rollback ! System.CalloutException [-] Attempted to rollback in another transaction, probably after a callout."
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Sb_Run220r read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220r\" might not exist."
+    },
+    {
+      "line": 204,
+      "level": "DEBUG",
+      "message": "Sb_Run220r read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220r\" might not exist."
+    },
+    {
+      "line": 370,
+      "level": "DEBUG",
+      "message": "delete u deleted"
+    },
+    {
+      "line": 384,
+      "level": "EXCEPTION",
+      "message": "System.IllegalArgumentException: uncaught"
+    },
+    {
+      "line": 391,
+      "level": "DEBUG",
+      "message": "Sb_Run220u read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220u\" might not exist."
+    },
+    {
+      "line": 565,
+      "level": "DEBUG",
+      "message": "delete named deleted"
+    },
+    {
+      "line": 484,
+      "level": "DEBUG",
+      "message": "rollback ! System.CalloutException [-] Attempted to rollback in another transaction, probably after a callout."
+    },
+    {
+      "line": 484,
+      "level": "DEBUG",
+      "message": "Sb_Run220n read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run220n\" might not exist."
+    },
+    {
+      "line": 585,
+      "level": "DEBUG",
+      "message": "Sb_Run220n read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run220n\" might not exist."
+    },
+    {
+      "line": 704,
+      "level": "DEBUG",
+      "message": "first = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220a label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220a\"}"
+    },
+    {
+      "line": 704,
+      "level": "DEBUG",
+      "message": "second = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220b\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220b label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220b\"}"
+    },
+    {
+      "line": 678,
+      "level": "DEBUG",
+      "message": "Sb_Run220a read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220a\" might not exist."
+    },
+    {
+      "line": 678,
+      "level": "DEBUG",
+      "message": "Sb_Run220b read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220b\" might not exist."
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "two principals of one sequence number ! ConnectApi.ConnectApiException [INVALID_FIELD] The sequence number must be unique and greater than 0."
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "two headers of one sequence number ! ConnectApi.ConnectApiException [INVALID_FIELD] The sequence number must be unique and greater than 0."
+    },
+    {
+      "line": 804,
+      "level": "DEBUG",
+      "message": "a header and a principal of sequence number 1 = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[{\"headerName\":\"X-B\",\"headerValue\":\"v\",\"id\":\"0pu+15\",\"sequenceNumber\":7},{\"headerName\":\"X-A\",\"headerValue\":\"v\",\"id\":\"0pu+15\",\"sequenceNumber\":1}],\"developerName\":\"Sb_Run220h\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220h label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220h\"}"
+    },
+    {
+      "line": 911,
+      "level": "DEBUG",
+      "message": "y = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220y\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220y label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220y\"}"
+    },
+    {
+      "line": 911,
+      "level": "DEBUG",
+      "message": "kept = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220k\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220k label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220k\"}"
+    },
+    {
+      "line": 911,
+      "level": "DEBUG",
+      "message": "used = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220s\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220s label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220s\"}"
+    },
+    {
+      "line": 936,
+      "level": "DEBUG",
+      "message": "using = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run220t\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run220s\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220s label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220s\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run220t label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run220t\"}"
+    },
+    {
+      "line": 981,
+      "level": "DEBUG",
+      "message": "only delete an unknown one ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220nope\" might not exist."
+    },
+    {
+      "line": 1071,
+      "level": "DEBUG",
+      "message": "rolled back after delete an unknown one"
+    },
+    {
+      "line": 1081,
+      "level": "DEBUG",
+      "message": "only delete one in use ! ConnectApi.ConnectApiException [CONFLICT] Cannot complete this operation. This external credential is referenced elsewhere in Salesforce. Remove the usage and try again. : Named Credential Parameter "
+    },
+    {
+      "line": 1081,
+      "level": "DEBUG",
+      "message": "rollback after delete one in use ! System.CalloutException [-] Attempted to rollback in another transaction, probably after a callout."
+    },
+    {
+      "line": 1207,
+      "level": "DEBUG",
+      "message": "created before the refused deletes = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220m\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220m label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220m\"}"
+    },
+    {
+      "line": 1181,
+      "level": "DEBUG",
+      "message": "delete an unknown one ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220nope\" might not exist."
+    },
+    {
+      "line": 1181,
+      "level": "DEBUG",
+      "message": "delete one in use ! ConnectApi.ConnectApiException [CONFLICT] Cannot complete this operation. This external credential is referenced elsewhere in Salesforce. Remove the usage and try again. : Named Credential Parameter "
+    },
+    {
+      "line": 1181,
+      "level": "DEBUG",
+      "message": "rollback ! System.CalloutException [-] Attempted to rollback in another transaction, probably after a callout."
+    },
+    {
+      "line": 1239,
+      "level": "DEBUG",
+      "message": "Sb_Run220m read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220m\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220m label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220m\"}"
+    },
+    {
+      "line": 1284,
+      "level": "DEBUG",
+      "message": "delete an unknown one after an account ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220nope\" might not exist."
+    },
+    {
+      "line": 1372,
+      "level": "EXCEPTION",
+      "message": "System.IllegalArgumentException: uncaught"
+    },
+    {
+      "line": 1465,
+      "level": "DEBUG",
+      "message": "accounts=0"
+    },
+    {
+      "line": 1473,
+      "level": "DEBUG",
+      "message": "delete after an account ! ConnectApi.ConnectApiException [CONFLICT] DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): ExternalCredential, original object: Account"
+    },
+    {
+      "line": 1561,
+      "level": "EXCEPTION",
+      "message": "System.IllegalArgumentException: uncaught"
+    },
+    {
+      "line": 1626,
+      "level": "DEBUG",
+      "message": "Sb_Run220k read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220k\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220k label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220k\"}"
+    },
+    {
+      "line": 1655,
+      "level": "DEBUG",
+      "message": "accounts=1"
+    },
+    {
+      "line": 1689,
+      "level": "DEBUG",
+      "message": "created before the delete = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220x\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220x label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220x\"}"
+    },
+    {
+      "line": 1736,
+      "level": "DEBUG",
+      "message": "delete y deleted"
+    },
+    {
+      "line": 1751,
+      "level": "EXCEPTION",
+      "message": "System.IllegalArgumentException: uncaught"
+    },
+    {
+      "line": 1816,
+      "level": "DEBUG",
+      "message": "Sb_Run220x read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220x\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220x label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220x\"}"
+    },
+    {
+      "line": 1758,
+      "level": "DEBUG",
+      "message": "Sb_Run220y read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220y\" might not exist."
+    },
+    {
+      "line": 1878,
+      "level": "DEBUG",
+      "message": "z = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run220z\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run220z label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run220z\"}"
+    },
+    {
+      "line": 2018,
+      "level": "DEBUG",
+      "message": "delete z deleted"
+    },
+    {
+      "line": 2033,
+      "level": "EXCEPTION",
+      "message": "System.IllegalArgumentException: uncaught"
+    },
+    {
+      "line": 2126,
+      "level": "DEBUG",
+      "message": "permission sets=1"
+    },
+    {
+      "line": 2215,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220t deleted"
+    },
+    {
+      "line": 2134,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220n ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run220n\" might not exist."
+    },
+    {
+      "line": 2207,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220s deleted"
+    },
+    {
+      "line": 2207,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220k deleted"
+    },
+    {
+      "line": 2207,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220m deleted"
+    },
+    {
+      "line": 2207,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220x deleted"
+    },
+    {
+      "line": 2134,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220y ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220y\" might not exist."
+    },
+    {
+      "line": 2134,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220z ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220z\" might not exist."
+    },
+    {
+      "line": 2134,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220r ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220r\" might not exist."
+    },
+    {
+      "line": 2134,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220u ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220u\" might not exist."
+    },
+    {
+      "line": 2207,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220n deleted"
+    },
+    {
+      "line": 2134,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220a ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220a\" might not exist."
+    },
+    {
+      "line": 2134,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220b ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220b\" might not exist."
+    },
+    {
+      "line": 2134,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220p ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run220p\" might not exist."
+    },
+    {
+      "line": 2207,
+      "level": "DEBUG",
+      "message": "clean Sb_Run220h deleted"
+    }
+  ],
+  "exception": null
+}

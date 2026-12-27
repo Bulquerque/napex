@@ -41,14 +41,14 @@ describe('a trigger on an object the source does not name', () => {
 
 describe('a class the source does not name', () => {
   const classes = {
-    'classes/Hidden.cls': 'public class Hidden { public class Inner {} }',
+    'classes/Hidden.cls': 'public class Hidden { public class Nested {} }',
     'classes/Act.cls': "public class Act { @InvocableMethod public static List<String> go(List<String> ids) { System.debug('acted'); return ids; } }",
   };
   const debugged = (source: string) => script(classes, source).debug.map((d) => d.message);
 
   it('is found by a name the code puts together, after a string that holds a comment opener too', () => {
     expect(debugged("String accept = 'image/*'; System.debug(Type.forName('Hid' + 'den')); /* done */")).toEqual(['Hidden']);
-    expect(debugged("System.debug(Type.forName('Hidden.Inner'));")).toEqual(['Hidden.Inner']);
+    expect(debugged("System.debug(Type.forName('Hidden.Nested'));")).toEqual(['Hidden.Nested']);
     expect(debugged("System.debug(Type.forName('Nowhere'));")).toEqual(['null']);
   });
 

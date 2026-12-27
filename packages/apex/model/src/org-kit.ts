@@ -32,26 +32,29 @@ function unstated(): never {
 
 export function nativeContext({ objects = [], program = {}, ...stated }: Partial<NativeContext> & { objects?: readonly SObjectDescribe[]; program?: Partial<ProgramPort> } = {}): HostContext {
   const states = new Map<object, unknown>();
+  const classStates = new Map<object, unknown>();
   return {
     loc: { file: 'test', line: 1, col: 1 },
     runState: <T>(key: object, init: () => T): T => (states.has(key) || states.set(key, init()), states.get(key) as T),
+    classState: <T>(key: object, init: () => T): T => (classStates.has(key) || classStates.set(key, init()), classStates.get(key) as T),
     ...lookup(objects),
     orgSettings: unreadSettings,
     runningLive: () => false,
-    equals: unstated, hashCode: unstated, toString: unstated, instanceOf: unstated, declaredType: unstated, call: unstated,
+    equals: unstated, equalsMethod: unstated, systemEquals: unstated, hashCode: unstated, systemHashCode: unstated, toString: unstated, instanceOf: unstated, call: unstated,
     newObject: unstated, construct: unstated, newInstance: unstated, blankObject: unstated, createStub: unstated,
     items: unstated, entries: unstated, listOf: unstated, mapOf: unstated, jsonOf: unstated, qualifiedTypeName: unstated,
-    userFields: unstated, enumValue: unstated, userEnumValue: unstated, enumName: unstated,
-    findType: unstated, isAssignable: unstated,
+    userFields: unstated, userMethods: unstated, enumValue: unstated, userEnumValue: unstated, enumType: unstated, enumName: unstated,
+    findType: unstated, namespaceRequired: unstated, isAssignable: unstated,
     callStack: unstated, callerNamespace: unstated, callerApiVersion: unstated, classSharing: unstated, debug: unstated, warn: unstated,
     orgDomain: unstated, hasPage: unstated, user: unstated, runningTest: unstated,
-    query: unstated, sosl: unstated,
+    query: unstated, parseQuery: unstated, sosl: unstated,
     program: {
       census: undefined,
       tracing: false,
+      freshStatics: () => {},
       idCounters: () => undefined,
       orgData: () => [],
-      customLabel: unstated, customMetadata: unstated, cachePartitions: unstated, orgHolds: unstated, triggersOn: unstated,
+      customLabel: unstated, labelTranslated: unstated, projectNamespace: unstated, customMetadata: unstated, cachePartitions: unstated, orgHolds: unstated, triggersOn: unstated,
       copy: unstated, adopt: unstated, stackTraceOf: unstated, onOwnStack: unstated,
       classIsGlobal: unstated, construction: unstated, featureParameters: unstated, hidesFields: unstated, flowRunner: unstated, invocable: unstated, renderEmailTemplate: unstated,
       ...program,

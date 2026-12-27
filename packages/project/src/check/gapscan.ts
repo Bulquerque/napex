@@ -1,4 +1,4 @@
-// What `napex gaps` finds without running anything (docs/explanation/design/language.md): the unsupported syntax and the native members Napex lacks, ranked by the test classes near them.
+// What `napex gaps` finds without running anything (docs/explanation/design/language.md): the unsupported syntax, the native members Napex lacks, ranked by the test classes near them, and the automations of the project a save or an event would stop at.
 
 import { openProject, type OpenedProject, type ProjectFlags, type SourceUnit } from '../open/index.ts';
 import { gaps, isTestClass, namedBy, reachable, type Gap } from '../run/index.ts';
@@ -17,6 +17,7 @@ export interface GapReport {
   parseErrors: string[];
   gaps: Gap[];
   missing: MissingMemberGap[];
+  automations: string[];
   nativeUses: { total: number; unresolved: number };
 }
 
@@ -65,6 +66,7 @@ export function findGaps({ folder, flags, root }: GapRequest): GapReport {
     parseErrors: classes.flatMap((c) => c.parseError?.message ?? []),
     gaps: gaps(classes),
     missing,
+    automations: root ? [] : project.unbuiltAutomations,
     nativeUses: { total: nativeUse.uses, unresolved: nativeUse.unresolved },
   };
 }

@@ -73,6 +73,8 @@ export interface RuntimeOptions {
   setupData?: readonly SeedRecord[];
   user?: UserSettings;
   labels?: ReadonlyMap<string, string>;
+  translatedLabels?: ReadonlySet<string>;
+  namespace?: string;
   featureParameters?: ReadonlyMap<string, FeatureParameter>;
   pages?: ReadonlySet<string>;
   flows?: FlowRunnerPort;
@@ -104,7 +106,7 @@ export function runtimeFactory(options: Omit<RuntimeOptions, 'warn'>): (warn?: (
   const existingIds = new Set((options.orgData ?? []).map((r) => r.id.slice(0, 15)));
   const schema: OrgSchema | undefined = orgTypes && {
     ...orgTypes,
-    sobject: (name, opts) => (opts?.describing ? orgTypes.sobject(name) : reached(orgTypes.sobject(name))),
+    sobject: (name, opts) => (opts?.describing ? orgTypes.sobject(name, opts) : reached(orgTypes.sobject(name))),
   };
   const natives = new NativeRegistry();
   for (const p of options.nativeClasses) natives.use(p);
@@ -207,7 +209,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
       const { types, choices } = loaded;
       programClasses = new Map(classes);
       programTriggers = [...triggers];
-      const parts: ProgramParts = { natives, classes: programClasses, world: worlds.over(classes), types, choices, triggers: programTriggers, schema, labels, featureParameters, pages, flowRunner, jobs: options.jobs, later };
+      const parts: ProgramParts = { natives, classes: programClasses, world: worlds.over(classes), types, choices, triggers: programTriggers, schema, labels, translatedLabels: options.translatedLabels, namespace: options.namespace, featureParameters, pages, flowRunner, jobs: options.jobs, later };
       loadedCheck = { problem: p ? compileError(p).text : null, at: p ? compileError(p).at : null, types, choices, parts, program: new Program(parts) };
     }
     return loadedCheck;
@@ -293,7 +295,8 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
       const inherited = cls.decl.extends ? `not implemented: a test class that extends another (${cls.name} extends ${cls.decl.extends.name})` : null;
       const seeAllData = (anns: Annotation[]) => anns.find((a) => a.name.toLowerCase() === 'istest')?.params.seealldata?.toLowerCase() === 'true';
       const hits = options.coverage && !census ? new Hits() : undefined;
-      const newRun = (data: readonly SeedRecord[] = []) => new Run(runHost, loaded.program, { ...settings, orgData: visible(data), test: true, user, census, hits });
+      const classStates = new Map<object, unknown>();
+      const newRun = (data: readonly SeedRecord[] = []) => new Run(runHost, loaded.program, { ...settings, orgData: visible(data), test: true, user, census, hits, classStates });
 
       let setup: { states: CarriedStates } | { failure: Omit<TestMethodResult, 'name' | 'ms'> } | undefined;
       let setupHits: CensusHit[] = [];

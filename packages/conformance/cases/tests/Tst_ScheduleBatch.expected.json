@@ -1,0 +1,193 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "abortedAfterStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs=BatchApex Queued Sb_SchedScope cron=false 0/0 errors=0 cron= async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.abortedAfterStopTest: line 129, column 1"
+    },
+    {
+      "name": "abortedBeforeStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs= cron= async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.abortedBeforeStopTest: line 115, column 1"
+    },
+    {
+      "name": "abortTheQueuedJob",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs=BatchApex Aborted Sb_SchedScope cron=false 0/0 errors=0 cron=WAITING 0 Sb batch 7 async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.abortTheQueuedJob: line 171, column 1"
+    },
+    {
+      "name": "batchNameTakenByAClassAfterRollback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs=ScheduledApex Aborted Sb_SchedTop cron=true 0/0 errors=0 cron= async=0 runs=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.batchNameTakenByAClassAfterRollback: line 314, column 1"
+    },
+    {
+      "name": "beforeStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs= cron=WAITING 0 Sb batch 7 async=1",
+      "stackTrace": "Class.Tst_ScheduleBatch.beforeStopTest: line 53, column 1"
+    },
+    {
+      "name": "blankName",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Job name cannot be empty.",
+      "stackTrace": "Class.Tst_ScheduleBatch.blankName: line 225, column 1"
+    },
+    {
+      "name": "classNameTakenByABatchAfterRollback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs= cron= async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.classNameTakenByABatchAfterRollback: line 325, column 1"
+    },
+    {
+      "name": "defaultScope",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs=BatchApex Queued Sb_SchedScope cron=false 0/0 errors=0 cron=WAITING 0 Sb batch 7 async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.defaultScope: line 89, column 1"
+    },
+    {
+      "name": "defaultScopeFull",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs=BatchApex Queued Sb_SchedScope cron=false 0/0 errors=0 cron=WAITING 0 Sb batch 7 async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.defaultScopeFull: line 98, column 1"
+    },
+    {
+      "name": "emptyName",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Job name cannot be empty.",
+      "stackTrace": "Class.Tst_ScheduleBatch.emptyName: line 215, column 1"
+    },
+    {
+      "name": "emptyNameAndNegativeMinutes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: caught System.InvalidParameterValueException: minutesFromNow must be non-negative",
+      "stackTrace": "Class.Tst_ScheduleBatch.emptyWith: line 236, column 1\nClass.Tst_ScheduleBatch.emptyNameAndNegativeMinutes: line 243, column 1"
+    },
+    {
+      "name": "emptyNameAndNullJob",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: caught System.NullPointerException: Argument 'batchable' cannot be null",
+      "stackTrace": "Class.Tst_ScheduleBatch.emptyWith: line 236, column 1\nClass.Tst_ScheduleBatch.emptyNameAndNullJob: line 253, column 1"
+    },
+    {
+      "name": "emptyNameAndNullMinutes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: caught System.InvalidParameterValueException: minutesFromNow must not be null",
+      "stackTrace": "Class.Tst_ScheduleBatch.emptyWith: line 236, column 1\nClass.Tst_ScheduleBatch.emptyNameAndNullMinutes: line 248, column 1"
+    },
+    {
+      "name": "emptyNameAndScopeOfZero",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: caught System.InvalidParameterValueException: scopeSize must be greater than or equal to one",
+      "stackTrace": "Class.Tst_ScheduleBatch.emptyWith: line 236, column 1\nClass.Tst_ScheduleBatch.emptyNameAndScopeOfZero: line 258, column 1"
+    },
+    {
+      "name": "minutesZeroRow",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: WAITING next-created=0 start=next true",
+      "stackTrace": "Class.Tst_ScheduleBatch.minutesZeroRow: line 265, column 1"
+    },
+    {
+      "name": "moreRowsThanTheScope",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs=BatchApex Queued Sb_SchedScope cron=false 0/0 errors=0 cron=WAITING 0 Sb batch 7 async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.moreRowsThanTheScope: line 65, column 1"
+    },
+    {
+      "name": "nameOfAScheduledClass",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.AsyncException: The Apex job named \"Sb batch\" is already scheduled for execution.",
+      "stackTrace": "Class.Tst_ScheduleBatch.nameOfAScheduledClass: line 138, column 1"
+    },
+    {
+      "name": "nameTakenAgainAfterRollback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs= cron= async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.nameTakenAgainAfterRollback: line 303, column 1"
+    },
+    {
+      "name": "noRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs=BatchApex Queued Sb_SchedScope cron=false 0/0 errors=0 cron=WAITING 0 Sb batch 7 async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.noRows: line 70, column 1"
+    },
+    {
+      "name": "oneScope",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs=BatchApex Queued Sb_SchedScope cron=false 0/0 errors=0 cron=WAITING 0 Sb batch 7 async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.oneScope: line 59, column 1"
+    },
+    {
+      "name": "rolledBack",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs= cron= async=1 then ran= jobs= cron= async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.rolledBack: line 292, column 1"
+    },
+    {
+      "name": "scheduledAfterStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs= cron=WAITING 0 Sb batch 7 async=1",
+      "stackTrace": "Class.Tst_ScheduleBatch.scheduledAfterStopTest: line 192, column 1"
+    },
+    {
+      "name": "scheduledBeforeStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs=BatchApex Queued Sb_SchedScope cron=false 0/0 errors=0 cron=WAITING 0 Sb batch 7 async=1",
+      "stackTrace": "Class.Tst_ScheduleBatch.scheduledBeforeStartTest: line 184, column 1"
+    },
+    {
+      "name": "scheduledByABatchFinish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran=finish jobs=BatchApex Completed Sb_SchedFromFinish cron=false 0/0 errors=0,BatchApex Queued Sb_SchedScope cron=false 0/0 errors=0 cron=WAITING 0 Sb batch 7 async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.scheduledByABatchFinish: line 281, column 1"
+    },
+    {
+      "name": "scheduledByAQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran=queueable 08e async=1 jobs=BatchApex Queued Sb_SchedScope cron=false 0/0 errors=0,Queueable Completed Tst_ScheduleBatch cron=false 0/0 errors=0 cron=WAITING 0 Sb batch 7 async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.scheduledByAQueueable: line 200, column 1"
+    },
+    {
+      "name": "scheduledByAScheduledJob",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran=schedulable jobs=ScheduledApex Queued Sb_SchedAgain cron=true 0/0 errors=0 cron=WAITING 0 Sb again 7,WAITING 0 Sb batch 7 async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.scheduledByAScheduledJob: line 273, column 1"
+    },
+    {
+      "name": "scopeOfTwoThousandAndOneRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs=BatchApex Queued Sb_SchedScope cron=false 0/0 errors=0 cron=WAITING 0 Sb batch 7 async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.scopeOfTwoThousandAndOneRows: line 76, column 1"
+    },
+    {
+      "name": "startThatThrows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs=BatchApex Queued Sb_SchedThrows cron=false 0/0 errors=0 cron=WAITING 0 Sb batch 7 async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.startThatThrows: line 176, column 1"
+    },
+    {
+      "name": "triggerAndJobAfterStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 707 method=null parent=null extended=null done=false mine=true cron=null expression=SimpleTrigger same next=true start=next true previous=null",
+      "stackTrace": "Class.Tst_ScheduleBatch.triggerAndJobAfterStopTest: line 162, column 1"
+    },
+    {
+      "name": "twoOfThem",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs=BatchApex Queued Sb_SchedScope cron=false 0/0 errors=0,BatchApex Queued Sb_SchedScope cron=false 0/0 errors=0 cron=WAITING 0 Sb batch 7,WAITING 0 Sb batch two 7 async=0",
+      "stackTrace": "Class.Tst_ScheduleBatch.twoOfThem: line 209, column 1"
+    },
+    {
+      "name": "withoutStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: ran= jobs= cron=WAITING 0 Sb batch 7 async=1",
+      "stackTrace": "Class.Tst_ScheduleBatch.withoutStartTest: line 105, column 1"
+    }
+  ]
+}

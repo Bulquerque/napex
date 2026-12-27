@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "eleven",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added 11, size 11, callouts 0 | Continuation-1 to Continuation-11",
+      "stackTrace": "Class.Tst_ContinuationLimit.done: line 11, column 1\nClass.Tst_ContinuationLimit.add: line 43, column 1\nClass.Tst_ContinuationLimit.eleven: line 47, column 1"
+    },
+    {
+      "name": "fifty",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added 50, size 50, callouts 0 | Continuation-12 to Continuation-61",
+      "stackTrace": "Class.Tst_ContinuationLimit.done: line 11, column 1\nClass.Tst_ContinuationLimit.add: line 43, column 1\nClass.Tst_ContinuationLimit.fifty: line 51, column 1"
+    },
+    {
+      "name": "hundredAndOne",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added 101, size 101, callouts 0 | Continuation-62 to Continuation-162",
+      "stackTrace": "Class.Tst_ContinuationLimit.done: line 11, column 1\nClass.Tst_ContinuationLimit.add: line 43, column 1\nClass.Tst_ContinuationLimit.hundredAndOne: line 55, column 1"
+    }
+  ]
+}

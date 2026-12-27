@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "cases",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [BusinessHoursId=an Id of BusinessHours, IsClosed=false, IsClosedOnCreate=false, IsDeleted=false, IsEscalated=false, IsStopped=false, OwnerId=an Id of User, Priority=Medium, Status=New, Subject=One]",
+      "stackTrace": "Class.Tst_LoadDataLeadCase.cases: line 54, column 1"
+    },
+    {
+      "name": "leads",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [CleanStatus=Pending, Company=Acme, DoNotCall=false, IsConverted=false, IsUnreadByOwner=true, LastName=One, LastTransferDate=now, OwnerId=an Id of User, Status=Open - Not Contacted]",
+      "stackTrace": "Class.Tst_LoadDataLeadCase.leads: line 49, column 1"
+    }
+  ]
+}

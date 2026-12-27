@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.atblank yes"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.atsame null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.atnotsame null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.atdiffers null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.atgt null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.atnotgt null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.atboth null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.atnotboth null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.dayblank yes"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.daysame null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.daynotsame null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.daydiffers null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.daygt null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.daynotgt null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.dayboth null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.daynotboth null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.clockblank yes"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.clocksame null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.clocknotsame null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.clockdiffers null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.clockgt null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.clocknotgt null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.clockboth null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "when.clocknotboth null"
+    }
+  ],
+  "exception": null
+}

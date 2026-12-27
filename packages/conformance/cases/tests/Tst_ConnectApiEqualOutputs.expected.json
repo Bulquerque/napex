@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "emptyOutputs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: == true\nequals true\n=== false\nself true\nhash true\nset 1",
+      "stackTrace": "Class.Tst_ConnectApiEqualOutputs.emptyOutputs: line 34, column 1"
+    },
+    {
+      "name": "sameAndDifferentValues",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: == true\nequals true\nhash true\nset 1\nindexOf 0\ncase in a nested value false\nother nested value false\nnull false\nother type false",
+      "stackTrace": "Class.Tst_ConnectApiEqualOutputs.sameAndDifferentValues: line 54, column 1"
+    }
+  ]
+}

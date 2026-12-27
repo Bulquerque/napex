@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "FieldPermissions: SobjectType field=true type=false / SobjectType field=true type=false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "RecordType: SobjectType field=true type=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ListView: SobjectType field=true type=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "QueueSobject: SobjectType field=true type=false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "AssignmentRule: SobjectType field=true type=false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DuplicateRule: SobjectType field=true type=false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "RecordType getDescribe: SobjectType"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Schema RecordType: SobjectType field=true type=false"
+    }
+  ],
+  "exception": null
+}

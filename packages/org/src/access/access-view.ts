@@ -2,7 +2,7 @@
 
 import type { ApexObject, FieldDescribe, SObjectDescribe } from '@napex/apex-model';
 import { securityEnforced, systemByVersion, systemMode, type Caller } from './access-mode.ts';
-import { canField, canObject, permits, restrictionOf, type FieldOp, type ObjectOp, type Restriction } from './permissions/object-and-field-access.ts';
+import { canField, canObject, grantsEvent, permits, restrictionOf, type FieldOp, type ObjectOp, type Restriction } from './permissions/object-and-field-access.ts';
 import { reachesClass } from './permissions/class-access.ts';
 import { grantsCustomPermission } from './permissions/custom-permissions.ts';
 import { heldBy, type Held } from './permissions/held-sets.ts';
@@ -58,6 +58,10 @@ export class AccessView {
 
   canObject(d: SObjectDescribe, op: ObjectOp): boolean {
     return canObject(this.run, this.caller.loc, this.restrictionNow, d, op);
+  }
+
+  grantsEvent(d: SObjectDescribe, op: 'read' | 'create'): boolean {
+    return grantsEvent(this.run, this.restrictionNow(), d, op);
   }
 
   canField(d: SObjectDescribe, f: FieldDescribe, op: FieldOp, explicit = false): boolean {

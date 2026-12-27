@@ -29,12 +29,18 @@ export function givenTooLong(s: SObjectState): RowError | null {
   return null;
 }
 
-export function fieldErrors(org: CheckedOrg, s: SObjectState): RowError | null {
+function sameNumber(given: Value | undefined, held: Value): boolean {
+  if (given?.t !== 'Decimal' || held?.t !== 'Decimal') return false;
+  const [a, b] = Decimal.align(given.v, held.v);
+  return a === b;
+}
+
+export function fieldErrors(org: CheckedOrg, s: SObjectState, given?: SObjectState): RowError | null {
   for (const slot of s.fields.values()) {
     const f = findField(s.describe, slot.name)!;
     const v = slot.value;
     if (v === null && f.type === 'boolean') return { code: 'INVALID_TYPE_ON_FIELD_IN_RECORD', message: `${f.label ?? f.name}: value not of required type: `, fields: [f.name] };
-    const outside = outOfRange(org, f, v);
+    const outside = sameNumber(given?.fields.get(slot.name.toLowerCase())?.value, v) ? null : outOfRange(org, f, v);
     if (outside) return outside;
     if (v?.t !== 'String') continue;
     if (f.length !== undefined && TEXT.has(f.type) && v.v.length > f.length) return tooLong(f, v.v);

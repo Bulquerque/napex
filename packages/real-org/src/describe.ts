@@ -54,9 +54,11 @@ export interface DescribeField {
   autoNumber?: boolean;
   idLookup?: boolean;
   nameField?: boolean;
+  compoundFieldName?: string | null;
   htmlFormatted?: boolean;
   referenceTo?: string[];
   relationshipName?: string | null;
+  namePointing?: boolean;
   cascadeDelete?: boolean;
   restrictedDelete?: boolean; junctionIdListNames?: string[]; junctionReferenceTo?: string[];
   defaultValue?: string | number | boolean | null;
@@ -129,9 +131,11 @@ export function fromDescribeField(f: DescribeField): FieldSchema {
     autoNumber: f.autoNumber || undefined,
     idLookup: f.idLookup || undefined,
     nameField: f.nameField || undefined,
+    compoundFieldName: f.compoundFieldName ?? undefined,
     htmlFormatted: f.htmlFormatted || undefined,
     referenceTo: f.referenceTo,
     relationshipName: f.relationshipName ?? undefined,
+    namePointing: f.namePointing || undefined,
     cascadeDelete: f.cascadeDelete || undefined,
     restrictedDelete: f.restrictedDelete || undefined,
     defaultValue: f.defaultValue ?? undefined,

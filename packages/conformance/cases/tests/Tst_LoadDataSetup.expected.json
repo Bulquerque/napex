@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "metaById",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: More More",
+      "stackTrace": "Class.Tst_LoadDataSetup.metaById: line 79, column 1"
+    },
+    {
+      "name": "metaIdKept",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Invalid ID value on line 2: 1|",
+      "stackTrace": "Class.Tst_LoadDataSetup.metaIdKept: line 62, column 1"
+    },
+    {
+      "name": "metaKept",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: (Alpha, Beta, Gamma_Empty, Loaded, Plain) 5",
+      "stackTrace": "Class.Tst_LoadDataSetup.metaKept: line 57, column 1"
+    },
+    {
+      "name": "metaRolledBack",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 6 (Alpha, Beta, Gamma_Empty, Loaded, Plain) 5",
+      "stackTrace": "Class.Tst_LoadDataSetup.metaRolledBack: line 73, column 1"
+    }
+  ]
+}

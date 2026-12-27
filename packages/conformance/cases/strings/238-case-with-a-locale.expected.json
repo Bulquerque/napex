@@ -1,0 +1,288 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "lower locale(en_US): [105,106,105,105,236]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "upper locale(en_US): [73,73,74,775]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "lower locale(en): [105,106,105,105,236]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "upper locale(en): [73,73,74,775]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lower locale(de_DE): [105,106,105,105,236]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "upper locale(de_DE): [73,73,74,775]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lower locale(fr): [105,106,105,105,236]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "upper locale(fr): [73,73,74,775]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lower locale(el_GR): [105,106,105,105,236]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "upper locale(el_GR): [73,73,74,775]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lower locale(nl_NL): [105,106,105,105,236]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "upper locale(nl_NL): [73,73,74,775]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "lower locale(tr): [305,106,105,105,236]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "upper locale(tr): [304,73,74,775]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "lower locale(tr_TR): [305,106,105,105,236]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "upper locale(tr_TR): [304,73,74,775]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "lower locale(az): [305,106,105,105,236]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "upper locale(az): [73,73,74,775]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "lower locale(az_AZ): [305,106,105,105,236]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "upper locale(az_AZ): [73,73,74,775]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "lower locale(lt): [105,106,105,105,105,775,768]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "upper locale(lt): [73,73,74,775]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "lower locale(lt_LT): [105,106,105,105,105,775,768]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "upper locale(lt_LT): [73,73,74,775]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "lower locale(TR): [305,106,105,105,236]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "upper locale(TR): [304,73,74,775]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "lower locale(Tr_tr): [305,106,105,105,236]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "upper locale(Tr_tr): [304,73,74,775]"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "lower locale(tr_XX): [305,106,105,105,236]"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "upper locale(tr_XX): [304,73,74,775]"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "lower locale(tr_TR_x): [305,106,105,105,236]"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "upper locale(tr_TR_x): [304,73,74,775]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "lower locale(tr-TR): [305,106,105,105,236]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "upper locale(tr-TR): [304,73,74,775]"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "lower locale(tr_): [305,106,105,105,236]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "upper locale(tr_): [304,73,74,775]"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "lower locale( tr): [105,106,105,105,236]"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "upper locale( tr): [73,73,74,775]"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "lower locale(tur): [105,106,105,105,236]"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "upper locale(tur): [73,73,74,775]"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "lower locale(aze): [105,106,105,105,236]"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "upper locale(aze): [73,73,74,775]"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "lower locale(lit): [105,106,105,105,236]"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "upper locale(lit): [73,73,74,775]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "lower locale(_TR): [105,106,105,105,236]"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "upper locale(_TR): [73,73,74,775]"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "lower locale(xx): [105,106,105,105,236]"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "upper locale(xx): [73,73,74,775]"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "lower locale(xx_YY): [105,106,105,105,236]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "upper locale(xx_YY): [73,73,74,775]"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "lower locale(english): [105,106,105,105,236]"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "upper locale(english): [73,73,74,775]"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "lower locale(): [105,106,105,105,236]"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "upper locale(): [73,73,74,775]"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "lower locale(!): [105,106,105,105,236]"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "upper locale(!): [73,73,74,775]"
+    }
+  ],
+  "exception": null
+}

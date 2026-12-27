@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "inExecute",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: level false false true false / built false twin true true false held true / later AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null] false false / text AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null] / result true true static false held true / result text Database.SaveResult[getErrors=(Database.Error[getFields=(Name);getMessage=Required fields are missing: [Name];getStatusCode=REQUIRED_FIELD_MISSING;]);getId=null;isSuccess=false;]",
+      "stackTrace": "Class.Tst_StatefulBatchEquality.inExecute: line 23, column 1"
+    },
+    {
+      "name": "inFinish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: level false false true false / built false twin true true false held true / later AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=SYSTEM_MODE, permSetId=null] false false / text AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null] / result true true static false held true / result text Database.SaveResult[getErrors=(Database.Error[getFields=(Name);getMessage=Required fields are missing: [Name];getStatusCode=REQUIRED_FIELD_MISSING;]);getId=null;isSuccess=false;]",
+      "stackTrace": "Class.Tst_StatefulBatchEquality.inFinish: line 29, column 1"
+    },
+    {
+      "name": "inStart",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: level true true false true / built false twin true true false held true / later null false false / text AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null] / result true true static true held true / result text Database.SaveResult[getErrors=(Database.Error[getFields=(Name);getMessage=Required fields are missing: [Name];getStatusCode=REQUIRED_FIELD_MISSING;]);getId=null;isSuccess=false;]",
+      "stackTrace": "Class.Tst_StatefulBatchEquality.inStart: line 17, column 1"
+    }
+  ]
+}

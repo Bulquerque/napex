@@ -61,7 +61,8 @@ export function search(loc: SourceLoc | undefined, s: MatcherState, mode: Mode):
   const t = s.re;
   checkCase(loc, t, s.input);
   const proper = s.from > 0 || s.to < s.input.length;
-  const sliced = !proper || (s.anchoring && !s.transparent);
+  const seesOutside = t.hasAnchors || t.hasLook;
+  const sliced = !proper || !seesOutside || (s.anchoring && !s.transparent);
   if (!sliced) {
     if (s.transparent && s.anchoring && t.hasAnchors) throw gap(loc, t.pattern, 'anchors with transparent bounds around a region');
     if (!s.transparent && !s.anchoring && t.hasLook) throw gap(loc, t.pattern, 'lookaround or \\b with opaque, non-anchoring bounds');

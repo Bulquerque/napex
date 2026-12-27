@@ -1,0 +1,61 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "afterDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added callout:Sb_NamedFull/a, callouts 0 | size 1",
+      "stackTrace": "Class.Tst_ContinuationAdd.done: line 11, column 1\nClass.Tst_ContinuationAdd.afterDml: line 88, column 1"
+    },
+    {
+      "name": "emptyRequest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added null, callouts 0 | size 1",
+      "stackTrace": "Class.Tst_ContinuationAdd.done: line 11, column 1\nClass.Tst_ContinuationAdd.emptyRequest: line 75, column 1"
+    },
+    {
+      "name": "httpOfRemoteSite",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added http://www.apexdevnet.com/a, callouts 0 | size 1",
+      "stackTrace": "Class.Tst_ContinuationAdd.done: line 11, column 1\nClass.Tst_ContinuationAdd.httpOfRemoteSite: line 60, column 1"
+    },
+    {
+      "name": "httpsOfRemoteSite",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added https://www.apexdevnet.com/a, callouts 0 | size 1",
+      "stackTrace": "Class.Tst_ContinuationAdd.done: line 11, column 1\nClass.Tst_ContinuationAdd.httpsOfRemoteSite: line 55, column 1"
+    },
+    {
+      "name": "httpsWithoutRemoteSite",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added https://sb-none.example.com/a, callouts 0 | size 1",
+      "stackTrace": "Class.Tst_ContinuationAdd.done: line 11, column 1\nClass.Tst_ContinuationAdd.httpsWithoutRemoteSite: line 50, column 1"
+    },
+    {
+      "name": "noMethod",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added callout:Sb_NamedFull/a, callouts 0 | size 1",
+      "stackTrace": "Class.Tst_ContinuationAdd.done: line 11, column 1\nClass.Tst_ContinuationAdd.noMethod: line 82, column 1"
+    },
+    {
+      "name": "nothing",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.NullPointerException: Argument cannot be null. | size 0",
+      "stackTrace": "Class.Tst_ContinuationAdd.done: line 11, column 1\nClass.Tst_ContinuationAdd.nothing: line 45, column 1"
+    },
+    {
+      "name": "noUrl",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added sb not a url, callouts 0 | size 1",
+      "stackTrace": "Class.Tst_ContinuationAdd.done: line 11, column 1\nClass.Tst_ContinuationAdd.noUrl: line 70, column 1"
+    },
+    {
+      "name": "upperCaseScheme",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added CALLOUT:Sb_NamedFull/a, callouts 0 | size 1",
+      "stackTrace": "Class.Tst_ContinuationAdd.done: line 11, column 1\nClass.Tst_ContinuationAdd.upperCaseScheme: line 65, column 1"
+    }
+  ]
+}

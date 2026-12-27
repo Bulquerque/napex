@@ -1,0 +1,188 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "first capitals: [1]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "from capitals: [1]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "last capitals: [4]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "first sharp s: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "from sharp s: [-1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "last sharp s: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "first capital sharp s: [4]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "from capital sharp s: [4]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "last capital sharp s: [4]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "first dotted i: [1]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "from dotted i: [1]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "last dotted i: [1]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "first dotless i: [1]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "from dotless i: [1]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "last dotless i: [1]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "first after dotted i: [2]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "from after dotted i: [2]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "last after dotted i: [2]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "first long s: [1]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "from long s: [1]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "last long s: [1]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "first kelvin: [1]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "from kelvin: [1]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "last kelvin: [1]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "first final sigma: [1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "from final sigma: [1]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "last final sigma: [1]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "first micro: [1]"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "from micro: [1]"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "last micro: [1]"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "first title case: [1]"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "from title case: [1]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "last title case: [1]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "first pair: [1]"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "from pair: [1]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "last pair: [1]"
+    }
+  ],
+  "exception": null
+}

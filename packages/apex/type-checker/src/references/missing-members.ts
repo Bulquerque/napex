@@ -115,7 +115,7 @@ function staticMemberVerdict(ck: Checker, native: NativeTypeInfo, name: string):
   const key = name.toLowerCase();
   if (native.properties?.has(key) || native.enumConstants?.some((c) => (c.native as { name: string }).name.toLowerCase() === key)) return 'has';
   if (/^(system|schema)$/i.test(native.name) && (key === 'label' || sobjectDescribe(ck, name))) return 'has';
-  return native.staticLookup || isObjectToo(ck, native) ? 'unresolved' : { missing: `${native.name}.${name}` };
+  return native.name === 'Label' || native.staticLookup || isObjectToo(ck, native) ? 'unresolved' : { missing: `${native.name}.${name}` };
 }
 
 function ofPlatform(ck: Checker, name: string): boolean {

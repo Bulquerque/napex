@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.mail yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.phone yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.site yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.memo yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.kin yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.kinempty yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.kindiffers null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.id yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.name yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.owner yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.ownerdiffers yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.created yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "other.bareprior yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "fn.isnew yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "fn.notnew null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "fn.changed null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "fn.unchanged yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "fn.changedpick null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "fn.changednull null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "fn.pvsame yes"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "fn.pvblank yes"
+    }
+  ],
+  "exception": null
+}

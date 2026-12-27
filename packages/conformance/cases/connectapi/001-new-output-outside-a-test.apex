@@ -1,0 +1,21 @@
+// Whether an output object can be built with new in anonymous Apex.
+try { Object o = new ConnectApi.Credential(); System.debug('Credential: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.CredentialValue(); System.debug('CredentialValue: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.CredentialCustomHeader(); System.debug('CredentialCustomHeader: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.ExternalCredential(); System.debug('ExternalCredential: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.ExternalCredentialParameter(); System.debug('ExternalCredentialParameter: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.ExternalCredentialPrincipal(); System.debug('ExternalCredentialPrincipal: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.ExternalCredentialPrincipalAccess(); System.debug('ExternalCredentialPrincipalAccess: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.ExternalCredentialList(); System.debug('ExternalCredentialList: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.NamedCredential(); System.debug('NamedCredential: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.NamedCredentialCalloutOptions(); System.debug('NamedCredentialCalloutOptions: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.NamedCredentialParameter(); System.debug('NamedCredentialParameter: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.OAuthCredentialAuthUrl(); System.debug('OAuthCredentialAuthUrl: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.ExternalAuthIdentityProvider(); System.debug('ExternalAuthIdentityProvider: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.ExternalAuthIdentityProviderCredentials(); System.debug('ExternalAuthIdentityProviderCredentials: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.ExternalAuthIdentityProviderCredential(); System.debug('ExternalAuthIdentityProviderCredential: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.ExternalAuthIdentityProviderParameter(); System.debug('ExternalAuthIdentityProviderParameter: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.NamedCredentialParameterManagedByFeatureCapabilities(); System.debug('NamedCredentialParameterManagedByFeatureCapabilities: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.NamedCredentialList(); System.debug('NamedCredentialList: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.ExternalAuthIdentityProviderList(); System.debug('ExternalAuthIdentityProviderList: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+try { Object o = new ConnectApi.NetworkConnection(); System.debug('NetworkConnection: constructed'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }

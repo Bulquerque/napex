@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "a_first",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: first null | made up null | label Continuation-3 | in method",
+      "stackTrace": "Class.Tst_ContinuationSetup.done: line 11, column 1\nClass.Tst_ContinuationSetup.look: line 44, column 1\nClass.Tst_ContinuationSetup.a_first: line 48, column 1"
+    },
+    {
+      "name": "b_next",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: first null | made up null | label Continuation-4 | in method",
+      "stackTrace": "Class.Tst_ContinuationSetup.done: line 11, column 1\nClass.Tst_ContinuationSetup.look: line 44, column 1\nClass.Tst_ContinuationSetup.b_next: line 52, column 1"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "merged strings string"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "related strings string"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "new ids strings"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "as ids ids id Id"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "boxed true true"
+    }
+  ],
+  "exception": null
+}

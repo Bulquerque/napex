@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "async=0 queueable=0 future=0 dml=0 dmlRows=0 queries=0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "async=1 queueable=0 future=0 dml=0 dmlRows=0 queries=0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "08e 15"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "triggers=1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "WAITING 0 previous=null end=null mine=true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Sb_Later rows 7"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "SimpleTrigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "expression is next in user time=false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "start=90"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "next minutes after created=90"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "next millis=0 second is that of created=true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "jobs of the trigger=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "jobs of the class=0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "-- aborted"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "triggers=0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "jobs of the trigger=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "jobs of the class=0"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "System.StringException: Job does not exist or is already aborted."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "-- without a scope size"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "08e"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "triggers=1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "WAITING 0 previous=null end=null mine=true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Sb_Later rows 7"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "SimpleTrigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "expression is next in user time=false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "start=1500"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "next minutes after created=1500"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "next millis=0 second is that of created=true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "jobs of the trigger=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "jobs of the class=0"
+    }
+  ],
+  "exception": null
+}

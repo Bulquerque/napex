@@ -15,12 +15,17 @@ export function withAccessLevels<T extends Record<string, Overload | Overload[]>
     return {
       ...o,
       impl: (ctx, args) => {
-        const mode = (args[at] as { v?: { native?: { mode?: string } } } | null)?.v?.native?.mode;
-        return mode === 'SYSTEM_MODE' || mode === 'USER_MODE' ? inMode(orgRun(ctx), mode === 'SYSTEM_MODE' ? 'system' : 'user', () => o.impl(ctx, args)) : o.impl(ctx, args);
+        const mode = modeOf(args[at]);
+        return mode ? inMode(orgRun(ctx), mode, () => o.impl(ctx, args)) : o.impl(ctx, args);
       },
     };
   };
   return Object.fromEntries(Object.entries(statics).map(([k, v]) => [k, Array.isArray(v) ? v.map(wrap) : wrap(v)])) as T;
+}
+
+export function modeOf(level: Value | undefined): 'system' | 'user' | undefined {
+  const mode = (level as { v?: { native?: { mode?: string } } } | null | undefined)?.v?.native?.mode;
+  return mode === 'SYSTEM_MODE' ? 'system' : mode === 'USER_MODE' ? 'user' : undefined;
 }
 
 export function checkAccessLevel(ctx: NativeContext, level: Value | undefined, argument: number): void {

@@ -1,28 +1,38 @@
-// Says whether a change altered a result or made Napex slower than another checkout, running the two in turn: `npm run yardstick -- <folder of the NebulaLogger and npsp clones> --against <checkout> [--root <checkout>]`; exit 1 for a lost result (a pass, or a class that ran) or a time over its limit, 2 when it cannot judge.
+// Says whether a change altered a result or made Napex slower than another checkout, running the two in turn: `npm run yardstick -- --against <checkout> [--folder <the clones `npm run suites` made>] [--root <checkout>]`; exit 1 for a lost result (a pass, or a class that ran) or a time over its limit, 2 when it cannot judge.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { rootOf } from "./repo-root.mjs";
+import { inFullRunTurn } from "../packages/project/src/open/full-run.ts";
+import { rootOf, suitesFolder } from "./repo-root.mjs";
 
-const PROJECTS = ["NebulaLogger", "npsp"];
+const { suites } = JSON.parse(readFileSync(new URL("suites.json", import.meta.url), "utf8"));
+const SOURCES = Object.fromEntries(Object.entries(suites).filter(([, { timed }]) => timed).map(([name, { sources = [] }]) => [name, sources]));
+const PROJECTS = Object.keys(SOURCES);
 const SAMPLES = { cold: 2, warm: 5, script: 9 };
 const LIMITS = { cold: 1.1, warm: 1.05, script: 1.05 };
 
 const argv = process.argv.slice(2);
 const root = rootOf(argv);
 const named = argv.includes("--against") ? argv[argv.indexOf("--against") + 1] : undefined;
-const folder = argv.find((a, i) => !a.startsWith("--") && !["--root", "--against"].includes(argv[i - 1]));
+const folder = suitesFolder(argv);
 
 function cannotJudge(message) {
   console.error(`yardstick: ${message}`);
   process.exit(2);
 }
-if (!folder || !named) cannotJudge(`usage: npm run yardstick -- <folder that holds the ${PROJECTS.join(" and ")} clones> --against <checkout>`);
+if (!named) cannotJudge("usage: npm run yardstick -- --against <checkout> [--folder <the clones npm run suites made>]");
 const checkouts = { against: resolve(named), now: resolve(root) };
 for (const checkout of Object.values(checkouts)) if (!existsSync(join(checkout, "bin/napex"))) cannotJudge(`no bin/napex in ${checkout}`);
 const clones = Object.fromEntries(PROJECTS.map((name) => [name, resolve(folder, name)]));
 for (const [name, cwd] of Object.entries(clones)) if (!existsSync(join(cwd, "sfdx-project.json"))) cannotJudge(`no ${name} clone at ${cwd}`);
+for (const [name, cwd] of Object.entries(clones)) {
+  for (const source of SOURCES[name]) {
+    const path = resolve(cwd, source.split("=").at(-1));
+    if (!existsSync(path)) cannotJudge(`${name} needs ${path} (scripts/suites.json)`);
+  }
+}
+const sourceFlags = (name) => SOURCES[name].flatMap((source) => ["--source", source]);
 
 const temporary = mkdtempSync(join(tmpdir(), "napex-yardstick-"));
 process.on("exit", () => rmSync(temporary, { recursive: true, force: true }));
@@ -97,7 +107,7 @@ function sample(key, side) {
     return run.ms;
   }
   if (kind === "cold") warmCache[side][name] = newCache();
-  const run = napex(side, ["test", "--all", "--json"], clones[name], warmCache[side][name]);
+  const run = napex(side, ["test", "--all", "--json", ...sourceFlags(name)], clones[name], warmCache[side][name]);
   (results[side][name] ??= []).push(resultsOf(side, name, report(run, `napex test --all in ${name}`)));
   return run.ms;
 }
@@ -113,7 +123,6 @@ function measure(keys, rounds) {
     }
   }
 }
-measure(measures, samplesOf);
 
 const median = (values) => {
   const sorted = [...values].sort((a, b) => a - b);
@@ -122,7 +131,10 @@ const median = (values) => {
 };
 const ratio = (key) => median(times[key].now) / median(times[key].against);
 const over = () => measures.filter((key) => ratio(key) > LIMITS[key.split(" ").at(-1)]);
-if (over().length) measure(over(), (key) => samplesOf(key) * 2);
+await inFullRunTurn(() => {
+  measure(measures, samplesOf);
+  if (over().length) measure(over(), (key) => samplesOf(key) * 2);
+});
 
 compare("cases", cases.against, [cases.now]);
 for (const name of PROJECTS) compare(name, results.against[name][0], results.now[name]);

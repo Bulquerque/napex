@@ -43,7 +43,7 @@ export const freshCounts = (): Counts => ({ dmlStatements: 0, dmlRows: 0, querie
 
 const KINDS: Kinds<OrgState> = {
   jobs: {
-    fresh: () => ({ queue: [], seq: 0, running: null, started: false, stopped: false, queueableJobs: [0], scheduledNames: [], droppedNames: new Set(), current: null, signatures: new Set(), aborted: new Set() }),
+    fresh: () => ({ queue: [], seq: 0, running: null, link: 0, started: false, stopped: false, queueableJobs: [0], scheduledNames: [], droppedNames: new Set(), current: null, signatures: new Set(), aborted: new Set() }),
     undo: undoJobs,
     carry: 'fresh',
   },
@@ -95,20 +95,34 @@ const KINDS: Kinds<OrgState> = {
     carry: 'fresh',
   },
   email: { fresh: () => ({ counts: [0], reserved: 0 }), undo: 'stays', carry: 'fresh' },
-  events: { fresh: () => ({ queue: [], published: 0 }), undo: 'stays', carry: 'fresh' },
+  events: { fresh: () => ({ queue: [], published: new Map(), callbacks: [], subscribers: new Map() }), undo: 'stays', carry: 'fresh' },
   saves: { fresh: () => ({ depth: 0, underWay: [], triggers: [], firstDml: new Map(), insertedTaskStatus: new Map() }), undo: 'stays', carry: 'fresh' },
   cache: {
-    fresh: () => ({ values: new Map(), expiries: new Map(), revived: new Map() }),
+    fresh: () => ({ values: new Map(), expiries: new Map(), sizes: new Map(), revived: new Map() }),
     undo: 'stays',
-    carry: ({ values, expiries }, { host }) => ({
+    carry: ({ values, expiries, sizes }, { host }) => ({
       values: host.runningLive() ? carriedValues(values) : new Map([...values].map(([id, held]) => [id, new Map([...held].map(([k, v]): [string, Value] => [k, host.copy(v)]))])),
       expiries: new Map(expiries),
+      sizes: new Map(sizes),
       revived: new Map(),
     }),
   },
   featureValues: { fresh: () => new Map(), undo: 'stays', carry: 'fresh' },
   search: { fresh: () => ({ fixedIds: [] }), undo: 'stays', carry: 'fresh' },
   referencedObjects: { fresh: () => new Set(), undo: 'stays', carry: 'fresh' },
+  loadedIds: { fresh: () => new Map(), undo: 'stays', carry: 'fresh' },
+  loadedMetadata: {
+    fresh: () => new Map(),
+    undo(loaded) {
+      const held = [...loaded];
+      const back = () => {
+        loaded.clear();
+        for (const [type, rows] of held) loaded.set(type, rows);
+      };
+      return { refuse: back, rollBack: back };
+    },
+    carry: (loaded) => new Map(loaded),
+  },
 };
 
 const NAMES = Object.keys(KINDS) as (keyof OrgState)[];

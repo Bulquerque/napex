@@ -26,11 +26,10 @@ type Labelled<T extends { label?: string }> = T & Required<Pick<T, 'label'>>;
 export interface SObjectSchema extends Labelled<SObjectDescribe<FieldSchema>> {
   activities?: true;
   history?: true;
-  sharingReasons?: string[];
+  sharingReasons?: PicklistEntry[];
 }
 
 export interface FieldSchema extends Labelled<FieldDescribe<PicklistEntry>> {
-  digits?: number;
   htmlFormatted?: true;
   restrictedDelete?: true;
   controllerName?: string;

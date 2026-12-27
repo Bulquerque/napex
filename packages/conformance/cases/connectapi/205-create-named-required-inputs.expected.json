@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run205\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run205 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run205\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null input ! ConnectApi.ConnectApiException [INVALID_API_INPUT] This operation requires a request body."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "empty ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the developerName field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "developerName only ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the masterLabel field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "plus masterLabel ! ConnectApi.ConnectApiException [UNKNOWN_EXCEPTION] An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N)."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "plus type ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the calloutUrl field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "plus calloutUrl ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the externalCredentials field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no developerName ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the developerName field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no masterLabel ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the masterLabel field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no type ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the type field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no calloutUrl ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the calloutUrl field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no calloutOptions ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the calloutOptions field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null externalCredentials ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the externalCredentials field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "empty externalCredentials ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the externalCredentials field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "external without developerName ! ConnectApi.ConnectApiException [INVALID_API_INPUT] Provide only the developer name of the external credential."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "a null external credential ! ConnectApi.ConnectApiException [INVALID_API_INPUT] You must specify exactly one external credential."
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "clean Sb_Run205a ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run205a\" might not exist."
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "clean Sb_Run205f ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run205f\" might not exist."
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "clean Sb_Run205g ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run205g\" might not exist."
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "clean Sb_Run205h ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run205h\" might not exist."
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "clean Sb_Run205j ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run205j\" might not exist."
+    },
+    {
+      "line": 211,
+      "level": "DEBUG",
+      "message": "clean Sb_Run205 deleted"
+    }
+  ],
+  "exception": null
+}

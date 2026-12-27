@@ -120,11 +120,16 @@ function dynamicBind(rt: Run, expr: A.Expr, map: Map<string, Value> | null, call
     if (v === undefined) throw new ApexException('System.QueryException', `Key '${expr.name}' does not exist in the bindMap`);
     return v;
   }
-  const local = caller?.b.names.bound(expr.name, caller.f.locals);
-  if (local !== undefined) return local;
-  const member = caller && memberNamed(rt.program, caller.b, caller.f.owner, expr.name, rt.scriptFrame);
-  if (member) return accessOf(member).read(rt, caller.f);
+  const found = nameAt(rt, expr.name, caller);
+  if (found !== undefined) return found;
   throw new ApexException('System.QueryException', `Variable does not exist: ${expr.name}`);
+}
+
+export function nameAt(rt: Run, name: string, caller: CodeFrame | undefined): Value | undefined {
+  const local = caller?.b.names.bound(name, caller.f.locals);
+  if (local !== undefined) return local;
+  const member = caller && memberNamed(rt.program, caller.b, caller.f.owner, name, rt.scriptFrame);
+  return member ? accessOf(member).read(rt, caller.f) : undefined;
 }
 
 function soqlList(rt: Run, v: A.SoqlValue, binds: Binds, loc: A.Loc): Value[] {
@@ -176,7 +181,7 @@ export function dynamicQuery(rt: Run, text: string, loc: SourceLoc, map: Map<str
   return runQuery(rt, ...dynamicSoql(rt, text, loc, map, caller));
 }
 
-export function queryOf(rt: Run, text: string, loc: SourceLoc, map: Map<string, Value>): Query {
-  const [e, binds] = dynamicSoql(rt, text, loc, map, undefined);
+export function queryOf(rt: Run, text: string, loc: SourceLoc, map: Map<string, Value> | null, caller?: CodeFrame): Query {
+  const [e, binds] = dynamicSoql(rt, text, loc, map, caller);
   return buildQuery(rt, e.query, binds, e.loc);
 }

@@ -1,6 +1,6 @@
 // The quotient of Decimal `/`: 33 significant digits, rounded half-even (case numbers/100).
 
-import { ApexException, Decimal, NotImplementedError } from '@napex/apex-model';
+import { ApexException, Decimal, pow10 } from '@napex/apex-model';
 
 const PRECISION = 33;
 const digitCount = (n: bigint): number => n.toString().length;
@@ -15,8 +15,8 @@ export function divideDecimals(a: Decimal, b: Decimal): Decimal {
 
   const at = (scale: number): [bigint, boolean] => {
     const e = scale + b.scale - a.scale;
-    const n = num * 10n ** BigInt(Math.max(e, 0));
-    const d = den * 10n ** BigInt(Math.max(-e, 0));
+    const n = num * pow10(Math.max(e, 0));
+    const d = den * pow10(Math.max(-e, 0));
     let q = n / d;
     const r2 = (n % d) * 2n;
     if (r2 > d || (r2 === d && q % 2n === 1n)) q += 1n;
@@ -31,7 +31,6 @@ export function divideDecimals(a: Decimal, b: Decimal): Decimal {
   }
   if (exact) {
     while (scale > preferred && q % 10n === 0n) {
-      if (scale <= 0) throw new NotImplementedError('Decimal division with an exact quotient of a negative scale');
       q /= 10n;
       scale -= 1;
     }

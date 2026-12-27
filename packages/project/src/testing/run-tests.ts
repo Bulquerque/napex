@@ -2,10 +2,11 @@
 import { censusReport, type CensusReport } from './census.ts';
 import { coverageOfRun, type RunCoverage } from './coverage.ts';
 import { selectCovering, type Covering } from './covering.ts';
+import { findProjectRoot } from '../open/index.ts';
 import { defaultJobs, runTargets, startPool } from './pool.ts';
 import { leavesGreen, summarize, type ClassResult, type RunSummary } from './results.ts';
 import { openSession, type SessionOptions } from './session.ts';
-import { keepTimes, slowestFirst } from './times.ts';
+import { keepTimes, slowestFirst, workersWorthwhile } from './times.ts';
 
 export interface TestRequest extends SessionOptions {
   targets?: string[];
@@ -43,8 +44,10 @@ export interface TestReport {
 
 export async function runTests(request: TestRequest, events: TestEvents = {}): Promise<TestReport> {
   const start = performance.now();
-  const { targets = [], all = false, covering: words, includePackages, jobs = defaultJobs(), minimum, allowGaps = false } = request;
+  const { targets = [], all = false, covering: words, includePackages, minimum, allowGaps = false } = request;
   const options: SessionOptions = { folder: request.folder, seedDir: request.seedDir, flags: request.flags, census: request.census, trace: request.trace, debug: request.debug, coverage: request.coverage };
+  const jobsFor = (base: string | undefined, wanted: string[] | 'all') => request.jobs ?? (base ? workersWorthwhile(base, wanted, defaultJobs()) : 1);
+  let jobs = words ? 1 : jobsFor(findProjectRoot(request.folder), all ? 'all' : targets);
   const pool = jobs > 1 && !words && (all || targets.length > 1) ? startPool(options, jobs) : undefined;
   let session;
   try {
@@ -57,6 +60,7 @@ export async function runTests(request: TestRequest, events: TestEvents = {}): P
   const discovered = all || words ? session.discover(includePackages) : targets;
   const selection = words && selectCovering(project, discovered, words, request.folder);
   const selected = selection ? selection.targets : discovered;
+  if (words) jobs = jobsFor(project.base, selected);
   const ordered = pool || selection ? slowestFirst(project.base, selected) : selected;
   events.opened?.({
     notes: project.notes,

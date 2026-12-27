@@ -1,0 +1,85 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "addsRequest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added in callback Continuation-2, size 2 | returned null",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.addsRequest: line 161, column 1"
+    },
+    {
+      "name": "chains",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: chained Continuation-4 | returned the next continuation | returned done chained ok",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.chains: line 168, column 1"
+    },
+    {
+      "name": "overloaded",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: both none | returned null",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.overloaded: line 141, column 1"
+    },
+    {
+      "name": "privateMethod",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.TypeException: Method 'hidden' on provided controller type is not visible.",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.privateMethod: line 146, column 1"
+    },
+    {
+      "name": "returnsValue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: returned done ok",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.returnsValue: line 116, column 1"
+    },
+    {
+      "name": "returnsVoid",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: void ran | returned null",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.returnsVoid: line 121, column 1"
+    },
+    {
+      "name": "staticOnInstance",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: static ran | returned static",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.staticOnInstance: line 173, column 1"
+    },
+    {
+      "name": "staticOnType",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.TypeException: No method 'fixed()' on provided controller type.",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.staticOnType: line 178, column 1"
+    },
+    {
+      "name": "takesLabelsAndState",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.TypeException: No method 'labelled()' on provided controller type.",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.takesLabelsAndState: line 136, column 1"
+    },
+    {
+      "name": "takesState",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.TypeException: No method 'taking()' on provided controller type.",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.takesState: line 126, column 1"
+    },
+    {
+      "name": "takesString",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.TypeException: No method 'typed()' on provided controller type.",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.takesString: line 131, column 1"
+    },
+    {
+      "name": "throwsBuiltIn",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.MathException: Divide by 0",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.throwsBuiltIn: line 156, column 1"
+    },
+    {
+      "name": "throwsCustom",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: Tst_ContinuationCallback.Sb_RefusedException: Sb refusal",
+      "stackTrace": "Class.Tst_ContinuationCallback.done: line 11, column 1\nClass.Tst_ContinuationCallback.throwsCustom: line 151, column 1"
+    }
+  ]
+}

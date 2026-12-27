@@ -1,6 +1,6 @@
 // System.Type: the values `Foo.class` and Type.forName produce (cases ops/022-024).
 
-import { ApexException, boolean, newSObject, nullPointer, ref, defineNativeClasses, denotedType, integer, javaHash, string, typeValue, type ApexObject, type ApexType, type NativeContext, type Value } from '@napex/apex-model';
+import { formatRuntimeType, ApexException, NotImplementedError, boolean, newSObject, nullPointer, ref, defineNativeClasses, denotedType, integer, javaHash, string, typeValue, type ApexObject, type ApexType, type NativeContext, type Value } from '@napex/apex-model';
 
 
 function denotes(self: Value): ApexType {
@@ -9,12 +9,13 @@ function denotes(self: Value): ApexType {
   return t;
 }
 
-function typeName(t: ApexType, arg = false): string {
-  if (arg && t.name === 'Object' && !t.args.length) return 'ANY';
-  return t.args.length ? `${t.name}<${t.args.map((a) => typeName(a, true)).join(',')}>` : t.name;
-}
+const name = (self: Value) => formatRuntimeType(denotes(self));
 
-const name = (self: Value) => typeName(denotes(self));
+function named(ctx: NativeContext, text: string): Value {
+  const t = ctx.findType(text, { byName: true });
+  if (!t && /^connectapi\./i.test(text)) throw new NotImplementedError(`type ${text}`, ctx.loc);
+  return t ? typeValue(t) : null;
+}
 
 export const typeClasses = defineNativeClasses({
   name: 'apex-classes/type',
@@ -29,8 +30,7 @@ export const typeClasses = defineNativeClasses({
             impl: (ctx, [n]) => {
               if (n?.t !== 'String') throw nullPointer();
               if (/^flow\.interview\./i.test(n.v)) throw new ApexException('System.TypeException', `The configuration of your org has changed, please reload the page.  Missing dependent object: Class: ${n.v[0]!.toUpperCase()}${n.v.slice(1)}`);
-              const t = ctx.findType(n.v);
-              return t ? typeValue(t) : null;
+              return named(ctx, n.v);
             },
           },
           {
@@ -38,9 +38,10 @@ export const typeClasses = defineNativeClasses({
             returns: 'Type',
             impl: (ctx, [ns, n]) => {
               if (n?.t !== 'String') throw nullPointer();
+              if (ns?.t === 'String' && /^connectapi$/i.test(ns.v)) throw new NotImplementedError(`Type.forName of the namespace ${ns.v}`, ctx.loc);
+              if (ns?.t === 'String' && ctx.namespaceRequired(n.v)) return named(ctx, `${ns.v}.${n.v}`);
               if (ns?.t === 'String' && ns.v !== '') return null;
-              const t = ctx.findType(n.v);
-              return t ? typeValue(t) : null;
+              return named(ctx, n.v);
             },
           },
         ],
@@ -53,7 +54,7 @@ export const typeClasses = defineNativeClasses({
           returns: 'Boolean',
           impl: (_, self, [other]) => {
             const t = other?.t === 'Ref' ? denotedType(other.v as ApexObject) : undefined;
-            return boolean(!!t && typeName(t).toLowerCase() === name(self).toLowerCase());
+            return boolean(!!t && formatRuntimeType(t).toLowerCase() === name(self).toLowerCase());
           },
         },
         isAssignableFrom: {
@@ -64,7 +65,7 @@ export const typeClasses = defineNativeClasses({
             return boolean(ctx.isAssignable(denotes(self), denotes(other)));
           },
         },
-        hashCode: { params: [], returns: 'Integer', impl: (_, self) => integer(javaHash(name(self).toLowerCase())) },
+        hashCode: { params: [], returns: 'Integer', impl: (_, self) => integer(javaHash(name(self))) },
         newInstance: {
           params: [],
           returns: 'Object',

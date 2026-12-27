@@ -1,14 +1,19 @@
 // SObject values: the shape the runtime and the native classes both read and write, through these helpers only (docs/explanation/design/language.md).
 import { ApexException, NotImplementedError } from './errors.ts';
-import { idFromText, isIdText } from './ids.ts';
+import { NO_ID, idFromText, idSuffix, isIdText } from './ids.ts';
 import { javaHashOrder } from './java-hash.ts';
 import { qualify, unprefixed } from './namespaces.ts';
 import type { ChildRelationship, FieldDescribe, SObjectDescribe } from './sobject-schema.ts';
-import { Decimal, boolean, decimal, long, ref, string, typeNameOf, type ApexObject, type Value } from './values.ts';
+import { Decimal, boolean, decimal, long, ref, idValue, string, typeNameOf, type ApexObject, type Value } from './values.ts';
 
 export interface Slot {
   name: string;
   value: Value;
+}
+
+export interface AskedRules {
+  assignment?: 'default' | { id: string };
+  autoResponse?: true;
 }
 
 export interface SObjectState {
@@ -23,6 +28,7 @@ export interface SObjectState {
   errors?: { message: string; fields: string[] }[];
   readOnly?: true;
   allowFieldTruncation?: boolean;
+  asksRules?: AskedRules;
   hashOrder?: true;
 }
 
@@ -168,10 +174,20 @@ export function relationshipType(f: FieldDescribe): string {
 
 export function getField(s: SObjectState, f: FieldDescribe): Value {
   const held = s.fields.get(lowerName(f.name))?.value;
-  if (held !== undefined) return held;
+  if (held !== undefined) return typedByField(f, held);
   const gap = s.unmade?.get(lowerName(f.name));
   if (gap) throw new NotImplementedError(gap);
   return isCustomMetadata(s.describe) && f.type === 'boolean' ? boolean(false) : null;
+}
+
+const DEFINITIONS = new Set(['EntityDefinition', 'FieldDefinition']);
+
+export function typedByField(f: FieldDescribe, value: Value): Value {
+  if (value?.t !== 'String') return value;
+  const holdsId = f.type === 'id' || (f.type === 'reference' && !f.referenceTo?.some((to) => DEFINITIONS.has(to)));
+  if (holdsId === !!value.id) return value;
+  if (holdsId) return idValue(value.v);
+  return fieldApexType(f) === 'String' ? string(value.v) : value;
 }
 
 export function isCustomMetadata(d: SObjectDescribe): boolean {
@@ -207,8 +223,9 @@ export function putField(s: SObjectState, f: FieldDescribe, value: Value): void 
 
 export function fieldValue(d: SObjectDescribe, f: FieldDescribe, value: Value): Value {
   if (value === null) return null;
+  if ((f.type === 'id' || f.type === 'reference') && value.t === 'String' && value.v === NO_ID) return string(NO_ID + idSuffix(NO_ID));
   if (f.type === 'id') return checkedId(d, value);
-  if (f.type === 'reference' && value.t === 'String' && value.v.length === 15 && !(isCustomMetadata(d) && !isIdText(value.v))) return string(idFromText(value.v));
+  if (f.type === 'reference' && value.t === 'String' && value.v.length === 15 && isIdText(value.v)) return string(idFromText(value.v));
   const want = fieldApexType(f);
   if (want === 'Object') return value;
   if (want === 'Id' && value.t === 'String') return value;
@@ -302,4 +319,11 @@ export function putRecordError(s: SObjectState, field: string | null, message: s
   const kept = (s.errors ?? []).filter((e) => (e.fields[0] ?? '').toLowerCase() !== (field ?? '').toLowerCase());
   kept.push({ message, fields: field === null ? [] : [field] });
   s.errors = kept.sort((a, b) => (a.fields[0] ?? '').toLowerCase().localeCompare((b.fields[0] ?? '').toLowerCase()));
+}
+
+export function sharingReason(d: SObjectDescribe, name: string): string | undefined {
+  if (!d.name.endsWith('Share')) return undefined;
+  const values = findField(d, 'RowCause')?.picklist?.map((p) => p.value) ?? [];
+  const wanted = name.toLowerCase();
+  return values.find((v) => v.toLowerCase() === wanted) ?? (wanted.endsWith('__c') ? values.find((v) => v.toLowerCase().endsWith(`__${wanted}`)) : undefined);
 }

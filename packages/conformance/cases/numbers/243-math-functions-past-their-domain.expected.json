@@ -1,0 +1,218 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "acos Double 2 System.MathException: Invalid argument"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "acos Decimal 2 System.MathException: Invalid argument"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "acos Double -1.5 System.MathException: Invalid argument"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "acos Decimal -1.5 System.MathException: Invalid argument"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asin Double 2 System.MathException: Invalid argument"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "asin Decimal 2 System.MathException: Invalid argument"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "asin Double -1.5 System.MathException: Invalid argument"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "asin Decimal -1.5 System.MathException: Invalid argument"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "log Double 0 -Infinity"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "log Decimal 0 System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "log Double -1 NaN"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log Decimal -1 System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "log10 Double 0 -Infinity"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "log10 Decimal 0 System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "log10 Double -1 NaN"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "log10 Decimal -1 System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "exp Double 710 Infinity"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "exp Decimal 710 System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "exp Double -800 0.0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "exp Decimal -800 0.0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "cosh Double 711 Infinity"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "cosh Decimal 711 System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "sinh Double 711 Infinity"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "sinh Decimal 711 System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "sinh Double -711 -Infinity"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "sinh Decimal -711 System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "tanh Double 400 1.0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "tanh Decimal 400 1.0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "tan Double 1.5707963267948966 1.633123935319537E16"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "tan Decimal 1.5707963267948966 1.633123935319537E+16"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "cbrt Double 1000000000000000000000.0 1.0E7"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "cbrt Decimal 1000000000000000000000.0 1.0E+7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "sin Double 90000.25 -0.0961910810782585"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "sin Decimal 90000.25 -0.0961910810782585"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "cos Double -90000.25 0.9953628865499236"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "cos Decimal -90000.25 0.9953628865499236"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "tan Double 12000.25 -0.735161619235783"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "tan Decimal 12000.25 -0.735161619235783"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "exp Double -708.5116 1.982995622786884E-308"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "exp Decimal -708.5116 1.982995622786884E-308"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "exp Double -745 4.9E-324"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "exp Decimal -745 4.9E-324"
+    }
+  ],
+  "exception": null
+}

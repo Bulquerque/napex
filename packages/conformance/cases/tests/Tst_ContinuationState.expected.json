@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "asParameter",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.TypeException: No method 'taking()' on provided controller type.",
+      "stackTrace": "Class.Tst_ContinuationState.done: line 11, column 1\nClass.Tst_ContinuationState.asParameter: line 85, column 1"
+    },
+    {
+      "name": "inCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: callback method answered, timeout 30",
+      "stackTrace": "Class.Tst_ContinuationState.done: line 11, column 1\nClass.Tst_ContinuationState.inCallback: line 80, column 1"
+    },
+    {
+      "name": "readBack",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: timeout 30, method null | timeout 30, method Sb_noSuchMethod | timeout 90, method null",
+      "stackTrace": "Class.Tst_ContinuationState.done: line 11, column 1\nClass.Tst_ContinuationState.readBack: line 75, column 1"
+    }
+  ]
+}

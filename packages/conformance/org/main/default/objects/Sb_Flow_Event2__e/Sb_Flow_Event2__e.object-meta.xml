@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Triggers the flow Sb_Ev_Beside, which runs as the default workflow user, the flow Sb_Ev_Also, which does nothing unless the note says also, and the Apex trigger Evt_FlowBeside of cases/events/classes (cases/events/Tst_EventFlow).</description>
+    <eventType>HighVolume</eventType>
+    <label>Sb Flow Event2</label>
+    <pluralLabel>Sb Flow Event2s</pluralLabel>
+    <publishBehavior>PublishAfterCommit</publishBehavior>
+</CustomObject>

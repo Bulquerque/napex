@@ -2,7 +2,7 @@
 
 import { ApexException, NotImplementedError, conjunction, integer, string, type Query, type SObjectDescribe, type Value, isPlatformEvent } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
-import type { StoredRecord } from '../../records/index.ts';
+import { subscriberOf, type StoredRecord, type Subscriber } from '../../records/index.ts';
 
 const BUILT_FIELDS = new Set(['name', 'topic', 'type', 'retries', 'lasterror', 'status']);
 const FILTERABLE_FIELDS = new Set(['name', 'topic', 'type']);
@@ -44,15 +44,16 @@ export function subscriberRows(at: Asking, d: SObjectDescribe, q: Query): Stored
   if (!topic || !isPlatformEvent(topic) || lowerSet(topics).size > 1 || names.size > 1) return [];
   const triggers = at.run.host.triggerNames(topic.name).filter((t) => !names.size || names.has(t.toLowerCase()));
   if (triggers.length > 1 && !counting) throw gap('rows of several triggers, whose order in the org is not recorded');
-  return triggers.map((t) => subscriberRow(d, t, topic.name));
+  return triggers.map((t) => subscriberRow(d, t, topic.name, subscriberOf(at.run, t)));
 }
 
-function subscriberRow(d: SObjectDescribe, trigger: string, topic: string): StoredRecord {
+function subscriberRow(d: SObjectDescribe, trigger: string, topic: string, { retries, lastError }: Readonly<Subscriber>): StoredRecord {
   const values: [string, Value][] = [
     ['Name', string(trigger)],
     ['Topic', string(topic)],
     ['Type', string('ApexTrigger')],
-    ['Retries', integer(0)],
+    ['Retries', integer(retries)],
+    ...(lastError === null ? [] : [['LastError', string(lastError)] as [string, Value]]),
     ['Status', string('Running')],
   ];
   return { id: '', describe: d, fields: new Map(values.map(([name, value]) => [name.toLowerCase(), { name, value }])), deleted: false };

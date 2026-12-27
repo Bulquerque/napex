@@ -1,0 +1,208 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "nothing deleted"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 0,3: [0,1,2] next 3 deleted 0 | queries 1 rows 3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 4,3: [4,5,6] next 0 deleted 0 | queries 1 rows 3"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "deleted 1, records 7 7"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 0,3: [0,2,3] next 4 deleted 1 | queries 1 rows 3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 0,1: [0] next 2 deleted 1 | queries 1 rows 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 1,1: [2] next 3 deleted 1 | queries 1 rows 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 2,2: [2,3] next 4 deleted 0 | queries 1 rows 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 4,3: [4,5,6] next 0 deleted 0 | queries 1 rows 3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 0,7: [0,2,3,4,5,6] next 0 deleted 1 | queries 1 rows 6"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "fetch 0,3: [0,2] | queries 1 rows 2"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "fetch 1,1: [] | queries 1 rows 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "fetch 4,3: [4,5,6] | queries 1 rows 3"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "deleted 1,2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 0,2: [0,3] next 4 deleted 2 | queries 1 rows 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 1,2: [3,4] next 5 deleted 2 | queries 1 rows 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 1,1: [3] next 4 deleted 2 | queries 1 rows 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 2,1: [3] next 4 deleted 1 | queries 1 rows 1"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "deleted 1,2,5,6, records 7 7"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 3,2: [3,4] next 0 deleted 2 | queries 1 rows 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 3,4: [3,4] next 0 deleted 2 | queries 1 rows 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 4,2: [4] next 0 deleted 2 | queries 1 rows 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 5,1: [] next 0 deleted 2 | queries 1 rows 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 5,2: [] next 0 deleted 2 | queries 1 rows 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 6,1: [] next 0 deleted 1 | queries 1 rows 1"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "page 6,2: System.InvalidParameterValueException Fetch beyond bound detected: 8"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "page 7,1: System.InvalidParameterValueException Fetch beyond bound detected: 8"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 0,7: [0,3,4] next 0 deleted 4 | queries 1 rows 3"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "page 0,8: System.InvalidParameterValueException Fetch beyond bound detected: 8"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "fetch 5,2: [] | queries 1 rows 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "fetch 5,3: System.InvalidParameterValueException Fetch beyond bound detected: 8"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "fetch 7,0: [] | queries 1 rows 0"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "all deleted, records 7 7"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 0,2: [] next 0 deleted 7 | queries 1 rows 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 0,7: [] next 0 deleted 7 | queries 1 rows 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 6,1: [] next 0 deleted 1 | queries 1 rows 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "fetch 0,7: [] | queries 1 rows 0"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "emptied 0,1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "page 0,2: [] next 0 deleted 7 | queries 1 rows 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "fetch 0,2: [] | queries 1 rows 0"
+    }
+  ],
+  "exception": null
+}

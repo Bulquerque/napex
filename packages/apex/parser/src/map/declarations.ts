@@ -59,12 +59,12 @@ export function mapTypeDecl(mp: Mapper,
 }
 
 function mapInterfaceDecl(mp: Mapper, ctx: InterfaceDeclarationContext, mods: ModifierContext[]): A.ClassDecl {
-  const decl = mapEmptyClass(mp, 'interface', ctx.id().getText(), mods, ctx);
+  const decl = mapEmptyClass(mp, 'interface', mp.declared(ctx.id()), mods, ctx);
   decl.implements = mapTypeList(mp, ctx.typeList());
   for (const m of ctx.interfaceBody().interfaceMethodDeclaration_list()) {
     decl.methods.push({
       kind: 'Method',
-      name: m.id().getText(),
+      name: mp.declared(m.id(), undefined, m.typeRef() ?? undefined),
       ...mapModifiers(mp, m.modifier_list()),
       returnType: m.VOID() ? null : mapTypeRef(mp, m.typeRef()),
       params: mapParams(mp, m.formalParameters()),
@@ -77,8 +77,9 @@ function mapInterfaceDecl(mp: Mapper, ctx: InterfaceDeclarationContext, mods: Mo
 }
 
 function mapEnumDecl(mp: Mapper, ctx: EnumDeclarationContext, mods: ModifierContext[]): A.ClassDecl {
-  const decl = mapEmptyClass(mp, 'enum', ctx.id().getText(), mods, ctx);
-  decl.enumConstants = (ctx.enumConstants()?.id_list() ?? []).map((id) => ({ name: id.getText(), loc: mp.loc(id) }));
+  const decl = mapEmptyClass(mp, 'enum', mp.declared(ctx.id()), mods, ctx);
+  const constants = ctx.enumConstants()?.id_list() ?? [];
+  decl.enumConstants = constants.map((id) => ({ name: mp.declared(id, { kind: 'constant', only: constants.length === 1 }), loc: mp.loc(id) }));
   return decl;
 }
 
@@ -87,7 +88,7 @@ function mapTypeList(mp: Mapper, ctx: { typeRef_list(): TypeRefContext[] } | nul
 }
 
 function mapClassDecl(mp: Mapper, ctx: ClassDeclarationContext, mods: ModifierContext[]): A.ClassDecl {
-  const decl = mapEmptyClass(mp, 'class', ctx.id().getText(), mods, ctx);
+  const decl = mapEmptyClass(mp, 'class', mp.declared(ctx.id()), mods, ctx);
   const superclass = ctx.typeRef();
   if (superclass) decl.extends = mapTypeRef(mp, superclass);
   decl.implements = mapTypeList(mp, ctx.typeList());
@@ -142,7 +143,7 @@ function mapField(mp: Mapper, decl: A.ClassDecl, ctx: FieldDeclarationContext, m
   const type = mapTypeRef(mp, ctx.typeRef());
   const isStatic = modifiers.includes('static');
   for (const d of ctx.variableDeclarators().variableDeclarator_list()) {
-    const name = d.id().getText();
+    const name = mp.declared(d.id(), { kind: 'member' }, ctx.typeRef());
     const loc = mp.loc(d);
     decl.fields.push({ kind: 'Field', name, type, modifiers, annotations, loc });
     const init = d.expression();
@@ -164,7 +165,7 @@ function mapProperty(mp: Mapper, ctx: PropertyDeclarationContext, mods: Modifier
   }
   return {
     kind: 'Property',
-    name: ctx.id().getText(),
+    name: mp.declared(ctx.id(), { kind: 'member' }, ctx.typeRef()),
     type: mapTypeRef(mp, ctx.typeRef()),
     ...mapModifiers(mp, mods),
     getter,
@@ -186,14 +187,14 @@ function mapConstructorDecl(mp: Mapper, ctx: ConstructorDeclarationContext, mods
 
 function mapParams(mp: Mapper, ctx: FormalParametersContext): A.Param[] {
   const params = ctx.formalParameterList()?.formalParameter_list() ?? [];
-  return params.map((p) => ({ name: p.id().getText(), type: mapTypeRef(mp, p.typeRef()), loc: mp.loc(p) }));
+  return params.map((p) => ({ name: mp.declared(p.id(), undefined, p.typeRef()), type: mapTypeRef(mp, p.typeRef()), loc: mp.loc(p) }));
 }
 
 function mapMethod(mp: Mapper, ctx: MethodDeclarationContext, mods: ModifierContext[]): A.MethodDecl {
   const block = ctx.block();
   return {
     kind: 'Method',
-    name: ctx.id().getText(),
+    name: mp.declared(ctx.id(), { kind: 'member' }, ctx.typeRef() ?? undefined),
     ...mapModifiers(mp, mods),
     returnType: ctx.VOID() ? null : mapTypeRef(mp, ctx.typeRef()),
     params: mapParams(mp, ctx.formalParameters()),

@@ -1,0 +1,183 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "2.147483647E9 2147483647"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "2.1474836474E9 2147483647"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "2.1474836475E9 System.MathException: Integer overflow: 2147483648"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "2.147483648E9 System.MathException: Integer overflow: 2147483648"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "3.0000000005E9 System.MathException: Integer overflow: 3000000001"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "-2.147483648E9 -2147483648"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "-2.1474836485E9 -2147483648"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "-2.147483649E9 System.MathException: Integer overflow: -2147483649"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "-3.0000000005E9 System.MathException: Integer overflow: -3000000000"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "4.294967301E9 System.MathException: Integer overflow: 4294967301"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "1.0E19 System.MathException: Integer overflow: 9223372036854775807"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "-1.0E19 System.MathException: Integer overflow: -9223372036854775808"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "2147483647 2147483647"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "2147483647.4 2147483647"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "2147483647.5 -2147483648"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "2147483648.0 -2147483648"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "3000000000.5 -1294967296"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "-2147483648.0 -2147483648"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "-2147483649.0 2147483647"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "-3000000000.5 1294967296"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "4294967301.0 5"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "10000000000000000000.0 -1981284352"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "2147483647 2147483647"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "2147483648 System.MathException: Integer overflow: 2147483648"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "-2147483649 System.MathException: Integer overflow: -2147483649"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "4294967301 System.MathException: Integer overflow: 4294967301"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "NaN 0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Infinity System.MathException: Integer overflow: 9223372036854775807"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "2147483647"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "-Infinity System.MathException: Integer overflow: -9223372036854775808"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "-2147483648"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "9007199254740993 System.MathException: Integer overflow: 9007199254740992"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "-9007199254740993 System.MathException: Integer overflow: -9007199254740992"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "9223372036854775807 System.MathException: Integer overflow: 9223372036854775807"
+    }
+  ],
+  "exception": null
+}

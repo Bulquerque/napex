@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SUM(Shade__c) : System.QueryException field Shade__c does not support aggregate operator SUM"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AVG(Shade__c) : System.QueryException field Shade__c does not support aggregate operator AVG"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "COUNT(Shade__c) : 0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "COUNT_DISTINCT(Shade__c) : 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SUM(Multi__c) : System.QueryException field Multi__c does not support aggregate operator SUM"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AVG(Multi__c) : System.QueryException field Multi__c does not support aggregate operator AVG"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "MIN(Multi__c) : System.QueryException field Multi__c does not support aggregate operator MIN"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "MAX(Multi__c) : System.QueryException field Multi__c does not support aggregate operator MAX"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "COUNT(Multi__c) : System.QueryException field Multi__c does not support aggregate operator COUNT"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "COUNT_DISTINCT(Multi__c) : System.QueryException field Multi__c does not support aggregate operator COUNT_DISTINCT"
+    }
+  ],
+  "exception": null
+}

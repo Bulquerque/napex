@@ -7,8 +7,8 @@ import type { UserClass } from '@napex/apex-type-checker';
 import { isUncatchable } from './catchable.ts';
 import { typeOf } from '../operators/literals.ts';
 import { callMethod } from '../calls/calls.ts';
+import { callNative, nativeMethod } from '../calls/frames.ts';
 import { isInstance, resolveType } from '../types/typing.ts';
-import { stubTrace } from '../calls/stubs.ts';
 
 export function catchClause(rt: Run, s: A.TryStmt, err: ApexException, owner: UserClass | undefined): { at: number; obj: ApexObject } | undefined {
   if (isUncatchable(err) || !s.catches.length) return undefined;
@@ -34,10 +34,11 @@ export function throwValue(rt: Run, v: Value, loc: A.Loc): ApexException | NotIm
     return new NotImplementedError(`throw of a ${typeOf(v)}`, loc);
   }
   const text = (x: Value) => (x === null ? 'null' : toApexString(x));
-  const line = callMethod(rt, v, 'getLineNumber', [], loc);
+  const raw = (name: string) => callNative(rt, nativeMethod(rt, v, name, [])!, v, [], loc);
+  const line = raw('getLineNumber');
   const err = new ApexException(
     text(callMethod(rt, v, 'getTypeName', [], loc)),
-    text(callMethod(rt, v, 'getMessage', [], loc)),
+    text(raw('getMessage')),
     line?.t === 'Integer' ? { file: loc.file, line: line.v, col: 0 } : null,
   );
   err.object = v.v;
@@ -49,6 +50,8 @@ export function testFailure(rt: Run, err: ApexException): { message: string; sta
   if (err.externalEntryOnly || err.noApexFrame) return { message: `${err.type}: ${err.message}`, stackTrace: 'External entry point' };
   const obj = exceptionObject(rt, err);
   const trace = callMethod(rt, { t: 'Ref', v: obj }, 'getStackTraceString', [], rt.here);
-  const platform = err.loc === null && trace?.t === 'String' && !trace.v;
-  return { message: `${err.type}: ${err.message}`, stackTrace: platform ? 'External entry point' : trace?.t === 'String' ? stubTrace(rt, err, trace.v) : '' };
+  const frames = trace?.t === 'String' ? trace.v : '';
+  const platform = err.loc === null && trace?.t === 'String' && !frames;
+  const outsideApex = err.externalEntry && !err.systemCode && frames;
+  return { message: `${err.type}: ${err.message}`, stackTrace: platform ? 'External entry point' : outsideApex ? `External entry point\n${frames}` : frames };
 }

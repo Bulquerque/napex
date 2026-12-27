@@ -1,0 +1,24 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_Rl_00","problem":{"message":"Illegal conversion from List<Integer> to List<String>","line":4}},
+    {"name":"Sb_Rl_01","problem":null},
+    {"name":"Sb_Rl_02","problem":{"message":"Illegal conversion from List<Decimal> to List<Integer>","line":3}},
+    {"name":"Sb_Rl_03","problem":{"message":"Illegal conversion from List<Object> to List<String>","line":3}},
+    {"name":"Sb_Rl_04","problem":null},
+    {"name":"Sb_Rl_05","problem":{"message":"Illegal conversion from Set<Integer> to Set<Long>","line":3}},
+    {"name":"Sb_Rl_06","problem":{"message":"Illegal conversion from Set<String> to Set<Id>","line":3}},
+    {"name":"Sb_Rl_07","problem":{"message":"Illegal conversion from List<Integer> to Set<Integer>","line":3}},
+    {"name":"Sb_Rl_08","problem":{"message":"Illegal conversion from Set<Integer> to List<Integer>","line":3}},
+    {"name":"Sb_Rl_09","problem":{"message":"Illegal conversion from List<String> to String","line":3}},
+    {"name":"Sb_Rl_10","problem":{"message":"Illegal conversion from String to List<String>","line":3}},
+    {"name":"Sb_Rl_11","problem":{"message":"Illegal conversion from Map<String,Integer> to Map<String,String>","line":3}},
+    {"name":"Sb_Rl_12","problem":{"message":"Illegal conversion from Map<String,Object> to Map<String,String>","line":3}},
+    {"name":"Sb_Rl_13","problem":null},
+    {"name":"Sb_Rl_14","problem":{"message":"Illegal conversion from List<Integer> to System.Iterable<String>","line":3}},
+    {"name":"Sb_Rl_15","problem":{"message":"Illegal conversion from Map<String,String> to List<String>","line":3}},
+    {"name":"Sb_Rl_16","problem":{"message":"Illegal conversion from List<Integer> to List<String>","line":3}},
+    {"name":"Sb_Rl_17","problem":{"message":"Illegal conversion from List<Integer> to List<String>","line":3}},
+    {"name":"Sb_Rl_18","problem":{"message":"Illegal conversion from List<Sb_Rl_18.Base> to List<Sb_Rl_18.Sub>","line":4}}
+  ]
+}

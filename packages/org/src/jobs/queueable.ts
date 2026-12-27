@@ -1,10 +1,10 @@
 // System.enqueueJob, a Queueable's run with its finalizer, and attaching one (cases tests/Tst_Finalizer).
 
 import { ApexException, NotImplementedError, string, type Value } from '@napex/apex-model';
-import { claimSignature, countAsyncCall, countQueueable, jobAborted, type JobScope, type OrgRun } from '../records/index.ts';
+import { claimSignature, countAsyncCall, countQueueable, inLimitContext, jobAborted, type JobScope, type OrgRun } from '../records/index.ts';
 import type { JobHost } from './job-host.ts';
 import { jobRecord, type JobRow } from './job-rows.ts';
-import { calloutRefusal, enqueue, inJob } from './queue.ts';
+import { calloutRefusal, enqueue, serializedCopy } from './queue.ts';
 
 export interface QueueableOptions {
   max: number | null;
@@ -46,19 +46,19 @@ export function enqueueQueueable(host: JobHost, job: Value, opts: QueueableOptio
   }
   const count = countQueueable(run);
   if (count > queueableLimit(run)) {
-    if (!parent) throw new NotImplementedError('more than 50 Queueable jobs in a test method', host.loc);
+    if (!parent && run.jobs.running !== 'future') throw new NotImplementedError('more than 50 Queueable jobs in a test method', host.loc);
     throw new ApexException('System.LimitException', `Too many queueable jobs added to the queue: ${count}`);
   }
   const signature = opts?.signature ?? null;
   if (signature && !claimSignature(run, signature)) throw duplicateSignature();
   countAsyncCall(run, false, host.loc);
   const id = string(run.store.records.mint('707'));
-  const copy = host.copy(job);
+  const copy = serializedCopy(host, job);
   const row = jobRecord(run, id, job, 'Queueable');
   enqueue(host, {
     kind: 'queueable',
     name: (job as { v: { type: { name: string } } }).v.type.name,
-    run: (at) => inJob(at.run, () => runQueueable(at, copy, { id, depth, max, finalizer: null, inFinalizer: false }, signature, row), calloutRefusal(at, copy, 'undeclared')),
+    run: (at) => inLimitContext(at.run, 'queueable', () => runQueueable(at, copy, { id, depth, max, finalizer: null, inFinalizer: false }, signature, row), calloutRefusal(at, copy, 'undeclared')),
     failed: (at, error) => row(at.run, { status: 'Failed', detail: error }),
   });
   return id;
@@ -74,7 +74,6 @@ function runQueueable(host: JobHost, job: Value, scope: JobScope, signature: str
   const context = (name: string, held: object) => host.newObject(name, held);
   const outer = state.current;
   state.current = scope;
-  state.queueableJobs.push(0);
   let failure: ApexException | null = null;
   try {
     try {
@@ -91,7 +90,6 @@ function runQueueable(host: JobHost, job: Value, scope: JobScope, signature: str
     }
   } finally {
     state.current = outer;
-    state.queueableJobs.pop();
   }
   if (failure) throw failure;
 }

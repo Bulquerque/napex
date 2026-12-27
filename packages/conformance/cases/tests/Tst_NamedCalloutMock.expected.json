@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "allowsMergeFields",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: POST callout:Sb_NamedFull/path?q=1 | body {!$Credential.Username} {!$Credential.Sb_CredCustom.token} | Authorization=null | X-Sb-First=null | X-Sb-Second=null | X-Sb-Outer=null | X-Sb-Inner=null | X-Sb-Password={!$Credential.Password} | X-Sb-Token={!$Credential.Sb_CredCustom.token} | Host=null | System.HttpRequest[Endpoint=callout:Sb_NamedFull/path?q=1, Method=POST] | status 200, callouts 1 | after callout:Sb_NamedFull/path?q=1",
+      "stackTrace": "Class.Tst_NamedCalloutMock.done: line 11, column 1\nClass.Tst_NamedCalloutMock.full: line 64, column 1\nClass.Tst_NamedCalloutMock.allowsMergeFields: line 68, column 1"
+    },
+    {
+      "name": "basicWithoutOptions",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: POST callout:Sb_NamedBare/path?q=1 | body {!$Credential.Username} {!$Credential.Sb_CredCustom.token} | Authorization=null | X-Sb-First=null | X-Sb-Second=null | X-Sb-Outer=null | X-Sb-Inner=null | X-Sb-Password={!$Credential.Password} | X-Sb-Token={!$Credential.Sb_CredCustom.token} | Host=null | System.HttpRequest[Endpoint=callout:Sb_NamedBare/path?q=1, Method=POST] | status 200, callouts 1 | after callout:Sb_NamedBare/path?q=1",
+      "stackTrace": "Class.Tst_NamedCalloutMock.done: line 11, column 1\nClass.Tst_NamedCalloutMock.full: line 64, column 1\nClass.Tst_NamedCalloutMock.basicWithoutOptions: line 72, column 1"
+    },
+    {
+      "name": "legacy",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: POST callout:Sb_NamedLegacy/more?q=1 | body {!$Credential.Username} {!$Credential.Sb_CredCustom.token} | Authorization=null | X-Sb-First=null | X-Sb-Second=null | X-Sb-Outer=null | X-Sb-Inner=null | X-Sb-Password={!$Credential.Password} | X-Sb-Token={!$Credential.Sb_CredCustom.token} | Host=null | System.HttpRequest[Endpoint=callout:Sb_NamedLegacy/more?q=1, Method=POST] | status 200, callouts 1 | after callout:Sb_NamedLegacy/more?q=1",
+      "stackTrace": "Class.Tst_NamedCalloutMock.done: line 11, column 1\nClass.Tst_NamedCalloutMock.full: line 64, column 1\nClass.Tst_NamedCalloutMock.legacy: line 76, column 1"
+    },
+    {
+      "name": "seeingAllData",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: POST callout:Sb_NamedFull/path?q=1 | body {!$Credential.Username} {!$Credential.Sb_CredCustom.token} | Authorization=null | X-Sb-First=null | X-Sb-Second=null | X-Sb-Outer=null | X-Sb-Inner=null | X-Sb-Password={!$Credential.Password} | X-Sb-Token={!$Credential.Sb_CredCustom.token} | Host=null | System.HttpRequest[Endpoint=callout:Sb_NamedFull/path?q=1, Method=POST] | status 200, callouts 1 | after callout:Sb_NamedFull/path?q=1",
+      "stackTrace": "Class.Tst_NamedCalloutMock.done: line 11, column 1\nClass.Tst_NamedCalloutMock.full: line 64, column 1\nClass.Tst_NamedCalloutMock.seeingAllData: line 80, column 1"
+    }
+  ]
+}

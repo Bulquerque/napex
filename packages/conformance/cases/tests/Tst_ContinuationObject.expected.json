@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "clonedMap",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: copy {Sb_Label}, held 1",
+      "stackTrace": "Class.Tst_ContinuationObject.done: line 11, column 1\nClass.Tst_ContinuationObject.clonedMap: line 40, column 1"
+    },
+    {
+      "name": "emptyLabel",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set empty",
+      "stackTrace": "Class.Tst_ContinuationObject.done: line 11, column 1\nClass.Tst_ContinuationObject.emptyLabel: line 50, column 1"
+    },
+    {
+      "name": "equality",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: == same true, == other false | equals same true, equals other false | hashCode same true, other false | after a request == false, hashCode unchanged true | equals null false, equals a String false | after writes hashCode unchanged true",
+      "stackTrace": "Class.Tst_ContinuationObject.done: line 11, column 1\nClass.Tst_ContinuationObject.equality: line 69, column 1"
+    },
+    {
+      "name": "serialized",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.JSONException: Type unsupported in JSON: common.apex.api.continuation.Continuation",
+      "stackTrace": "Class.Tst_ContinuationObject.done: line 11, column 1\nClass.Tst_ContinuationObject.serialized: line 101, column 1"
+    },
+    {
+      "name": "text",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: Continuation:[ContinuationMethod: null, Timeout: 60] | Continuation:[ContinuationMethod: answered, Timeout: 60]",
+      "stackTrace": "Class.Tst_ContinuationObject.done: line 11, column 1\nClass.Tst_ContinuationObject.text: line 88, column 1"
+    },
+    {
+      "name": "timeoutAdded",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: timeout 560 | timeout 561",
+      "stackTrace": "Class.Tst_ContinuationObject.done: line 11, column 1\nClass.Tst_ContinuationObject.timeoutAdded: line 78, column 1"
+    }
+  ]
+}

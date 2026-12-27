@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_SoGetInteger","problem":{"message":"Method does not exist or incorrect signature: void get(Integer) from the type SObject","line":5}},
+    {"name":"Sb_SoGetObject","problem":{"message":"Method does not exist or incorrect signature: void get(Object) from the type SObject","line":4}},
+    {"name":"Sb_SoGetId","problem":null},
+    {"name":"Sb_SoPutFieldInteger","problem":{"message":"Method does not exist or incorrect signature: void put(Integer, String) from the type SObject","line":4}},
+    {"name":"Sb_SoPutValueInteger","problem":null},
+    {"name":"Sb_SoIsSetObject","problem":{"message":"Method does not exist or incorrect signature: void isSet(Object) from the type SObject","line":4}},
+    {"name":"Sb_SoGetSObjectInteger","problem":{"message":"Method does not exist or incorrect signature: void getSObject(Integer) from the type SObject","line":4}},
+    {"name":"Sb_SoGetSObjectsObject","problem":{"message":"Method does not exist or incorrect signature: void getSObjects(Object) from the type SObject","line":4}},
+    {"name":"Sb_SoPutSObjectText","problem":{"message":"Method does not exist or incorrect signature: void putSObject(String, String) from the type SObject","line":4}},
+    {"name":"Sb_SoPutSObjectRecord","problem":null},
+    {"name":"Sb_SoAddErrorInteger","problem":{"message":"Method does not exist or incorrect signature: void addError(Integer) from the type SObject","line":4}},
+    {"name":"Sb_SoAddErrorObject","problem":{"message":"Method does not exist or incorrect signature: void addError(Object) from the type SObject","line":4}},
+    {"name":"Sb_SoAddErrorId","problem":null},
+    {"name":"Sb_SoAddErrorTextText","problem":null},
+    {"name":"Sb_SoAddErrorFieldInteger","problem":{"message":"Method does not exist or incorrect signature: void addError(Schema.SObjectField, Integer) from the type SObject","line":4}},
+    {"name":"Sb_SoCloneText","problem":{"message":"Method does not exist or incorrect signature: void clone(String) from the type SObject","line":4}},
+    {"name":"Sb_SoOptionsText","problem":{"message":"Method does not exist or incorrect signature: void setOptions(String) from the type SObject","line":4}},
+    {"name":"Sb_SoRecordGetInteger","problem":{"message":"Method does not exist or incorrect signature: void get(Integer) from the type Account","line":4}},
+    {"name":"Sb_SoRecordAddErrorObject","problem":{"message":"Method does not exist or incorrect signature: void addError(Object) from the type Account","line":4}},
+    {"name":"Sb_SoRecordEquals","problem":null}
+  ]
+}

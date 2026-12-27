@@ -1,11 +1,13 @@
-// Reads a scratch org's schema, read-only, into a folder for the conformance org data: `node scripts/read-org.ts <scratch-org-alias> <folder>`.
+// Reads a scratch org's schema, read-only, into a folder for the conformance org data: `node scripts/read-org.ts <scratch-org-alias> <folder> [--object <name>]...`. With --object it reads only those objects.
 import { resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 import { openScratchOrg } from '../packages/conformance/src/scratch-orgs/scratch-org.ts';
 import { schemaFromOrg, connectOrg, sfSettingsFiles, writeOrgFolder } from '../packages/real-org/src/index.ts';
 
-const [org, folder] = process.argv.slice(2);
+const { values, positionals } = parseArgs({ allowPositionals: true, options: { object: { type: 'string', multiple: true } } });
+const [org, folder] = positionals;
 if (!org || !folder) {
-  console.error('usage: node scripts/read-org.ts <scratch-org-alias> <folder>');
+  console.error('usage: node scripts/read-org.ts <scratch-org-alias> <folder> [--object <name>]...');
   process.exit(2);
 }
 
@@ -13,7 +15,7 @@ await openScratchOrg(org);
 const { apiVersion, instanceUrl, rest } = await connectOrg(org);
 const schema = await schemaFromOrg(org, apiVersion, rest, {
   instanceUrl,
-  settingsFiles: sfSettingsFiles(org),
+  ...(values.object ? { only: values.object } : { settingsFiles: sfSettingsFiles(org) }),
   progress: (e) => process.stderr.write(`\r${e.step} ${e.done}/${e.total}   `),
 });
 process.stderr.write('\n');

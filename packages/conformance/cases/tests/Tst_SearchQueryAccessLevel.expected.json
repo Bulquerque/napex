@@ -1,0 +1,79 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "boundOverallLimit",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 1:{\"Name\":\"Sq row\",} ; 0: | sosl 1 | 2 1:{\"Name\":\"Sq row\",} ; 1:{\"LastName\":\"Sq contact\",} | sosl 1 | 500 1:{\"Name\":\"Sq row\",} ; 1:{\"LastName\":\"Sq contact\",} | sosl 1 | 0 0: ; 0: | sosl 1 | -1 1:{\"Name\":\"Sq row\",} ; 1:{\"LastName\":\"Sq contact\",} | sosl 1 | -2 1:{\"Name\":\"Sq row\",} ; 1:{\"LastName\":\"Sq contact\",} | sosl 1 | null System.NullPointerException Attempt to de-reference a null object | sosl 1 | no level 1:{\"Name\":\"Sq row\",} ; 0:",
+      "stackTrace": "External entry point\nClass.Tst_SearchQueryAccessLevel.boundOverallLimit: line 271, column 1"
+    },
+    {
+      "name": "boundOverallLimitOfAParameter",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1:{\"Name\":\"Sq row\",}",
+      "stackTrace": "External entry point\nClass.Tst_SearchQueryAccessLevel.boundOverallLimitOfAParameter: line 281, column 1"
+    },
+    {
+      "name": "boundValues",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 term 1:{\"Name\":\"Sq row\",} | 2 empty 1:{\"Name\":\"Sq row\",} | 3 short 1:{\"Name\":\"Sq row\",} | 4 null System.NullPointerException Attempt to de-reference a null object | 5 where 1:{\"Name\":\"Sq row\",}",
+      "stackTrace": "External entry point\nClass.Tst_SearchQueryAccessLevel.boundValues: line 127, column 1"
+    },
+    {
+      "name": "integerTerm",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 integer System.TypeException Invalid conversion from runtime type Integer to String",
+      "stackTrace": "External entry point\nClass.Tst_SearchQueryAccessLevel.integerTerm: line 135, column 1"
+    },
+    {
+      "name": "limitsUsed",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: queries 0 rows 0 sosl 1 | queries 0 rows 0 sosl 1",
+      "stackTrace": "External entry point\nClass.Tst_SearchQueryAccessLevel.limitsUsed: line 171, column 1"
+    },
+    {
+      "name": "notSearchable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: searchable true false | 1 plain System.QueryException entity type Sb_Parent__c does not support search | 2 system System.QueryException entity type Sb_Parent__c does not support search | 3 second clause System.QueryException entity type Sb_Parent__c does not support search | sosl 0",
+      "stackTrace": "External entry point\nClass.Tst_SearchQueryAccessLevel.notSearchable: line 238, column 1"
+    },
+    {
+      "name": "nullsAndTexts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 null level System.NullPointerException Argument 2 cannot be null | 2 null text System.NullPointerException Argument 1 cannot be null | 3 null both System.NullPointerException Argument 1 cannot be null | 4 null text System.NullPointerException Argument 1 cannot be null | 5 empty text System.QueryException Entities should be explictly specified in SOSL call in Apex | 6 empty text System.QueryException Entities should be explictly specified in SOSL call in Apex | 7 blank text System.QueryException Entities should be explictly specified in SOSL call in Apex | 8 empty term 1:{\"Name\":\"Sq row\",} | 9 short term 1:{\"Name\":\"Sq row\",}",
+      "stackTrace": "External entry point\nClass.Tst_SearchQueryAccessLevel.nullsAndTexts: line 109, column 1"
+    },
+    {
+      "name": "orderOfRefusals",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 upper case object System.QueryException sObject type 'contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 2 hidden field enforced System.QueryException Invalid WITH SECURITY_ENFORCED clause | 3 hidden field with user System.QueryException No such column 'Industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 4 no object with user System.QueryException sObject type 'contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 5 hidden field then object System.QueryException No such column 'Industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 6 object then hidden field System.QueryException sObject type 'contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 7 lower case field System.QueryException No such column 'industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 8 nothing found hidden field System.QueryException No such column 'Industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 9 nothing found hidden field no level 0: | 10 nothing found no object System.QueryException sObject type 'contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "External entry point\nClass.Tst_SearchQueryAccessLevel.orderOfRefusals: line 157, column 1"
+    },
+    {
+      "name": "recordSharing",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: with user 1:{\"Name\":\"own row\",} | with system 1:{\"Name\":\"own row\",} | with none 1:{\"Name\":\"own row\",} | with inline 1:{\"Name\":\"own row\",} | with soql system 1 | without user 1:{\"Name\":\"own row\",} | without system 2:{\"Name\":\"admin row\",},{\"Name\":\"own row\",} | without none 1:{\"Name\":\"own row\",} | without inline 1:{\"Name\":\"own row\",} | without soql system 2 | none user 1:{\"Name\":\"own row\",} | none system 1:{\"Name\":\"own row\",} | none none 1:{\"Name\":\"own row\",} | none inline 1:{\"Name\":\"own row\",} | none soql system 1",
+      "stackTrace": "External entry point\nClass.Tst_SearchQueryAccessLevel.recordSharing: line 227, column 1"
+    },
+    {
+      "name": "refusedCustomObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 as declared System.QueryException sObject type 'sb_private__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 2 lower case System.QueryException sObject type 'sb_private__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 3 upper case System.QueryException sObject type 'sb_private__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 4 with user System.QueryException sObject type 'sb_private__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 5 none System.SecurityException Access to entity 'Sb_Private__c' denied",
+      "stackTrace": "External entry point\nClass.Tst_SearchQueryAccessLevel.refusedCustomObject: line 254, column 1"
+    },
+    {
+      "name": "systemMode",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 everything 1:{\"Name\":\"Sq row\",\"Industry\":\"Banking\",} ; 1:{\"LastName\":\"Sq contact\",} | 2 where and order 1:{\"Name\":\"Sq row\",} | 3 with user System.SecurityException Cannot use the WITH AccessLevel clause in dynamic queries that also specify an access level. | 4 with user no object System.SecurityException Cannot use the WITH AccessLevel clause in dynamic queries that also specify an access level. | 5 with system System.SecurityException Cannot use the WITH AccessLevel clause in dynamic queries that also specify an access level. | 6 enforced System.QueryException Invalid WITH SECURITY_ENFORCED clause | 7 none enforced System.QueryException Invalid WITH SECURITY_ENFORCED clause | 8 none with system 1:{\"Name\":\"Sq row\",\"Industry\":\"Banking\",} | 9 none System.QueryException No such column 'Industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "External entry point\nClass.Tst_SearchQueryAccessLevel.systemMode: line 91, column 1"
+    },
+    {
+      "name": "userMode",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 readable 1:{\"Name\":\"Sq row\",\"Type\":\"Prospect\",} | 2 no object System.QueryException sObject type 'contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 3 no field System.QueryException No such column 'Industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 4 no field in where System.QueryException No such column 'Industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 5 no field in order System.QueryException No such column 'Industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 6 with user System.SecurityException Cannot use the WITH AccessLevel clause in dynamic queries that also specify an access level. | 7 with system System.QueryException No such column 'Industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 8 enforced System.QueryException Invalid WITH SECURITY_ENFORCED clause",
+      "stackTrace": "External entry point\nClass.Tst_SearchQueryAccessLevel.userMode: line 71, column 1"
+    }
+  ]
+}

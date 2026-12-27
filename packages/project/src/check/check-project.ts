@@ -96,13 +96,16 @@ function missingMetadata(project: OpenedProject, checkerProblems: Problem[], rea
     if (unit.namespace) continue;
     const text = withoutComments(unit.source);
     for (const m of text.matchAll(/(?<![\w.])(?:System\.)?Label\.(\w+)(?:\.(\w+))?/g)) {
-      const [, first, second] = m;
+      const [read, first, second] = m;
+      if (!second && /^\s*\(/.test(text.slice(m.index + read.length))) continue;
       if (first!.toLowerCase() === 'site' && second) continue;
       if (!project.labels.has(first!.toLowerCase()) && !(second && project.labels.has(`${first}.${second}`.toLowerCase()))) add('label', first!, unit.file);
     }
     for (const m of text.matchAll(/checkPermission\(\s*'(\w+)'/g)) if (!have.customPermissions.has(m[1]!.toLowerCase())) add('customPermission', m[1]!, unit.file);
-    const flows = [...text.matchAll(/Flow\.Interview\.(?!createInterview\b)(\w+)/g), ...text.matchAll(/createInterview\(\s*'(\w+)'/g)];
-    for (const m of flows) if (!have.flows.has(m[1]!.toLowerCase())) add('flow', m[1]!, unit.file);
+    for (const { namespace, name } of flowsNamed(text)) {
+      if (have.flows.has(name.toLowerCase())) continue;
+      add('flow', namespace && namespace.toLowerCase() !== project.namespace?.toLowerCase() ? `${namespace}__${name}` : name, unit.file);
+    }
     for (const m of text.matchAll(/new\s+(\w+)\s*\(([^)]*)\)/g)) {
       const fields = project.schema.sobject(m[1]!)?.fields;
       if (!fields) continue;
@@ -115,6 +118,14 @@ function missingMetadata(project: OpenedProject, checkerProblems: Problem[], rea
   for (const r of duplicateRuleHints(project)) hint({ kind: 'duplicateRule', object: r.object, message: duplicateRuleMessage(r.object) }, r.file);
   const order = (i: MissingItem) => `${i.kind}\0${i.name.toLowerCase()}`;
   return { missing: [...found.values()].sort((a, b) => (order(a) < order(b) ? -1 : 1)), problems, hints: [...hints.values()].sort((a, b) => (`${a.kind}${a.object}` < `${b.kind}${b.object}` ? -1 : 1)) };
+}
+
+function flowsNamed(text: string): { namespace?: string; name: string }[] {
+  return [
+    ...[...text.matchAll(/Flow\.Interview\.(?!createInterview\b)(\w+)/g)].map((m) => ({ name: m[1]! })),
+    ...[...text.matchAll(/createInterview\(\s*'(\w+)'\s*,\s*(?=new\s+Map\b|null\s*\)|\w+\s*\)|[\w.]+\(\s*\)\s*\))/g)].map((m) => ({ name: m[1]! })),
+    ...[...text.matchAll(/createInterview\(\s*(?:null|'([^']*)'|[\w.]+)\s*,\s*'(\w+)'/g)].map((m) => ({ namespace: m[1]?.trim(), name: m[2]! })),
+  ];
 }
 
 function sourceNamesOf(project: OpenedProject): { flows: Set<string>; customPermissions: Set<string> } {

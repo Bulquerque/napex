@@ -1,0 +1,173 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "-2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "7"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "7"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "-1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "7"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "-1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "7"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "7"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "4"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "7"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "3000000000"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "2147483647"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "-2147483648"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "-1294967296"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "false true"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

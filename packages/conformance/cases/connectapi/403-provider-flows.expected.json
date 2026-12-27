@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "client credentials all urls: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=ClientCredentials, authenticationProtocol=OAuth, authorizeUrl=null, callbackUrl=null, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp403All, id=1IP9O0000004S5p, label=Sb_Idp403All, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp403All, userInfoUrl=null]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "client credentials token url alone: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=ClientCredentials, authenticationProtocol=OAuth, authorizeUrl=null, callbackUrl=null, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp403Token, id=1IP9O0000004S5s, label=Sb_Idp403Token, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp403Token, userInfoUrl=null]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "client credentials no url: ConnectApi.ConnectApiException: External Auth Identity Providers that use the OAuth ClientCredentials ClientSecretBasic authentication protocol require a parameter of type TokenUrl. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 79,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 205172421-389245 (-1863527889) (-1863527889)"
+    },
+    {
+      "line": 125,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 205172421-389246 (-1863527889) (-1863527889)"
+    },
+    {
+      "line": 167,
+      "level": "DEBUG",
+      "message": "custom client authentication: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=Custom, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp403Custom, id=1IP9O0000004T9t, label=Sb_Idp403Custom, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp403Custom, userInfoUrl=null]"
+    },
+    {
+      "line": 200,
+      "level": "DEBUG",
+      "message": "unknown standard provider: ConnectApi.ConnectApiException: You can’t include both the AuthenticationProtocol and the StandardExternalIdentityProvider fields in the request body. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 246,
+      "level": "DEBUG",
+      "message": "unknown standard provider alone: ConnectApi.ConnectApiException: External Auth Identity Providers that use the SalesforceDefined SalesforceDefined authentication protocol don’t support parameters of type TokenUrl. [INVALID_FIELD]"
+    },
+    {
+      "line": 294,
+      "level": "DEBUG",
+      "message": "unknown standard provider and no url: ConnectApi.ConnectApiException: The specified Standard External Identity Provider doesn't exist or you don't have access to it. Specify another identity provider and try again. [INVALID_FIELD]"
+    },
+    {
+      "line": 374,
+      "level": "DEBUG",
+      "message": "All: deleted"
+    },
+    {
+      "line": 374,
+      "level": "DEBUG",
+      "message": "Token: deleted"
+    },
+    {
+      "line": 342,
+      "level": "DEBUG",
+      "message": "None: ConnectApi.ConnectApiException: The Sb_Idp403None External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 342,
+      "level": "DEBUG",
+      "message": "Flow: ConnectApi.ConnectApiException: The Sb_Idp403Flow External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 342,
+      "level": "DEBUG",
+      "message": "Proto: ConnectApi.ConnectApiException: The Sb_Idp403Proto External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 374,
+      "level": "DEBUG",
+      "message": "Custom: deleted"
+    },
+    {
+      "line": 342,
+      "level": "DEBUG",
+      "message": "Std: ConnectApi.ConnectApiException: The Sb_Idp403Std External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    }
+  ],
+  "exception": null
+}

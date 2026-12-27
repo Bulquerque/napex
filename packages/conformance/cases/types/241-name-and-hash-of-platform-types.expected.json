@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "schema Schema.SObjectType -312541409"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "field Schema.SObjectField -1112265291"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "system System.Http 86175975 System.Http"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "enum System.LoggingLevel 1468677316"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "list List<Schema.SObjectType>"
+    }
+  ],
+  "exception": null
+}

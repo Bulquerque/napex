@@ -1,0 +1,308 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Specify the credentials field in the request payload."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Ref502Nope\" might not exist."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Ref502Nope\" might not exist."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Parameter principalType is required."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Parameter principalType is required."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Parameter externalCredential is required."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The parameter \"principalType\" must be PerUserPrincipal or the parameter \"principalName\" must be specified."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: There are no existing authentication credentials to update for the principal \"null\". Use the POST method to create them."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Parameter principalType is required."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Specify an authentication protocol or protocol variant that matches the credential's authentication protocol or variant."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Specify the credentials field in the request payload."
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Specify the credentials field in the request payload."
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Specify the credentials field in the request payload."
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Specify an authentication protocol or protocol variant that matches the credential's authentication protocol or variant."
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The credential couldn't be saved because it's associated with an external credential with the following authentication protocol: Oauth"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "METHOD_NOT_ALLOWED"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Parameter principalType is required."
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    }
+  ],
+  "exception": null
+}

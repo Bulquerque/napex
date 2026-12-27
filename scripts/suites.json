@@ -1,0 +1,157 @@
+{
+  "milestones": {
+    "1": "Nearly there",
+    "2": "Flagships",
+    "3": "Big unlocks",
+    "4": "Breadth"
+  },
+  "suites": {
+    "NebulaLogger": {
+      "repo": "jongpie/NebulaLogger",
+      "commit": "b792ac8d8b4eb31b14a164a24951c3cb4125a616",
+      "milestone": 1,
+      "timed": true
+    },
+    "declarative-lookup-rollup-summaries": {
+      "repo": "SFDO-Community/declarative-lookup-rollup-summaries",
+      "commit": "823eb0a334ada8662ddd548bb679a247e0981d90",
+      "milestone": 1
+    },
+    "soql-lib": {
+      "repo": "beyond-the-cloud-dev/soql-lib",
+      "commit": "c69626a5a7da7425d5a89384794ceef1cd259cb6",
+      "milestone": 1,
+      "flags": [
+        "--person-accounts"
+      ]
+    },
+    "fflib-apex-common": {
+      "repo": "apex-enterprise-patterns/fflib-apex-common",
+      "commit": "785a4d23ec874c9f4a1cba8666c3a770d6f8600c",
+      "milestone": 1
+    },
+    "apex-fp": {
+      "repo": "ipavlic/apex-fp",
+      "commit": "2feb1bdd6b73172d15ce5b0d7a51de3fab3e1e83",
+      "milestone": 1
+    },
+    "force-di": {
+      "repo": "apex-enterprise-patterns/force-di",
+      "commit": "14c657219712e3d5da49d01508eaea761e2e0b97",
+      "milestone": 1
+    },
+    "apex-mockery": {
+      "repo": "salesforce/apex-mockery",
+      "commit": "40861e58f3e2cc4767dc4c013f7654ae72281e87",
+      "milestone": 1
+    },
+    "selector": {
+      "repo": "bluewolf-beyond/selector",
+      "commit": "b16eeb6fec13fb578f6482fb341ac4a7172aac97",
+      "milestone": 1,
+      "folder": "src"
+    },
+    "SObjectFabricator": {
+      "repo": "mattaddy/SObjectFabricator",
+      "commit": "bdf66b2ea955b86deb89a3bcd2387379fc5b2eab",
+      "milestone": 1
+    },
+    "dreamhouse-sfdx": {
+      "repo": "trailheadapps/dreamhouse-sfdx",
+      "commit": "80dde25a37555b4e102beca7eeb077bf213174e9",
+      "milestone": 1
+    },
+    "NPSP": {
+      "repo": "SalesforceFoundation/NPSP",
+      "commit": "f5072b44781e7f31cb396c6919cfa7d0ead0ec6a",
+      "milestone": 2,
+      "timed": true,
+      "sources": [
+        "npe01=../Contacts_and_Organizations/src",
+        "npo02=../Households/src",
+        "npe03=../Recurring_Donations/src",
+        "npe4=../Relationships/src",
+        "npe5=../Affiliations/src",
+        "=unpackaged/pre/account_record_types",
+        "=unpackaged/pre/opportunity_record_types",
+        "=unpackaged/config/core_instrumentation_mock_classes"
+      ]
+    },
+    "EDA": {
+      "repo": "SalesforceFoundation/EDA",
+      "commit": "b311845eb082fc6b8fafdbcebdbe03cc570df3a6",
+      "milestone": 2,
+      "sources": [
+        "=unpackaged/pre/acc_record_types",
+        "=unpackaged/pre/contact_key_affl_fields"
+      ]
+    },
+    "trigger-lib": {
+      "repo": "beyond-the-cloud-dev/trigger-lib",
+      "commit": "9ade9b1eb2a57dafa012e4a8f4d3da00d61fd342",
+      "milestone": 2
+    },
+    "Portwood": {
+      "repo": "Portwood-Global-Solutions/Portwood",
+      "commit": "2f11948da34a405478ecfbd46eebba7903673766",
+      "milestone": 2
+    },
+    "rflib": {
+      "repo": "j-fischer/rflib",
+      "commit": "bc77533fbd68b44a30683b82308b0b95691e9519",
+      "milestone": 2
+    },
+    "kerndx": {
+      "repo": "JVB-Consulting/kerndx",
+      "commit": "85fd3cd62ec4c57b1e422073b2098aba619551ec",
+      "milestone": 3
+    },
+    "expression": {
+      "repo": "cesarParra/expression",
+      "commit": "8740d5b2ff2d2b225d2f90c13f0cd5d6dc002797",
+      "milestone": 3
+    },
+    "uow-transaction-orchestrator": {
+      "repo": "vipultaylor/uow-transaction-orchestrator",
+      "commit": "72f5b0b28e7c5f7a3c3808d7753a58ca253c6601",
+      "milestone": 3
+    },
+    "watson-salesforce-sdk": {
+      "repo": "watson-developer-cloud/salesforce-sdk",
+      "commit": "67dc90db608a031971d3c12940c729ec152accdd",
+      "milestone": 3
+    },
+    "apex-queue": {
+      "repo": "berehovskyi/apex-queue",
+      "commit": "d841a638cb7d49a70e6df30e596e03b1d52ba8a2",
+      "milestone": 3
+    },
+    "apex-recipes": {
+      "repo": "trailheadapps/apex-recipes",
+      "commit": "40e9e72def61f4c29d12448a16769aff3c3e48a7",
+      "milestone": 4
+    }
+  },
+  "packages": {
+    "Contacts_and_Organizations": {
+      "repo": "SalesforceFoundation/Contacts_and_Organizations",
+      "commit": "29d25275ce2fc3e988cfd0709f247e3fae9d8afa"
+    },
+    "Households": {
+      "repo": "SalesforceFoundation/Households",
+      "commit": "8e93b971373c76641449cbbef2288bcd0e3a0b12"
+    },
+    "Recurring_Donations": {
+      "repo": "SalesforceFoundation/Recurring_Donations",
+      "commit": "ec61b308fed747538b9c0b49f1625626c908f3e2"
+    },
+    "Relationships": {
+      "repo": "SalesforceFoundation/Relationships",
+      "commit": "e1f2efe87e5394bd6c1db11f27ca1309e955bf19"
+    },
+    "Affiliations": {
+      "repo": "SalesforceFoundation/Affiliations",
+      "commit": "10f0aa8d25c8346853265b9a8e9056fba29d9eba"
+    }
+  }
+}

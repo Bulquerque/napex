@@ -1,7 +1,7 @@
 // Flow runner: interviews started from Apex (`Flow.Interview`): reading the input map, running an autolaunched flow to its end (as `start()` and as an `Invocable.Action` do), and the Apex classes `Flow.Interview.<Name>` of the project's flows.
 
 import type { FlowDefinition, FlowVariable } from '@napex/schema';
-import { ApexException, NotImplementedError, defineNativeClasses, type FlowInvocation, type InterviewState, type NativeContext, type NativeClasses, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, defineNativeClasses, isId, type FlowInvocation, type InterviewState, type NativeContext, type NativeClasses, type Value } from '@napex/apex-model';
 import { compiledFlow, type Flows } from './compile.ts';
 import { unhandledFault } from './fault.ts';
 import { declaredOutputs, interviewFrame, outputsOf } from './frame.ts';
@@ -18,6 +18,12 @@ function inputsOf(host: FlowHost, map: Value): Map<string, Value> {
 export function newInterview(flows: Flows, host: FlowHost, name: string, inputs: Value): InterviewState | undefined {
   const def = flows.get(name.toLowerCase());
   return def && { flow: def.name, inputs: inputsOf(host, inputs) };
+}
+
+export function isLocalNamespace(host: FlowHost, namespaces: ReadonlySet<string>, namespace: string): boolean {
+  if (/^[ \t\n]*$/.test(namespace)) return true;
+  if (namespaces.has(namespace.toLowerCase()) || !namespace.trim()) throw new NotImplementedError(`Flow.Interview.createInterview in the namespace ${namespace}`, host.loc);
+  return false;
 }
 
 function refuseStart(def: FlowDefinition, host: FlowHost): void {
@@ -42,11 +48,24 @@ export function invokeFlow(flows: Flows, host: FlowHost, name: string, inputs: V
   if (!interview) return undefined;
   const def = flows.get(name.toLowerCase())!;
   if (def.processType !== undefined && def.processType !== 'AutoLaunchedFlow') throw new NotImplementedError(`flow ${def.name}: Invocable.Action of the process type ${def.processType}`, host.loc);
+  const refused = refusedInput(def, interview.inputs);
+  if (refused) return { fault: refused };
   const frame = interviewFrame(host, compiledFlow(flows, def), interview.inputs);
   const [failure] = advance([frame], frame.flow);
   if (!failure) return { outputs: declaredOutputs(frame) };
   if (failure.fault.code === 'APEX_FAILED') throw new NotImplementedError(`flow ${def.name}: Invocable.Action of a flow whose Apex action fails`, host.loc);
+  if (failure.fault.hidesCode) throw new NotImplementedError(`flow ${def.name}: Invocable.Action of a flow whose logged email is refused (${failure.fault.code})`, host.loc);
   return { fault: { code: failure.fault.code, message: failure.fault.unhandled } };
+}
+
+function refusedInput(def: FlowDefinition, inputs: ReadonlyMap<string, Value>): { code: string; message: string } | undefined {
+  for (const v of def.variables.values()) {
+    if (!v.isInput || v.dataType !== 'String') continue;
+    const value = inputs.get(v.name.toLowerCase());
+    const given = !v.isCollection ? isId(value ?? null) && 'ID' : value?.t === 'Ref' && value.v.type.args[0]?.name === 'Id' && 'ScalarList';
+    if (given) return { code: 'INVALID_INPUT', message: `The input parameter "${v.name}" can't accept values of type ${given}.` };
+  }
+  return undefined;
 }
 
 function apexTypeOf(v: FlowVariable): string {
@@ -64,6 +83,7 @@ export function interviewTypes(flows: Flows, start: (ctx: NativeContext, name: s
         params: ['Map<String,Object>'],
         impl: (ctx: NativeContext, self: { native?: unknown }, [inputs]: Value[]) => {
           self.native = start(ctx, def.name, inputs ?? null);
+          if ((inputs ?? null) === null) throw new ApexException('System.NullPointerException', 'Argument initialValues cannot be null');
         },
       },
     ],

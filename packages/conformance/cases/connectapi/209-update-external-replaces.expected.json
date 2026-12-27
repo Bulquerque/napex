@@ -1,0 +1,163 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "a = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[{\"headerName\":\"X-One\",\"headerValue\":\"one\",\"id\":\"0pu+15\",\"sequenceNumber\":1},{\"headerName\":\"X-Two\",\"headerValue\":\"two\",\"id\":\"0pu+15\",\"sequenceNumber\":2}],\"developerName\":\"Sb_Run209a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run209a label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1},{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P2\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":2}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run209a\"}"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "same input again = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[{\"headerName\":\"X-One\",\"headerValue\":\"one\",\"id\":\"0pu+15\",\"sequenceNumber\":1},{\"headerName\":\"X-Two\",\"headerValue\":\"two\",\"id\":\"0pu+15\",\"sequenceNumber\":2}],\"developerName\":\"Sb_Run209a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run209a label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1},{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P2\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":2}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run209a\"}"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "same input credential id same=true"
+    },
+    {
+      "line": 132,
+      "level": "DEBUG",
+      "message": "same input Sb_P1 id same=true"
+    },
+    {
+      "line": 132,
+      "level": "DEBUG",
+      "message": "same input Sb_P2 id same=true"
+    },
+    {
+      "line": 137,
+      "level": "DEBUG",
+      "message": "same input X-One id same=true"
+    },
+    {
+      "line": 137,
+      "level": "DEBUG",
+      "message": "same input X-Two id same=true"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "lists left out = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run209a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run209a label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run209a\"}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "b = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[{\"headerName\":\"X-One\",\"headerValue\":\"one\",\"id\":\"0pu+15\",\"sequenceNumber\":1},{\"headerName\":\"X-Two\",\"headerValue\":\"two\",\"id\":\"0pu+15\",\"sequenceNumber\":2}],\"developerName\":\"Sb_Run209b\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run209b label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1},{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P2\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":2}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run209b\"}"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "empty lists = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run209b\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run209b label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run209b\"}"
+    },
+    {
+      "line": 216,
+      "level": "DEBUG",
+      "message": "Sb_Run209a read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run209a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run209a label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run209a\"}"
+    },
+    {
+      "line": 216,
+      "level": "DEBUG",
+      "message": "Sb_Run209b read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run209b\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run209b label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run209b\"}"
+    },
+    {
+      "line": 184,
+      "level": "DEBUG",
+      "message": "c = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run209c\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run209c label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run209c\"}"
+    },
+    {
+      "line": 158,
+      "level": "DEBUG",
+      "message": "principal renamed with its id ! ConnectApi.ConnectApiException [INVALID_API_INPUT] You provided a value for \"Id\", but the existing ExternalCredentialPrincipalParameter with that value of \"Id\" has a different name and type."
+    },
+    {
+      "line": 273,
+      "level": "DEBUG",
+      "message": "renamed keeps id=true"
+    },
+    {
+      "line": 253,
+      "level": "DEBUG",
+      "message": "principal of another name without id = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run209c\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run209c label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_Other\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run209c\"}"
+    },
+    {
+      "line": 158,
+      "level": "DEBUG",
+      "message": "the id of a removed principal ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The ID parameter \"Id\" doesn't exist or you don't have permission to access it."
+    },
+    {
+      "line": 158,
+      "level": "DEBUG",
+      "message": "a malformed principal id ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The nonsense parameter \"Id\" doesn't exist or you don't have permission to access it."
+    },
+    {
+      "line": 253,
+      "level": "DEBUG",
+      "message": "one header = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[{\"headerName\":\"X-One\",\"headerValue\":\"one\",\"id\":\"0pu+15\",\"sequenceNumber\":1}],\"developerName\":\"Sb_Run209c\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run209c label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run209c\"}"
+    },
+    {
+      "line": 253,
+      "level": "DEBUG",
+      "message": "header changed without id = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[{\"headerName\":\"X-One\",\"headerValue\":\"changed\",\"id\":\"0pu+15\",\"sequenceNumber\":1}],\"developerName\":\"Sb_Run209c\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run209c label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run209c\"}"
+    },
+    {
+      "line": 288,
+      "level": "DEBUG",
+      "message": "header without id keeps id=true"
+    },
+    {
+      "line": 158,
+      "level": "DEBUG",
+      "message": "header renamed with id ! ConnectApi.ConnectApiException [INVALID_API_INPUT] You provided a value for \"Id\", but the existing AuthHeader with that value of \"Id\" has a different name and type."
+    },
+    {
+      "line": 292,
+      "level": "DEBUG",
+      "message": "header with id keeps id=true"
+    },
+    {
+      "line": 299,
+      "level": "DEBUG",
+      "message": "two principals and two headers of one sequence number ! ConnectApi.ConnectApiException [INVALID_FIELD] The sequence number must be unique and greater than 0."
+    },
+    {
+      "line": 299,
+      "level": "DEBUG",
+      "message": "principals and headers without sequence number ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The parameter type \"NamedPrincipal\" requires these fields: SequenceNumber."
+    },
+    {
+      "line": 299,
+      "level": "DEBUG",
+      "message": "headers without sequence number ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The parameter type \"AuthHeader\" requires these fields: SequenceNumber."
+    },
+    {
+      "line": 501,
+      "level": "DEBUG",
+      "message": "clean Sb_Run209a deleted"
+    },
+    {
+      "line": 501,
+      "level": "DEBUG",
+      "message": "clean Sb_Run209b deleted"
+    },
+    {
+      "line": 501,
+      "level": "DEBUG",
+      "message": "clean Sb_Run209c deleted"
+    },
+    {
+      "line": 428,
+      "level": "DEBUG",
+      "message": "clean Sb_Run209d ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run209d\" might not exist."
+    },
+    {
+      "line": 428,
+      "level": "DEBUG",
+      "message": "clean Sb_Run209e ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run209e\" might not exist."
+    }
+  ],
+  "exception": null
+}

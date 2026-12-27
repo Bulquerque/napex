@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ace__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Ace</label>
+    <referenceTo>Sb_KinMany__mdt</referenceTo>
+    <relationshipLabel>Sb_Aces</relationshipLabel>
+    <relationshipName>Sb_Aces</relationshipName>
+    <required>false</required>
+    <type>MetadataRelationship</type>
+</CustomField>

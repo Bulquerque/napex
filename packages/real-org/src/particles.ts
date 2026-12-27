@@ -23,6 +23,7 @@ export interface Particle {
   IsCaseSensitive?: boolean;
   IsHtmlFormatted?: boolean;
   IsNameField?: boolean;
+  IsNamePointing?: boolean;
   RelationshipName?: string | null;
   ReferenceTo?: { referenceTo: string[] | string | null } | null;
 }
@@ -47,6 +48,7 @@ const PARTICLE_COLUMNS = [
   'IsCaseSensitive',
   'IsHtmlFormatted',
   'IsNameField',
+  'IsNamePointing',
   'RelationshipName',
   'ReferenceTo',
 ];
@@ -92,6 +94,7 @@ function hiddenField(p: Particle): FieldSchema {
     caseSensitive: p.IsCaseSensitive,
     htmlFormatted: p.IsHtmlFormatted,
     nameField: p.IsNameField,
+    namePointing: p.IsNamePointing,
     referenceTo: ref ? (Array.isArray(ref) ? ref : [ref]) : undefined,
     relationshipName: p.RelationshipName ?? null,
   });

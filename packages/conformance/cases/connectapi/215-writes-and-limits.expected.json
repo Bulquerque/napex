@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "start: dml=0 rows=0 callouts=0 queries=0 queryRows=0 publish=0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "create ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run215\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run215 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run215\"}"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "create ec: dml=1 rows=1 callouts=0 queries=0 queryRows=0 publish=0"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "create nc = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run215n\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run215\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run215 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run215\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run215n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run215n\"}"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "create nc: dml=2 rows=2 callouts=0 queries=0 queryRows=0 publish=0"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "update ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run215\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run215 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run215n\",\"externalCredentials\":[],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run215n label\",\"parameters\":[],\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run215n\"}],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run215\"}"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "update ec: dml=3 rows=3 callouts=0 queries=0 queryRows=0 publish=0"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "update nc = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run215n\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run215\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run215 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run215\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run215n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run215n\"}"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "update nc: dml=4 rows=4 callouts=0 queries=0 queryRows=0 publish=0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "refused create ! ConnectApi.ConnectApiException [DUPLICATE_DEVELOPER_NAME] This Name already exists or has been previously used.  Please choose a different name."
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "refused create: dml=4 rows=4 callouts=0 queries=0 queryRows=0 publish=0"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Sb_Run215 read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run215\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run215 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run215n\",\"externalCredentials\":[],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run215n label\",\"parameters\":[],\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run215n\"}],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run215\"}"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "read: dml=4 rows=4 callouts=0 queries=0 queryRows=0 publish=0"
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "delete nc deleted"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "delete nc: dml=5 rows=5 callouts=0 queries=0 queryRows=0 publish=0"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "delete ec deleted"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "delete ec: dml=6 rows=6 callouts=0 queries=0 queryRows=0 publish=0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "refused delete ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run215\" might not exist."
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "refused delete: dml=6 rows=6 callouts=0 queries=0 queryRows=0 publish=0"
+    },
+    {
+      "line": 142,
+      "level": "DEBUG",
+      "message": "clean Sb_Run215n ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run215n\" might not exist."
+    },
+    {
+      "line": 142,
+      "level": "DEBUG",
+      "message": "clean Sb_Run215 ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run215\" might not exist."
+    }
+  ],
+  "exception": null
+}

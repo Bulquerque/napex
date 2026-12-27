@@ -2,9 +2,8 @@
 
 import type { Run } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { ApexException, NotImplementedError, ref, typeNameOf, fieldApexType, isStored, findChildRelationship, findField, isEventId, findRelationship, checkedId, readFieldAsSource, readParent, relationshipType, setField, setParent, sobjectOf, type FieldDescribe, type SObjectState, type Value, type SObjectDescribe, sobjectFieldValue, sobjectTypeValue } from '@napex/apex-model';
+import { ApexException, NotImplementedError, ref, typeNameOf, fieldApexType, isStored, findChildRelationship, findField, isEventId, findRelationship, checkedId, readFieldAsSource, readParent, relationshipType, setField, setParent, sobjectOf, type FieldDescribe, type SObjectState, type Value, type SObjectDescribe, sobjectFieldValue, sobjectTypeValue, enumConstant } from '@napex/apex-model';
 import type { NativeClass } from '../program/registry.ts';
-import { enumConstant } from '../operators/literals.ts';
 import { anyType } from '../program/type-names.ts';
 import { classOf } from '../program/classes.ts';
 import { convert } from '../types/convert.ts';
@@ -14,7 +13,7 @@ import { nested } from './frames.ts';
 
 export function sobjectTypeMember(rt: Run, sobject: SObjectDescribe, name: string, loc: A.Loc): { type: string; value: Value } {
   const key = name.toLowerCase();
-  const field = key === 'sobjecttype' ? undefined : findField(sobject, name);
+  const field = findField(sobject, name);
   if (field) return { type: 'Schema.SObjectField', value: sobjectFieldValue(sobject.name, field.name) };
   const fields = key === 'fields' ? rt.program.natives.findClass('SObjectType')?.staticLookup?.(rt.context(loc), `${sobject.name}.fields`) : undefined;
   if (fields) return fields;
@@ -78,7 +77,7 @@ export function memberPlace(rt: Run, value: Exclude<Value, null>, name: string, 
       const refuse = () => {
         throw new NotImplementedError(`assigning ${name} on ${typeNameOf(value)}`, loc);
       };
-      return { type: { name: getter.type, args: [], loc }, get: () => getter.get(obj), set: refuse };
+      return { type: { name: getter.type, args: [], loc }, get: () => getter.get(obj, rt.context(loc)), set: refuse };
     }
     const found = native?.memberLookup?.(rt.context(loc), obj, name);
     if (found) {

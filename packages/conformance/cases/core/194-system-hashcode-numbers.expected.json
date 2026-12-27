@@ -1,0 +1,143 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "-5"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "2147483647"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "5"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "705032705"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "705032702"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "1073217536"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1073217536"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "639631363"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "1593414119"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "-1507852285"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "1075052544"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1075052544"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1073217536"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "639631363"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "1073217536"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "1073217536"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1073217536"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "497"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4683"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "1073217567"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "1231"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "1237"
+    }
+  ],
+  "exception": null
+}

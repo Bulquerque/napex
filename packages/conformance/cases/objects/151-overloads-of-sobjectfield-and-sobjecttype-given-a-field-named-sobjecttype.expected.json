@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "SobjectType: SObjectField;"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "SObjectType: SObjectField;"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Schema: SObjectField;"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "of SobjectType: of SObjectField;"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "of SObjectType: of SObjectField;"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "of Schema: of SObjectField;"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "of getSObjectType: of SObjectType;"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "of control: of SObjectType;"
+    }
+  ],
+  "exception": null
+}

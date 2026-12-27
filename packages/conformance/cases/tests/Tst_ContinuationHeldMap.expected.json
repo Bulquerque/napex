@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "held",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: empty 0\nheld after add 0 false\nagain 1\nsame false false\nlater 0 1 2",
+      "stackTrace": "Class.Tst_ContinuationHeldMap.held: line 21, column 1"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_AwIter001","problem":null},
+    {"name":"Sb_AwIter002","problem":{"message":"Method does not exist or incorrect signature: void add(List<String>) from the type List<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter003","problem":null},
+    {"name":"Sb_AwIter004","problem":{"message":"Method does not exist or incorrect signature: void add(Set<String>) from the type List<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter005","problem":{"message":"Method does not exist or incorrect signature: void add(Map<String,Integer>) from the type List<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter006","problem":{"message":"Method does not exist or incorrect signature: void add(Object) from the type List<System.Iterable<Integer>>","line":4}},
+    {"name":"Sb_AwIter007","problem":{"message":"Method does not exist or incorrect signature: void add(Integer) from the type List<System.Iterable<Integer>>","line":4}},
+    {"name":"Sb_AwIter008","problem":null},
+    {"name":"Sb_AwIter009","problem":{"message":"Method does not exist or incorrect signature: void add(Integer, List<String>) from the type List<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter010","problem":{"message":"Method does not exist or incorrect signature: void set(Integer, List<String>) from the type List<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter011","problem":{"message":"Method does not exist or incorrect signature: void contains(List<String>) from the type List<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter012","problem":{"message":"Method does not exist or incorrect signature: void add(List<String>) from the type Set<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter013","problem":{"message":"Method does not exist or incorrect signature: void put(String, List<String>) from the type Map<String,System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter014","problem":{"message":"Method does not exist or incorrect signature: void get(List<String>) from the type Map<System.Iterable<Integer>,Integer>","line":3}},
+    {"name":"Sb_AwIter015","problem":{"message":"Method does not exist or incorrect signature: void add(Integer, Set<String>) from the type List<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter016","problem":{"message":"Method does not exist or incorrect signature: void set(Integer, Set<String>) from the type List<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter017","problem":{"message":"Method does not exist or incorrect signature: void contains(Set<String>) from the type List<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter018","problem":{"message":"Method does not exist or incorrect signature: void add(Set<String>) from the type Set<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter019","problem":{"message":"Method does not exist or incorrect signature: void put(String, Set<String>) from the type Map<String,System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter020","problem":{"message":"Method does not exist or incorrect signature: void get(Set<String>) from the type Map<System.Iterable<Integer>,Integer>","line":3}},
+    {"name":"Sb_AwIter021","problem":null},
+    {"name":"Sb_AwIter022","problem":{"message":"Method does not exist or incorrect signature: void addAll(List<List<String>>) from the type List<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter023","problem":{"message":"Method does not exist or incorrect signature: void addAll(List<Set<String>>) from the type List<System.Iterable<Integer>>","line":3}},
+    {"name":"Sb_AwIter024","problem":null},
+    {"name":"Sb_AwIter025","problem":null},
+    {"name":"Sb_AwIter026","problem":{"message":"Method does not exist or incorrect signature: void add(List<SObject>) from the type List<System.Iterable<Account>>","line":3}},
+    {"name":"Sb_AwIter027","problem":null},
+    {"name":"Sb_AwIter028","problem":null}
+  ]
+}

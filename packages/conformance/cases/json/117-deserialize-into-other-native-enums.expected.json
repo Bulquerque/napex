@@ -1,0 +1,368 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "RoundingMode System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "HALF_UP"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "The type System.RoundingMode does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "TriggerOperation System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "The type System.TriggerOperation does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "AccessType System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "READABLE"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "The type System.AccessType does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Schema.DisplayType System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "STRING"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "The type Schema.DisplayType does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Schema.SoapType System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "ID"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "The type Schema.SoapType does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Quiddity System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "ANONYMOUS"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "The type System.Quiddity does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "JSONToken System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "START_ARRAY"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "The type System.JSONToken does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "DomainType System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "ORG_MY_DOMAIN"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "The type System.DomainType does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "ApexPages.Severity System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "ERROR"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "The type ApexPages.Severity does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "Dom.XmlNodeType System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "TEXT"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "The type Dom.XmlNodeType does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Metadata.DeployStatus System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "Succeeded"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "The type Metadata.DeployStatus does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "ParentJobResult System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "SUCCESS"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "The type System.ParentJobResult does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "Cache.Visibility System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "ALL"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "The type cache.Visibility does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "FormulaEval.FormulaReturnType System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "STRING"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "The type formulaeval.FormulaReturnType does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "Messaging.AttachmentRetrievalOption System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "NONE"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "The type Messaging.AttachmentRetrievalOption does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Schema.SObjectDescribeOptions System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "FULL"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "The type Schema.SObjectDescribeOptions does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "Schema.FieldDescribeOptions System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "DEFAULT"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "The type Schema.FieldDescribeOptions does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "FormulaEval.FormulaGlobal System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "USER"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "The type formulaeval.FormulaGlobal does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "Unknown field: System.RoundingMode.a"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "Unknown field: System.TriggerOperation.a"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "Unknown field: System.AccessType.a"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "Unknown field: Schema.DisplayType.a"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "Unknown field: Schema.SoapType.a"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Unknown field: System.Quiddity.a"
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "Unknown field: System.JSONToken.a"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "Unknown field: System.DomainType.a"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "Unknown field: ApexPages.Severity.a"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "Unknown field: Dom.XmlNodeType.a"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "Unknown field: Metadata.DeployStatus.a"
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "Unknown field: System.ParentJobResult.a"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "Unknown field: cache.Visibility.a"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "Unknown field: formulaeval.FormulaReturnType.a"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "Unknown field: Messaging.AttachmentRetrievalOption.a"
+    },
+    {
+      "line": 92,
+      "level": "DEBUG",
+      "message": "Unknown field: Schema.SObjectDescribeOptions.a"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "Unknown field: Schema.FieldDescribeOptions.a"
+    },
+    {
+      "line": 94,
+      "level": "DEBUG",
+      "message": "Unknown field: formulaeval.FormulaGlobal.a"
+    }
+  ],
+  "exception": null
+}

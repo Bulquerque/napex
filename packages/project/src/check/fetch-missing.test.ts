@@ -29,6 +29,16 @@ describe('napex check --fetch-missing', () => {
     expect(r.written).toEqual(expect.arrayContaining(['force-app/main/default/classes/Other.cls', 'force-app/main/default/classes/Other.cls-meta.xml']));
   });
 
+  it('writes into a default package directory written with backslashes', async () => {
+    const dir = project({
+      'sfdx-project.json': JSON.stringify({ packageDirectories: [{ path: 'plugins\\Logger', default: true }], sourceApiVersion: '68.0' }),
+      'plugins/Logger/classes/Svc.cls': SVC,
+    });
+    const r = await fetch(dir, org());
+    expect(r.written).toContain('plugins/Logger/main/default/classes/Other.cls');
+    expect(tree(join(dir, 'plugins/Logger/main/default/classes'))).toContain('Other.cls');
+  });
+
   it('writes into the folder --fetch-missing= gives', async () => {
     const dir = fixture();
     const r = await fetch(dir, org(), { into: 'fetched' });

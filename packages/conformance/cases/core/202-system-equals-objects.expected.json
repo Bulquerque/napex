@@ -1,0 +1,138 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "enum true false true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "enum text false false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "list true false true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "list set false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "set true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "map true false"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "record true false false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "token true false true false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "type true false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "plain true false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "equals called on first"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "keyed true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "equals called on first"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "keyed itself true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "equals called on first"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "keyed plain false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "plain keyed false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "equals called on first"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "keyed null false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "equals called on first"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "held true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "equals called on first"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "held null false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "held hash 1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "equals called on first"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "method null false"
+    }
+  ],
+  "exception": null
+}

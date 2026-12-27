@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { CASES_DIR, type Case, type Outcome, type Shown } from '../case.ts';
 import { casesMatching, checkCase, kindOf, listCases } from '../kinds.ts';
-import type { LockHolder, LockOptions } from '../local/machine-lock.ts';
+import type { LockHolder, LockOptions } from '@napex/project';
 import { orgIoOf } from '../scratch-orgs/deploy.ts';
 import { inPoolTurn, openPool, OtherOrgError, poolAliases, refuseOverEmailLimit } from '../scratch-orgs/pool.ts';
 import { openScratchOrg, type ScratchOrg } from '../scratch-orgs/scratch-org.ts';

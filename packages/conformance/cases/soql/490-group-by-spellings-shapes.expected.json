@@ -1,0 +1,413 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "two fields"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED b=two n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=Red b=ONE n=2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue b=One n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=TWO n=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "two fields swapped"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED b=two n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=Red b=ONE n=2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue b=One n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=TWO n=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "two fields ordered"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue b=One n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=Red b=ONE n=2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=TWO n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED b=two n=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "relationship"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=NORTH n=3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=south n=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "field and relationship"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED b=NORTH n=2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=Red b=south n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue b=North n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=null n=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "rollup"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED b=null n=3 ga=0 gb=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED b=two n=1 ga=0 gb=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=Red b=ONE n=2 ga=0 gb=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue b=One n=1 ga=0 gb=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue b=null n=1 ga=0 gb=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=TWO n=1 ga=0 gb=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=null n=1 ga=0 gb=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=null n=5 ga=1 gb=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "rollup reversed"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED b=two n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=Red b=ONE n=2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue b=One n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=ONE n=3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=TWO n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=TWO n=2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=null n=5"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "cube"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED b=null n=3 ga=0 gb=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED b=two n=1 ga=0 gb=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=Red b=ONE n=2 ga=0 gb=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue b=One n=1 ga=0 gb=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue b=null n=1 ga=0 gb=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=ONE n=3 ga=1 gb=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=TWO n=1 ga=0 gb=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=TWO n=2 ga=1 gb=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=null n=1 ga=0 gb=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null b=null n=5 ga=1 gb=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "having equals"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED n=3"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "having not"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null n=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "having in"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED n=3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue n=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "having like"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED n=3"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "having count"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "order by count"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED n=3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue n=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "order by max"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=blue hi=One"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=null hi=TWO"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=RED hi=two"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "picklist"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=Damp n=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=Plain n=2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a=zeta n=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "picklist aggregates"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "d=3 lo=Damp hi=zeta"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "70"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "70"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "70"
+    }
+  ],
+  "exception": null
+}

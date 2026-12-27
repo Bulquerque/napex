@@ -1,7 +1,7 @@
-// Workflow rules, criteria: whether a rule's formula, or its criteria items with their filter logic, hold for a record's fields (cases workflow/002, 004, 008-011).
+// Rule criteria, of workflow, assignment, auto-response and escalation rules: whether a rule's formula, or its criteria items with their filter logic, hold for a record's fields (cases workflow/002, 004, 008-011).
 
 import type { SaveHost } from '../../save-host.ts';
-import { NotImplementedError, dayNumber, findField, parseFilterLogic, temporalOf, type FieldDescribe, type SObjectDescribe, type Value, type WorkflowRule } from '@napex/apex-model';
+import { NotImplementedError, dayNumber, findField, parseFilterLogic, temporalOf, type FieldDescribe, type FilterOps, type SObjectDescribe, type Value, type RuleCriteria } from '@napex/apex-model';
 import { evaluate, fieldsSource } from '../../../formulas/index.ts';
 import type { StoredFields } from '../../../records/index.ts';
 
@@ -11,11 +11,11 @@ export interface Subject {
   prior?: StoredFields;
 }
 
-const TEXT = new Set(['string', 'textarea', 'picklist', 'email', 'phone', 'url', 'id', 'reference', 'combobox']);
+const TEXT = new Set(['string', 'textarea', 'picklist', 'email', 'phone', 'url', 'id', 'combobox']);
 const NUMBER = new Set(['int', 'double', 'currency', 'percent', 'long']);
 
 const gap = (host: SaveHost, what: string): never => {
-  throw new NotImplementedError(`workflow rules: ${what}`, host.loc);
+  throw new NotImplementedError(`rule criteria: ${what}`, host.loc);
 };
 
 function textOf(host: SaveHost, v: Value): string | null {
@@ -92,11 +92,15 @@ function dateHolds(host: SaveHost, operation: string, value: Value, want: string
   return gap(host, `the operation ${operation} on a date field`);
 }
 
-function itemHolds(host: SaveHost, d: SObjectDescribe, item: NonNullable<WorkflowRule['items']>[number], fields: StoredFields): boolean {
-  const path = item.field.slice(item.field.indexOf('.') + 1);
-  const field: FieldDescribe | undefined = path.includes('.') ? undefined : findField(d, path);
+function itemHolds(host: SaveHost, d: SObjectDescribe, item: NonNullable<RuleCriteria['items']>[number], fields: StoredFields): boolean {
+  const at = item.field.lastIndexOf('.');
+  const object = item.field.slice(0, Math.max(at, 0)).toLowerCase();
+  const own = !object || d.name.toLowerCase() === object || d.name.toLowerCase().endsWith(`__${object}`);
+  const field: FieldDescribe | undefined = own ? findField(d, item.field.slice(at + 1)) : undefined;
   if (!field) return gap(host, `the criteria field ${item.field}, which is not a field of ${d.name}`);
+  if (field.formula || field.rollup) return gap(host, `the criteria field ${item.field}, which is calculated`);
   const value = fields.get(field.name.toLowerCase())?.value ?? null;
+  if (!item.value || (item.value.includes(',') && TEXT.has(field.type))) return gap(host, `the criteria value ${item.value ? `${item.value}, which lists several` : 'of a blank'} for ${item.field}`);
   if (TEXT.has(field.type)) return textHolds(host, item.operation, value, item.value);
   if (NUMBER.has(field.type)) return numberHolds(host, item.operation, value, item.value);
   if (field.type === 'boolean') return checkboxHolds(host, item.operation, value, item.value);
@@ -105,19 +109,37 @@ function itemHolds(host: SaveHost, d: SObjectDescribe, item: NonNullable<Workflo
   return gap(host, `a criteria item on a ${field.type} field`);
 }
 
-function filterHolds(host: SaveHost, logic: string, results: boolean[]): boolean {
-  const parsed = parseFilterLogic(logic, results.length) ?? gap(host, `the filter logic ${logic}`);
-  return parsed<boolean>({ item: (i) => results[i]!, not: (a) => !a, and: (a, b) => a && b, or: (a, b) => a || b });
+type Answer = boolean | NotImplementedError;
+
+const FILTER: Omit<FilterOps<Answer>, 'item'> = {
+  not: (a) => (typeof a === 'boolean' ? !a : a),
+  and: (a, b) => (a === false || b === false ? false : a === true ? b : a),
+  or: (a, b) => (a === true || b === true ? true : a === false ? b : a),
+};
+
+function answerOf(holds: () => boolean): Answer {
+  try {
+    return holds();
+  } catch (err) {
+    if (err instanceof NotImplementedError) return err;
+    throw err;
+  }
 }
 
-export function meets(host: SaveHost, d: SObjectDescribe, rule: WorkflowRule, subject: Subject): boolean {
+function itemsHold(host: SaveHost, logic: string | undefined, answers: Answer[]): boolean {
+  const parsed = logic ? (parseFilterLogic(logic, answers.length) ?? gap(host, `the filter logic ${logic}`)) : undefined;
+  const answer = parsed ? parsed<Answer>({ ...FILTER, item: (i) => answers[i]! }) : answers.reduce(FILTER.and);
+  if (typeof answer !== 'boolean') throw answer;
+  return answer;
+}
+
+export function meets(host: SaveHost, d: SObjectDescribe, rule: RuleCriteria & { name: string }, subject: Subject): boolean {
   if (rule.formula !== undefined) {
-    const formula = { name: 'WorkflowRule', type: 'boolean', formula: rule.formula };
+    const formula = { name: 'RuleCriteria', type: 'boolean', formula: rule.formula };
     const prior = subject.prior ? fieldsSource(host.formulas, d, subject.prior) : undefined;
-    const result = evaluate(host.formulas, fieldsSource(host.formulas, d, subject.fields), formula, 0, { isNew: subject.isNew, prior, what: `workflow rule ${rule.name}` });
+    const result = evaluate(host.formulas, fieldsSource(host.formulas, d, subject.fields), formula, 0, { isNew: subject.isNew, prior, what: `the criteria of ${rule.name}` });
     return result?.t === 'Boolean' && result.v;
   }
   if (!rule.items?.length) return gap(host, `${rule.name}, which has no criteria`);
-  const results = rule.items.map((item) => itemHolds(host, d, item, subject.fields));
-  return rule.filter ? filterHolds(host, rule.filter, results) : results.every(Boolean);
+  return itemsHold(host, rule.filter, rule.items.map((item) => answerOf(() => itemHolds(host, d, item, subject.fields))));
 }

@@ -8,7 +8,13 @@ Phases are plain functions with names from a closed list, in the order Salesforc
 
 The `SaveHost` is all a save knows of the program around it. Saving declares the ports for triggers and flows there, and `classes/src/apex-host/` fills them. The trigger port only answers which triggers an object has for an event, each with its name and a way to run it. Saving sets up what `Trigger.new` and the rest return, runs the triggers in order and decides whether a failure stops the rest: it does in a save, and does not when platform events are delivered. With `--trace`, each phase writes a line with its object and rows, and a line for each row it refuses; a phase that does nothing writes none, and a run without the flag builds no line.
 
-A phase that is not built stops with a Gap for a record that source's automation may run for. Assignment, auto-response and escalation rules have no reader yet and are [skipped silently](../../reference/compatibility.md#not-built).
+A phase that is not built stops with a Gap for a record that source's automation may run for. Its module is `packages/org/src/saving/phases/unbuilt-automations.ts`, and `automationNamed` words the Gap and the list of `napex gaps` alike.
+
+- Assignment rules start only for a save whose `DmlOptions` ask, given with the call or set on the record (cases order/053, 054). Auto-response rules follow `triggerAutoResponseEmail`, which rests on the Apex Reference Guide: their email leaves nothing a test can read, and a rule needs a sender address verified in the org, so none is recorded.
+- Escalation rules stop a save that meets an entry, though the row shows nothing of it (case order/055).
+- A process stops a save when its decisions lead to an action, and one that runs only for a new record leaves an update (cases workflow/016-018). The flow runner walks them, `packages/flow/src/running/unbuilt-start.ts`.
+- Conditions Napex cannot tell stop too, naming the automation.
+- A query of `SlaProcess` stops when source has an entitlement process, because an empty answer would let a test go on without it.
 
 ## Platform behaviour is a save plan per object
 
@@ -55,6 +61,10 @@ A scheduled job runs at `Test.stopTest` when its name is scheduled then. This ha
 A `@future` call has no `AsyncApexJob` row in a test until it runs, so a test cannot abort one (case tests/Tst_UndoneScheduleEdges).
 
 Published platform events are not in the list. In a test the org delivers an event published by the undone work, after commit or immediately, after a refusal and after a rollback alike, and one delivery per publish: a row tried again publishes twice. Only what `Limits` counted for the publish goes back with a refusal (case events/Tst_UndoneEvents). This says nothing about a whole transaction that fails.
+
+An Apex action of a flow that throws loses the rows it saved, also when a fault path goes on (case events/Tst_PublishThenCallout, `aFailedActionLosesItsOwnRows`). An event that waits for the commit is pending work for a callout, one published immediately is not.
+
+Publishing through `EventBus` in user mode, which is the default from API 67, needs read and create on the event, and a refused event still counts as DML (case events/Tst_PlainPublishAccess). A publish callback waits on the event bus until a test delivers: the callbacks run first, one per publish call, as the Automated Process user and in the caller's limits, then the triggers and flows take everything queued, what the callbacks published included. A callback that throws does not stop the rest and keeps its DML (cases events/Tst_PublishAccess, Tst_PublishCallback).
 
 Lead conversion takes a point for the whole list and one for each conversion. A refused conversion goes back to its own point. All or none still converts the rest, whatever refused the first, so their `@future` calls run, and then goes back to the list's point. Its exception reports every refused lead, the first one in the message (cases tests/Tst_RefusedConvert, tests/Tst_RefusedConvertStatus). Before that, a list converts in bulk: the triggers see every row. After a validation rule, `addError` or a Lead trigger's exception the bulk attempt goes back, keeping its `@future` calls, and each lead converts again by itself (case tests/Tst_RefusedConvertBulk). `addError` in a conversion trigger refuses its lead as a validation rule does (case dml/911). Another refusal of a list, a lead named twice and an existing Account or Contact with update triggers are Gaps.
 

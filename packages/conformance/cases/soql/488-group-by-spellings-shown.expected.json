@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o1 : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o1 ordered : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o1 desc : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o2 : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o2 ordered : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o2 desc : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o3 : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o3 ordered : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o3 desc : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o4 : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o4 ordered : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o4 desc : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o5 : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o5 ordered : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o5 desc : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o6 : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o6 ordered : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "o6 desc : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "most : ABC 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "most ordered : ABC 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "most desc : ABC 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexed : gbc-o1 3,gbc-o2 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "account name : GBC ACME 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "account site : X 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "updated last : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "where equals : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "without the first : ABC 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "first deleted : ABC 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "first undeleted : ABC 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "middle rewritten : Abc 3"
+    }
+  ],
+  "exception": null
+}

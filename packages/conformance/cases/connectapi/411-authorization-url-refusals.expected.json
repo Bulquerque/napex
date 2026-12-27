@@ -1,0 +1,703 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "with: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp411, id=1IP9O0000004STx, label=Sb_Idp411, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp411, userInfoUrl=null]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "without: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp411No, id=1IP9O0000004SU1, label=Sb_Idp411No, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp411No, userInfoUrl=null]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "client credentials: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=ClientCredentials, authenticationProtocol=OAuth, authorizeUrl=null, callbackUrl=null, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp411Client, id=1IP9O0000004SU5, label=Sb_Idp411Client, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp411Client, userInfoUrl=null]"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "with: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=(ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientId, credentialValue=sb-dummy-id, encrypted=false], ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientSecret, credentialValue=null, encrypted=true])]"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "with json: {\"credentials\":[{\"credentialName\":\"clientId\",\"credentialValue\":\"sb-dummy-id\",\"encrypted\":false},{\"credentialName\":\"clientSecret\",\"encrypted\":true}]}"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "client: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=(ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientId, credentialValue=sb-dummy-id, encrypted=false], ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientSecret, credentialValue=null, encrypted=true])]"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "client json: {\"credentials\":[{\"credentialName\":\"clientId\",\"credentialValue\":\"sb-dummy-id\",\"encrypted\":false},{\"credentialName\":\"clientSecret\",\"encrypted\":true}]}"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "oauth: created"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "no credentials: created"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "provider of client credentials: created"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "basic: created"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "custom: created"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "no provider: ConnectApi.ConnectApiException: This external credential must have either an AuthProvider parameter or an ExternalAuthIdentityProvider parameter. [INVALID_FIELD]"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "client credentials variant: created"
+    },
+    {
+      "line": 188,
+      "level": "DEBUG",
+      "message": "no access named: https://example.com/authorize"
+    },
+    {
+      "line": 189,
+      "level": "DEBUG",
+      "message": "no access named response_type = code"
+    },
+    {
+      "line": 189,
+      "level": "DEBUG",
+      "message": "no access named client_id = sb-dummy-id"
+    },
+    {
+      "line": 189,
+      "level": "DEBUG",
+      "message": "no access named redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 189,
+      "level": "DEBUG",
+      "message": "no access named state = length 456 base64url"
+    },
+    {
+      "line": 189,
+      "level": "DEBUG",
+      "message": "no access named prompt = login"
+    },
+    {
+      "line": 193,
+      "level": "DEBUG",
+      "message": "no access named counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 161,
+      "level": "DEBUG",
+      "message": "no access per user: ConnectApi.ConnectApiException: The principalType parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 193,
+      "level": "DEBUG",
+      "message": "no access per user counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 204,
+      "level": "DEBUG",
+      "message": "grant Sb_Idp411Bare: ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Idp411Bare\" might not exist. [NOT_FOUND]"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "null input: ConnectApi.ConnectApiException: This operation requires a request body. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "null input counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "empty input: ConnectApi.ConnectApiException: Parameter principalType is required. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "empty input counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "null external: ConnectApi.ConnectApiException: Parameter externalCredential is required. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "null external counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "empty external: ConnectApi.ConnectApiException: Parameter externalCredential is required. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "empty external counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "null principal: ConnectApi.ConnectApiException: The parameter \"principalType\" must be PerUserPrincipal or the parameter \"principalName\" must be specified. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "null principal counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "empty principal: ConnectApi.ConnectApiException: The parameter \"principalType\" must be PerUserPrincipal or the parameter \"principalName\" must be specified. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "empty principal counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "null type: ConnectApi.ConnectApiException: Parameter principalType is required. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "null type counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "wrong type: ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "wrong type counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 288,
+      "level": "DEBUG",
+      "message": "aws type: https://example.com/authorize"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "aws type response_type = code"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "aws type client_id = sb-dummy-id"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "aws type redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "aws type state = length 468 other"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "aws type prompt = login"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "aws type counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "unknown external: ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Idp411Nope\" might not exist. [NOT_FOUND]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "unknown external counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "unknown principal: ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "unknown principal counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "other case: ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "other case counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "No: ConnectApi.ConnectApiException: Looks like there's a problem with the External Auth Identity Provider. Because the External Auth Identity Provider uses the OAuth AuthorizationCode ClientSecretBasic authentication protocol, you must enter a client ID. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "No counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "Cl: ConnectApi.ConnectApiException: The specified external credential developer name doesn't correspond to an External Credential with a valid configuration. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "Cl counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "Basic: ConnectApi.ConnectApiException: The specified external credential developer name doesn't correspond to an External Credential with a valid configuration. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "Basic counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "Custom: ConnectApi.ConnectApiException: The specified external credential developer name doesn't correspond to an External Credential with a valid configuration. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "Custom counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "Bare: ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Idp411Bare\" might not exist. [NOT_FOUND]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "Bare counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 261,
+      "level": "DEBUG",
+      "message": "Cc: ConnectApi.ConnectApiException: The specified external credential developer name doesn't correspond to an External Credential with a valid configuration. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "Cc counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 288,
+      "level": "DEBUG",
+      "message": "returnUrl : https://example.com/authorize"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl  response_type = code"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl  client_id = sb-dummy-id"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl  redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl  state = length 448 base64url"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl  prompt = login"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "returnUrl  counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 288,
+      "level": "DEBUG",
+      "message": "returnUrl /lightning/setup/NamedCredential/home: https://example.com/authorize"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl /lightning/setup/NamedCredential/home response_type = code"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl /lightning/setup/NamedCredential/home client_id = sb-dummy-id"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl /lightning/setup/NamedCredential/home redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl /lightning/setup/NamedCredential/home state = length 536 base64url"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl /lightning/setup/NamedCredential/home prompt = login"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "returnUrl /lightning/setup/NamedCredential/home counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 288,
+      "level": "DEBUG",
+      "message": "returnUrl sb/relative: https://example.com/authorize"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl sb/relative response_type = code"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl sb/relative client_id = sb-dummy-id"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl sb/relative redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl sb/relative state = length 494 other"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl sb/relative prompt = login"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "returnUrl sb/relative counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 288,
+      "level": "DEBUG",
+      "message": "returnUrl https://<host>/lightning/page/home: https://example.com/authorize"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl https://<host>/lightning/page/home response_type = code"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl https://<host>/lightning/page/home client_id = sb-dummy-id"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl https://<host>/lightning/page/home redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl https://<host>/lightning/page/home state = length 638 other"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl https://<host>/lightning/page/home prompt = login"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "returnUrl https://<host>/lightning/page/home counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 288,
+      "level": "DEBUG",
+      "message": "returnUrl https://example.com/back: https://example.com/authorize"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl https://example.com/back response_type = code"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl https://example.com/back client_id = sb-dummy-id"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl https://example.com/back redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl https://example.com/back state = length 524 other"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl https://example.com/back prompt = login"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "returnUrl https://example.com/back counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 288,
+      "level": "DEBUG",
+      "message": "returnUrl http://example.com/back: https://example.com/authorize"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl http://example.com/back response_type = code"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl http://example.com/back client_id = sb-dummy-id"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl http://example.com/back redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl http://example.com/back state = length 516 other"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl http://example.com/back prompt = login"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "returnUrl http://example.com/back counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 288,
+      "level": "DEBUG",
+      "message": "returnUrl sb not a url: https://example.com/authorize"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl sb not a url response_type = code"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl sb not a url client_id = sb-dummy-id"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl sb not a url redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl sb not a url state = length 492 other"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl sb not a url prompt = login"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "returnUrl sb not a url counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 288,
+      "level": "DEBUG",
+      "message": "returnUrl //example.com/x: https://example.com/authorize"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl //example.com/x response_type = code"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl //example.com/x client_id = sb-dummy-id"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl //example.com/x redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl //example.com/x state = length 484 other"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl //example.com/x prompt = login"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "returnUrl //example.com/x counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 288,
+      "level": "DEBUG",
+      "message": "returnUrl javascript:alert(1): https://example.com/authorize"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl javascript:alert(1) response_type = code"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl javascript:alert(1) client_id = sb-dummy-id"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl javascript:alert(1) redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl javascript:alert(1) state = length 504 base64url"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl javascript:alert(1) prompt = login"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "returnUrl javascript:alert(1) counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 288,
+      "level": "DEBUG",
+      "message": "returnUrl /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: https://example.com/authorize"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa response_type = code"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa client_id = sb-dummy-id"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa state = length 6156 other"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "returnUrl /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa prompt = login"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "returnUrl /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 343,
+      "level": "DEBUG",
+      "message": "drop Sb_Idp411Bare: ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Idp411Bare\" might not exist. [NOT_FOUND]"
+    },
+    {
+      "line": 375,
+      "level": "DEBUG",
+      "message": "with: deleted"
+    },
+    {
+      "line": 375,
+      "level": "DEBUG",
+      "message": "without: deleted"
+    },
+    {
+      "line": 375,
+      "level": "DEBUG",
+      "message": "client: deleted"
+    }
+  ],
+  "exception": null
+}

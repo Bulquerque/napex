@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_E01","problem":{"message":"Method is not visible: void ConnectApi.ConnectApiException.<init>()","line":4}},
+    {"name":"Sb_E02","problem":{"message":"Method is not visible: void ConnectApi.ConnectApiException.<init>(String)","line":3}},
+    {"name":"Sb_E03","problem":{"message":"Method is not visible: void ConnectApi.ConnectApiException.<init>(Exception)","line":3}},
+    {"name":"Sb_E04","problem":{"message":"Method is not visible: void ConnectApi.ConnectApiException.<init>(String, Exception)","line":3}},
+    {"name":"Sb_E05","problem":{"message":"Method is not visible: void ConnectApi.NotFoundException.<init>()","line":3}},
+    {"name":"Sb_E06","problem":{"message":"Method is not visible: void ConnectApi.NotFoundException.<init>(String)","line":3}},
+    {"name":"Sb_E07","problem":{"message":"Method is not visible: void ConnectApi.NotFoundException.<init>(Exception)","line":3}},
+    {"name":"Sb_E08","problem":{"message":"Method is not visible: void ConnectApi.NotFoundException.<init>(String, Exception)","line":3}},
+    {"name":"Sb_E09","problem":{"message":"Method is not visible: void ConnectApi.RateLimitException.<init>()","line":3}},
+    {"name":"Sb_E10","problem":{"message":"Method is not visible: void ConnectApi.RateLimitException.<init>(String)","line":3}},
+    {"name":"Sb_E11","problem":{"message":"Method is not visible: void ConnectApi.RateLimitException.<init>(Exception)","line":3}},
+    {"name":"Sb_E12","problem":{"message":"Method is not visible: void ConnectApi.RateLimitException.<init>(String, Exception)","line":3}},
+    {"name":"Sb_E25","problem":{"message":"Illegal assignment from String to Blob","line":3}},
+    {"name":"Sb_E26","problem":{"message":"Illegal assignment from String to Blob","line":3}},
+    {"name":"Sb_E27","problem":{"message":"Illegal assignment from String to Blob","line":3}},
+    {"name":"Sb_E28","problem":{"message":"Illegal assignment from Exception to Blob","line":3}},
+    {"name":"Sb_E29","problem":{"message":"Illegal assignment from Integer to Blob","line":3}},
+    {"name":"Sb_E30","problem":{"message":"Illegal assignment from String to Blob","line":3}},
+    {"name":"Sb_E31","problem":null},
+    {"name":"Sb_E32","problem":null},
+    {"name":"Sb_E33","problem":{"message":"Illegal assignment from Map<String,Set<String>> to Blob","line":3}},
+    {"name":"Sb_E34","problem":{"message":"Method does not exist or incorrect signature: void getDmlType() from the type ConnectApi.ConnectApiException","line":3}},
+    {"name":"Sb_E35","problem":{"message":"Method does not exist or incorrect signature: void getErrorCode() from the type ConnectApi.NotFoundException","line":3}}
+  ]
+}

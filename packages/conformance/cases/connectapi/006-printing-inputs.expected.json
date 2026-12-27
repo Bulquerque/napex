@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "ConnectApi.CredentialValueInput[encrypted=null, revision=null, value=null]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ConnectApi.CredentialValueInput[encrypted=null, revision=null, value=null]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ConnectApi.CredentialValueInput[encrypted=null, revision=null, value=null]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ConnectApi.CredentialValueInput[encrypted=true, revision=null, value=sb-dummy]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "ConnectApi.CredentialValueInput[encrypted=true, revision=null, value=sb-dummy]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ConnectApi.CredentialInput[authenticationProtocol=null, authenticationProtocolVariant=null, credentials={a=ConnectApi.CredentialValueInput[encrypted=null, revision=null, value=null], b=ConnectApi.CredentialValueInput[encrypted=true, revision=null, value=sb-dummy]}, externalCredential=Sb_Ec, principalName=null, principalType=NamedPrincipal]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ConnectApi.CredentialInput[authenticationProtocol=null, authenticationProtocolVariant=null, credentials={a=ConnectApi.CredentialValueInput[encrypted=null, revision=null, value=null], b=ConnectApi.CredentialValueInput[encrypted=true, revision=null, value=sb-dummy]}, externalCredential=Sb_Ec, principalName=null, principalType=NamedPrincipal]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.CredentialInput[authenticationProtocol=null, authenticationProtocolVariant=null, credentials={a=ConnectApi.CredentialValueInput[encrypted=null, revision=null, value=null], b=ConnectApi.CredentialValueInput[encrypted=true, revision=null, value=sb-dummy]}, externalCredential=Sb_Ec, principalName=null, principalType=NamedPrincipal]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "ConnectApi.ExternalCredentialInput[authenticationProtocol=null, authenticationProtocolVariant=null, customHeaders=null, developerName=null, masterLabel=null, parameters=(ConnectApi.ExternalCredentialParameterInput[id=null, parameterDescription=null, parameterName=null, parameterType=null, parameterValue=null]), principals=null]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "(ConnectApi.CredentialValueInput[encrypted=true, revision=null, value=sb-dummy])"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "ConnectApi.NamedCredentialInput[calloutOptions=null, calloutUrl=null, customHeaders=null, description=null, developerName=null, externalCredentials=null, masterLabel=null, networkConnection=null, parameters=null, type=null]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "NamedPrincipal"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "{PerUserPrincipal}"
+    }
+  ],
+  "exception": null
+}

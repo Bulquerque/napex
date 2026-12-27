@@ -1,0 +1,1 @@
+{"apiVersion":"68.0","classes":[{"name":"Sb_ContinuationStateWrite","problem":null},{"name":"Sb_ContinuationStateRead","problem":{"message":"Variable is not visible: System.Continuation.state","line":4}},{"name":"Sb_ContinuationStateWrite60","problem":null},{"name":"Sb_ContinuationStateWrite34","problem":null},{"name":"Sb_ContinuationOthers","problem":null}]}

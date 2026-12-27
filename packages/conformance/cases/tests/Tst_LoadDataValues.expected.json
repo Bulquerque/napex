@@ -1,0 +1,229 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "atDate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: '2026-01-31' is not a valid value for the type xsd:dateTime|",
+      "stackTrace": "Class.Tst_LoadDataValues.atDate: line 217, column 1"
+    },
+    {
+      "name": "atNoColon",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [At__c=2026-01-31 08:20:30.000]",
+      "stackTrace": "Class.Tst_LoadDataValues.atNoColon: line 211, column 1"
+    },
+    {
+      "name": "ats",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 5 [At__c=2026-01-31 10:20:30.000, Kind__c=a / At__c=2026-01-31 10:20:30.000, Kind__c=b / At__c=2026-01-31 10:20:30.000, Kind__c=c / At__c=2026-01-31 08:20:30.000, Kind__c=d / At__c=2026-01-31 10:20:30.000, Kind__c=e]",
+      "stackTrace": "Class.Tst_LoadDataValues.ats: line 205, column 1"
+    },
+    {
+      "name": "atSpace",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: '2026-01-31 10:20:30' is not a valid value for the type xsd:dateTime|",
+      "stackTrace": "Class.Tst_LoadDataValues.atSpace: line 223, column 1"
+    },
+    {
+      "name": "audit",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [CreatedDate=2020-01-02 03:04:05.000, IsDeleted=false, LastModifiedDate=2020-01-03 03:04:05.000, Name=One, SystemModstamp=now]",
+      "stackTrace": "Class.Tst_LoadDataValues.audit: line 79, column 1"
+    },
+    {
+      "name": "badAt",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: 'soon' is not a valid value for the type xsd:dateTime|",
+      "stackTrace": "Class.Tst_LoadDataValues.badAt: line 229, column 1"
+    },
+    {
+      "name": "badBool",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: 'maybe' is not valid for type xsd:boolean, should be '0', '1', 'true' or 'false'|",
+      "stackTrace": "Class.Tst_LoadDataValues.badBool: line 129, column 1"
+    },
+    {
+      "name": "badDate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: 'soon' is not a valid value for the type xsd:date|",
+      "stackTrace": "Class.Tst_LoadDataValues.badDate: line 139, column 1"
+    },
+    {
+      "name": "badNumber",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: 'abc' is not valid for the type xsd:double|",
+      "stackTrace": "Class.Tst_LoadDataValues.badNumber: line 89, column 1"
+    },
+    {
+      "name": "bools",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 6 [Active__c=true, Name=a / Active__c=false, Name=b / Active__c=true, Name=c / Active__c=true, Name=d / Active__c=false, Name=e / Active__c=false, Name=f]",
+      "stackTrace": "Class.Tst_LoadDataValues.bools: line 134, column 1"
+    },
+    {
+      "name": "dateOver",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: '2026-02-30' is not a valid value for the type xsd:date|",
+      "stackTrace": "Class.Tst_LoadDataValues.dateOver: line 154, column 1"
+    },
+    {
+      "name": "dates",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 4 [Name=a, Opened__c=2026-01-31 / Name=b, Opened__c=2026-01-31 / Name=c, Opened__c=2026-01-31 / Name=d, Opened__c=2026-01-31]",
+      "stackTrace": "Class.Tst_LoadDataValues.dates: line 159, column 1"
+    },
+    {
+      "name": "dateShort",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: '2026-1-5' is not a valid value for the type xsd:date|",
+      "stackTrace": "Class.Tst_LoadDataValues.dateShort: line 149, column 1"
+    },
+    {
+      "name": "email",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Email=nope, LastName=One]",
+      "stackTrace": "Class.Tst_LoadDataValues.email: line 189, column 1"
+    },
+    {
+      "name": "formula",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Error in CSV resource 'Sb_Csv_Formula' line 2: Cannot set the value of a calculated field|",
+      "stackTrace": "Class.Tst_LoadDataValues.formula: line 54, column 1"
+    },
+    {
+      "name": "formulaBlank",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=One, Shape__c=none/0, Tier__c=standard]",
+      "stackTrace": "Class.Tst_LoadDataValues.formulaBlank: line 59, column 1"
+    },
+    {
+      "name": "intBad",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: 'abc' is not a valid value for the type xsd:int|",
+      "stackTrace": "Class.Tst_LoadDataValues.intBad: line 164, column 1"
+    },
+    {
+      "name": "intBig",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: '99999999999' is not a valid value for the type xsd:int|",
+      "stackTrace": "Class.Tst_LoadDataValues.intBig: line 174, column 1"
+    },
+    {
+      "name": "intPart",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: '1.5' is not a valid value for the type xsd:int|",
+      "stackTrace": "Class.Tst_LoadDataValues.intPart: line 169, column 1"
+    },
+    {
+      "name": "ints",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 3 [Name=a, NumberOfEmployees=5 / Name=b, NumberOfEmployees=7 / Name=c, NumberOfEmployees=-2]",
+      "stackTrace": "Class.Tst_LoadDataValues.ints: line 179, column 1"
+    },
+    {
+      "name": "noAccName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.SObjectException: Required fields are missing: [Name]|",
+      "stackTrace": "Class.Tst_LoadDataValues.noAccName: line 184, column 1"
+    },
+    {
+      "name": "noField",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Unknown field: Nope__c|",
+      "stackTrace": "Class.Tst_LoadDataValues.noField: line 49, column 1"
+    },
+    {
+      "name": "noName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=an Id of Sb_Parent__c, Score__c=1.0, Shape__c=none/0, Tier__c=standard]",
+      "stackTrace": "Class.Tst_LoadDataValues.noName: line 74, column 1"
+    },
+    {
+      "name": "nothingKept",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 0 0 0",
+      "stackTrace": "Class.Tst_LoadDataValues.nothingKept: line 235, column 1"
+    },
+    {
+      "name": "numbers",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 6 [Name=a, Score__c=1.75 / Name=b, Score__c=1000.0 / Name=c, Score__c=5.0 / Name=d, Score__c=0.5 / Name=e, Score__c=5.0 / Name=f, Score__c=7.0]",
+      "stackTrace": "Class.Tst_LoadDataValues.numbers: line 99, column 1"
+    },
+    {
+      "name": "numBig",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=a, Score__c=1.2345678901234568E+21]",
+      "stackTrace": "Class.Tst_LoadDataValues.numBig: line 119, column 1"
+    },
+    {
+      "name": "numInf",
+      "outcome": "Fail",
+      "message": "Validation Errors While Saving Record(s)",
+      "stackTrace": ""
+    },
+    {
+      "name": "numLong",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=a, Score__c=1.2345678901234568E+17]",
+      "stackTrace": "Class.Tst_LoadDataValues.numLong: line 124, column 1"
+    },
+    {
+      "name": "numNan",
+      "outcome": "Fail",
+      "message": "Validation Errors While Saving Record(s)",
+      "stackTrace": ""
+    },
+    {
+      "name": "numSuffix",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=a, Score__c=1.0]",
+      "stackTrace": "Class.Tst_LoadDataValues.numSuffix: line 114, column 1"
+    },
+    {
+      "name": "rule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.SObjectException: Sbs88 parent rule.|",
+      "stackTrace": "Class.Tst_LoadDataValues.rule: line 69, column 1"
+    },
+    {
+      "name": "rulePick",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.SObjectException: bad value for restricted picklist field: Nowhere|",
+      "stackTrace": "Class.Tst_LoadDataValues.rulePick: line 199, column 1"
+    },
+    {
+      "name": "ruleReq",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.SObjectException: bad value for restricted picklist field: A|",
+      "stackTrace": "Class.Tst_LoadDataValues.ruleReq: line 194, column 1"
+    },
+    {
+      "name": "stamp",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [CreatedDate=now, IsDeleted=false, LastModifiedDate=now, Name=One, SystemModstamp=now]",
+      "stackTrace": "Class.Tst_LoadDataValues.stamp: line 84, column 1"
+    },
+    {
+      "name": "thousands",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: '1,200' is not valid for the type xsd:double|",
+      "stackTrace": "Class.Tst_LoadDataValues.thousands: line 94, column 1"
+    },
+    {
+      "name": "tooLong",
+      "outcome": "Fail",
+      "message": "Validation Errors While Saving Record(s)",
+      "stackTrace": ""
+    },
+    {
+      "name": "usDate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: '1/31/2026' is not a valid value for the type xsd:date|",
+      "stackTrace": "Class.Tst_LoadDataValues.usDate: line 144, column 1"
+    }
+  ]
+}

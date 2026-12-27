@@ -20,6 +20,7 @@ const widget = {
     field('Stage__c', 'picklist', { picklist: [{ value: 'Open' }, { value: 'New', default: true }] }),
     field('Kind__c', 'picklist', { picklist: [{ value: 'A' }] }),
     field('Price__c', 'currency', { scale: 2 }),
+    field('Count__c', 'double', { scale: 0 }),
   ],
 } as SObjectDescribe;
 
@@ -111,5 +112,15 @@ describe('system fields in the org store', () => {
     const f = s.get(id)!.fields;
     expect([...f.keys()].sort()).toEqual(['name', 'price__c']);
     expect(read(f, 'Price__c')).toEqual(decimal(Decimal.parse('5')));
+  });
+});
+
+describe('a number with a negative scale in the org store', () => {
+  const hundred = decimal(new Decimal(1n, -2));
+
+  it('is written out in full in a field with no decimal places, and padded in one with places', () => {
+    const f = inserted(fieldsOf({ Count__c: hundred, Price__c: hundred }));
+    expect(read(f, 'Count__c')).toEqual(decimal(new Decimal(100n, 0)));
+    expect(read(f, 'Price__c')).toEqual(decimal(new Decimal(10000n, 2)));
   });
 });

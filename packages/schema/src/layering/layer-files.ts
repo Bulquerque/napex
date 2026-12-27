@@ -2,9 +2,10 @@
 
 import type { PicklistEntry } from '../format.ts';
 import { picklistValue } from '../source/source-objects.ts';
+import { qualify } from './namespace.ts';
 import { emailTemplatePaths } from '../automation/email-alerts.ts';
 import type { SourceFile, SourceKind, SourceTree } from '../source/source-tree.ts';
-import { childrenNamed } from '../source/xml.ts';
+import { childText, childrenNamed } from '../source/xml.ts';
 
 export interface SourceFolder {
   tree: SourceTree;
@@ -37,16 +38,21 @@ export function layerFiles(folders: readonly SourceFolder[], kinds: readonly Sou
 export interface AcrossFolders {
   valueSets: ReadonlyMap<string, PicklistEntry[]>;
   emailTemplates: ReadonlySet<string>;
+  tabbedObjects: ReadonlySet<string>;
 }
 
 export function acrossFolders(folders: readonly SourceFolder[]): AcrossFolders {
   const valueSets = new Map<string, PicklistEntry[]>();
   const emailTemplates = new Set<string>();
+  const tabbedObjects = new Set<string>();
   for (const { tree, namespace = '' } of folders) {
     for (const file of tree.files('globalValueSet')) valueSets.set(`${namespace}:${file.name}`, childrenNamed(file.xml(), 'customValue').map((v) => picklistValue(v)));
     for (const path of emailTemplatePaths(tree)) emailTemplates.add(`${namespace}:${path}`);
+    for (const file of tree.files('tab')) {
+      if (file.name.endsWith('__c') && childText(file.xml(), 'customObject') === 'true') tabbedObjects.add(qualify(namespace, file.name).toLowerCase());
+    }
   }
-  return { valueSets, emailTemplates };
+  return { valueSets, emailTemplates, tabbedObjects };
 }
 
 export function valueSetsSeenBy({ valueSets }: AcrossFolders, namespace = ''): Map<string, PicklistEntry[]> {

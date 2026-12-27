@@ -59,11 +59,11 @@ export async function schemaFromOrg(
   org: string,
   apiVersion: string,
   rest: Rest,
-  options: { concurrency?: number; progress?: OrgProgress; instanceUrl?: string; settingsFiles?: () => Promise<SettingsFiles> } = {},
+  options: { concurrency?: number; progress?: OrgProgress; instanceUrl?: string; settingsFiles?: () => Promise<SettingsFiles>; only?: string[] } = {},
 ): Promise<ReadSchema & { skipped: string[] }> {
   const concurrency = options.concurrency ?? 8;
   const global = (await rest('/sobjects')) as { sobjects: { name: string }[] };
-  const names = global.sobjects.map((s) => s.name);
+  const names = options.only ? options.only.map((name) => nameInOrg(name, global.sobjects, org)) : global.sobjects.map((s) => s.name);
   const batches: string[][] = [];
   for (let i = 0; i < names.length; i += BATCH) batches.push(names.slice(i, i + BATCH));
   let done = 0;
@@ -157,6 +157,12 @@ export async function schemaFromOrg(
     settings,
     skipped: failed,
   };
+}
+
+function nameInOrg(asked: string, sobjects: { name: string }[], org: string): string {
+  const found = sobjects.find((s) => s.name.toLowerCase() === asked.toLowerCase());
+  if (!found) throw new Error(`${org} has no object ${asked}`);
+  return found.name;
 }
 
 function valueFields(type: SObjectSchema): string[] {

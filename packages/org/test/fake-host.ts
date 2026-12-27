@@ -4,8 +4,8 @@ import { copySObjectState, sobjectOf, unreadSettings, type ApexObject, type Asyn
 import { itemsOf, mapEntriesOf } from '@napex/apex-values';
 import { formulaHost } from '../src/formulas/index.ts';
 import { createOrgRun, runningTrigger, type OrgRun } from '../src/records/index.ts';
-import type { SaveHost } from '../src/saving/index.ts';
-import { fakeOrgHost } from './org-host.ts';
+import type { DeliveryHost, SaveHost } from '../src/saving/index.ts';
+import { automatedProcessRow, fakeOrgHost, userObject } from './org-host.ts';
 
 interface Seen {
   event: TriggerEvent;
@@ -26,18 +26,19 @@ function seenIn(run: OrgRun): Seen {
   return { event: `${c.before ? 'before' : 'after'} ${c.op}`, news: recordsIn(c.newList), olds: recordsIn(c.oldList), newMap: recordsById(c.newMap), oldMap: recordsById(c.oldMap) };
 }
 
-export function fakeHost(objects: SObjectDescribe[], triggers: Record<string, Trigger | Record<string, Trigger>> = {}, stated: Partial<SaveHost> = {}) {
+export function fakeHost(objectsOfTheTest: SObjectDescribe[], triggers: Record<string, Trigger | Record<string, Trigger>> = {}, stated: Partial<SaveHost & DeliveryHost> = {}) {
+  const objects = [...objectsOfTheTest, userObject];
   const byName = new Map(objects.map((d) => [d.name.toLowerCase(), d]));
   const sobject = (name: string) => byName.get(name.toLowerCase());
   const copy = (v: Value) => ({ t: 'Ref', v: { type: (v as { v: ApexObject }).v.type, fields: new Map(), native: copySObjectState(sobjectOf((v as { v: ApexObject }).v)!, (x) => x) } }) as Value;
-  const orgHost = fakeOrgHost({ objects, copy });
+  const orgHost = fakeOrgHost({ objects, copy, orgData: () => [automatedProcessRow] });
   const run = createOrgRun(orgHost);
   const triggersOn = (object: string): RunnableTrigger[] => {
     const stated = triggers[object] ?? {};
     const named = typeof stated === 'function' ? { [`${object}_Trg`]: stated } : stated;
     return Object.entries(named).map(([name, body]) => ({ name, run: () => body(seenIn(run)) ?? null }));
   };
-  const host: SaveHost = {
+  const host: SaveHost & DeliveryHost = {
     run,
     loc: undefined as unknown as SaveHost['loc'],
     caller: { loc: undefined as unknown as SaveHost['loc'], classSharing: () => 'without', callerApiVersion: () => undefined, equals: (a, b) => a === b },
@@ -49,6 +50,8 @@ export function fakeHost(objects: SObjectDescribe[], triggers: Record<string, Tr
     orgHolds: () => false,
     runningTest: () => false,
     hidesFields: () => false,
+    freshStatics: () => {},
+    warn: () => {},
     textOf: orgHost.textOf,
     equals: (a, b) => a === b,
     ...stated,

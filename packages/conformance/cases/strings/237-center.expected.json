@@ -1,0 +1,123 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "even gap: [  ab  ]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "odd gap: [  ab   ]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "one: [abc ]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "equal: [abc]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "smaller: [abcdef]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "zero: [abc]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "negative: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "empty text: [   ]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "null size: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "padded: [xxabxxx]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "long pad: [xyzxaxyzxy]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "long pad short gap: [abx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "empty pad: [  ab  ]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "empty pad smaller: [abc]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pad smaller: [abc]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "pad zero: [abc]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "pad negative: [abc]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "pad empty text: [ababa]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "pad null size: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "pad null string smaller: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "pad null both: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "pair: [*😀**]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "pair pad: [55357,97,55357,56832]"
+    }
+  ],
+  "exception": null
+}

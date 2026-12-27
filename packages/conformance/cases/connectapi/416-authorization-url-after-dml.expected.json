@@ -1,0 +1,228 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "provider: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp416, id=1IP9O0000004Sgr, label=Sb_Idp416, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp416, userInfoUrl=null]"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "credentials: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=(ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientId, credentialValue=sb-dummy-id, encrypted=false], ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientSecret, credentialValue=null, encrypted=true])]"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "credentials json: {\"credentials\":[{\"credentialName\":\"clientId\",\"credentialValue\":\"sb-dummy-id\",\"encrypted\":false},{\"credentialName\":\"clientSecret\",\"encrypted\":true}]}"
+    },
+    {
+      "line": 124,
+      "level": "DEBUG",
+      "message": "external: created"
+    },
+    {
+      "line": 227,
+      "level": "DEBUG",
+      "message": "after record dml: https://example.com/authorize"
+    },
+    {
+      "line": 228,
+      "level": "DEBUG",
+      "message": "after record dml response_type = code"
+    },
+    {
+      "line": 228,
+      "level": "DEBUG",
+      "message": "after record dml client_id = sb-dummy-id"
+    },
+    {
+      "line": 228,
+      "level": "DEBUG",
+      "message": "after record dml redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 228,
+      "level": "DEBUG",
+      "message": "after record dml state = length 460 other"
+    },
+    {
+      "line": 228,
+      "level": "DEBUG",
+      "message": "after record dml prompt = login"
+    },
+    {
+      "line": 232,
+      "level": "DEBUG",
+      "message": "after record dml counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 243,
+      "level": "DEBUG",
+      "message": "after setup dml: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 275,
+      "level": "DEBUG",
+      "message": "after setup dml counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "after savepoint: https://example.com/authorize"
+    },
+    {
+      "line": 314,
+      "level": "DEBUG",
+      "message": "after savepoint response_type = code"
+    },
+    {
+      "line": 314,
+      "level": "DEBUG",
+      "message": "after savepoint client_id = sb-dummy-id"
+    },
+    {
+      "line": 314,
+      "level": "DEBUG",
+      "message": "after savepoint redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 314,
+      "level": "DEBUG",
+      "message": "after savepoint state = length 462 other"
+    },
+    {
+      "line": 314,
+      "level": "DEBUG",
+      "message": "after savepoint prompt = login"
+    },
+    {
+      "line": 318,
+      "level": "DEBUG",
+      "message": "after savepoint counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 286,
+      "level": "DEBUG",
+      "message": "rollback: System.CalloutException: Attempted to rollback in another transaction, probably after a callout."
+    },
+    {
+      "line": 362,
+      "level": "DEBUG",
+      "message": "first: https://example.com/authorize"
+    },
+    {
+      "line": 363,
+      "level": "DEBUG",
+      "message": "first response_type = code"
+    },
+    {
+      "line": 363,
+      "level": "DEBUG",
+      "message": "first client_id = sb-dummy-id"
+    },
+    {
+      "line": 363,
+      "level": "DEBUG",
+      "message": "first redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 363,
+      "level": "DEBUG",
+      "message": "first state = length 468 other"
+    },
+    {
+      "line": 363,
+      "level": "DEBUG",
+      "message": "first prompt = login"
+    },
+    {
+      "line": 367,
+      "level": "DEBUG",
+      "message": "first counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 373,
+      "level": "DEBUG",
+      "message": "record dml after url: inserted"
+    },
+    {
+      "line": 335,
+      "level": "DEBUG",
+      "message": "setup dml after url: System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): PermissionSet, original object: Account: []"
+    },
+    {
+      "line": 416,
+      "level": "DEBUG",
+      "message": "before setup dml: https://example.com/authorize"
+    },
+    {
+      "line": 417,
+      "level": "DEBUG",
+      "message": "before setup dml response_type = code"
+    },
+    {
+      "line": 417,
+      "level": "DEBUG",
+      "message": "before setup dml client_id = sb-dummy-id"
+    },
+    {
+      "line": 417,
+      "level": "DEBUG",
+      "message": "before setup dml redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 417,
+      "level": "DEBUG",
+      "message": "before setup dml state = length 472 base64url"
+    },
+    {
+      "line": 417,
+      "level": "DEBUG",
+      "message": "before setup dml prompt = login"
+    },
+    {
+      "line": 421,
+      "level": "DEBUG",
+      "message": "before setup dml counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 427,
+      "level": "DEBUG",
+      "message": "setup dml straight after url: inserted"
+    },
+    {
+      "line": 465,
+      "level": "DEBUG",
+      "message": "same transaction: created"
+    },
+    {
+      "line": 437,
+      "level": "DEBUG",
+      "message": "made in this transaction: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 507,
+      "level": "DEBUG",
+      "message": "made in this transaction counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 518,
+      "level": "DEBUG",
+      "message": "held deployed credential: ConnectApi.ConnectApiException: Looks like there's a problem with the External Auth Identity Provider. Because the External Auth Identity Provider uses the OAuth AuthorizationCode ClientSecretBasic authentication protocol, you must enter a client ID. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 550,
+      "level": "DEBUG",
+      "message": "held deployed credential counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 602,
+      "level": "DEBUG",
+      "message": "provider: deleted"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "kitten: [3]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "equal: [0]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "both empty: [0]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "empty text: [3]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "empty other: [3]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "case: [3]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "swap: [2]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "long first: [7]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "pair: [2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "threshold under: [3]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "threshold equal to: [3]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "threshold over: [-1]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "threshold zero same: [0]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "threshold zero differs: [-1]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "threshold negative: System.StringException: Threshold must not be negative"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "threshold negative differs: System.StringException: Threshold must not be negative"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "threshold null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "threshold empty text: [3]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "threshold empty text over: [-1]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "threshold empty other over: [-1]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "threshold both empty: [0]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "threshold empty negative: System.StringException: Threshold must not be negative"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "threshold lengths far apart: [-1]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "threshold large: [3]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "threshold null other and null: System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

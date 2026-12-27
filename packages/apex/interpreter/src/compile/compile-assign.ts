@@ -3,7 +3,7 @@
 import type { Frame, Build, CodeFrame } from '../program/scope.ts';
 import type { Run, Code } from '../run/run.ts';
 import * as A from '@napex/apex-parser';
-import { NotImplementedError, fieldApexType, findField, idFromText, integer, nullPointer, sobjectOf, string, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { NotImplementedError, fieldApexType, findField, asId, idFromText, integer, nullPointer, sobjectOf, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { UserClass } from '@napex/apex-type-checker';
 import { anyType } from '../program/type-names.ts';
 import { compileExpr } from './compile.ts';
@@ -11,7 +11,7 @@ import { binary } from '../operators/ops.ts';
 import { instanceCall } from './call-sites.ts';
 import { CUT, NO_PARENT, linked, nullAt } from './compiled.ts';
 import { isOwnStorage, leftCode, startsWithValue } from './compile-names.ts';
-import { converter, slotConverter, type Converter } from '../types/convert.ts';
+import { asElement, converter, slotConverter, type Converter } from '../types/convert.ts';
 import { after, before, chainProbe } from '../coverage/probes.ts';
 import { instanceMember, labelValue, leftOfDot, storageKey, memberNamed, staticMember } from '../program/names.ts';
 import { sobjectTypeMember, memberPlace, nativeStaticPlace, writeField, type Place } from '../calls/places.ts';
@@ -56,7 +56,7 @@ function assignLocal(b: Build, e: A.AssignExpr, slot: number, type: A.TypeRef, r
 function compound(op: Exclude<A.AssignOp, '='>): (rt: Run, a: Value, b: Value) => Value {
   const bit = A.bitwiseOfAssign(op);
   if (bit) return (_, a, b) => binary(bit, a, b);
-  const plain = op.slice(0, -1) as '+' | '-' | '*' | '/';
+  const plain = A.arithmeticOfAssign(op)!;
   return (rt, a, b) => arith(rt, plain, a, b);
 }
 
@@ -75,7 +75,7 @@ function namedTarget(program: Program, b: Build, owner: UserClass | undefined, t
     return of(access);
   }
   if (labelValue(program, b, owner, target, script)) return undefined;
-  const left = leftOfDot(program, b, owner, target.target, script);
+  const left = leftOfDot(program, b, owner, target, script);
   const access = 'cls' in left ? optionalAccess(staticMember(left.cls, target.name)) : undefined;
   return access && of(access, (left as { cls: UserClass }).cls);
 }
@@ -102,7 +102,7 @@ function assignMember(b: Build, e: A.AssignExpr, target: A.DotExpr, rhs: Code): 
   if (!startsWithValue(b, target)) {
     const fast = memberWriter(b, e, target, rhs);
     const slow = assignPlace(b, e, target, rhs);
-    const onValue = linked(b, (program, owner, script) => !labelValue(program, b, owner, target, script) && 'value' in leftOfDot(program, b, owner, target.target, script));
+    const onValue = linked(b, (program, owner, script) => !labelValue(program, b, owner, target, script) && 'value' in leftOfDot(program, b, owner, target, script));
     return (rt, f) => (onValue(rt, f) ? fast(rt, f) : slow(rt, f));
   }
   return memberWriter(b, e, target, rhs);
@@ -192,7 +192,8 @@ function assignPlace(b: Build, e: A.AssignExpr, target: A.Expr, rhs: Code): Code
     const place = placeAt(rt, f);
     const v = rhs(rt, f);
     rt.at(e.loc);
-    const value = combine ? converter(place.type.name)(rt.program, combine(rt, place.get(), v)) : slotConverter(place.type)(rt.program, v, f.owner);
+    const made = combine ? converter(place.type.name)(rt.program, combine(rt, place.get(), v)) : slotConverter(place.type)(rt.program, v, f.owner);
+    const value = target.kind === 'Index' ? asElement(v, made) : made;
     place.set(value);
     return value;
   };
@@ -252,7 +253,7 @@ function staticPlaceCode(program: Program, b: Build, owner: UserClass | undefine
   const readOnly = (type: string, value: Value) => (): Place => ({ type: { name: type, args: [], loc: target.loc }, get: () => value, set: () => {} });
   const label = labelValue(program, b, owner, target, script);
   if (label) return readOnly('String', label.value);
-  const left = leftOfDot(program, b, owner, target.target, script);
+  const left = leftOfDot(program, b, owner, target, script);
   if ('value' in left) return undefined;
   if ('native' in left) return (now) => nativeStaticPlace(now, left.native, target.name, target.loc);
   if ('sobject' in left) {
@@ -286,8 +287,7 @@ function indexPlace(b: Build, e: A.IndexExpr, loc: A.Loc): (rt: Run, f: Frame) =
       type: { name: element?.name ?? 'Object', args: [], loc: e.loc },
       get: () => {
         const v = get(rt, on, [at]);
-        const asId = element?.name === 'String' && v?.t === 'String' && staticType(rt.program, e, f.owner, b, rt.scriptFrame) === 'Id';
-        return asId ? string(idFromText(v.v)) : v;
+        return v?.t === 'String' && !v.id && staticType(rt.program, e, f.owner, b, rt.scriptFrame) === 'Id' ? asId(v, idFromText) : v;
       },
       set: (v) => void set(rt, on, [at, v]),
     };

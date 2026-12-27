@@ -2,7 +2,7 @@
 
 import type { SaveHost } from '../save-host.ts';
 import { NotImplementedError, findField, getField, isIdText, newSObject, setField, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
-import { unmadeFields, padToScale, dropSetupRows, unheldFields } from '../../records/index.ts';
+import { ORGANIZATION_ID, unmadeFields, padToScale, dropSetupRows, unheldFields } from '../../records/index.ts';
 import { publishedId } from '../platform-events/event-bus.ts';
 import type { StoredFields, HeldStore } from '../../records/index.ts';
 import { deleteWithRelations } from './delete-relations.ts';
@@ -61,10 +61,19 @@ export function recordFromId(describe: SObjectDescribe, id: Value): ApexObject {
   return made;
 }
 
+const CLEANED = new Set(['Account', 'Contact', 'Lead']);
+
+function fillUnset(d: SObjectDescribe, fields: StoredFields, name: string, value: string): void {
+  const f = findField(d, name);
+  if (f && (fields.get(name.toLowerCase())?.value ?? null) === null) fields.set(name.toLowerCase(), { name: f.name, value: string(value) });
+}
+
 export function savedFields(at: FillContext, fields: StoredFields): StoredFields {
   const { describe: d, id } = at;
   const out = new Map([...fields].map(([k, slot]) => [k, { ...slot }]));
   out.set('id', { name: findField(d, 'Id')!.name, value: string(id) });
+  if (at.insert && d.customSetting) fillUnset(d, out, 'SetupOwnerId', ORGANIZATION_ID);
+  if (at.insert && CLEANED.has(d.name)) fillUnset(d, out, 'CleanStatus', 'Pending');
   const nameField = d.name.endsWith('__c') ? d.fields.find((f) => f.nameField && f.type === 'string' && !f.autoNumber) : undefined;
   if (nameField) {
     const held = out.get(nameField.name.toLowerCase());

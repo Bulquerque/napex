@@ -1,0 +1,21 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_OverGetMessageException","problem":null},
+    {"name":"Sb_OverSetMessageException","problem":null},
+    {"name":"Sb_OverGetCauseException","problem":null},
+    {"name":"Sb_OverInitCauseException","problem":{"message":"Method return types clash: Exception vs void from the type Sb_OverInitCauseException","line":2}},
+    {"name":"Sb_OverGetTypeNameException","problem":{"message":"Method already defined: getTypeName String Sb_OverGetTypeNameException.getTypeName() from the type Sb_OverGetTypeNameException","line":null}},
+    {"name":"Sb_OverGetStackException","problem":null},
+    {"name":"Sb_OverGetLineException","problem":null},
+    {"name":"Sb_OverToStringException","problem":null},
+    {"name":"Sb_BareGetMessageException","problem":{"message":"Method must use the override keyword: String Sb_BareGetMessageException.getMessage()","line":2}},
+    {"name":"Sb_BareSetMessageException","problem":{"message":"Method must use the override keyword: void Sb_BareSetMessageException.setMessage(String)","line":2}},
+    {"name":"Sb_BareGetCauseException","problem":{"message":"Method must use the override keyword: Exception Sb_BareGetCauseException.getCause()","line":2}},
+    {"name":"Sb_BareInitCauseException","problem":{"message":"Method must use the override keyword: Exception Sb_BareInitCauseException.initCause(Exception)","line":2}},
+    {"name":"Sb_BareGetTypeNameException","problem":{"message":"Method already defined: getTypeName String Sb_BareGetTypeNameException.getTypeName() from the type Sb_BareGetTypeNameException","line":null}},
+    {"name":"Sb_BareGetStackException","problem":{"message":"Method must use the override keyword: String Sb_BareGetStackException.getStackTraceString()","line":2}},
+    {"name":"Sb_BareGetLineException","problem":{"message":"Method must use the override keyword: Integer Sb_BareGetLineException.getLineNumber()","line":2}},
+    {"name":"Sb_BareToStringException","problem":null}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_EmNope","problem":{"message":"Method does not exist or incorrect signature: void nope() from the type System.LoggingLevel","line":4}},
+    {"name":"Sb_EmQualifiedNope","problem":{"message":"Method does not exist or incorrect signature: void nope() from the type System.LoggingLevel","line":3}},
+    {"name":"Sb_EmDomNope","problem":{"message":"Method does not exist or incorrect signature: void nope() from the type Dom.XmlNodeType","line":3}},
+    {"name":"Sb_EmValues","problem":{"message":"Static method cannot be referenced from a non static context: List<System.LoggingLevel> System.LoggingLevel.values()","line":3}},
+    {"name":"Sb_EmValueOf","problem":{"message":"Static method cannot be referenced from a non static context: System.LoggingLevel System.LoggingLevel.valueOf(String)","line":3}},
+    {"name":"Sb_EmNameArgument","problem":{"message":"Method does not exist or incorrect signature: void name(Integer) from the type System.LoggingLevel","line":3}},
+    {"name":"Sb_EmNameType","problem":{"message":"Illegal assignment from String to Integer","line":3}},
+    {"name":"Sb_EmOrdinalType","problem":{"message":"Illegal assignment from Integer to String","line":3}},
+    {"name":"Sb_EmClone","problem":{"message":"Method does not exist or incorrect signature: void clone() from the type System.LoggingLevel","line":3}},
+    {"name":"Sb_EmAddError","problem":{"message":"Method does not exist or incorrect signature: void addError(String) from the type System.LoggingLevel","line":3}}
+  ]
+}

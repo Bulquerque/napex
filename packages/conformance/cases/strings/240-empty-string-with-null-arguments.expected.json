@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "indexOfAny(n) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut(n) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfDifference(n) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "getLevenshteinDistance(n) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "getLevenshteinDistance(n, 2) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "getLevenshteinDistance(a, (Integer) null) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "getLevenshteinDistance(n, -1) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(n, 0) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(n) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(n, 0) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(n, -1) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(n, 9) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "center(0, n) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "toLowerCase(n) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "toUpperCase(n) on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "empty sought one past: [4]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "empty sought two past: [-1]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "empty sought one past empty: [1]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "sought one past: [-1]"
+    }
+  ],
+  "exception": null
+}

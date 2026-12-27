@@ -20,5 +20,5 @@ export interface SoslSearch {
   returning: { object: string; fields: string[]; where?: string; orderBy?: string; limit?: string; offset?: string }[];
   clauses: SoslClause[];
   binds?: Map<string, Value>;
-  term?: string;
+  term?: string | { bound: Value };
 }

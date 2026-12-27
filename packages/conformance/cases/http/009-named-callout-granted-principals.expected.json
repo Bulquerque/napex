@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedOff/path"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.CalloutException Callout blocked for named credential. Be sure the Enabled for Callouts setting is enabled to allow usage of this credential."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedFull/path"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "sent to the host"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedOrder/path"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.CalloutException The external credential isn't fully configured. Try reconnecting to the external system OR contact your Salesforce admin."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedBare/path"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.CalloutException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_CredBasic\" might not exist."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "4"
+    }
+  ],
+  "exception": null
+}

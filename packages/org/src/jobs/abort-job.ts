@@ -1,6 +1,6 @@
 // System.abortJob: a scheduled job's CronTrigger row is removed, a queued job's AsyncApexJob row becomes Aborted and the job does not run (cases tests/Tst_AbortJob).
 
-import { ApexException, string } from '@napex/apex-model';
+import { ApexException, string, validId18 } from '@napex/apex-model';
 import type { OrgRun } from '../records/index.ts';
 
 export function abortScheduled(run: OrgRun, key: string): void {
@@ -14,7 +14,8 @@ export function abortScheduled(run: OrgRun, key: string): void {
   }
 }
 
-export function abortJob(run: OrgRun, key: string): void {
+export function abortJob(run: OrgRun, given: string): void {
+  const key = validId18(given) ?? given;
   const prefix = key.slice(0, 3);
   if (prefix !== '08e' && prefix !== '707') throw new ApexException('System.StringException', 'Only CronTrigger IDs and batch, future, and queueable job IDs are supported.');
   const { records } = run.store;

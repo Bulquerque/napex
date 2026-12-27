@@ -7,6 +7,7 @@
     <fieldPermissions><editable>true</editable><field>Sb_Nest__c.Multi__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Nest__c.Note__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Nest__c.Peer__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Nest__c.Rank__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Nest__c.Shade__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Pick__c.Note__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Pick__c.Other__c</field><readable>true</readable></fieldPermissions>

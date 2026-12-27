@@ -44,8 +44,8 @@ export function apexFault(e: ApexException, inTest: boolean): Fault {
 }
 
 export const recordFailure = (label: string, fault: Fault): { code: string; message: string } => ({
-  code: fault.code,
-  message: `We can't save this record because the “${label}” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: ${fault.unhandled}`,
+  code: fault.hidesCode ? 'CANNOT_EXECUTE_FLOW_TRIGGER' : fault.code,
+  message: `We can't save this record because the “${label}” process failed. Give your Salesforce admin these details. ${fault.hidesCode ? '' : 'CANNOT_EXECUTE_FLOW_TRIGGER: '}${fault.unhandled}`,
 });
 
 export const faultPath = (onFault: (() => Element | null) | undefined): { onFault?: Element | null } => (onFault ? { onFault: onFault() } : {});

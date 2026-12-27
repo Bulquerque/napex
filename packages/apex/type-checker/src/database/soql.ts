@@ -10,7 +10,7 @@ import {
   relationshipType,
   type SObjectDescribe,
 } from '@napex/apex-model';
-import { PRIMITIVES, UNKNOWN, isNamed, named, sobjectType, type StaticType } from '../types/static-type.ts';
+import { PRIMITIVES, UNKNOWN, formatStatic, isNamed, isScalar, named, sobjectType, type StaticType } from '../types/static-type.ts';
 import { type Ctx, Checker } from '../checker.ts';
 import { noteQueryFields } from '../references/missing-fields.ts';
 import { columnProblem, queryProblem, unknownChildRelationship } from './soql-columns.ts';
@@ -114,12 +114,29 @@ export function field(ck: Checker, d: SObjectDescribe, name: string) {
   return f?.hidden && ck.hidesFields ? undefined : f;
 }
 
-export function soqlListAssignment(ck: Checker, init: A.Expr, to: StaticType, loc: A.Loc) {
-  if (init.kind !== 'Soql' || to.kind !== 'named' || !isNamed(to, 'List')) return;
-  const want = to.args[0];
-  const from = sobjectDescribe(ck, init.query.from);
-  if (!from || !want || want.kind !== 'named' || want.name === 'AggregateResult' || !want.sobject || want.sobject.name.toLowerCase() === from.name.toLowerCase()) return;
-  ck.report(`Illegal assignment from List<${from.name}> to List<${want.sobject.name}>`, loc);
+export const isCountQuery = (q: A.SoqlQuery): boolean => q.select.some((s) => s.kind === 'count');
+
+export const isAggregateQuery = (q: A.SoqlQuery): boolean => !!q.groupBy || q.select.some((s) => s.kind === 'aggregate');
+
+export function soqlAssignment(ck: Checker, value: A.Expr, to: StaticType, loc: A.Loc, refusal: 'assignment' | 'conversion' = 'assignment') {
+  if (value.kind !== 'Soql' || to.kind !== 'named') return;
+  const written = value.query.from;
+  const refuse = (from: string, target: string) => ck.report(`Illegal ${refusal} from ${from} to ${target}`, loc);
+  if (isCountQuery(value.query)) {
+    if (ck.assignable(named('Integer'), to) === 'no' || to.sobject) refuse('Integer', formatStatic(to));
+    return;
+  }
+  const from = sobjectDescribe(ck, written);
+  if (!from) return;
+  const otherObject = (t: Extract<StaticType, { kind: 'named' }>) => !!t.sobject && t.sobject.name.toLowerCase() !== from.name.toLowerCase();
+  if (isNamed(to, 'List')) {
+    const want = to.args[0];
+    if (want?.kind !== 'named' || want.name === 'AggregateResult') return;
+    if (otherObject(want)) refuse(`List<${from.name}>`, `List<${want.sobject!.name}>`);
+    else if (isScalar(want)) refuse(`List<${from.name}>`, formatStatic(to));
+    return;
+  }
+  if (!isAggregateQuery(value.query) && (isScalar(to) || isNamed(to, 'Set') || otherObject(to))) refuse(`List<${from.name}>`, formatStatic(to));
 }
 
 export function sobjectDescribe(ck: Checker, name: string): SObjectDescribe | undefined {

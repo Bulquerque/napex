@@ -1,0 +1,408 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "CredentialPrincipalType: (AwsStsPrincipal, CustomPrincipal, NamedPrincipal, PerUserPrincipal)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "AwsStsPrincipal 0 AwsStsPrincipal"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "CustomPrincipal 1 CustomPrincipal"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "NamedPrincipal 2 NamedPrincipal"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "PerUserPrincipal 3 PerUserPrincipal"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CredentialAuthenticationProtocol: (AwsSv4, Basic, Custom, Jwt, OAuth)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AwsSv4 0 AwsSv4"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Basic 1 Basic"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Custom 2 Custom"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Jwt 3 Jwt"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OAuth 4 OAuth"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CredentialAuthenticationProtocolVariant: (AwsSv4_STS, ClientCredentialsClientSecret, ClientCredentialsClientSecretBasic, ClientCredentialsJwtAssertion, JwtBearer, NoAuthentication, RolesAnywhere)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AwsSv4_STS 0 AwsSv4_STS"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ClientCredentialsClientSecret 1 ClientCredentialsClientSecret"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ClientCredentialsClientSecretBasic 2 ClientCredentialsClientSecretBasic"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ClientCredentialsJwtAssertion 3 ClientCredentialsJwtAssertion"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "JwtBearer 4 JwtBearer"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "NoAuthentication 5 NoAuthentication"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RolesAnywhere 6 RolesAnywhere"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CredentialAuthenticationStatus: (Configured, NotConfigured, Unknown)"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Configured 0 Configured"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "NotConfigured 1 NotConfigured"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Unknown 2 Unknown"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "ExternalCredentialParameterType: (AdditionalRefreshStatusCode, AuthParameter, AuthProvider, AuthProviderUrl, AuthProviderUrlQueryParameter, ExternalAuthIdentityProvider, JwtBodyClaim, JwtHeaderClaim, ManagedByComponent, ManagedByFeature, ...)"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "AdditionalRefreshStatusCode 0 AdditionalRefreshStatusCode"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "AuthParameter 1 AuthParameter"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "AuthProvider 2 AuthProvider"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "AuthProviderUrl 3 AuthProviderUrl"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "AuthProviderUrlQueryParameter 4 AuthProviderUrlQueryParameter"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProvider 5 ExternalAuthIdentityProvider"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "JwtBodyClaim 6 JwtBodyClaim"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "JwtHeaderClaim 7 JwtHeaderClaim"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "ManagedByComponent 8 ManagedByComponent"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "ManagedByFeature 9 ManagedByFeature"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "PrincipalIdentity 10 PrincipalIdentity"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "SfHttpRequestExtensionName 11 SfHttpRequestExtensionName"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "SigningCertificate 12 SigningCertificate"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ExternalCredentialPrincipalAccessType: (PermissionSet, PermissionSetGroup, Profile)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "PermissionSet 0 PermissionSet"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "PermissionSetGroup 1 PermissionSetGroup"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Profile 2 Profile"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "NamedCredentialType: (ExternalKnowledge, PrivateEndpoint, SecuredEndpoint)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ExternalKnowledge 0 ExternalKnowledge"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "PrivateEndpoint 1 PrivateEndpoint"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "SecuredEndpoint 2 SecuredEndpoint"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "NamedCredentialParameterType: (AllowedManagedPackageNamespaces, ClientCertificate, ConnectionStatus, CustomParameter, ManagedByComponent, ManagedByFeature, ManagedByNamespace, SfHttpRequestExtensionName)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AllowedManagedPackageNamespaces 0 AllowedManagedPackageNamespaces"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ClientCertificate 1 ClientCertificate"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ConnectionStatus 2 ConnectionStatus"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CustomParameter 3 CustomParameter"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ManagedByComponent 4 ManagedByComponent"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ManagedByFeature 5 ManagedByFeature"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ManagedByNamespace 6 ManagedByNamespace"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SfHttpRequestExtensionName 7 SfHttpRequestExtensionName"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "CalloutStatus: (Disabled, Enabled)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Disabled 0 Disabled"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Enabled 1 Enabled"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "IdentityProviderAuthFlow: (AuthorizationCode, ClientCredentials, SalesforceDefined)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "AuthorizationCode 0 AuthorizationCode"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "ClientCredentials 1 ClientCredentials"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SalesforceDefined 2 SalesforceDefined"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "IdentityProviderAuthProtocol: (OAuth, SalesforceDefined)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "OAuth 0 OAuth"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "SalesforceDefined 1 SalesforceDefined"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "IdentityProviderClientAuth: (ClientSecretBasic, ClientSecretPost, Custom)"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "ClientSecretBasic 0 ClientSecretBasic"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "ClientSecretPost 1 ClientSecretPost"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Custom 2 Custom"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderParamType: (AuthorizeRequestQueryParameter, IdentityProviderOptions, ManagedByComponent, ManagedByFeature, RefreshRequestBodyParameter, RefreshRequestHttpHeader, RefreshRequestQueryParameter, SfHttpRequestExtensionName, TokenRequestBodyParameter, TokenRequestHttpHeader, ...)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "AuthorizeRequestQueryParameter 0 AuthorizeRequestQueryParameter"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "IdentityProviderOptions 1 IdentityProviderOptions"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "ManagedByComponent 2 ManagedByComponent"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "ManagedByFeature 3 ManagedByFeature"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "RefreshRequestBodyParameter 4 RefreshRequestBodyParameter"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "RefreshRequestHttpHeader 5 RefreshRequestHttpHeader"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "RefreshRequestQueryParameter 6 RefreshRequestQueryParameter"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SfHttpRequestExtensionName 7 SfHttpRequestExtensionName"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "TokenRequestBodyParameter 8 TokenRequestBodyParameter"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "TokenRequestHttpHeader 9 TokenRequestHttpHeader"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "TokenRequestQueryParameter 10 TokenRequestQueryParameter"
+    }
+  ],
+  "exception": null
+}

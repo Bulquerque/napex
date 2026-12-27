@@ -21,14 +21,21 @@ const FIXED_SHORT_IDS: Record<string, number> = { EST: -300 };
 
 const CUSTOM = /^GMT([+-])(\d{1,2})(?::?(\d{2}))?$/;
 
+const KNOWN = new Map<string, boolean>();
+
 function ianaKnown(id: string): boolean {
   if (!/^[A-Z][A-Za-z0-9_+-]*(\/[A-Z][A-Za-z0-9_+-]*)*$/.test(id)) return false;
-  try {
-    new Intl.DateTimeFormat('en-US', { timeZone: id });
-    return true;
-  } catch {
-    return false;
+  let known = KNOWN.get(id);
+  if (known === undefined) {
+    try {
+      new Intl.DateTimeFormat('en-US', { timeZone: id });
+      known = true;
+    } catch {
+      known = false;
+    }
+    KNOWN.set(id, known);
   }
+  return known;
 }
 
 function zoneFor(id: string): ZoneState {

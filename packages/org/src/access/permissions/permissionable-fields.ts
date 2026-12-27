@@ -34,11 +34,10 @@ const STANDARD: Readonly<Record<string, string>> = {
 
 const standardSets = new Map(Object.entries(STANDARD).map(([object, fields]) => [object, new Set(fields.split(' '))]));
 
+export const customFieldTakesPermissions = (f: FieldDescribe): boolean => !f.cascadeDelete && (!!f.nillable || !!f.autoNumber || f.type === 'boolean');
+
 export function takesFieldPermissions(loc: SourceLoc, d: SObjectDescribe, f: FieldDescribe): boolean {
-  if (f.custom || /__[a-z]+$/i.test(f.name)) {
-    if (f.autoNumber) throw new NotImplementedError('whether an auto-number field is permissionable', loc);
-    return !f.cascadeDelete && (!!f.nillable || f.type === 'boolean');
-  }
+  if (f.custom || /__[a-z]+$/i.test(f.name)) return customFieldTakesPermissions(f);
   if (/__[a-z]+$/i.test(d.name)) return false;
   const listed = standardSets.get(d.name);
   if (!listed) throw new NotImplementedError(`whether a standard field of ${d.name} is permissionable`, loc);

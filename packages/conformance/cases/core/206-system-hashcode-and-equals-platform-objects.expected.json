@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "exception true false true false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "own exception true false false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "option true true true true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "version 862544 true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "url true false false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "uuid 1256457682 1256457682 true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "describe true true true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "request true false true false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "zero -2147483648 0 false false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "option parts false false false false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "option escape false false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "option hash 38961114 38961145 38961116 38782368"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "option held true true true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "negative zero false true false false"
+    }
+  ],
+  "exception": null
+}

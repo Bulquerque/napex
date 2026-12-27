@@ -8,6 +8,7 @@ export interface FlowVariable {
   name: string;
   dataType: string;
   isCollection: boolean;
+  scale?: number;
   value?: XmlNode;
   isInput: boolean;
   isOutput: boolean;
@@ -59,6 +60,11 @@ export interface FlowDefinition {
 
 const NOT_ELEMENTS = new Set(['variables', 'formulas', 'textTemplates', 'constants', 'start', 'processMetadataValues', 'environments', 'description', 'interviewLabel', 'label', 'processType', 'status', 'apiVersion', 'runInMode', 'triggerOrderHint', 'fullName', 'startElementReference', 'sourceTemplate', 'migratedFromWorkflowRuleName', 'isTemplate', 'isOverridable', 'overriddenFlow', 'urls', 'sourceBuilder']);
 
+export function processFact(flow: FlowDefinition, name: string): string | undefined {
+  const fact = childrenNamed(flow.node, 'processMetadataValues').find((m) => childText(m, 'name') === name);
+  return fact?.children.find((c) => c.name === 'value')?.children[0]?.text;
+}
+
 function deepFreeze<T extends object>(o: T): T {
   Object.freeze(o);
   for (const v of Object.values(o)) if (v && typeof v === 'object' && !Object.isFrozen(v)) deepFreeze(v);
@@ -99,7 +105,7 @@ export function parseFlowDefinition(xml: XmlNode, name: string): FlowDefinition 
       node: start ?? { name: 'start', attrs: {}, children: [], text: '' },
     },
     elements,
-    variables: named('variables', (n, nm) => ({ name: nm, dataType: childText(n, 'dataType') ?? '', isCollection: flag(n, 'isCollection'), isInput: flag(n, 'isInput'), isOutput: flag(n, 'isOutput'), ...(n.children.some((c) => c.name === 'value') && { value: n.children.find((c) => c.name === 'value')! }), ...(childText(n, 'objectType') !== undefined && { objectType: childText(n, 'objectType')! }) })),
+    variables: named('variables', (n, nm) => ({ name: nm, dataType: childText(n, 'dataType') ?? '', isCollection: flag(n, 'isCollection'), isInput: flag(n, 'isInput'), isOutput: flag(n, 'isOutput'), ...(n.children.some((c) => c.name === 'value') && { value: n.children.find((c) => c.name === 'value')! }), ...(childText(n, 'objectType') !== undefined && { objectType: childText(n, 'objectType')! }), ...(childText(n, 'scale') !== undefined && { scale: Number(childText(n, 'scale')) }) })),
     formulas: named('formulas', (n, nm) => ({ name: nm, dataType: childText(n, 'dataType') ?? '', expression: childText(n, 'expression') ?? '' })),
     textTemplates: named('textTemplates', (n, nm) => ({ name: nm, text: childText(n, 'text') ?? '', plainText: flag(n, 'isViewedAsPlainText') })),
     node: xml,

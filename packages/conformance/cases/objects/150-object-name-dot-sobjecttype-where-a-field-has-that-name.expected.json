@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "SobjectType: SobjectType field=true type=false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "SObjectType: SobjectType field=true type=false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "sobjecttype: SobjectType field=true type=false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "Schema SobjectType: SobjectType field=true type=false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "Schema SObjectType: SobjectType field=true type=false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "getSObjectType(): ObjectPermissions field=false type=true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "instance getSObjectType(): ObjectPermissions field=false type=true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "control: Account field=false type=true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "describe name: ObjectPermissions field=false type=false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "describe fields: SobjectType field=true type=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "SobjectType getDescribe: SobjectType"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "SObjectType getDescribe: SobjectType"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Schema getDescribe: SobjectType"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "getDescribe getSObjectType: ObjectPermissions"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "put with the token: Account Account"
+    }
+  ],
+  "exception": null
+}

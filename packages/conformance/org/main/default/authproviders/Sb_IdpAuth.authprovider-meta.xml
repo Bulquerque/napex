@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AuthProvider xmlns="http://soap.sforce.com/2006/04/metadata">
+    <authorizeUrl>https://example.com/authorize</authorizeUrl>
+    <consumerKey>sb-dummy</consumerKey>
+    <consumerSecret>sb-dummy</consumerSecret>
+    <friendlyName>Sb_IdpAuth</friendlyName>
+    <isPkceEnabled>false</isPkceEnabled>
+    <providerType>OpenIdConnect</providerType>
+    <sendAccessTokenInHeader>true</sendAccessTokenInHeader>
+    <sendClientCredentialsInHeader>false</sendClientCredentialsInHeader>
+    <sendSecretInApis>false</sendSecretInApis>
+    <tokenUrl>https://example.com/token</tokenUrl>
+    <includeOrgIdInIdentifier>true</includeOrgIdInIdentifier>
+</AuthProvider>

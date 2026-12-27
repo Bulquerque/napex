@@ -90,8 +90,8 @@ export const approvalResultsClasses = defineNativeClasses({
       json: approvalJson,
       instance: {
         ...common,
-        getEntityId: idGetter,
-        getInstanceId: { params: [], returns: 'Id', impl: (_: NativeContext, self: Value) => stringOrNull(stateOf(self).instanceId) },
+        getEntityId: { ...idGetter, answersString: true },
+        getInstanceId: { params: [], returns: 'Id', answersString: true, impl: (_: NativeContext, self: Value) => stringOrNull(stateOf(self).instanceId) },
         getInstanceStatus: { params: [], returns: 'String', impl: (_: NativeContext, self: Value) => stringOrNull(stateOf(self).instanceStatus) },
         getNewWorkitemIds: {
           params: [],

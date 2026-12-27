@@ -121,7 +121,7 @@ export function sendEmail(host: SaveHost, mails: readonly Email[], allOrNone: bo
   const n = ++counts[counts.length - 1]!;
   if (n > MAX_EMAIL_INVOCATIONS) throw new ApexException('System.LimitException', `Too many Email Invocations: ${n}`);
   mails.forEach((m, i) => {
-    if (m.whatId !== null && results[i]!.length === 0) saveEmailActivity(host, { whatId: m.whatId, subject: m.subject, to: m.to, cc: m.cc, bcc: m.bcc, plain: m.plainTextBody, html: m.htmlBody, orgWide: m.orgWideEmailAddressId !== null });
+    if (m.whatId !== null && results[i]!.length === 0) saveEmailActivity(host, { whoId: null, whatId: m.whatId, subject: m.subject, to: m.to, cc: m.cc, bcc: m.bcc, plain: m.plainTextBody, html: m.htmlBody, orgWide: m.orgWideEmailAddressId !== null });
   });
   return results;
 }

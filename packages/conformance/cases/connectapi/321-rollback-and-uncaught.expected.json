@@ -1,0 +1,303 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- create"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val321 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"one\" revision=1 id=length 18"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "-- after rollback of create"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val321 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 155,
+      "level": "DEBUG",
+      "message": "-- next transaction"
+    },
+    {
+      "line": 125,
+      "level": "DEBUG",
+      "message": "Sb_Val321 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 126,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 163,
+      "level": "DEBUG",
+      "message": "-- create"
+    },
+    {
+      "line": 125,
+      "level": "DEBUG",
+      "message": "Sb_Val321 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 126,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"two\" revision=1 id=length 18"
+    },
+    {
+      "line": 247,
+      "level": "DEBUG",
+      "message": "-- update"
+    },
+    {
+      "line": 201,
+      "level": "DEBUG",
+      "message": "Sb_Val321 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 202,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 207,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 212,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"three\" revision=2 id=length 18"
+    },
+    {
+      "line": 231,
+      "level": "DEBUG",
+      "message": "-- after rollback of update"
+    },
+    {
+      "line": 201,
+      "level": "DEBUG",
+      "message": "Sb_Val321 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 202,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 207,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 212,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"two\" revision=1 id=length 18"
+    },
+    {
+      "line": 255,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 258,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 231,
+      "level": "DEBUG",
+      "message": "-- after rollback of delete"
+    },
+    {
+      "line": 201,
+      "level": "DEBUG",
+      "message": "Sb_Val321 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 202,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 207,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 212,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"two\" revision=1 id=length 18"
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "-- next transaction"
+    },
+    {
+      "line": 283,
+      "level": "DEBUG",
+      "message": "Sb_Val321 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 284,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 294,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"two\" revision=1 id=length 18"
+    },
+    {
+      "line": 329,
+      "level": "DEBUG",
+      "message": "-- update then throw"
+    },
+    {
+      "line": 283,
+      "level": "DEBUG",
+      "message": "Sb_Val321 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 284,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 294,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"four\" revision=2 id=length 18"
+    },
+    {
+      "line": 347,
+      "level": "EXCEPTION",
+      "message": "System.IllegalArgumentException: sb"
+    },
+    {
+      "line": 390,
+      "level": "DEBUG",
+      "message": "-- after uncaught exception"
+    },
+    {
+      "line": 360,
+      "level": "DEBUG",
+      "message": "Sb_Val321 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 361,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 366,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 371,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"two\" revision=1 id=length 18"
+    },
+    {
+      "line": 414,
+      "level": "DEBUG",
+      "message": "-- delete then throw"
+    },
+    {
+      "line": 417,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 424,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Divide by 0"
+    },
+    {
+      "line": 467,
+      "level": "DEBUG",
+      "message": "-- after uncaught exception"
+    },
+    {
+      "line": 437,
+      "level": "DEBUG",
+      "message": "Sb_Val321 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 438,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 443,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 448,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"two\" revision=1 id=length 18"
+    }
+  ],
+  "exception": null
+}

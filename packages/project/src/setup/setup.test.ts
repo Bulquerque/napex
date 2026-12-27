@@ -136,6 +136,13 @@ describe('email folders of source', () => {
   });
 });
 
+describe('assignment rules of source', () => {
+  it('are rows of AssignmentRule, active or not (case order/056)', () => {
+    const dir = sfdx({ [`${META}/assignmentRules/Case.assignmentRules-meta.xml`]: '<AssignmentRules><assignmentRule><fullName>Route</fullName><active>true</active></assignmentRule><assignmentRule><fullName>Old</fullName><active>false</active></assignmentRule></AssignmentRules>' });
+    expect(rowsOf(dir, 'AssignmentRule')).toMatchObject([{ Name: 'Route', SobjectType: 'Case', Active: true }, { Name: 'Old', SobjectType: 'Case', Active: false }]);
+  });
+});
+
 describe('source setup records', () => {
   it('add a permission set, group, queue, role and profile by name', () => {
     const dir = sfdx({
@@ -319,5 +326,15 @@ describe('setup source is read as XML', () => {
     expect(rowsOf(dir, 'UserRole')).toMatchObject([{ Name: 'R&D' }]);
     expect(rowsOf(dir, 'CustomPermission')).toMatchObject([{ MasterLabel: 'Terms & Conditions', Description: 'a < b' }]);
     expect(rowsOf(dir, 'StaticResource')).toMatchObject([{ Description: 'R&D' }]);
+  });
+});
+
+describe('a project with many permissions', () => {
+  it('opens in time that grows with its field permissions, not with their square', { timeout: 5000 }, () => {
+    const count = 100_000;
+    const grants = Array.from({ length: count }, (_, i) => `<fieldPermissions><editable>false</editable><field>Account.F${i}__c</field><readable>true</readable></fieldPermissions>`).join('');
+    const dir = sfdx({ [`${META}/profiles/Wide.profile-meta.xml`]: `<Profile xmlns="http://soap.sforce.com/2006/04/metadata">${grants}</Profile>` });
+    const own = rowsOf(dir, 'FieldPermissions').filter((r) => String(r.Field).startsWith('Account.F'));
+    expect([own.length, own[0]!.Field, own.at(-1)!.Field]).toEqual([count, 'Account.F0__c', `Account.F${count - 1}__c`]);
   });
 });

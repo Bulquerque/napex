@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <recordUpdates>
+        <name>Mark</name>
+        <label>Mark</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <inputAssignments>
+            <field>Hit__c</field>
+            <value>
+                <stringValue>yes</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <interviewLabel>Sb_Prior_Claim {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Prior Claim</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Mark</targetReference>
+        </connector>
+        <filterFormula>AND(
+{!$Record.Probe__c} = &quot;claim&quot;,
+OR(TEXT({!$Record.State__c}) = &quot;WAITING&quot;, TEXT({!$Record.State__c}) = &quot;DONE&quot;),
+OR(
+NOT(TEXT({!$Record.State__c}) = TEXT({!$Record__Prior.State__c})),
+NOT({!$Record.At__c} = {!$Record__Prior.At__c})
+)
+)</filterFormula>
+        <object>Sb_Prior__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

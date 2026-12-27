@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "NamedPrincipal"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "NamedPrincipal"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "NamedPrincipal"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called  NamedPrincipal"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called Nope"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "true"
+    }
+  ],
+  "exception": null
+}

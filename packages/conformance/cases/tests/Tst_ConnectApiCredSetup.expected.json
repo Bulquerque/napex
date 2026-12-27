@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "plain",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: setup create System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | method get System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredSetup.done: line 12, column 1\nClass.Tst_ConnectApiCredSetup.plain: line 115, column 1"
+    }
+  ]
+}

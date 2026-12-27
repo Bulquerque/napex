@@ -1,0 +1,273 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a0 System.TypeException: Comparison arguments must be compatible types: Id, Boolean"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "r0 System.TypeException: Comparison arguments must be compatible types: Boolean, Id"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "n0 System.TypeException: Comparison arguments must be compatible types: Boolean, Id"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "a1 System.TypeException: Comparison arguments must be compatible types: Id, Date"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "r1 System.TypeException: Comparison arguments must be compatible types: Date, Id"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "n1 System.TypeException: Comparison arguments must be compatible types: Date, Id"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "a2 System.TypeException: Comparison arguments must be compatible types: Id, Long"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "r2 System.TypeException: Comparison arguments must be compatible types: Long, Id"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "n2 System.TypeException: Comparison arguments must be compatible types: Long, Id"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "a3 System.TypeException: Comparison arguments must be compatible types: Id, Decimal"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "r3 System.TypeException: Comparison arguments must be compatible types: Decimal, Id"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "n3 System.TypeException: Comparison arguments must be compatible types: Decimal, Id"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "a4 System.TypeException: Comparison arguments must be compatible types: Id, List<Id>"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "r4 System.TypeException: Comparison arguments must be compatible types: List<Id>, Id"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "n4 System.TypeException: Comparison arguments must be compatible types: List<Id>, Id"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "a5 System.TypeException: Comparison arguments must be compatible types: Id, Account"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "r5 System.TypeException: Comparison arguments must be compatible types: Account, Id"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "n5 System.TypeException: Comparison arguments must be compatible types: Account, Id"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "a6 System.TypeException: Comparison arguments must be compatible types: Id, System.LoggingLevel"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "r6 System.TypeException: Comparison arguments must be compatible types: System.LoggingLevel, Id"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "n6 System.TypeException: Comparison arguments must be compatible types: System.LoggingLevel, Id"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "a7 System.TypeException: Comparison arguments must be compatible types: Id, Blob"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "r7 System.TypeException: Comparison arguments must be compatible types: Blob, Id"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "n7 System.TypeException: Comparison arguments must be compatible types: Blob, Id"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "a8 System.TypeException: Comparison arguments must be compatible types: Id, Datetime"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "r8 System.TypeException: Comparison arguments must be compatible types: Datetime, Id"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "n8 System.TypeException: Comparison arguments must be compatible types: Datetime, Id"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "a9 System.TypeException: Comparison arguments must be compatible types: Id, Time"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "r9 System.TypeException: Comparison arguments must be compatible types: Time, Id"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "n9 System.TypeException: Comparison arguments must be compatible types: Time, Id"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "a10 System.TypeException: Comparison arguments must be compatible types: Id, Double"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "r10 System.TypeException: Comparison arguments must be compatible types: Double, Id"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "n10 System.TypeException: Comparison arguments must be compatible types: Double, Id"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "a11 System.TypeException: Comparison arguments must be compatible types: Id, Set<String>"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "r11 System.TypeException: Comparison arguments must be compatible types: Set<String>, Id"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "n11 System.TypeException: Comparison arguments must be compatible types: Set<String>, Id"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "a12 System.TypeException: Comparison arguments must be compatible types: Id, Map<String,Integer>"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "r12 System.TypeException: Comparison arguments must be compatible types: Map<String,Integer>, Id"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "n12 System.TypeException: Comparison arguments must be compatible types: Map<String,Integer>, Id"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "a13 System.TypeException: Comparison arguments must be compatible types: Id, List<ANY>"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "r13 System.TypeException: Comparison arguments must be compatible types: List<ANY>, Id"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "n13 System.TypeException: Comparison arguments must be compatible types: List<ANY>, Id"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "a14 System.TypeException: Comparison arguments must be compatible types: Id, Own"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "r14 System.TypeException: Comparison arguments must be compatible types: Own, Id"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "n14 System.TypeException: Comparison arguments must be compatible types: Own, Id"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "q1 false"
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "q2 true"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "q3 true"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "q4 true"
+    },
+    {
+      "line": 122,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: why: Expected: 001000000000001AAA, Actual: 001000000000002AAA"
+    },
+    {
+      "line": 159,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: why: Expected: 001000000000002AAA, Actual: 001000000000001AAA"
+    },
+    {
+      "line": 196,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: why: Same value: 001000000000001AAA"
+    },
+    {
+      "line": 233,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: why: Same value: 001000000000001AAA"
+    }
+  ],
+  "exception": null
+}

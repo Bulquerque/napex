@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "finalizerCalls",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: called / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_AsyncDropped.stop: line 49, column 1\nClass.Tst_AsyncDropped.finalizerCalls: line 75, column 1"
+    },
+    {
+      "name": "queueableCalls",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: called, future calls 1/50 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_AsyncDropped.stop: line 49, column 1\nClass.Tst_AsyncDropped.queueableCalls: line 56, column 1"
+    },
+    {
+      "name": "queueableCallsWithoutStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "queueableQueuedBeforeStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: called, future calls 1/50 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_AsyncDropped.stop: line 49, column 1\nClass.Tst_AsyncDropped.queueableQueuedBeforeStartTest: line 68, column 1"
+    },
+    {
+      "name": "queueableWithDepth",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: queueable 1, queueable 2, queueable 3, queueable 4, queueable 5, System.AsyncException Maximum stack depth has been reached. / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_AsyncDropped.stop: line 49, column 1\nClass.Tst_AsyncDropped.queueableWithDepth: line 84, column 1"
+    }
+  ]
+}

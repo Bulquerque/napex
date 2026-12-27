@@ -30,6 +30,13 @@ describe('napex check', () => {
     expect(missingOf(await check(dir))).toEqual(['class:Other', 'customPermission:Do_It', 'field:Account.Tier__c', 'flow:Ghost', 'label:Nope']);
   });
 
+  it('reads the flow name of createInterview after its namespace', async () => {
+    const dir = sfdx({
+      [`${CLASSES}/Svc.cls`]: `public class Svc { public static void go(String ns, String name, Map<String, Object> inputs) { Flow.Interview.createInterview('', 'Gone', inputs); Flow.Interview.createInterview(null, 'Lost', inputs); Flow.Interview.createInterview(ns, 'Absent', inputs); Flow.Interview.createInterview('lib', 'Theirs', inputs); Flow.Interview.createInterview('lib', name, inputs); Flow.Interview.createInterview('Plain', inputs); } }`,
+    });
+    expect(missingOf(await check(dir))).toEqual(['flow:Absent', 'flow:Gone', 'flow:Lost', 'flow:Plain', 'flow:lib__Theirs']);
+  });
+
   it('takes as source what a run takes: nothing below node_modules or a dot folder, a retrieved flow included', async () => {
     const flow = '<Flow xmlns="http://soap.sforce.com/2006/04/metadata"><status>Active</status><subflows><name>s</name><flowName>Gone_Sub</flowName></subflows></Flow>';
     const dir = sfdx({
@@ -47,6 +54,11 @@ describe('napex check', () => {
 }`,
     });
     expect(missingOf(await check(dir))).toEqual(['customPermission:After_It', 'label:Missing']);
+  });
+
+  it('does not take a call of System.Label for a label, though a label may be named get', async () => {
+    const dir = sfdx({ [`${CLASSES}/Read.cls`]: "public class Read { public static void go() { String a = System.Label.get('', 'x'); Boolean b = Label.translationExists ('', 'x', 'en_US'); String c = Label.get; String d = Label.Gone.toUpperCase(); } }" });
+    expect(missingOf(await check(dir))).toEqual(['label:Gone', 'label:get']);
   });
 
   it('does not report Label.site.* as missing: the site templates have those labels built in', async () => {

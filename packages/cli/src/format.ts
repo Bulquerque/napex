@@ -83,6 +83,8 @@ export function outcomeLine(o: Outcome): string {
   }
 }
 
+export const knownGapLine = (o: Outcome): string => ` ${sym.none} ${pc.dim(`${o.id}  known gap: ${o.status}`)}`;
+
 export function summary(outcomes: Outcome[], elapsed?: number): string {
   const n = (s: Outcome['status']) => outcomes.filter((o) => o.status === s).length;
   const parts = [
@@ -115,7 +117,13 @@ export function gapReport(scan: GapReport, all: boolean): string {
   };
   section('unsupported syntax, places', scan.gaps, (g) => String(g.count).padStart(5));
   section('missing members, test classes that use the code directly / can reach it / places', scan.missing, (g) => [g.direct, g.reached, g.count].map((x) => String(x).padStart(5)).join(' '));
-  const n = scan.gaps.length + scan.missing.length;
+  if (scan.automations.length) {
+    const shown = all ? scan.automations : scan.automations.slice(0, 15);
+    lines.push(` ${pc.bold('automations, which stop the save or the event that would start them')}`, ...shown.map((a) => ` ${sym.todo} ${a}`));
+    if (shown.length < scan.automations.length) lines.push(pc.dim(`   … ${scan.automations.length - shown.length} more (--all)`));
+    lines.push('');
+  }
+  const n = scan.gaps.length + scan.missing.length + scan.automations.length;
   lines.push(` ${n ? pc.yellow(`${n} features missing`) : pc.green('0 features missing')}${pc.dim(' · ')}${parseErrors.length ? pc.red(`${parseErrors.length} parse errors`) : pc.dim('0 parse errors')}`);
   if (nativeUses.unresolved) lines.push(pc.dim(` ${nativeUses.unresolved} of the project's ${nativeUses.total} uses of native classes are on a type the checker cannot tell; \`test --census\` finds what a run meets there`));
   return lines.join('\n');

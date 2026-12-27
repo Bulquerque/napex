@@ -1,0 +1,248 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[sb_credcustom]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "sb_credcustom"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"sb_credcustom\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[SB_NAMEDFULL]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"SB_NAMEDFULL\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Sb_NamedFull"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[ Sb_CredCustom ]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \" Sb_CredCustom \" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \" Sb_CredCustom \" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[ Sb_NamedFull ]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \" Sb_NamedFull \" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \" Sb_NamedFull \" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[c__Sb_CredCustom]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"c__Sb_CredCustom\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"c__Sb_CredCustom\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[c__Sb_NamedFull]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"c__Sb_NamedFull\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"c__Sb_NamedFull\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[sbns__Sb_CredCustom]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"sbns__Sb_CredCustom\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"sbns__Sb_CredCustom\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[Sb CredCustom]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb CredCustom\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb CredCustom\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[Sb NamedFull]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb NamedFull\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb NamedFull\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[callout:Sb_NamedFull]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"callout:Sb_NamedFull\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"callout:Sb_NamedFull\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    }
+  ],
+  "exception": null
+}

@@ -1,9 +1,10 @@
-// Checker: types — invalid type refs, class and native types, native signatures.
+// Checker: types — invalid type refs, class and native types, native signatures, and whether one generic type is another for assignments, casts and instanceof (cases compile/169-171; `undefined` is a pair no case records).
 
 import type * as A from '@napex/apex-parser';
 import type { UserClass } from '../classes/classes.ts';
-import { PRIMITIVES, UNKNOWN, VOID, named, sameStatic, type StaticType } from './static-type.ts';
+import { PRIMITIVES, UNKNOWN, VOID, bareName, isCollectionOrMap, isPrimitive, isNamed, named, refusedScalars, sameStatic, type Named, type StaticType } from './static-type.ts';
 import { Checker, type NativeTypeInfo, hasUnknown, splitTop } from '../checker.ts';
+import { exceptionBase } from '../classes/declarations.ts';
 
 export function isInvalidType(ck: Checker, t: A.TypeRef, from: UserClass | undefined): boolean {
   if (!ck.orgTypes || ck.invalid.has(t)) return false;
@@ -16,16 +17,19 @@ export function isInvalidType(ck: Checker, t: A.TypeRef, from: UserClass | undef
     ck.invalid.add(t);
     return true;
   }
-  for (let i = 1; i < parts.length; i++) {
+  const unqualified = ck.natives.namespaceRequired(t.name);
+  for (let i = 1; !unqualified && i < parts.length; i++) {
     const left = parts.slice(0, i).join('.');
     if (ck.table.lookup(left, from) || ck.natives.findClass(left)) return false;
   }
-  if (ck.orgTypes.mayBeType(t.name)) return false;
+  if (!unqualified && ck.orgTypes.mayBeType(t.name)) return false;
   ck.invalid.add(t);
   return true;
 }
 
 const NOT_WRITTEN_WITH_SYSTEM = /^system\.(integer|long|double|decimal|string|boolean|id|date|datetime|time|blob|object|sobject|list|set|map)$/i;
+
+export const isWrittenWithRefusedSystem = (t: A.TypeRef): boolean => NOT_WRITTEN_WITH_SYSTEM.test(t.name);
 
 export function refuseSystemName(ck: Checker, t: A.TypeRef): void {
   if (!NOT_WRITTEN_WITH_SYSTEM.test(t.name)) return t.args.forEach((a) => refuseSystemName(ck, a));
@@ -36,6 +40,22 @@ export function refuseSystemName(ck: Checker, t: A.TypeRef): void {
 
 export function classType(ck: Checker, cls: UserClass): StaticType {
   return named(cls.name, [], cls);
+}
+
+export const fullNativeName = ({ namespace, name }: { namespace?: string; name: string }): string => (namespace ? `${namespace}.${name}` : name);
+
+export const enumName = (native: NativeTypeInfo): string => (native.name.includes('.') ? native.name : fullNativeName(native));
+
+export function platformEnum(ck: Checker, t: StaticType): NativeTypeInfo | undefined {
+  if (t.kind !== 'named' || t.user || t.sobject) return undefined;
+  const native = ck.natives.findClass(t.name);
+  return native?.enumConstants ? native : undefined;
+}
+
+export function mismatchedEnums(ck: Checker, a: StaticType, b: StaticType): boolean {
+  const [one, other] = [platformEnum(ck, a), platformEnum(ck, b)];
+  if (one && other) return one !== other;
+  return (!!one && isPrimitive(b)) || (!!other && isPrimitive(a));
 }
 
 export function nativeNamed(ck: Checker, name: string, args: StaticType[] = []): StaticType {
@@ -76,3 +96,113 @@ export function genericInterfaceMismatch(ck: Checker, from: StaticType, to: Stat
 export function qualifiedNative(native: NativeTypeInfo, written: string): string {
   return native.namespace && written.toLowerCase() === `${native.namespace}.${native.name}`.toLowerCase() ? `${native.namespace}.${native.name}` : native.name;
 }
+
+type Kind = 'list' | 'set' | 'map' | 'iterable' | 'iterator' | 'comparator';
+
+const KINDS = new Set<string>(['list', 'set', 'map', 'iterable', 'iterator', 'comparator']);
+
+export const NUMBER_WIDENS: Record<string, string[]> = { integer: ['long', 'decimal', 'double'], long: ['decimal', 'double'], decimal: ['double'], double: ['decimal'] };
+
+const kindOf = (t: StaticType): Kind | undefined => {
+  if (t.kind !== 'named' || t.user || !t.args.length) return undefined;
+  const name = bareName(t).toLowerCase();
+  return KINDS.has(name) ? (name as Kind) : undefined;
+};
+
+const isCollection = (k: Kind | undefined): boolean => k === 'list' || k === 'set' || k === 'map';
+
+const isObject = (t: Named): boolean => !t.user && !t.args.length && bareName(t).toLowerCase() === 'object';
+
+const isSObjectList = (t: StaticType): boolean => {
+  const element = t.kind === 'named' && kindOf(t) === 'list' ? t.args[0] : undefined;
+  return element?.kind === 'named' && !element.user && (!!element.sobject || bareName(element).toLowerCase() === 'sobject');
+};
+
+const narrowsElements = (from: Named, to: Named): boolean => {
+  const element = to.args[0];
+  return kindOf(to) === 'list' && !!from.args[0] && from.args[0].kind === 'named' && !from.args[0].sobject && element?.kind === 'named' && !!element.sobject;
+};
+
+const both = (a: boolean | undefined, b: boolean | undefined): boolean | undefined => (a === false || b === false ? false : a && b);
+
+function implemented(ck: Checker, cls: UserClass, to: Named): StaticType[] | undefined {
+  for (const c of ck.table.lineage(cls)) {
+    for (const i of c.decl.implements) {
+      const native = ck.natives.findClass(i.name);
+      if (native && i.args.length === to.args.length && qualifiedNative(native, i.name) === to.name) return i.args.map((a) => ck.resolveRef(a, c));
+    }
+  }
+  return undefined;
+}
+
+function elementFits(ck: Checker, from: StaticType, to: StaticType, inList: boolean): boolean | undefined {
+  if (from.kind !== 'named' || to.kind !== 'named' || hasUnknown(from) || hasUnknown(to)) return undefined;
+  if (isObject(to) || sameStatic(from, to)) return true;
+  if (kindOf(from) || kindOf(to)) return genericFits(ck, from, to);
+  if (from.user || to.user) return from.user && to.user && ck.table.isSubtype(from.user, to.user) ? true : undefined;
+  if (isObject(from)) return false;
+  const a = bareName(from).toLowerCase();
+  const b = bareName(to).toLowerCase();
+  if (NUMBER_WIDENS[a] && NUMBER_WIDENS[b]) return NUMBER_WIDENS[a].includes(b);
+  if ([a, b].sort().join() === 'id,string') return true;
+  if (from.sobject && b === 'sobject') return true;
+  if (a === 'sobject' && to.sobject) return inList;
+  if (from.sobject && to.sobject) return false;
+  return (PRIMITIVES[a] && PRIMITIVES[b]) || refusedScalars(from, to) ? false : undefined;
+}
+
+export function genericFits(ck: Checker, from: StaticType, to: StaticType): boolean | undefined {
+  if (from.kind !== 'named' || to.kind !== 'named' || hasUnknown(from) || hasUnknown(to)) return undefined;
+  const source = kindOf(from);
+  const target = kindOf(to);
+  if (isObject(to)) return true;
+  if (!target) return source && to.user ? false : undefined;
+  if (from.user) {
+    if (isCollection(target)) return false;
+    const args = implemented(ck, from.user, to);
+    if (!args) return undefined;
+    if (target === 'iterable') return elementFits(ck, args[0]!, to.args[0]!, false);
+    return args.every((a, i) => sameStatic(a, to.args[i]!));
+  }
+  if (isObject(from)) return target === 'iterable' ? false : undefined;
+  if (!source) return undefined;
+  if (sameStatic(from, to)) return true;
+  if (source !== target) {
+    if (target === 'iterable') return source === 'map' ? false : source === 'list' || source === 'set' ? elementFits(ck, from.args[0]!, to.args[0]!, false) : undefined;
+    return isCollection(target) || source === 'list' ? false : undefined;
+  }
+  if (source === 'list') return elementFits(ck, from.args[0]!, to.args[0]!, true);
+  if (source === 'iterable') return elementFits(ck, from.args[0]!, to.args[0]!, false);
+  if (source === 'map') return both(sameStatic(from.args[0]!, to.args[0]!), elementFits(ck, from.args[1]!, to.args[1]!, false));
+  return false;
+}
+
+const concrete = (t: Named): boolean => (t.user ? t.user.decl.typeKind !== 'interface' : isCollectionOrMap(t));
+
+const unrelated = (ck: Checker, from: Named, to: Named): boolean =>
+  concrete(from) && isCollectionOrMap(to) && genericFits(ck, from, to) === false && genericFits(ck, to, from) === false;
+
+export function instanceOfVerdict(ck: Checker, from: StaticType, to: StaticType): 'always' | 'never' | undefined {
+  if (from.kind !== 'named' || to.kind !== 'named' || hasUnknown(from) || hasUnknown(to)) return undefined;
+  if (isPrimitiveBesideException(ck, from, to)) return 'never';
+  if (isSObjectList(from)) {
+    if (!to.user && (isObject(to) || (kindOf(to) === 'list' && to.args[0]!.kind === 'named' && isObject(to.args[0]!)))) return 'never';
+    if (kindOf(to) === 'iterable' || sameStatic(from, to) || narrowsElements(from, to)) return undefined;
+  }
+  if (!kindOf(from) && !kindOf(to)) return undefined;
+  if (genericFits(ck, from, to)) return 'always';
+  return unrelated(ck, from, to) ? 'never' : undefined;
+}
+
+function isException(ck: Checker, t: StaticType): boolean {
+  if (t.kind !== 'named') return false;
+  if (t.user) return !!exceptionBase(ck, t.user);
+  return ck.natives.lineage(ck.natives.findClass(t.name)).some((n) => n.name === 'Exception');
+}
+
+export const isPrimitiveBesideException = (ck: Checker, a: StaticType, b: StaticType): boolean => (isPrimitiveOrScalar(a) && isException(ck, b)) || (isPrimitiveOrScalar(b) && isException(ck, a));
+
+const isPrimitiveOrScalar = (t: StaticType): boolean => isPrimitive(t) || ['id', 'date', 'datetime', 'time', 'blob'].some((name) => isNamed(t, name));
+
+export const castNeverHolds = (ck: Checker, from: StaticType, to: StaticType): boolean =>
+  from.kind === 'named' && to.kind === 'named' && (isPrimitiveBesideException(ck, from, to) || (!!(kindOf(from) || kindOf(to)) && unrelated(ck, from, to)));

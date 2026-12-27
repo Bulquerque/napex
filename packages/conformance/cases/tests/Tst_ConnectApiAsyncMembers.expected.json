@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "queueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: queueable: out in",
+      "stackTrace": "Class.Tst_ConnectApiAsyncMembers.queueable: line 25, column 1"
+    },
+    {
+      "name": "statefulBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: batch: out1 in1",
+      "stackTrace": "Class.Tst_ConnectApiAsyncMembers.statefulBatch: line 37, column 1"
+    }
+  ]
+}

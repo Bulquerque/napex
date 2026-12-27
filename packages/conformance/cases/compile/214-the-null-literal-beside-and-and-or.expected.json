@@ -1,0 +1,20 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_NilOneAndNull","problem":{"message":"Comparison arguments must be compatible types: Integer, NULL","line":4}},
+    {"name":"Sb_NilNullAndString","problem":{"message":"Comparison arguments must be compatible types: NULL, String","line":3}},
+    {"name":"Sb_NilObjectAndNull","problem":{"message":"Comparison arguments must be compatible types: Object, NULL","line":3}},
+    {"name":"Sb_NilNullOrObject","problem":{"message":"Comparison arguments must be compatible types: NULL, Object","line":3}},
+    {"name":"Sb_NilEnumAndNull","problem":{"message":"Comparison arguments must be compatible types: System.LoggingLevel, NULL","line":3}},
+    {"name":"Sb_NilRecordAndNull","problem":{"message":"Comparison arguments must be compatible types: Account, NULL","line":3}},
+    {"name":"Sb_NilListAndNull","problem":{"message":"Comparison arguments must be compatible types: List<Integer>, NULL","line":3}},
+    {"name":"Sb_NilVoidAndNull","problem":{"message":"Comparison arguments must be compatible types: void, NULL","line":3}},
+    {"name":"Sb_NilNullAndParens","problem":{"message":"Comparison arguments must be compatible types: Boolean, NULL","line":3}},
+    {"name":"Sb_NilNullTernary","problem":{"message":"Comparison arguments must be compatible types: Boolean, NULL","line":3}},
+    {"name":"Sb_NilNullCoalesce","problem":{"message":"Comparison arguments must be compatible types: Boolean, NULL","line":3}},
+    {"name":"Sb_NilNullCast","problem":null},
+    {"name":"Sb_NilNullObjectCast","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_NilNotNullAnd","problem":{"message":"Comparison arguments must be compatible types: NULL, Boolean","line":3}},
+    {"name":"Sb_NilOwn","problem":{"message":"Comparison arguments must be compatible types: Sb_NilOwn, NULL","line":3}}
+  ]
+}

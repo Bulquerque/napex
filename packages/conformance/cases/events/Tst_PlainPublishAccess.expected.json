@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "newestWithCreate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 (true id=e00xx0000000001AAA (OPERATION_ENQUEUED [uuid] ())) | 2 (true id=e00xx0000000001AAA (OPERATION_ENQUEUED [uuid] ()), true id=e00xx0000000002AAA (OPERATION_ENQUEUED [uuid] ())) | 3 statements=2 rows=3 | 4 delivered 1",
+      "stackTrace": "External entry point\nClass.Tst_PlainPublishAccess.publishAs: line 47, column 1\nClass.Tst_PlainPublishAccess.newestWithCreate: line 62, column 1"
+    },
+    {
+      "name": "newestWithoutAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 (false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [Access to entity 'Sb_Event__e' denied] ())) | 2 (false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [Access to entity 'Sb_Event__e' denied] ()), false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [Access to entity 'Sb_Event__e' denied] ())) | 3 statements=2 rows=3 | 4 delivered 0",
+      "stackTrace": "External entry point\nClass.Tst_PlainPublishAccess.publishAs: line 47, column 1\nClass.Tst_PlainPublishAccess.newestWithoutAccess: line 52, column 1"
+    },
+    {
+      "name": "newestWithReadOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 (false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [DML operation INSERT not allowed on Sb_Event__e] ())) | 2 (false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [DML operation INSERT not allowed on Sb_Event__e] ()), false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [DML operation INSERT not allowed on Sb_Event__e] ())) | 3 statements=2 rows=3 | 4 delivered 0",
+      "stackTrace": "External entry point\nClass.Tst_PlainPublishAccess.publishAs: line 47, column 1\nClass.Tst_PlainPublishAccess.newestWithReadOnly: line 57, column 1"
+    },
+    {
+      "name": "oldWithoutAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 (true id=e00xx0000000001AAA (OPERATION_ENQUEUED [uuid] ())) | 2 (true id=e00xx0000000001AAA (OPERATION_ENQUEUED [uuid] ()), true id=e00xx0000000002AAA (OPERATION_ENQUEUED [uuid] ())) | 3 statements=2 rows=3 | 4 delivered 1",
+      "stackTrace": "External entry point\nClass.Tst_PlainPublishAccess.publishAs: line 47, column 1\nClass.Tst_PlainPublishAccess.oldWithoutAccess: line 67, column 1"
+    },
+    {
+      "name": "oldWithReadOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 (true id=e00xx0000000001AAA (OPERATION_ENQUEUED [uuid] ())) | 2 (true id=e00xx0000000001AAA (OPERATION_ENQUEUED [uuid] ()), true id=e00xx0000000002AAA (OPERATION_ENQUEUED [uuid] ())) | 3 statements=2 rows=3 | 4 delivered 1",
+      "stackTrace": "External entry point\nClass.Tst_PlainPublishAccess.publishAs: line 47, column 1\nClass.Tst_PlainPublishAccess.oldWithReadOnly: line 72, column 1"
+    }
+  ]
+}

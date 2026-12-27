@@ -1,0 +1,4 @@
+Name,Active__c,Score__c,Opened__c,Tier__c,State__c
+First,true,12,2026-01-31,gold,Open
+Second,FALSE,-3,2025-12-01,,Held
+Third,,,,,

@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "bare 0 -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "bare 0 no nulls -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "bare 0 pretty -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "bare 1 -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "bare 1 no nulls -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "bare 1 pretty -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "bare 2 -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "bare 2 no nulls -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "bare 2 pretty -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "map -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "map no nulls -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "map pretty -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "class -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "class no nulls -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "class pretty -> System.JSONException: Apex Type unsupported in JSON: System.HttpResponse"
+    }
+  ],
+  "exception": null
+}

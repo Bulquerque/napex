@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "invokes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: callback in job | returned done",
+      "stackTrace": "Class.Tst_ContinuationQueueable.done: line 11, column 1\nClass.Tst_ContinuationQueueable.Invoking.execute: line 62, column 1"
+    },
+    {
+      "name": "reads",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: label Continuation-3 | earlier for the request | made up before startTest",
+      "stackTrace": "Class.Tst_ContinuationQueueable.done: line 11, column 1\nClass.Tst_ContinuationQueueable.Reading.execute: line 46, column 1"
+    },
+    {
+      "name": "setsForTheTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: after stopTest set in job",
+      "stackTrace": "Class.Tst_ContinuationQueueable.done: line 11, column 1\nClass.Tst_ContinuationQueueable.setsForTheTest: line 92, column 1"
+    }
+  ]
+}

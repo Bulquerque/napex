@@ -3,6 +3,7 @@
 import { ApexException, NotImplementedError, type Value } from '@napex/apex-model';
 import type { JobHost } from '../job-host.ts';
 import type { JobRow } from '../job-rows.ts';
+import { serializedCopy } from '../queue.ts';
 import { raiseBatchError, type BatchPhase } from './batch-error-event.ts';
 
 export const REQUEST_ID = 'TID:0000000000000000001';
@@ -25,7 +26,8 @@ export function runBatch(host: JobHost, job: Value, size: number, id: Value, row
   setStatus({ status: 'Processing' });
   const bctx = host.newObject('Database.BatchableContext', { id });
   const stateful = host.instanceOf(job, 'Database.Stateful');
-  const instance = () => (stateful ? job : host.copy(job));
+  let state = job;
+  const instance = () => (stateful ? state : host.copy(job));
   const batch = { id, requestId: REQUEST_ID };
   const raising = <T>(phase: BatchPhase, scope: Value[] | undefined, run: () => T): T => {
     try {
@@ -35,7 +37,17 @@ export function runBatch(host: JobHost, job: Value, size: number, id: Value, row
       throw err;
     }
   };
-  const { items, list } = batchItems(host, raising('START', undefined, () => host.call(instance()!, 'start', [bctx])));
+  const keep = () => {
+    if (stateful) state = serializedCopy(host, state);
+  };
+  const started = raising('START', undefined, () => host.call(instance()!, 'start', [bctx]));
+  try {
+    keep();
+  } catch (err) {
+    setStatus({ status: 'Preparing' });
+    throw err;
+  }
+  const { items, list } = batchItems(host, started);
   if (items.length > size) throw new ApexException('System.UnexpectedException', BATCH_IN_TEST, null);
   if (!items.length) setStatus({ status: 'Completed', items: { processed: 0, total: 0 } });
   else {
@@ -43,6 +55,7 @@ export function runBatch(host: JobHost, job: Value, size: number, id: Value, row
     for (const x of items) host.call(scope, 'add', [x]);
     setStatus({ status: 'Processing', items: { processed: 0, total: 1 } });
     raising('EXECUTE', items, () => host.call(instance()!, 'execute', [bctx, scope]));
+    keep();
     setStatus({ status: 'Completed', items: { processed: 1, total: 1 } });
   }
   raising('FINISH', undefined, () => host.call(instance()!, 'finish', [bctx]));

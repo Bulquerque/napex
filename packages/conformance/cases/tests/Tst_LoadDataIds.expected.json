@@ -1,0 +1,145 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "accountIdAsParent",
+      "outcome": "Fail",
+      "message": "Validation Errors While Saving Record(s)",
+      "stackTrace": ""
+    },
+    {
+      "name": "afterFailure",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 [Name=ParentOne / Name=ParentTwo]",
+      "stackTrace": "Class.Tst_LoadDataIds.afterFailure: line 161, column 1"
+    },
+    {
+      "name": "blankParent",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.SObjectException: Required fields are missing: [Parent__c]|",
+      "stackTrace": "Class.Tst_LoadDataIds.blankParent: line 91, column 1"
+    },
+    {
+      "name": "children",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: a ParentTwo, b ParentOne",
+      "stackTrace": "Class.Tst_LoadDataIds.children: line 126, column 1"
+    },
+    {
+      "name": "emptyId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Id=an Id of Sb_Parent__c, Name=NoId]",
+      "stackTrace": "Class.Tst_LoadDataIds.emptyId: line 59, column 1"
+    },
+    {
+      "name": "idCase",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 [Id=an Id of Sb_Parent__c, Name=A / Id=an Id of Sb_Parent__c, Name=B]",
+      "stackTrace": "Class.Tst_LoadDataIds.idCase: line 69, column 1"
+    },
+    {
+      "name": "idFromSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=AccountOne]",
+      "stackTrace": "Class.Tst_LoadDataIds.idFromSetup: line 155, column 1"
+    },
+    {
+      "name": "latestParent",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: true",
+      "stackTrace": "Class.Tst_LoadDataIds.latestParent: line 187, column 1"
+    },
+    {
+      "name": "noParent",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.SObjectException: Required fields are missing: [Parent__c]|",
+      "stackTrace": "Class.Tst_LoadDataIds.noParent: line 85, column 1"
+    },
+    {
+      "name": "orphan",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Invalid ID value on line 2: 9|",
+      "stackTrace": "Class.Tst_LoadDataIds.orphan: line 97, column 1"
+    },
+    {
+      "name": "otherObjectsId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Invalid ID value on line 2: 2|",
+      "stackTrace": "Class.Tst_LoadDataIds.otherObjectsId: line 150, column 1"
+    },
+    {
+      "name": "parentsTwice",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 [Name=ParentOne / Name=ParentTwo]",
+      "stackTrace": "Class.Tst_LoadDataIds.parentsTwice: line 138, column 1"
+    },
+    {
+      "name": "parentThenAccount",
+      "outcome": "Fail",
+      "message": "Validation Errors While Saving Record(s)",
+      "stackTrace": ""
+    },
+    {
+      "name": "realId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Id=an Id of Sb_Parent__c, Name=Real]",
+      "stackTrace": "Class.Tst_LoadDataIds.realId: line 54, column 1"
+    },
+    {
+      "name": "realParent",
+      "outcome": "Fail",
+      "message": "Validation Errors While Saving Record(s)",
+      "stackTrace": ""
+    },
+    {
+      "name": "realParent15",
+      "outcome": "Fail",
+      "message": "Validation Errors While Saving Record(s)",
+      "stackTrace": ""
+    },
+    {
+      "name": "relName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Unknown field: Parent__r.Name|",
+      "stackTrace": "Class.Tst_LoadDataIds.relName: line 115, column 1"
+    },
+    {
+      "name": "sameIdOtherObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 [Name=ParentOne / Name=ParentTwo]",
+      "stackTrace": "Class.Tst_LoadDataIds.sameIdOtherObject: line 144, column 1"
+    },
+    {
+      "name": "selfAbove",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Invalid ID value on line 3: 1|",
+      "stackTrace": "Class.Tst_LoadDataIds.selfAbove: line 74, column 1"
+    },
+    {
+      "name": "selfBelow",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Invalid ID value on line 2: 1|",
+      "stackTrace": "Class.Tst_LoadDataIds.selfBelow: line 79, column 1"
+    },
+    {
+      "name": "selfNames",
+      "outcome": "Fail",
+      "message": "System.QueryException: List has no rows for assignment to SObject",
+      "stackTrace": "Class.Tst_LoadDataIds.selfNames: line 132, column 1"
+    },
+    {
+      "name": "setupId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Invalid ID value on line 2: 1|",
+      "stackTrace": "Class.Tst_LoadDataIds.setupId: line 179, column 1"
+    },
+    {
+      "name": "twoIds",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Duplicate ID value on line 3: 1|",
+      "stackTrace": "Class.Tst_LoadDataIds.twoIds: line 64, column 1"
+    }
+  ]
+}

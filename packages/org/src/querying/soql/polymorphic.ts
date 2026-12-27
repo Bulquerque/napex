@@ -28,27 +28,37 @@ const isType = (name: string) => name.toLowerCase() === 'type';
 
 const TYPE_FIELD: FieldDescribe = { name: 'Type', type: 'string' };
 
-function targetsHaveField(at: Asking, lookup: FieldDescribe, name: string): boolean {
-  if (isType(name)) return true;
-  return (lookup.referenceTo ?? []).some((t) => {
+export function polymorphicField(at: Asking, lookup: FieldDescribe, name: string): FieldDescribe | undefined {
+  if (isType(name)) return TYPE_FIELD;
+  for (const t of lookup.referenceTo ?? []) {
     const d = at.sobject(t);
-    return !!d && !!findField(d, name);
-  });
+    const f = d && findField(d, name);
+    if (f) return f;
+  }
+  return undefined;
 }
+
+const isQueue = (parent: StoredRecord) => {
+  const type = parent.fields.get('type')?.value;
+  return parent.describe.name === 'Group' && type?.t === 'String' && type.v === 'Queue';
+};
+
+const namesQueue = (parent: StoredRecord, name: string) => name.toLowerCase() === 'username' && isQueue(parent);
 
 export function polymorphicValue(at: Asking, parent: StoredRecord | undefined, name: string): Value {
   if (!parent) return null;
-  if (isType(name)) return string(parent.describe.name === 'Group' && parent.fields.get('type')?.value?.t === 'String' && parent.fields.get('type')?.value?.v === 'Queue' ? 'Queue' : parent.describe.name);
+  if (isType(name)) return string(isQueue(parent) ? 'Queue' : parent.describe.name);
+  if (namesQueue(parent, name)) return polymorphicValue(at, parent, 'Name');
   const f = findField(parent.describe, name);
   return f ? storedFieldValue(at.formulas, parent, f) : null;
 }
 
-export function nameRecord(at: Asking, parent: StoredRecord, selected: readonly (readonly string[])[]): ReturnType<typeof newSObject> {
+export function nameRecord(at: Asking, lookup: FieldDescribe, parent: StoredRecord, selected: readonly (readonly string[])[]): ReturnType<typeof newSObject> {
   const names = ['Id', ...selected.map((p) => p[0]!)];
   const fields: FieldDescribe[] = [];
   for (const n of names) {
     if (fields.some((f) => f.name.toLowerCase() === n.toLowerCase())) continue;
-    const f = isType(n) ? TYPE_FIELD : findField(parent.describe, n);
+    const f = isType(n) ? TYPE_FIELD : (findField(parent.describe, n) ?? (isQueue(parent) ? polymorphicField(at, lookup, n) : undefined));
     if (f) fields.push(f);
   }
   const describe: SObjectDescribe = { name: 'Name', fields };
@@ -88,7 +98,7 @@ export const selectedPaths = (q: Query): (readonly string[])[] => q.select.flatM
 
 export function checkPolymorphicPath(at: Asking, d: SObjectDescribe, lookup: FieldDescribe, path: readonly string[], noColumn: (name: string, entity: string) => Error): void {
   if (path.length > 2) throw new NotImplementedError(`SOQL through ${d.name}.${path[0]} and further, a relationship to several object types`, at.loc);
-  if (!targetsHaveField(at, lookup, path[1]!)) throw noColumn(path[1]!, 'Name');
+  if (!polymorphicField(at, lookup, path[1]!)) throw noColumn(path[1]!, 'Name');
 }
 
 export interface TypeOfSlot {

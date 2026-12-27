@@ -1,0 +1,148 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "inherited"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "inherited"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "code"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "inherited"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "listed"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "inherited"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "m"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "inherited"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "code"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "listed"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "object"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "object"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "object"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "object"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "System.StringException: Invalid id: text"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "key"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "math"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "inherited"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "inherited"
+    }
+  ],
+  "exception": null
+}

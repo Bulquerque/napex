@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "four",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set | set | set | set | callback 200 r0 | callback 200 r1 | callback 200 r2 | callback 200 r3 | callouts in callback 0 | returned null, callouts 0",
+      "stackTrace": "Class.Tst_ContinuationMany.done: line 11, column 1\nClass.Tst_ContinuationMany.four: line 80, column 1"
+    },
+    {
+      "name": "mapPut",
+      "outcome": "Fail",
+      "message": "System.FinalException: Collection is read-only",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "mapRemove",
+      "outcome": "Fail",
+      "message": "System.FinalException: Collection is read-only",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "ten",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: size 10, last Continuation-16",
+      "stackTrace": "Class.Tst_ContinuationMany.done: line 11, column 1\nClass.Tst_ContinuationMany.ten: line 86, column 1"
+    }
+  ]
+}

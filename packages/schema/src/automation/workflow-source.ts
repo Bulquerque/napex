@@ -1,6 +1,6 @@
 // Workflow rules and field updates from source: the `<rules>` and `<fieldUpdates>` of an object's `workflows/<Object>.workflow-meta.xml`, which the workflow rules phase runs (docs/explanation/design/saves.md, cases workflow/*).
 
-import type { WorkflowFieldUpdate, WorkflowRule, WorkflowTask } from '@napex/apex-model';
+import type { RuleCriteria, WorkflowFieldUpdate, WorkflowRule, WorkflowTask } from '@napex/apex-model';
 import { compact } from '../format.ts';
 import type { SwitchedOff } from '../layering/layering.ts';
 import { qualify } from '../layering/namespace.ts';
@@ -12,14 +12,16 @@ function workflowFiles(tree: SourceTree): { object: string; xml: XmlNode }[] {
   return tree.files('workflow').map((file) => ({ object: file.name, xml: file.xml() }));
 }
 
-function ruleOf(rule: XmlNode, namespace?: string): WorkflowRule {
+export function criteriaOf(rule: XmlNode): RuleCriteria {
   const items = childrenNamed(rule, 'criteriaItems').map((i) => ({ field: childText(i, 'field') ?? '', operation: childText(i, 'operation') ?? '', value: childText(i, 'value') ?? '' }));
+  return compact({ formula: childText(rule, 'formula'), items: items.length ? items : undefined, filter: childText(rule, 'booleanFilter') } as RuleCriteria);
+}
+
+function ruleOf(rule: XmlNode, namespace?: string): WorkflowRule {
   return compact({
     name: ruleName(namespace, childText(rule, 'fullName') ?? ''),
     trigger: childText(rule, 'triggerType') ?? '',
-    formula: childText(rule, 'formula'),
-    items: items.length ? items : undefined,
-    filter: childText(rule, 'booleanFilter'),
+    ...criteriaOf(rule),
     actions: childrenNamed(rule, 'actions').map((a) => ({ type: childText(a, 'type') ?? '', name: ruleName(namespace, childText(a, 'name') ?? '') })),
     timed: childrenNamed(rule, 'workflowTimeTriggers').length ? (true as const) : undefined,
   } as WorkflowRule);

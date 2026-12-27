@@ -1,13 +1,20 @@
 // Test.startTest and stopTest, System's job methods, AsyncInfo and the finalizer classes.
 
-import { ApexException, NotImplementedError, boolean, defineNativeClasses, integer, string, type ApexObject, type NativeContext, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, boolean, defineNativeClasses, integer, ref, string, type ApexObject, type JsonValue, type NativeContext, type Value } from '@napex/apex-model';
 import { jobHost, orgRun } from '../apex-host/index.ts';
 import { immutableCopy } from '@napex/apex-values';
-import { REQUEST_ID, abortJob, attachFinalizer, currentScope, enqueueQueueable, queueableLimit, schedule, startTest, stopTest, type QueueableOptions } from '@napex/org/jobs';
+import { REQUEST_ID, abortJob, attachFinalizer, currentScope, enqueueQueueable, queueableLimit, schedule, scheduleBatch, startTest, stopTest, type QueueableOptions } from '@napex/org/jobs';
 import { inQueueableBody, queueableJobsAdded, runningJobKind } from '@napex/org/records';
 import { contextId, defineBatchJobs } from '../database/batch-jobs.ts';
 import { defineRequest } from './async-request.ts';
 import { defineSignatures } from './duplicate-signature.ts';
+
+function scheduledBatch(ctx: NativeContext, job: Value | undefined, name: Value | undefined, minutes: Value | undefined, size: number | null): Value {
+  const text = name?.t === 'String' ? name.v : null;
+  const id = scheduleBatch(jobHost(ctx), job ?? null, text, minutes?.t === 'Integer' ? minutes.v : null, size);
+  if (ctx.runningLive() && !(minutes?.t === 'Integer' && minutes.v === 0)) ctx.warn(`'${text}' is scheduled; scheduled jobs do not run in a component preview`);
+  return id;
+}
 
 const field = (obj: ApexObject, name: string): Value => {
   for (const [k, v] of obj.fields) if (k.toLowerCase() === name.toLowerCase()) return v;
@@ -34,6 +41,20 @@ function exceptionValue(ctx: NativeContext, err: ApexException): Value {
   const type = ctx.findType(err.type);
   if (!type) throw new NotImplementedError(`FinalizerContext.getException() for ${err.type}`, ctx.loc);
   return ctx.construct(type, [string(err.message)]);
+}
+
+function finalizerContextJson(ctx: NativeContext, self: Value, suppressNulls: boolean): JsonValue {
+  const { failure } = (self as { v: ApexObject }).v.native as { failure: ApexException | null };
+  if (failure) throw new ApexException('System.JSONException', `Type unsupported in JSON: ${failure.type.slice(failure.type.lastIndexOf('.') + 1)}`);
+  if (suppressNulls) throw new NotImplementedError('JSON.serialize of a FinalizerContext without nulls', ctx.loc);
+  return {
+    members: [
+      ['result', string('SUCCESS')],
+      ['jobRequestId', string(REQUEST_ID)],
+      ['jobId', contextId(self)],
+      ['exceptionObj', null],
+    ],
+  };
 }
 
 export const asyncClasses = defineNativeClasses({
@@ -83,6 +104,14 @@ export const asyncClasses = defineNativeClasses({
             return id;
           },
         },
+        scheduleBatch: [
+          { params: ['Database.Batchable', 'String', 'Integer'], returns: 'String', impl: (ctx, [job, name, minutes]) => scheduledBatch(ctx, job, name, minutes, 200) },
+          {
+            params: ['Database.Batchable', 'String', 'Integer', 'Integer'],
+            returns: 'String',
+            impl: (ctx, [job, name, minutes, size]) => scheduledBatch(ctx, job, name, minutes, size?.t === 'Integer' ? size.v : null),
+          },
+        ],
         abortJob: {
           params: ['String'],
           returns: 'void',
@@ -111,6 +140,9 @@ export const asyncClasses = defineNativeClasses({
     const failureOf = (self: Value) => ((self as { v: ApexObject }).v.native as { failure: ApexException | null }).failure;
     r.defineClass('FinalizerContext', {
       namespace: 'System',
+      noClone: true,
+      copy: immutableCopy,
+      json: (ctx, self, suppressNulls) => finalizerContextJson(ctx, ref(self), suppressNulls),
       instance: {
         getResult: { params: [], returns: 'ParentJobResult', impl: (ctx, self) => ctx.enumValue('ParentJobResult', failureOf(self) ? 'UNHANDLED_EXCEPTION' : 'SUCCESS') },
         getException: { params: [], returns: 'Exception', impl: (ctx, self) => (failureOf(self) ? exceptionValue(ctx, failureOf(self)!) : null) },
@@ -145,7 +177,7 @@ export const asyncClasses = defineNativeClasses({
 
     for (const name of ['Queueable', 'Schedulable']) r.defineClass(name, { namespace: 'System' });
     const getId = { params: [], returns: 'Id', impl: (_: NativeContext, self: Value) => contextId(self) };
-    r.defineClass('QueueableContext', { namespace: 'System', copy: immutableCopy, instance: { getJobId: getId } });
+    r.defineClass('QueueableContext', { namespace: 'System', noClone: true, copy: immutableCopy, json: (_, self) => ({ members: [['jobId', contextId(ref(self))]] }), instance: { getJobId: getId } });
     r.defineClass('SchedulableContext', { namespace: 'System', copy: immutableCopy, instance: { getTriggerId: getId } });
   },
 });

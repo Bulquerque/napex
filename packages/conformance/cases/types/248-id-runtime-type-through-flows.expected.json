@@ -1,0 +1,198 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "id into a text String String"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "id into a text list String"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "texts into texts String String"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "texts into texts list String"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "texts into texts list String"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "ids into texts String String"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ids into texts list String"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ids into texts list String"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "boxed ids into texts String String"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "boxed ids into texts list String"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "boxed ids into texts list String"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "action id into a text INVALID_INPUT The input parameter \"vIn\" can't accept values of type ID."
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "action ids into texts false"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "action ids into texts INVALID_INPUT The input parameter \"vList\" can't accept values of type ScalarList."
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "vIn String"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "vText String"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "vFromRecord String"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "vOwner String"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "vFoundId String"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "vAutoId String"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "vNewId String"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "vSeen String"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "vApexId String"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "vApexText String"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "record Id Id"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "list String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "list String"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "Id String Id String"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "apex action INVALID_INPUT Unable to convert value '0019O000025Yn7FQAS' to Apex type String for Apex action Sb_IdTypes Variable text"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "action null null null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "action from texts Id String null null String String"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "flow action vIn String"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "flow action vText String"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "flow action vFromRecord String"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "flow action vNewId String"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "flow action vApexId String"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "action texts String "
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "action ids out String"
+    }
+  ],
+  "exception": null
+}

@@ -52,7 +52,7 @@ export const blobClasses = defineNativeClasses({
         size: { params: [], returns: 'Integer', impl: (_: NativeContext, self: Value) => integer(blobArg(self).length) },
         toString: { params: [], returns: 'String', impl: (_: NativeContext, self: Value) => string(utf8Text(blobArg(self))) },
         equals: { params: ['Object'], returns: 'Boolean', impl: (_: NativeContext, self: Value, [o]: Value[]) => { const b = blobOf(o); return boolean(b !== undefined && same(b, blobArg(self))); } },
-        hashCode: { params: [], returns: 'Integer', impl: (_: NativeContext, self: Value) => integer(blobArg(self).reduce((h, x) => (Math.imul(31, h) + x) | 0, 1)) },
+        hashCode: { params: [], returns: 'Integer', impl: (_: NativeContext, self: Value) => integer(blobArg(self).reduce((h, x) => (Math.imul(31, h) + ((x << 24) >> 24)) | 0, 1)) },
       },
     });
   },

@@ -1,0 +1,148 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "lower locale(az-AZ): [305]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "upper locale(az-AZ): [73,83,83]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "lower locale(lt-LT): [105]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "upper locale(lt-LT): [73,83,83]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lower locale(tr x): [105]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "upper locale(tr x): [73,83,83]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lower locale(tr.UTF-8): [105]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "upper locale(tr.UTF-8): [73,83,83]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lower locale(tr@x): [105]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "upper locale(tr@x): [73,83,83]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lower locale(tr1): [105]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "upper locale(tr1): [73,83,83]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "lower locale(trx_TR): [105]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "upper locale(trx_TR): [73,83,83]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "lower locale(i-tr): [105]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "upper locale(i-tr): [73,83,83]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "lower locale(tr__): [305]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "upper locale(tr__): [304,223]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "lower locale(tr_1): [305]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "upper locale(tr_1): [304,223]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "lower locale(az_Latn_AZ): [305]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "upper locale(az_Latn_AZ): [73,83,83]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "lower locale(-): [105]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "upper locale(-): [73,83,83]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "lower locale(_): [105]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "upper locale(_): [73,83,83]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "lower locale(tr ): [105]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "upper locale(tr ): [73,83,83]"
+    }
+  ],
+  "exception": null
+}

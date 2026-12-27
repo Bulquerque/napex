@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "list initializer Id Id Id Id"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "list add Id String String Id Id"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "list set String Id Id Id Id"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "loop as id Id Id Id Id Id"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "loop as string String"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "get Id Id"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "into object Id Id"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "into string String"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "object list Id String Id"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "string list String String String"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "set of id Id String Id Id"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "set from list Id"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "set of string String"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "map initializer keys String String"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "map initializer values String String"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "map put keys String String String"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "map put values String String String"
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "map get Id Id"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "object map initializer String String String String String"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "object map put String String String"
+    },
+    {
+      "line": 96,
+      "level": "DEBUG",
+      "message": "object map get Id String"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "record map keys String"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "record map key list Id"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "record map key as id Id"
+    }
+  ],
+  "exception": null
+}

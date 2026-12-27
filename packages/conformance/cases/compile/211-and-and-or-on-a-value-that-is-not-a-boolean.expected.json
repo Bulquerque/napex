@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_AndRightInteger","problem":{"message":"Logical operator can only be applied to Boolean","line":4}},
+    {"name":"Sb_OrRightInteger","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_AndLeftInteger","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OrLeftInteger","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_AndRightEnum","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OrLeftString","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_AndRightNull","problem":{"message":"Comparison arguments must be compatible types: Boolean, NULL","line":3}},
+    {"name":"Sb_AndLeftNull","problem":{"message":"Comparison arguments must be compatible types: NULL, Boolean","line":3}},
+    {"name":"Sb_OrRightNull","problem":{"message":"Comparison arguments must be compatible types: Boolean, NULL","line":3}},
+    {"name":"Sb_OrBothNull","problem":{"message":"Comparison arguments must be compatible types: NULL, NULL","line":3}},
+    {"name":"Sb_AndRightObject","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OrLeftObject","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_AndRightVoid","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OrRightSObject","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_AndRightList","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OrRightDecimal","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_AndRightTextField","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OrRightGet","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_AndRightDate","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_AndRightUserClass","problem":{"message":"Logical operator can only be applied to Boolean","line":3}}
+  ]
+}

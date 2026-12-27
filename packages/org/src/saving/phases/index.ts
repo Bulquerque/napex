@@ -9,17 +9,8 @@ import { duplicateRules } from './duplicate-phase.ts';
 import { parentSave } from './parent-phase.ts';
 import { systemValidation } from './system-validation.ts';
 import { afterSaveFlows, beforeSaveFlows } from './record-flows.ts';
-import {
-  assignmentRules,
-  autoResponseRules,
-  commit,
-  criteriaBasedSharing,
-  entitlements,
-  escalationRules,
-  isBuilt,
-  postCommit,
-  processes,
-} from './unbuilt.ts';
+import { commit, criteriaBasedSharing, isBuilt, postCommit } from './unbuilt.ts';
+import { assignmentRules, autoResponseRules, entitlements, escalationRules, processes } from './unbuilt-automations.ts';
 import { workflowRules } from './workflow/rules.ts';
 import { write } from './write.ts';
 import { type PhaseName } from './names.ts';

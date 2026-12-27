@@ -1,0 +1,208 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.text.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.text.isblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.text.eqempty yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.text.neempty null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.pick.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.pick.tblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.pick.eqempty yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.pick.pickempty yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.id.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.id.isblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.id.eqempty yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.id.neempty null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.memo.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.memo.isblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.mail.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.mail.isblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.phone.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.phone.isblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.site.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "r.site.isblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.text.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.text.isblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.text.eqempty yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.text.neempty null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.pick.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.pick.tblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.pick.eqempty yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.pick.pickempty yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.id.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.id.isblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.id.eqempty yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.id.neempty null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.memo.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.memo.isblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.mail.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.mail.isblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.phone.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.phone.isblank yes"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.site.isnull null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "p.site.isblank yes"
+    }
+  ],
+  "exception": null
+}

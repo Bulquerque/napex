@@ -1,0 +1,208 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "Custom"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "Unknown"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "Unknown"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "Unknown"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "Unknown"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "Unknown"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "token encrypted=true revision=1 value=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "Unknown"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "Unknown"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "token encrypted=true revision=1 value=null"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "Unknown"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "(token)"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "Unknown"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "token encrypted=true revision=1 value=null"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "Basic"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The credential couldn't be refreshed because it's associated with an external credential with the following authentication protocol: Basic"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "METHOD_NOT_ALLOWED"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The credential couldn't be refreshed because it's associated with an external credential with the following authentication protocol: Basic"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "METHOD_NOT_ALLOWED"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "Configured"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "Configured"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "password encrypted=true revision=1 value=null"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "username encrypted=false revision=1 value=sb-user"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The credential couldn't be refreshed because it's associated with an external credential with the following authentication protocol: Basic"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "METHOD_NOT_ALLOWED"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "Configured"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "password encrypted=true revision=1 value=null"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "username encrypted=false revision=1 value=sb-user"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The credential couldn't be refreshed because it's associated with an external credential with the following authentication protocol: Basic"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "METHOD_NOT_ALLOWED"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "Configured"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "password encrypted=true revision=1 value=null"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "username encrypted=false revision=1 value=sb-user"
+    }
+  ],
+  "exception": null
+}

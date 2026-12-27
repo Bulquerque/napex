@@ -32,6 +32,7 @@ export const duplicateResultsClasses = defineNativeClasses({
   name: 'apex-classes/duplicate-results',
   register(r) {
     r.defineClass('DuplicateError', {
+      notSerializable: 'unrecorded',
       namespace: 'Database',
       superclass: 'Error',
       instance: {

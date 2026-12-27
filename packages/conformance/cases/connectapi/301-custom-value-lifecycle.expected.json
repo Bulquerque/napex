@@ -1,0 +1,278 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "-- before any value"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val301 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "-- before any value"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "external=Unknown"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "Sb_P NamedPrincipal Unknown access=0"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "listed=Unknown"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- create"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val301 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "plain: encrypted=false value=\"sb-dummy-plain\" revision=1 id=length 18"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "secret: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "-- read in the same transaction"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val301 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "plain: encrypted=false value=\"sb-dummy-plain\" revision=1 id=length 18"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "secret: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "-- same transaction"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "external=Unknown"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "Sb_P NamedPrincipal Unknown access=0"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "listed=Unknown"
+    },
+    {
+      "line": 172,
+      "level": "DEBUG",
+      "message": "-- read in the next transaction"
+    },
+    {
+      "line": 142,
+      "level": "DEBUG",
+      "message": "Sb_Val301 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 143,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 153,
+      "level": "DEBUG",
+      "message": "plain: encrypted=false value=\"sb-dummy-plain\" revision=1 id=length 18"
+    },
+    {
+      "line": 153,
+      "level": "DEBUG",
+      "message": "secret: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 205,
+      "level": "DEBUG",
+      "message": "-- next transaction"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "external=Unknown"
+    },
+    {
+      "line": 212,
+      "level": "DEBUG",
+      "message": "Sb_P NamedPrincipal Unknown access=0"
+    },
+    {
+      "line": 214,
+      "level": "DEBUG",
+      "message": "listed=Unknown"
+    },
+    {
+      "line": 188,
+      "level": "DEBUG",
+      "message": "-- update"
+    },
+    {
+      "line": 142,
+      "level": "DEBUG",
+      "message": "Sb_Val301 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 143,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 153,
+      "level": "DEBUG",
+      "message": "secret: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 172,
+      "level": "DEBUG",
+      "message": "-- after update"
+    },
+    {
+      "line": 142,
+      "level": "DEBUG",
+      "message": "Sb_Val301 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 143,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 153,
+      "level": "DEBUG",
+      "message": "secret: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 196,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 199,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 172,
+      "level": "DEBUG",
+      "message": "-- after delete"
+    },
+    {
+      "line": 142,
+      "level": "DEBUG",
+      "message": "Sb_Val301 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 143,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 205,
+      "level": "DEBUG",
+      "message": "-- after delete"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "external=Unknown"
+    },
+    {
+      "line": 212,
+      "level": "DEBUG",
+      "message": "Sb_P NamedPrincipal Unknown access=0"
+    },
+    {
+      "line": 214,
+      "level": "DEBUG",
+      "message": "listed=Unknown"
+    }
+  ],
+  "exception": null
+}

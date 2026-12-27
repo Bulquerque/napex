@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "empty ns [Hello from the label]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "null ns [Hello from the label]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "no System [Hello from the label]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "case [Hello from the label]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "format [Label with a and b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "c ns System.InvalidParameterValueException: Invalid or non-existent label: Sb_Hello"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "C ns System.InvalidParameterValueException: Invalid or non-existent label: Sb_Hello"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "blank ns [Hello from the label]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "padded name System.InvalidParameterValueException: Invalid or non-existent label:  Sb_Hello "
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "variables [Hello from the label]"
+    }
+  ],
+  "exception": null
+}

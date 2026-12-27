@@ -13,6 +13,14 @@ function readTimes(base: string): Record<string, number> {
   }
 }
 
+const MS_FOR_A_WORKER = 1350;
+
+export function workersWorthwhile(base: string, targets: string[] | 'all', most: number): number {
+  const times = readTimes(base);
+  const expected = (targets === 'all' ? Object.values(times) : targets.map((t) => times[t] ?? Infinity)).reduce((sum, ms) => sum + ms, 0);
+  return expected ? Math.max(1, Math.min(most, Math.ceil(expected / MS_FOR_A_WORKER))) : most;
+}
+
 export function slowestFirst(base: string, targets: string[]): string[] {
   const times = readTimes(base);
   return targets.map((t, i) => ({ t, i, ms: times[t] ?? Infinity })).sort((a, b) => b.ms - a.ms || a.i - b.i).map((x) => x.t);

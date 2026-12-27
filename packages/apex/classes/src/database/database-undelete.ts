@@ -42,6 +42,7 @@ export const undeleteClasses = defineNativeClasses({
         ],
       }),
     });
-    r.defineClass('UndeleteResult', { namespace: 'Database', json: resultJson, instance: RESULT_MEMBERS });
+    r.defineClass('UndeleteResult', {
+      notSerializable: 'unrecorded', namespace: 'Database', json: resultJson, instance: RESULT_MEMBERS });
   },
 });

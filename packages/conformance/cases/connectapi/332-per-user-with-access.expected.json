@@ -1,0 +1,513 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 134,
+      "level": "DEBUG",
+      "message": "-- principalName null"
+    },
+    {
+      "line": 137,
+      "level": "DEBUG",
+      "message": "create ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Sb_Val332 null PerUserPrincipal Basic null"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "status=NotConfigured revision=null fingerprint=null"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 118,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "external=NotConfigured"
+    },
+    {
+      "line": 125,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal NotConfigured access=1"
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "listed=NotConfigured"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 112,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 134,
+      "level": "DEBUG",
+      "message": "-- principalName empty"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Sb_Val332  PerUserPrincipal Basic null"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "status=Configured revision=null fingerprint=null"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "password: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "username: encrypted=false value=\"sb-dummy-user\" revision=1 id=length 18"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Sb_Val332  PerUserPrincipal Basic null"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "status=Configured revision=null fingerprint=null"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "password: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "username: encrypted=false value=\"sb-dummy-user\" revision=1 id=length 18"
+    },
+    {
+      "line": 118,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "external=Configured"
+    },
+    {
+      "line": 125,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal Configured access=1"
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "listed=Configured"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 114,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalType parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 134,
+      "level": "DEBUG",
+      "message": "-- principalName of the definition"
+    },
+    {
+      "line": 137,
+      "level": "DEBUG",
+      "message": "create ConnectApi.ConnectApiException: Authentication credentials for the principal \"Sb_Each\" already exist. Use the PUT method to overwrite them. [CONFLICT]"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Sb_Val332 Sb_Each PerUserPrincipal Basic null"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "status=Configured revision=null fingerprint=null"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "password: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "username: encrypted=false value=\"sb-dummy-user\" revision=1 id=length 18"
+    },
+    {
+      "line": 118,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "external=Configured"
+    },
+    {
+      "line": 125,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal Configured access=1"
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "listed=Configured"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 112,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 134,
+      "level": "DEBUG",
+      "message": "-- principalName of the user"
+    },
+    {
+      "line": 137,
+      "level": "DEBUG",
+      "message": "create ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "get ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 118,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "external=NotConfigured"
+    },
+    {
+      "line": 125,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal NotConfigured access=1"
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "listed=NotConfigured"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 114,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 156,
+      "level": "DEBUG",
+      "message": "object permission given"
+    },
+    {
+      "line": 251,
+      "level": "DEBUG",
+      "message": "-- principalName null"
+    },
+    {
+      "line": 254,
+      "level": "DEBUG",
+      "message": "create ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 172,
+      "level": "DEBUG",
+      "message": "Sb_Val332 null PerUserPrincipal Basic null"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "status=NotConfigured revision=null fingerprint=null"
+    },
+    {
+      "line": 178,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 235,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 238,
+      "level": "DEBUG",
+      "message": "external=NotConfigured"
+    },
+    {
+      "line": 242,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal NotConfigured access=1"
+    },
+    {
+      "line": 244,
+      "level": "DEBUG",
+      "message": "listed=NotConfigured"
+    },
+    {
+      "line": 226,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 229,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 251,
+      "level": "DEBUG",
+      "message": "-- principalName empty"
+    },
+    {
+      "line": 172,
+      "level": "DEBUG",
+      "message": "Sb_Val332  PerUserPrincipal Basic null"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "status=Configured revision=null fingerprint=null"
+    },
+    {
+      "line": 178,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 183,
+      "level": "DEBUG",
+      "message": "password: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 183,
+      "level": "DEBUG",
+      "message": "username: encrypted=false value=\"sb-dummy-user\" revision=1 id=length 18"
+    },
+    {
+      "line": 172,
+      "level": "DEBUG",
+      "message": "Sb_Val332  PerUserPrincipal Basic null"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "status=Configured revision=null fingerprint=null"
+    },
+    {
+      "line": 178,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 183,
+      "level": "DEBUG",
+      "message": "password: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 183,
+      "level": "DEBUG",
+      "message": "username: encrypted=false value=\"sb-dummy-user\" revision=1 id=length 18"
+    },
+    {
+      "line": 235,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 238,
+      "level": "DEBUG",
+      "message": "external=Configured"
+    },
+    {
+      "line": 242,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal Configured access=1"
+    },
+    {
+      "line": 244,
+      "level": "DEBUG",
+      "message": "listed=Configured"
+    },
+    {
+      "line": 226,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 231,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalType parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 251,
+      "level": "DEBUG",
+      "message": "-- principalName of the definition"
+    },
+    {
+      "line": 254,
+      "level": "DEBUG",
+      "message": "create ConnectApi.ConnectApiException: Authentication credentials for the principal \"Sb_Each\" already exist. Use the PUT method to overwrite them. [CONFLICT]"
+    },
+    {
+      "line": 172,
+      "level": "DEBUG",
+      "message": "Sb_Val332 Sb_Each PerUserPrincipal Basic null"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "status=Configured revision=null fingerprint=null"
+    },
+    {
+      "line": 178,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 183,
+      "level": "DEBUG",
+      "message": "password: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 183,
+      "level": "DEBUG",
+      "message": "username: encrypted=false value=\"sb-dummy-user\" revision=1 id=length 18"
+    },
+    {
+      "line": 235,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 238,
+      "level": "DEBUG",
+      "message": "external=Configured"
+    },
+    {
+      "line": 242,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal Configured access=1"
+    },
+    {
+      "line": 244,
+      "level": "DEBUG",
+      "message": "listed=Configured"
+    },
+    {
+      "line": 226,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 229,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 251,
+      "level": "DEBUG",
+      "message": "-- principalName of the user"
+    },
+    {
+      "line": 254,
+      "level": "DEBUG",
+      "message": "create ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 255,
+      "level": "DEBUG",
+      "message": "get ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 235,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 238,
+      "level": "DEBUG",
+      "message": "external=NotConfigured"
+    },
+    {
+      "line": 242,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal NotConfigured access=1"
+    },
+    {
+      "line": 244,
+      "level": "DEBUG",
+      "message": "listed=NotConfigured"
+    },
+    {
+      "line": 226,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 231,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    }
+  ],
+  "exception": null
+}

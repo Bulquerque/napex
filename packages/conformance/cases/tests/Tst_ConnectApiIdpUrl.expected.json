@@ -1,0 +1,55 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "plain",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: url System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | get System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiIdpUrl.done: line 12, column 1\nClass.Tst_ConnectApiIdpUrl.plain: line 71, column 1"
+    },
+    {
+      "name": "seeAsDeployed",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: deployed ConnectApi.ConnectApiException: Looks like there's a problem with the External Auth Identity Provider. Because the External Auth Identity Provider uses the OAuth AuthorizationCode ClientSecretBasic authentication protocol, you must enter a client ID. [INVALID_API_INPUT]",
+      "stackTrace": "Class.Tst_ConnectApiIdpUrl.done: line 12, column 1\nClass.Tst_ConnectApiIdpUrl.seeAsDeployed: line 77, column 1"
+    },
+    {
+      "name": "seeDeployedCredentials",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: read () | update ConnectApi.ConnectApiException: There are no existing credentials to update for the External Auth Identity Provider \"Sb_RefHeldIdp\". Use the POST method to create them. [NOT_FOUND] | read after () | after update ConnectApi.ConnectApiException: Looks like there's a problem with the External Auth Identity Provider. Because the External Auth Identity Provider uses the OAuth AuthorizationCode ClientSecretBasic authentication protocol, you must enter a client ID. [INVALID_API_INPUT]",
+      "stackTrace": "Class.Tst_ConnectApiIdpUrl.done: line 12, column 1\nClass.Tst_ConnectApiIdpUrl.seeDeployedCredentials: line 131, column 1"
+    },
+    {
+      "name": "seeOwnProvider",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: provider made | create ConnectApi.ConnectApiException: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserExternalCredential, original object: ExtlAuthIdentityProvider [MIXED_DML_OPERATION] | read ()",
+      "stackTrace": "Class.Tst_ConnectApiIdpUrl.done: line 12, column 1\nClass.Tst_ConnectApiIdpUrl.seeOwnProvider: line 151, column 1"
+    },
+    {
+      "name": "seeStandardWithAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: with access ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [INSUFFICIENT_ACCESS]",
+      "stackTrace": "Class.Tst_ConnectApiIdpUrl.done: line 12, column 1\nClass.Tst_ConnectApiIdpUrl.seeStandardWithAccess: line 105, column 1"
+    },
+    {
+      "name": "seeStandardWithObjectAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: with object access ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [INSUFFICIENT_ACCESS]",
+      "stackTrace": "Class.Tst_ConnectApiIdpUrl.done: line 12, column 1\nClass.Tst_ConnectApiIdpUrl.seeStandardWithObjectAccess: line 169, column 1"
+    },
+    {
+      "name": "seeStandardWithoutAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: without access ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [INSUFFICIENT_ACCESS]",
+      "stackTrace": "Class.Tst_ConnectApiIdpUrl.done: line 12, column 1\nClass.Tst_ConnectApiIdpUrl.seeStandardWithoutAccess: line 93, column 1"
+    },
+    {
+      "name": "seeStoredInTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: create stored | after create ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]",
+      "stackTrace": "Class.Tst_ConnectApiIdpUrl.done: line 12, column 1\nClass.Tst_ConnectApiIdpUrl.seeStoredInTest: line 84, column 1"
+    }
+  ]
+}

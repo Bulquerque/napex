@@ -1,0 +1,348 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "empty id first string System.StringException: Invalid id: "
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "empty id first Id System.StringException: Invalid id: "
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "empty id first object System.StringException: Invalid id: "
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "empty id first argument System.StringException: Invalid id: "
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "empty id first overload System.StringException: Invalid id: "
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "empty id first concat System.StringException: Invalid id: "
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "empty text first string String:"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "empty text first Id System.StringException: Invalid id: "
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "empty text first object String:"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "empty text first argument String:"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "empty text first overload string"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "empty text first concat |"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "bad id first string System.StringException: Invalid id: x"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "bad id first Id System.StringException: Invalid id: x"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "bad id first object System.StringException: Invalid id: x"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "bad id first argument System.StringException: Invalid id: x"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "bad id first overload System.StringException: Invalid id: x"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "bad id first concat System.StringException: Invalid id: x"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "bad text first string String:x"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "bad text first Id System.StringException: Invalid id: x"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "bad text first object String:x"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "bad text first argument String:x"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "bad text first overload string"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "bad text first concat |x"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "short id first string String:001000000000002AAA"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "short id first Id Id:001000000000002AAA"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "short id first object Id:001000000000002AAA"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "short id first argument Id:001000000000002AAA"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "short id first overload id"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "short id first concat |001000000000002AAA"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "short text first string String:001000000000002"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "short text first Id Id:001000000000002AAA"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "short text first object String:001000000000002"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "short text first argument String:001000000000002"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "short text first overload string"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "short text first concat |001000000000002"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "null id first string null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "null id first Id null"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "null id first object null"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "null id first argument null"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "null id first overload id"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "null id first concat |null"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "null text first string null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "null text first Id null"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "null text first object null"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "null text first argument null"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "null text first overload string"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "null text first concat |null"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "taken id first string String:001000000000001AAA"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "taken id first object Id:001000000000001AAA"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "taken id first argument Id:001000000000001AAA"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "taken id first overload id"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "taken text first string String:001000000000001AAA"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "taken text first object String:001000000000001AAA"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "taken text first argument String:001000000000001AAA"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "taken text first overload string"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "taken null id first string null"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "taken null id first object null"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "taken null id first argument null"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "taken null id first overload id"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "taken null id last string null"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "taken null id last object null"
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "taken null id last argument null"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "taken null id last overload string"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "literal String:001000000000001AAA"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "literal null String:"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "literal null last System.StringException: Invalid id: "
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "list "
+    }
+  ],
+  "exception": null
+}

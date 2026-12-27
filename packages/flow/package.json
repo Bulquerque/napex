@@ -8,6 +8,7 @@
   "exports": "./src/index.ts",
   "dependencies": {
     "@napex/schema": "*",
-    "@napex/apex-model": "*"
+    "@napex/apex-model": "*",
+    "@napex/apex-values": "*"
   }
 }

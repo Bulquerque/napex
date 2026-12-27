@@ -5,6 +5,14 @@ export function qualify(namespace: string | undefined, name: string): string {
   return name.split('__').length === 2 ? `${namespace}__${name}` : name;
 }
 
+export function spellingsWithin(namespace: string | undefined, name: string): string[] {
+  if (!namespace) return [name];
+  const parts = name.split('__').length;
+  const prefix = `${namespace}__`;
+  if (parts === 2) return [name, prefix + name];
+  return parts === 3 && name.toLowerCase().startsWith(prefix.toLowerCase()) ? [name, name.slice(prefix.length)] : [name];
+}
+
 export function meantByBareName<T>(found: readonly T[], namespaceOf: (item: T) => string | null, caller: string | undefined): T | null {
   const of = (namespace: string | null) => found.find((item) => (namespaceOf(item)?.toLowerCase() ?? null) === namespace);
   return (caller ? of(caller.toLowerCase()) : undefined) ?? of(null) ?? (found.length === 1 ? found[0]! : null);

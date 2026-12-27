@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "3.141592653589793"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "2.718281828459045"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "3.141592653589793 2.718281828459045"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "3.141592653589793 3.141592653589793 2.718281828459045"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "true true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "6.283185307179586"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "9.4247779607693790"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "0.017453292519943295"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "3.141592653589793 15"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "2.7183"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "true"
+    }
+  ],
+  "exception": null
+}

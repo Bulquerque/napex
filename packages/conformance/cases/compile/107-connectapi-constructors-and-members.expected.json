@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_C01","problem":{"message":"Invalid constructor syntax, name=value pairs can only be used for SObjects: ConnectApi.NamedCredential","line":4}},
+    {"name":"Sb_C02","problem":{"message":"Constructor not defined: [ConnectApi.NamedCredential].<Constructor>(String)","line":3}},
+    {"name":"Sb_C03","problem":{"message":"Invalid constructor syntax, name=value pairs can only be used for SObjects: ConnectApi.NamedCredentialInput","line":3}},
+    {"name":"Sb_C04","problem":{"message":"Constructor not defined: [ConnectApi.NamedCredentialInput].<Constructor>(String)","line":3}},
+    {"name":"Sb_C05","problem":{"message":"Constructor not defined: [ConnectApi.CredentialValueInput].<Constructor>(String, Boolean)","line":3}},
+    {"name":"Sb_C06","problem":{"message":"Invalid constructor syntax, name=value pairs can only be used for SObjects: ConnectApi.ExternalCredential","line":3}},
+    {"name":"Sb_C07","problem":{"message":"Method does not exist or incorrect signature: void getBuildVersion() from the type ConnectApi.NamedCredentialInput","line":3}},
+    {"name":"Sb_C08","problem":{"message":"Illegal assignment from Double to Integer","line":3}},
+    {"name":"Sb_C09","problem":{"message":"Illegal assignment from Double to Blob","line":3}},
+    {"name":"Sb_C10","problem":{"message":"Variable does not exist: nope","line":3}},
+    {"name":"Sb_C11","problem":{"message":"Invalid type: ConnectApi.ExternalAuthIdentityProviderParameterType","line":3}},
+    {"name":"Sb_C12","problem":{"message":"Variable does not exist: ConnectApi.ExternalAuthIdentityProviderParameterType","line":3}},
+    {"name":"Sb_C13","problem":null},
+    {"name":"Sb_C14","problem":{"message":"Method is not visible: void ConnectApi.NamedCredentials.<init>()","line":3}},
+    {"name":"Sb_C15","problem":{"message":"Illegal assignment from ConnectApi.NamedCredential to Blob","line":3}},
+    {"name":"Sb_C16","problem":{"message":"Operation instanceof is always true since an instance of ConnectApi.NamedCredential is always an instance of Object","line":3}},
+    {"name":"Sb_C17","problem":null},
+    {"name":"Sb_C18","problem":{"message":"Method does not exist or incorrect signature: void compareTo(ConnectApi.NamedCredential) from the type ConnectApi.NamedCredential","line":3}},
+    {"name":"Sb_C19","problem":{"message":"Illegal assignment from Boolean to Blob","line":3}},
+    {"name":"Sb_C20","problem":{"message":"Illegal assignment from String to Blob","line":3}}
+  ]
+}

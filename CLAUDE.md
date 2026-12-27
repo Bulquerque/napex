@@ -1,33 +1,77 @@
 # Napex
 
-## Pre Alpha
-This package is in pre-alpha and therefore you are allowed and even encouraged to make breaking changes when they improve the functionality and architecture of the app
+Napex runs Apex tests and previews Lightning web components on your own machine, with no org and no deploy. The goal: a project's tests pass and fail here exactly as they do in a real org, in seconds. Public test suites going green are the roadmap.
+
+It is pre-alpha: make a breaking change when it gives a better design.
+
+## Recording or Gap
+
+A pass that rests on a guess is worse than a stop. So each platform behaviour (a value, an error text, a null, an order) either matches a recording from a real scratch org or stops with a **Gap**, `NotImplementedError`. Salesforce's docs and your memory tell you what to record; only the recording is evidence. Change the code to match a recording, never the reverse.
 
 ## Where code goes
 
-To start, read this file, `docs/agents/glossary.md` for the words, and the one recipe of `docs/agents/recipes.md` for your change: a native class or method, a save behaviour, a flow element, a language feature, a conformance case or a scratch-org recording. Read the recipe before searching the code; it names the files and commands.
+Folders are named for what an org does, so find the behaviour and you have found the folder. From the top layer down:
 
-- A **part** is a folder or package named for what an org does, and its `index.ts` is its one **entry**: import nothing else of it.
-- Imports go down only, in the order of `scripts/import-order.json`. A lower part that needs a higher one declares a **port**, and `project` connects it.
-- A native class is an adapter: it reads its arguments, calls a part and shapes the result. No org rule lives there.
-- Split where the reason to change differs, and join files that change together. File length is not a reason.
-- No two files of a name in a package, `index.ts` apart, and no folder named utils, helpers, common, shared, core or platform.
-- A test sits with its part and calls the entry, with small fakes for the ports. Delete code, tests and docs that stand in the way of a better design: only the recordings are fixed.
-- Write no comments (`npm run check:comments`): a name, a type or a case says it, and a decision goes in a decision record.
-- Finish with `npm run typecheck`, `npm test`, `npm run check:structure`, `npm run check:comments`, `npm run check:exports`, `npm run check:paths` and `npm run check:conformance` green. Baselines and known gaps only shrink.
+```text
+packages/
+  cli/              the napex command: flags in, text or JSON out
+  conformance/      cases recorded in scratch orgs, and the recorder
+  lightning/
+    preview/        live preview of a component: server, compiler, ui
+    data/           the UI API: record types, picklists, layouts
+  project/          opens an sfdx project, connects the ports, runs the tests
+  real-org/         reads a real org through the sf CLI
+  apex/             the language
+    interpreter/    runs Apex, compiled to closures
+    classes/        native classes: System, Database, Schema...
+    type-checker/   types, names and compile errors
+    parser/         source to AST
+    values/         strings, dates, numbers, collections
+    model/          what every apex part shares
+  flow/             compiles flows and runs their interviews
+  org/src/          the simulated org, which knows no Apex runtime
+    jobs/  saving/  querying/  access/  formulas/  records/
+  schema/           the standard schema, and source files read into schema
+  formula/          vendored formula engine
+```
 
-## Agent skills
+- A **part** is a folder or package with one entry, its `index.ts`. Import a part only through its entry.
+- Imports go down the order in `scripts/import-order.json`. A lower part that needs a higher one declares a **port**, and `project` connects it.
+- A native class is an adapter: it reads arguments, calls a part and shapes the result. The org's rules live in the part.
+- A test sits with its part, calls the entry and fakes the ports.
+- Names, types and test cases carry the explanation: code has no comments.
 
-### Issue tracker
+## What to read
 
-Issues live in GitHub Issues on napex-dev/napex, through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+The ticket and this file are enough to start. Open the rest when its case comes up:
 
-Tickets split from a parent issue (a spec or a map) are native GitHub sub-issues of it (`POST repos/napex-dev/napex/issues/<parent>/sub_issues` with the child's database id), and their blockers are native issue dependencies.
+- **Building a change:** `docs/agents/recipes.md`, only "Every change" and the one section for your change (`grep -n '^## '` lists them). It names the files to touch, so read it before searching the code.
+- **Changing an existing function:** `grep -rn "<function or file>" docs/explanation/design`, then the section that matches.
+- **An unfamiliar project word:** grep it in `docs/agents/glossary.md`.
+- **The map above is not enough:** `docs/agents/architecture.md` says what each package owns.
+- **Creating or linking issues:** they live in napex-dev/napex, through `gh`. One issue is one fix, with a type, an area and a state label; there are no parent issues and no sub-issues, and only a `Spec:` issue holds several fixes. The rules and commands are in `docs/agents/issue-tracker.md`, labels in `docs/agents/triage-labels.md`.
 
-### Triage labels
+These fill the context when opened or listed whole. Query them instead:
 
-Default vocabulary: needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix. See `docs/agents/triage-labels.md`.
+- `packages/conformance/cases/` (23 MB): open the one case and recording you are building.
+- `packages/conformance/org-data/`, `packages/schema/standard/` (gzipped: `gunzip -c <file> | jq`) and `scripts/suites-baseline.json`: use `jq` for the one entry.
+- `packages/conformance/known-gaps.json` and `packages/conformance/org/README.md`: grep for your case or object.
+- `website/`, `packages/formula/` (vendored) and `package-lock.json`: only when the ticket is about them.
 
-### Domain docs
+## Checks
 
-Single-context: `docs/agents/glossary.md` + `docs/explanation/design/`. See `docs/agents/domain.md`.
+Run what covers the change:
+
+- `npx vitest run <path>`
+- `npm run -s napex -- conformance check <filter>`
+- `npm run typecheck`
+
+The git hooks run the rest: a commit runs `node scripts/run-checks.mjs`, a push runs `npm test` and `npm run check:conformance`. The push is the one full run, and the only gate before the merge, so push when the work is done and fix what it finds. A subagent stops at its commit; the main agent pushes.
+
+`npm run suites` runs once for each pull request that changes what Apex or the org does. `npm run yardstick` is for performance work, run once by the main agent.
+
+Baselines and known gaps only shrink, except for a case recorded ahead of its build.
+
+## Pull requests
+
+Always open a pull request with the `/mattpocock-skills:pr` skill: it holds the template for the body.

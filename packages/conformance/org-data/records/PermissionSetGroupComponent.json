@@ -57,5 +57,11 @@
     "IsDeleted": false,
     "PermissionSetGroupId": "0PGHF0000007pNa4AI",
     "PermissionSetId": "0PSHF000001dyRx4AI"
+  },
+  {
+    "Id": "0PM9O000002c6T3WAI",
+    "IsDeleted": false,
+    "PermissionSetGroupId": "0PG9O0000020WDFWA2",
+    "PermissionSetId": "0PS9O00000G2DPmWAN"
   }
 ]

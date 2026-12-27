@@ -1,0 +1,148 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "create: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp412, id=1IP9O0000004T0D, label=Sb_Idp412, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp412, userInfoUrl=null]"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "create counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "get: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp412, id=1IP9O0000004T0D, label=Sb_Idp412, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp412, userInfoUrl=null]"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "get counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "create credentials: ConnectApi.ConnectApiException: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserExternalCredential, original object: ExtlAuthIdentityProvider [MIXED_DML_OPERATION]"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "create credentials counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "get credentials: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=()]"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "get credentials json: {\"credentials\":[]}"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "get credentials counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "update credentials: ConnectApi.ConnectApiException: There are no existing credentials to update for the External Auth Identity Provider \"Sb_Idp412\". Use the POST method to create them. [NOT_FOUND]"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "update credentials counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "delete: deleted"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "delete counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "after delete: ConnectApi.ConnectApiException: The Sb_Idp412 External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "credentials after delete: ConnectApi.ConnectApiException: The Sb_Idp412 External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "held: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp412Held, id=1IP9O0000004T1p, label=Sb_Idp412Held, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp412Held, userInfoUrl=null]"
+    },
+    {
+      "line": 202,
+      "level": "DEBUG",
+      "message": "create credentials alone: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=(ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientId, credentialValue=a, encrypted=false], ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientSecret, credentialValue=null, encrypted=true])]"
+    },
+    {
+      "line": 203,
+      "level": "DEBUG",
+      "message": "create credentials alone json: {\"credentials\":[{\"credentialName\":\"clientId\",\"credentialValue\":\"a\",\"encrypted\":false},{\"credentialName\":\"clientSecret\",\"encrypted\":true}]}"
+    },
+    {
+      "line": 230,
+      "level": "DEBUG",
+      "message": "create credentials alone counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 202,
+      "level": "DEBUG",
+      "message": "get credentials same transaction: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=(ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientId, credentialValue=a, encrypted=false], ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientSecret, credentialValue=null, encrypted=true])]"
+    },
+    {
+      "line": 203,
+      "level": "DEBUG",
+      "message": "get credentials same transaction json: {\"credentials\":[{\"credentialName\":\"clientId\",\"credentialValue\":\"a\",\"encrypted\":false},{\"credentialName\":\"clientSecret\",\"encrypted\":true}]}"
+    },
+    {
+      "line": 230,
+      "level": "DEBUG",
+      "message": "get credentials alone counted 0 dml, 0 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 202,
+      "level": "DEBUG",
+      "message": "update credentials alone: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=(ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientId, credentialValue=c, encrypted=false], ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientSecret, credentialValue=null, encrypted=true])]"
+    },
+    {
+      "line": 203,
+      "level": "DEBUG",
+      "message": "update credentials alone json: {\"credentials\":[{\"credentialName\":\"clientId\",\"credentialValue\":\"c\",\"encrypted\":false},{\"credentialName\":\"clientSecret\",\"encrypted\":true}]}"
+    },
+    {
+      "line": 230,
+      "level": "DEBUG",
+      "message": "update credentials alone counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 202,
+      "level": "DEBUG",
+      "message": "get after update same transaction: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=(ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientId, credentialValue=c, encrypted=false], ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientSecret, credentialValue=null, encrypted=true])]"
+    },
+    {
+      "line": 203,
+      "level": "DEBUG",
+      "message": "get after update same transaction json: {\"credentials\":[{\"credentialName\":\"clientId\",\"credentialValue\":\"c\",\"encrypted\":false},{\"credentialName\":\"clientSecret\",\"encrypted\":true}]}"
+    },
+    {
+      "line": 281,
+      "level": "DEBUG",
+      "message": "held: deleted"
+    }
+  ],
+  "exception": null
+}

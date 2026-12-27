@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { chromium, type Page } from '@playwright/test';
 import { tmpdir } from 'node:os';
 import { compactJson } from './compact-json.ts';
-import { withMachineLock } from '../local/machine-lock.ts';
+import { withMachineLock } from '@napex/project';
 import { driveProbe, readReport } from './probe-drive.ts';
 import { openScratchOrg } from '../scratch-orgs/scratch-org.ts';
 import { restingUser } from './recording-user.ts';

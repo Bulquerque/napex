@@ -2,7 +2,7 @@
 
 import { integer, type NativeMethod, type Registry } from '@napex/apex-model';
 import { orgRun } from '../apex-host/index.ts';
-import { countOf, maximumOf, type Counter } from '@napex/org/records';
+import { countOf, machineValue, maximumOf, type Counter } from '@napex/org/records';
 
 const COUNTED: Record<string, Counter> = {
   DmlStatements: 'dmlStatements',
@@ -35,6 +35,7 @@ export function defineLimits(r: Registry): void {
   const statics: Record<string, NativeMethod> = {};
   for (const [name, counter] of Object.entries(COUNTED)) statics[`get${name}`] = answer((ctx) => integer(countOf(orgRun(ctx), counter)));
   for (const [name, limit] of Object.entries(LIMITED)) statics[`getLimit${name}`] = answer((ctx) => integer(maximumOf(orgRun(ctx), limit)));
-  for (const name of ['AggregateQueries', 'MobilePushApexCalls', 'CpuTime', 'HeapSize']) statics[`get${name}`] = answer(() => integer(0));
+  for (const name of ['AggregateQueries', 'MobilePushApexCalls', 'DatabaseTime', 'LimitDatabaseTime']) statics[`get${name}`] = answer(() => integer(0));
+  for (const name of ['getCpuTime', 'getHeapSize']) statics[name] = answer((ctx) => integer(machineValue(orgRun(ctx), name)));
   r.defineClass('Limits', { namespace: 'System', statics });
 }

@@ -3,7 +3,7 @@
 import type * as A from '@napex/apex-parser';
 import { ApexException, NotImplementedError, DEFAULT_USER, type ApexObject, type Census, type SeedRecord, type UserSettings, type NativeContext, type SourceLoc, type StackFrame, type Value } from '@napex/apex-model';
 import type { UserClass } from '@napex/apex-type-checker';
-import { type Build, type Calling, type CodeFrame, type Frame, Names } from '../program/scope.ts';
+import { type Build, type CodeFrame, type Frame, Names } from '../program/scope.ts';
 import type { Hits } from '../coverage/hits.ts';
 import { checkStop } from './stop.ts';
 import type { Converter } from '../types/convert.ts';
@@ -55,7 +55,7 @@ export interface RunHost {
   accessor(rt: Run, prop: A.PropertyDecl, accessor: A.Accessor): Body;
   initializers(rt: Run, decl: A.ClassDecl, isStatic: boolean): Initializers;
   script(rt: Run, unit: A.AnonymousUnit): void;
-  context(rt: Run, loc: SourceLoc, stack?: StackFrame[], calling?: Calling): NativeContext;
+  context(rt: Run, loc: SourceLoc, stack?: StackFrame[]): NativeContext;
 }
 
 export interface RunSettings {
@@ -68,6 +68,7 @@ export interface RunSettings {
   readonly hits?: Hits;
   readonly trace?: boolean;
   readonly warn?: (message: string) => void;
+  readonly classStates?: Map<object, unknown>;
 }
 
 const tooDeep = () => new ApexException('System.LimitException', `Maximum stack depth reached: ${MAX_STACK_DEPTH + 1}`);
@@ -88,6 +89,7 @@ interface CallFrame {
   readonly name: string | null;
   readonly callSite: SourceLoc;
   readonly owner: UserClass | undefined;
+  readonly system?: true;
 }
 
 export interface RunState {
@@ -111,9 +113,9 @@ export class Run {
   private readonly identityHashes = new WeakMap<ApexObject, number>();
   private nextIdentityHash = 1;
   private readonly states = new Map<object, RunState>();
+  private readonly classStates: Map<object, unknown>;
   private readonly log: DebugLine[] = [];
   private readonly raised = new WeakMap<ApexException, StackFrame[]>();
-  private stubbed = false;
   readonly host: RunHost;
   private readonly loaded: Program;
   readonly orgData: readonly SeedRecord[];
@@ -134,6 +136,7 @@ export class Run {
     this.existingIds = settings.existingIds ?? new Set();
     this.user = settings.user ?? DEFAULT_USER;
     this.test = settings.test ?? false;
+    this.classStates = settings.classStates ?? new Map();
     this.liveIds = settings.liveIds;
     this.census = settings.census;
     this.hits = settings.hits;
@@ -141,8 +144,8 @@ export class Run {
     this.warn = settings.warn;
   }
 
-  context(loc: SourceLoc, stack?: StackFrame[], calling?: Calling): NativeContext {
-    return this.host.context(this, loc, stack, calling);
+  context(loc: SourceLoc, stack?: StackFrame[]): NativeContext {
+    return this.host.context(this, loc, stack);
   }
 
   unitOf(classes: ReadonlyMap<string, UserClass>, methods: ReadonlyMap<string, readonly A.MethodDecl[]>, apiVersion?: number): Unit {
@@ -199,6 +202,15 @@ export class Run {
     this.frames.pop();
   }
 
+  throughPlatform<T>(run: () => T): T {
+    this.frames.push({ name: null, callSite: this.location, owner: undefined, system: true });
+    try {
+      return run();
+    } finally {
+      this.frames.pop();
+    }
+  }
+
   currentClass(): UserClass | undefined {
     return this.frames.at(-1)?.owner;
   }
@@ -207,8 +219,13 @@ export class Run {
     const out: StackFrame[] = [];
     let line = this.location.line;
     for (let i = this.frames.length - 1; i >= 0; i--) {
-      out.push({ name: this.frames[i]!.name, line });
-      line = this.frames[i]!.callSite.line;
+      const frame = this.frames[i]!;
+      if (frame.system) {
+        out.push({ name: null, line: 0, system: true });
+        continue;
+      }
+      out.push({ name: frame.name, line });
+      line = frame.callSite.line;
     }
     return out;
   }
@@ -325,20 +342,17 @@ export class Run {
     return held.value as T;
   }
 
+  classState<T>(key: object, init: () => T): T {
+    if (!this.classStates.has(key)) this.classStates.set(key, init());
+    return this.classStates.get(key) as T;
+  }
+
   carriedStates(): CarriedStates {
     return new Map([...this.states].filter(([, s]) => s.carry));
   }
 
   seed(states: CarriedStates, next: () => NativeContext): void {
     for (const [key, s] of states) this.states.set(key, { value: s.carry!(s.value as never, next()), carry: s.carry });
-  }
-
-  markStubbing(): void {
-    this.stubbed = true;
-  }
-
-  get stubbing(): boolean {
-    return this.stubbed;
   }
 
   get debugLog(): readonly DebugLine[] {
@@ -356,9 +370,13 @@ export class Run {
     this.log.push(...logged);
   }
 
-  beginTransaction(loc: SourceLoc): void {
+  freshStatics(): void {
     this.staticStore.clear();
     this.readied.clear();
+  }
+
+  beginTransaction(loc: SourceLoc): void {
+    this.freshStatics();
     this.states.clear();
     this.log.length = 0;
     this.frames.length = 0;

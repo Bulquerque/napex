@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "variable literal false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "variable variable System.StringException: Invalid id: x"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "field literal false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "field variable System.StringException: Invalid id: x"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "field not System.StringException: Invalid id: x"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "field last System.StringException: Invalid id: x"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "member literal false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "member variable System.StringException: Invalid id: x"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "element literal false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "element variable System.StringException: Invalid id: x"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "method literal false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "method variable System.StringException: Invalid id: x"
+    }
+  ],
+  "exception": null
+}

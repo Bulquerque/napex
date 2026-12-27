@@ -1,0 +1,208 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- empty map"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val309 Sb_P NamedPrincipal AwsSv4 AwsSv4_STS"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=NotConfigured revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- only awsAccessKeyId"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val309 Sb_P NamedPrincipal AwsSv4 AwsSv4_STS"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=NotConfigured revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "awsAccessKeyId: encrypted=false value=\"sb-dummy-access\" revision=1 id=length 18"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- only awsSecretAccessKey"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val309 Sb_P NamedPrincipal AwsSv4 AwsSv4_STS"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=NotConfigured revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "awsSecretAccessKey: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- an unknown key beside both"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The authentication protocol \"AwsSv4\" doesn't support the following fields: sbExtra. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- only an unknown key"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The authentication protocol \"AwsSv4\" doesn't support the following fields: sbExtra. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- an empty key beside both"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- other letter case"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The authentication protocol \"AwsSv4\" doesn't support the following fields: aWSACCESSKEYID, aWSSECRETACCESSKEY. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- with a session token"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The authentication protocol \"AwsSv4\" doesn't support the following fields: awsSessionToken. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    }
+  ],
+  "exception": null
+}

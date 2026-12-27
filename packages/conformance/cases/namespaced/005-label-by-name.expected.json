@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": " [Hello from the namespace]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "null [Hello from the namespace]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "maxm [Hello from the namespace]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "MAXM [Hello from the namespace]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "c System.InvalidParameterValueException: Invalid or non-existent label: Sb_NsHello"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "other System.InvalidParameterValueException: Invalid or non-existent label: Sb_NsHello"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid or non-existent label: Sb_NsNope"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid or non-existent label: maxm__Sb_NsHello"
+    }
+  ],
+  "exception": null
+}

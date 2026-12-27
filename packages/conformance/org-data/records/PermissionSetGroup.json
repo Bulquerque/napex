@@ -69,5 +69,16 @@
     "Description": "Contains Sb_MuteMember with nothing muted (tests/Tst_MutedAccess).",
     "Status": "Updated",
     "HasActivationRequired": false
+  },
+  {
+    "Id": "0PG9O0000020WDFWA2",
+    "IsDeleted": false,
+    "DeveloperName": "Sb_CredGroup",
+    "Language": "en_US",
+    "MasterLabel": "Sb CredGroup",
+    "NamespacePrefix": null,
+    "Description": "Holds Sb_CredAccess (cases/connectapi).",
+    "Status": "Updated",
+    "HasActivationRequired": false
   }
 ]

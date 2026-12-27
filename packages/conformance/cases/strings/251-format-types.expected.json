@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "date [2024-03-05 00:00:00] [2024-03-05 00:00:00]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "datetime [2024-03-05 14:07:09] [2024-03-05 14:07:09]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "time [14:07:09.045Z] [14:07:09.045Z]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "id [001000000000001AAA] [001000000000001AAA]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "id 15 [001000000000001AAA] [001000000000001AAA]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "enum [DARK_BLUE] [DARK_BLUE]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "system enum [HALF_UP] [HALF_UP]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "logging level [WARN] [WARN]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "record [Account:{Name=Acme, NumberOfEmployees=1000, AnnualRevenue=1234567.50}] [Account:{Name=Acme, NumberOfEmployees=1000, AnnualRevenue=1234567.50}]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "empty record [Contact:{}] [Contact:{}]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "list [(1000, 1.50, 2.5, 2024-03-05 00:00:00, null, true)] [(1000, 1.50, 2.5, 2024-03-05 00:00:00, null, true)]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "empty list [()] [()]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "set [{1000, 2000}] [{1000, 2000}]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "map [{a=1000.50, b=null}] [{a=1000.50, b=null}]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "list of list [((1000))] [((1000))]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "named [named] [named]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "bare [Bare:[d=1.50, n=1000]] [Bare:[d=1.50, n=1000]]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "list of named [(named)] [(named)]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "sobject type [Account] [Account]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "type [Integer] [Integer]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "blob [Blob[3]] [Blob[3]]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "exception [IllegalArgumentException:[]: bad] [IllegalArgumentException:[]: bad]"
+    }
+  ],
+  "exception": null
+}

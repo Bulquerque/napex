@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "again",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: a Continuation-1 shape 14 aaaaaaaaaaaa-9, callouts 0 | a Continuation-2 shape 14 aaaaaaaaaaaa-9, callouts 0",
+      "stackTrace": "Class.Tst_ContinuationLabels.done: line 11, column 1\nClass.Tst_ContinuationLabels.again: line 78, column 1"
+    },
+    {
+      "name": "fourth",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: a Continuation-3 shape 14 aaaaaaaaaaaa-9, callouts 0 | b Continuation-4 shape 14 aaaaaaaaaaaa-9, callouts 0 | c Continuation-5 shape 14 aaaaaaaaaaaa-9, callouts 0 | d Continuation-6 shape 14 aaaaaaaaaaaa-9, callouts 0 | 4 Continuation-3=callout:Sb_NamedFull/a,Continuation-4=callout:Sb_NamedFull/b,Continuation-5=callout:Sb_NamedFull/c,Continuation-6=callout:Sb_NamedFull/d",
+      "stackTrace": "Class.Tst_ContinuationLabels.done: line 11, column 1\nClass.Tst_ContinuationLabels.fourth: line 92, column 1"
+    },
+    {
+      "name": "mapIsOwn",
+      "outcome": "Fail",
+      "message": "System.FinalException: Collection is read-only",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "one",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 0  | a Continuation-8 shape 14 aaaaaaaaaaaa-9, callouts 0 | 1 Continuation-8=callout:Sb_NamedFull/a",
+      "stackTrace": "Class.Tst_ContinuationLabels.done: line 11, column 1\nClass.Tst_ContinuationLabels.one: line 55, column 1"
+    },
+    {
+      "name": "threeThenTwoMore",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: a Continuation-9 shape 14 aaaaaaaaaaaa-9, callouts 0 | b Continuation-10 shape 15 aaaaaaaaaaaa-99, callouts 0 | c Continuation-11 shape 15 aaaaaaaaaaaa-99, callouts 0 | 3 Continuation-9=callout:Sb_NamedFull/a,Continuation-10=callout:Sb_NamedFull/b,Continuation-11=callout:Sb_NamedFull/c | d Continuation-12 shape 15 aaaaaaaaaaaa-99, callouts 0 | e Continuation-13 shape 15 aaaaaaaaaaaa-99, callouts 0 | 2 Continuation-12=callout:Sb_NamedFull/d,Continuation-13=callout:Sb_NamedFull/e | 3 Continuation-9=callout:Sb_NamedFull/a,Continuation-10=callout:Sb_NamedFull/b,Continuation-11=callout:Sb_NamedFull/c | distinct 5",
+      "stackTrace": "Class.Tst_ContinuationLabels.done: line 11, column 1\nClass.Tst_ContinuationLabels.threeThenTwoMore: line 72, column 1"
+    }
+  ]
+}

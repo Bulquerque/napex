@@ -1,0 +1,428 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AwsSv4 AwsStsPrincipal ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The principal type AwsStsPrincipal is not valid for PUT and POST operations."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AwsSv4 CustomPrincipal ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The \"Sb_P1\" custom principal has an unsupported combination of parameters: ."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AwsSv4 NamedPrincipal ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The authentication protocol \"AwsSv4\" requires the following external credential parameter types: AuthParameter."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AwsSv4 PerUserPrincipal ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"AwsSv4\" doesn't support the following external credential parameter type(s): PerUserPrincipal."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Basic AwsStsPrincipal ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The principal type AwsStsPrincipal is not valid for PUT and POST operations."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Basic CustomPrincipal ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The \"Sb_P1\" custom principal has an unsupported combination of parameters: ."
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Basic NamedPrincipal ok"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Basic PerUserPrincipal ok"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Custom AwsStsPrincipal ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The principal type AwsStsPrincipal is not valid for PUT and POST operations."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Custom CustomPrincipal ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The \"Sb_P1\" custom principal has an unsupported combination of parameters: ."
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Custom NamedPrincipal ok"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Custom PerUserPrincipal ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): PerUserPrincipal."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Jwt AwsStsPrincipal ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The principal type AwsStsPrincipal is not valid for PUT and POST operations."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Jwt CustomPrincipal ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The \"Sb_P1\" custom principal has an unsupported combination of parameters: ."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Jwt NamedPrincipal ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The authentication protocol \"Jwt\" requires the following external credential parameter types: SigningCertificate."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Jwt PerUserPrincipal ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The authentication protocol \"Jwt\" requires the following external credential parameter types: SigningCertificate."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OAuth AwsStsPrincipal ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The principal type AwsStsPrincipal is not valid for PUT and POST operations."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OAuth CustomPrincipal ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The \"Sb_P1\" custom principal has an unsupported combination of parameters: ."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OAuth NamedPrincipal ! ConnectApi.ConnectApiException [INVALID_FIELD] This external credential must have either an AuthProvider parameter or an ExternalAuthIdentityProvider parameter."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OAuth PerUserPrincipal ! ConnectApi.ConnectApiException [INVALID_FIELD] This external credential must have either an AuthProvider parameter or an ExternalAuthIdentityProvider parameter."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "AwsSv4 AwsSv4_STS ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The authentication protocol \"AwsSv4 AwsSv4_STS\" requires the following external credential parameter types: AuthParameter, AwsStsPrincipal."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "AwsSv4 ClientCredentialsClientSecret ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the AwsSv4 authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "AwsSv4 ClientCredentialsClientSecretBasic ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the AwsSv4 authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "AwsSv4 ClientCredentialsJwtAssertion ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the AwsSv4 authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "AwsSv4 JwtBearer ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the AwsSv4 authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "AwsSv4 NoAuthentication ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the AwsSv4 authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "AwsSv4 RolesAnywhere ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The authentication protocol \"AwsSv4 RolesAnywhere\" requires the following external credential parameter types: AuthParameter, SigningCertificate."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Basic AwsSv4_STS ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Basic authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Basic ClientCredentialsClientSecret ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Basic authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Basic ClientCredentialsClientSecretBasic ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Basic authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Basic ClientCredentialsJwtAssertion ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Basic authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Basic JwtBearer ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Basic authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Basic NoAuthentication ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Basic authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Basic RolesAnywhere ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Basic authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Custom AwsSv4_STS ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Custom authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Custom ClientCredentialsClientSecret ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Custom authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Custom ClientCredentialsClientSecretBasic ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Custom authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Custom ClientCredentialsJwtAssertion ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Custom authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Custom JwtBearer ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Custom authentication protocol."
+    },
+    {
+      "line": 211,
+      "level": "DEBUG",
+      "message": "Custom NoAuthentication ok"
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Custom RolesAnywhere ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Custom authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Jwt AwsSv4_STS ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Jwt authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Jwt ClientCredentialsClientSecret ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Jwt authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Jwt ClientCredentialsClientSecretBasic ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Jwt authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Jwt ClientCredentialsJwtAssertion ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Jwt authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Jwt JwtBearer ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Jwt authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Jwt NoAuthentication ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Jwt authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "Jwt RolesAnywhere ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Jwt authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "OAuth AwsSv4_STS ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Oauth authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "OAuth ClientCredentialsClientSecret ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The authentication protocol \"Oauth ClientCredentialsClientSecret\" requires the following external credential parameter types: AuthProtocolVariant, AuthProviderUrl."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "OAuth ClientCredentialsClientSecretBasic ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The authentication protocol \"Oauth ClientCredentialsClientSecretBasic\" requires the following external credential parameter types: AuthProtocolVariant, AuthProviderUrl."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "OAuth ClientCredentialsJwtAssertion ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The authentication protocol \"Oauth ClientCredentialsJwtAssertion\" requires the following external credential parameter types: AuthProtocolVariant, AuthProviderUrl, SigningCertificate."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "OAuth JwtBearer ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The authentication protocol \"Oauth JwtBearer\" requires the following external credential parameter types: AuthProtocolVariant, AuthProviderUrl, SigningCertificate."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "OAuth NoAuthentication ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Oauth authentication protocol."
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "OAuth RolesAnywhere ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterValue for AuthProtocolVariant is invalid for the Oauth authentication protocol."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom AdditionalRefreshStatusCode ! ConnectApi.ConnectApiException [INVALID_FIELD] Enter a comma-separated list of status codes. Valid values are 4xx, 6xx, 7xx, 8xx, 9xx."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom AuthParameter ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): AuthParameter."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom AuthProvider ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): AuthProvider."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom AuthProviderUrl ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): AuthProviderUrl."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom AuthProviderUrlQueryParameter ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): AuthProviderUrlQueryParameter."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom ExternalAuthIdentityProvider ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): ExternalAuthIdentityProvider."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom JwtBodyClaim ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): JwtBodyClaim."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom JwtHeaderClaim ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): JwtHeaderClaim."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom ManagedByComponent ! ConnectApi.ConnectApiException [INVALID_FIELD] To use a ManagedByComponent parameter, you must also have a parameter with an ExternalCredentialParameterType of ManagedByFeature."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom ManagedByFeature ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The https://auth.example.com/x managing feature isn’t supported. Enter a valid managing feature and try again."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom PrincipalIdentity ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The \"Sb_X\" parameter can be used only in a custom principal."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom SfHttpRequestExtensionName ! ConnectApi.ConnectApiException [INVALID_FIELD] An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N)."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "Custom SigningCertificate ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): SigningCertificate."
+    },
+    {
+      "line": 329,
+      "level": "DEBUG",
+      "message": "OAuth without variant ! ConnectApi.ConnectApiException [INVALID_FIELD] This external credential must have either an AuthProvider parameter or an ExternalAuthIdentityProvider parameter."
+    },
+    {
+      "line": 329,
+      "level": "DEBUG",
+      "message": "OAuth client credentials without URL ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The authentication protocol \"Oauth ClientCredentialsClientSecret\" requires the following external credential parameter types: AuthProtocolVariant, AuthProviderUrl."
+    },
+    {
+      "line": 355,
+      "level": "DEBUG",
+      "message": "OAuth with a bad URL = {\"authenticationProtocol\":\"OAuth\",\"authenticationProtocolVariant\":\"ClientCredentialsClientSecret\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run208c\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run208c\",\"parameters\":[{\"id\":\"0pu+15\",\"parameterName\":\"AuthProviderUrl\",\"parameterType\":\"AuthProviderUrl\",\"parameterValue\":\"not a url\"}],\"principals\":[{\"authenticationStatus\":\"NotConfigured\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run208c\"}"
+    },
+    {
+      "line": 329,
+      "level": "DEBUG",
+      "message": "AwsSv4 without parameters ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The authentication protocol \"AwsSv4\" requires the following external credential parameter types: AuthParameter."
+    },
+    {
+      "line": 329,
+      "level": "DEBUG",
+      "message": "private endpoint ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the externalCredentials field in the request payload."
+    },
+    {
+      "line": 329,
+      "level": "DEBUG",
+      "message": "external knowledge ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the externalCredentials field in the request payload."
+    },
+    {
+      "line": 355,
+      "level": "DEBUG",
+      "message": "ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run208e\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run208e label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run208e\"}"
+    },
+    {
+      "line": 329,
+      "level": "DEBUG",
+      "message": "private endpoint with an external credential ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The NamedCredentialType \"PrivateEndpoint\" requires the following Named Credential Parameter parameter types: Url, Authentication, OutboundNetworkConnection."
+    },
+    {
+      "line": 329,
+      "level": "DEBUG",
+      "message": "external knowledge with an external credential ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The name ExternalKnowledge is invalid for the StandardNamedCredentialType parameter."
+    },
+    {
+      "line": 448,
+      "level": "DEBUG",
+      "message": "clean Sb_Run208n ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run208n\" might not exist."
+    },
+    {
+      "line": 448,
+      "level": "DEBUG",
+      "message": "clean Sb_Run208k ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run208k\" might not exist."
+    },
+    {
+      "line": 448,
+      "level": "DEBUG",
+      "message": "clean Sb_Run208a ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run208a\" might not exist."
+    },
+    {
+      "line": 448,
+      "level": "DEBUG",
+      "message": "clean Sb_Run208b ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run208b\" might not exist."
+    },
+    {
+      "line": 521,
+      "level": "DEBUG",
+      "message": "clean Sb_Run208c deleted"
+    },
+    {
+      "line": 448,
+      "level": "DEBUG",
+      "message": "clean Sb_Run208d ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run208d\" might not exist."
+    },
+    {
+      "line": 521,
+      "level": "DEBUG",
+      "message": "clean Sb_Run208e deleted"
+    }
+  ],
+  "exception": null
+}

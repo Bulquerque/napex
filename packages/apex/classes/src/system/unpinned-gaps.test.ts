@@ -20,9 +20,15 @@ describe('what no recording pins down stops with a Gap (#90)', () => {
     passes(`System.assertEquals('Account', Account.SObjectType.getDescribe().getLabel());`);
   });
 
-  it('Decimal.valueOf of a text with an exponent', () => {
-    stops(`Decimal.valueOf('1E+2');`, 'Decimal.valueOf of a text with an exponent');
-    passes(`System.assertEquals(100, Decimal.valueOf('100'));`);
+  it('a loop that waits for a machine value to grow', () => {
+    stops(`while (Limits.getHeapSize() < 1000) {}`, 'code that waits for Limits.getHeapSize() to grow');
+    stops(`while (Limits.getCpuTime() < 1000) {}`, 'code that waits for Limits.getCpuTime() to grow');
+    passes(`for (Integer i = 0; i < 10000; i++) System.assertEquals(0, Limits.getHeapSize());`);
+  });
+
+  it('a Decimal too wide to write out', () => {
+    stops(`Decimal.valueOf('1E999999999').toPlainString();`, 'spans more than 100000 places');
+    passes(`System.assertEquals(-999999999, Decimal.valueOf('1E999999999').scale());`);
   });
 
   it('a Date of a year outside 1 to 9999', () => {

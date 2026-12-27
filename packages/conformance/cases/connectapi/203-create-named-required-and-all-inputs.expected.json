@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run203\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run203 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run203\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "least ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the calloutOptions field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "empty options ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the AllowMergeFieldsInBody field in the request payload."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "all = {\"calloutOptions\":{\"allowMergeFieldsInBody\":true,\"allowMergeFieldsInHeader\":true,\"generateAuthorizationHeader\":false},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com:8443/base/path?q=1\",\"customHeaders\":[{\"headerName\":\"X-Sb\",\"headerValue\":\"sb-value\",\"id\":\"0pv+15\",\"sequenceNumber\":1}],\"description\":\"about &lt;this&gt; &amp; that\",\"developerName\":\"Sb_Run203c\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run203\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run203 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run203\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run203c label\",\"parameters\":[{\"id\":\"0pv+15\",\"parameterName\":\"Sb_Namespace\",\"parameterType\":\"AllowedManagedPackageNamespaces\",\"parameterValue\":\"sbns\"}],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run203c\"}"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "Sb_Run203a read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run203a\" might not exist."
+    },
+    {
+      "line": 194,
+      "level": "DEBUG",
+      "message": "Sb_Run203c read = {\"calloutOptions\":{\"allowMergeFieldsInBody\":true,\"allowMergeFieldsInHeader\":true,\"generateAuthorizationHeader\":false},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com:8443/base/path?q=1\",\"customHeaders\":[{\"headerName\":\"X-Sb\",\"headerValue\":\"sb-value\",\"id\":\"0pv+15\",\"sequenceNumber\":1}],\"description\":\"about &lt;this&gt; &amp; that\",\"developerName\":\"Sb_Run203c\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run203\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run203 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run203\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run203c label\",\"parameters\":[{\"id\":\"0pv+15\",\"parameterName\":\"Sb_Namespace\",\"parameterType\":\"AllowedManagedPackageNamespaces\",\"parameterValue\":\"sbns\"}],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run203c\"}"
+    },
+    {
+      "line": 187,
+      "level": "DEBUG",
+      "message": "Sb_Run203 read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run203\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run203 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run203c\",\"externalCredentials\":[],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run203c label\",\"parameters\":[],\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run203c\"}],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run203\"}"
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "clean Sb_Run203a ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run203a\" might not exist."
+    },
+    {
+      "line": 224,
+      "level": "DEBUG",
+      "message": "clean Sb_Run203b ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run203b\" might not exist."
+    },
+    {
+      "line": 305,
+      "level": "DEBUG",
+      "message": "clean Sb_Run203c deleted"
+    },
+    {
+      "line": 297,
+      "level": "DEBUG",
+      "message": "clean Sb_Run203 deleted"
+    }
+  ],
+  "exception": null
+}

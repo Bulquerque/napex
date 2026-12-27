@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "emptyObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:2]\nSystem.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:2]",
+      "stackTrace": "Class.Tst_ConnectApiDeserializeOutputs.emptyObject: line 36, column 1"
+    },
+    {
+      "name": "nestedInput",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:13]",
+      "stackTrace": "Class.Tst_ConnectApiDeserializeOutputs.nestedInput: line 101, column 1"
+    },
+    {
+      "name": "serializedOutput",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:141]",
+      "stackTrace": "Class.Tst_ConnectApiDeserializeOutputs.serializedOutput: line 90, column 1"
+    },
+    {
+      "name": "topLevelInput",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: ConnectApi.CredentialInput[authenticationProtocol=null, authenticationProtocolVariant=null, credentials=null, externalCredential=null, principalName=x, principalType=null]",
+      "stackTrace": "Class.Tst_ConnectApiDeserializeOutputs.topLevelInput: line 112, column 1"
+    },
+    {
+      "name": "unknownEnum",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:24]",
+      "stackTrace": "Class.Tst_ConnectApiDeserializeOutputs.unknownEnum: line 79, column 1"
+    },
+    {
+      "name": "unknownKey",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]\nSystem.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:10]",
+      "stackTrace": "Class.Tst_ConnectApiDeserializeOutputs.unknownKey: line 68, column 1"
+    },
+    {
+      "name": "values",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:37]\nSystem.JSONException: Only top-level input types from ConnectApi support deserialization at [line:1, column:20]",
+      "stackTrace": "Class.Tst_ConnectApiDeserializeOutputs.values: line 52, column 1"
+    }
+  ]
+}

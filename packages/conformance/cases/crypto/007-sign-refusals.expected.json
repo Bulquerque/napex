@@ -1,0 +1,388 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": ""
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: "
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "SHA256"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: SHA256"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "RSASHA256"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: RSASHA256"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "RSA_SHA256"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: RSA_SHA256"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "SHA256withRSA"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: SHA256withRSA"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "RSA-SHA224"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: RSA-SHA224"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "RSA-SHA3-256"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: RSA-SHA3-256"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "RSA-MD5"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: RSA-MD5"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "RSA-PSS"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: RSA-PSS"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ECDSA"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: ECDSA"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA1"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: ECDSA-SHA1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA384-PLAIN"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: ECDSA-SHA384-PLAIN"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "HmacSHA256"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: HmacSHA256"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ES1"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: ES1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "unknown algorithm and junk key"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Unrecognized algorithm: nope"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "private keys"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Private Key should be of size less than 4k"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "256"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SEC1 private key"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "public keys"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid Crypto Key"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

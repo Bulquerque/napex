@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "create: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp414, id=1IP9O0000004T6f, label=Sb_Idp414, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp414, userInfoUrl=null]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "credentials: ConnectApi.ConnectApiException: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserExternalCredential, original object: ExtlAuthIdentityProvider [MIXED_DML_OPERATION]"
+    },
+    {
+      "line": 82,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Divide by 0"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "after uncaught: ConnectApi.ConnectApiException: The Sb_Idp414 External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "credentials after uncaught: ConnectApi.ConnectApiException: The Sb_Idp414 External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "cleanup: ConnectApi.ConnectApiException: The Sb_Idp414 External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 184,
+      "level": "DEBUG",
+      "message": "held: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp414Held, id=1IP9O0000004T8H, label=Sb_Idp414Held, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp414Held, userInfoUrl=null]"
+    },
+    {
+      "line": 229,
+      "level": "DEBUG",
+      "message": "credentials alone: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=(ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientId, credentialValue=a, encrypted=false], ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientSecret, credentialValue=null, encrypted=true])]"
+    },
+    {
+      "line": 230,
+      "level": "DEBUG",
+      "message": "credentials alone json: {\"credentials\":[{\"credentialName\":\"clientId\",\"credentialValue\":\"a\",\"encrypted\":false},{\"credentialName\":\"clientSecret\",\"encrypted\":true}]}"
+    },
+    {
+      "line": 254,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Divide by 0"
+    },
+    {
+      "line": 310,
+      "level": "DEBUG",
+      "message": "credentials alone after uncaught: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=()]"
+    },
+    {
+      "line": 311,
+      "level": "DEBUG",
+      "message": "credentials alone after uncaught json: {\"credentials\":[]}"
+    },
+    {
+      "line": 293,
+      "level": "DEBUG",
+      "message": "held: deleted"
+    }
+  ],
+  "exception": null
+}

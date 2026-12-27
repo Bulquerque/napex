@@ -1,0 +1,32 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_OpBothWrong","problem":{"message":"Logical operator can only be applied to Boolean","line":4}},
+    {"name":"Sb_OpBothWrongOr","problem":{"message":"Comparison arguments must be compatible types: NULL, Integer","line":3}},
+    {"name":"Sb_OpLeftWrongLines","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OpRightWrongLines","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OpNotLines","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_OpNotInAnd","problem":{"message":"! operator can only be applied to boolean expressions","line":4}},
+    {"name":"Sb_OpAndInNot","problem":{"message":"Logical operator can only be applied to Boolean","line":4}},
+    {"name":"Sb_OpNotNot","problem":{"message":"! operator can only be applied to boolean expressions","line":4}},
+    {"name":"Sb_OpLeftAndRightNot","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OpLeftNotRightAnd","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_OpTwoInner","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OpWrongAroundWrong","problem":{"message":"! operator can only be applied to boolean expressions","line":4}},
+    {"name":"Sb_OpWrongAfterWrong","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_OpChainOfAnd","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OpUnknownRight","problem":{"message":"Variable does not exist: zzz","line":4}},
+    {"name":"Sb_OpUnknownLeft","problem":{"message":"Variable does not exist: zzz","line":3}},
+    {"name":"Sb_OpUnknownBefore","problem":{"message":"Variable does not exist: zzz","line":3}},
+    {"name":"Sb_OpUnknownAfter","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_OpIfAnd","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OpIfNot","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_OpWhileOr","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OpTernaryNot","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_OpNotEquals","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_OpAssignedToInteger","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_OpNotAssignedToInteger","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_OpAndAssignedToInteger","problem":{"message":"Illegal assignment from Boolean to Integer","line":3}},
+    {"name":"Sb_OpCallArgument","problem":{"message":"! operator can only be applied to boolean expressions","line":4}}
+  ]
+}

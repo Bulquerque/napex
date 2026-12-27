@@ -2,7 +2,7 @@
 
 import type * as A from '@napex/apex-parser';
 import { formatType } from '@napex/apex-model';
-import { isStatic, type UserClass } from '@napex/apex-type-checker';
+import { isStatic, type UserClass, type ConstructorChoice } from '@napex/apex-type-checker';
 import { lineage } from './classes.ts';
 import { apexType } from '../types/typing.ts';
 import { Program } from './program.ts';
@@ -16,8 +16,8 @@ export function chosenMethod(program: Program, call: A.Expr): A.MethodDecl | und
   return program.choices.get(call) as A.MethodDecl | undefined;
 }
 
-export function chosenConstructor(program: Program, call: A.Expr): A.ConstructorDecl | undefined {
-  return program.choices.get(call) as A.ConstructorDecl | undefined;
+export function chosenConstructor(program: Program, call: A.Expr): ConstructorChoice | undefined {
+  return program.choices.get(call) as ConstructorChoice | undefined;
 }
 
 export function declaredIn(program: Program, cls: UserClass, m: A.MethodDecl): FoundMethod | undefined {

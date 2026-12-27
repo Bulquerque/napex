@@ -12,9 +12,9 @@ import {
 import type { FormulaHost } from '@napex/org/formulas';
 import { type OrgRun } from '@napex/org/records';
 import { formulaHostOf, orgRun } from './apex-org-run.ts';
-import { type FlowPort, type SaveHost, type TriggerPort } from '@napex/org/saving';
+import { type DeliveryHost, type FlowPort, type SaveHost, type TriggerPort } from '@napex/org/saving';
 
-class ApexSaveHost implements SaveHost {
+class ApexSaveHost implements SaveHost, DeliveryHost {
   private readonly ctx: NativeContext;
   readonly run: OrgRun;
   readonly triggers: TriggerPort;
@@ -40,7 +40,7 @@ class ApexSaveHost implements SaveHost {
   get flows(): FlowPort | undefined {
     const { ctx } = this;
     const runner = programOf(ctx).flowRunner();
-    return runner && { run: (run) => runner.runRecordFlows(ctx, run) };
+    return runner && { run: (run) => runner.runRecordFlows(ctx, run), runOnEvents: (run) => runner.runEventFlow(ctx, run), unbuiltActs: (start) => runner.unbuiltFlowActs(ctx, start) };
   }
   get trace(): ((line: string) => void) | undefined {
     const { ctx } = this;
@@ -61,6 +61,12 @@ class ApexSaveHost implements SaveHost {
   hidesFields(): boolean {
     return programOf(this.ctx).hidesFields();
   }
+  freshStatics(): void {
+    programOf(this.ctx).freshStatics();
+  }
+  warn(message: string): void {
+    this.ctx.warn(message);
+  }
   textOf(value: Value): string {
     return this.ctx.toString(value);
   }
@@ -69,4 +75,4 @@ class ApexSaveHost implements SaveHost {
   }
 }
 
-export const saveHost = (ctx: NativeContext): SaveHost => new ApexSaveHost(ctx);
+export const saveHost = (ctx: NativeContext): SaveHost & DeliveryHost => new ApexSaveHost(ctx);

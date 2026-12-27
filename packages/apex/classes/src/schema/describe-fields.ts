@@ -7,7 +7,8 @@ import { orgRun } from '../apex-host/index.ts';
 import { identityMethods } from './describe-identity.ts';
 import { NotImplementedError, boolean, defineNativeClasses, findField, integer, ref, sobjectFieldValue, sobjectTypeValue, string, type ApexObject, type FieldDescribe, type NativeContext, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { foldedMap } from '@napex/apex-values';
-import { accessView, takesFieldPermissions, unseen } from '@napex/org/access';
+import { accessView, takesFieldPermissions, undescribed, unseen } from '@napex/org/access';
+import { readAsProperties } from './describe-properties.ts';
 import { fieldLabel } from './describe-translations.ts';
 
 export const FIELD_DESCRIBE = 'Schema.DescribeFieldResult';
@@ -15,18 +16,18 @@ export const FIELDS = 'Schema.SObjectTypeFields';
 const PICKLIST_ENTRY = 'Schema.PicklistEntry';
 const SOBJECT_FIELD = 'Schema.SObjectField';
 
-type FieldInfo = { sobject: string; field: FieldDescribe };
+type FieldInfo = { sobject: string; field: FieldDescribe; full?: boolean };
 type Entry = NonNullable<FieldDescribe['picklist']>[number];
 type FieldsState = { describe: SObjectDescribe; staticForm: boolean | 'token' };
 
 const fieldOf = (self: Value) => (self as { t: 'Ref'; v: { native: FieldInfo } }).v.native;
 const entryOf = (self: Value) => (self as { t: 'Ref'; v: { native: Entry } }).v.native;
 
-export function fieldDescribeValue(ctx: NativeContext, sobject: string, fieldName: string): Value {
+export function fieldDescribeValue(ctx: NativeContext, sobject: string, fieldName: string, full = false): Value {
   const d = ctx.sobject(sobject);
   const field = d && findField(d, fieldName);
   if (!field) throw new NotImplementedError(`the describe of ${sobject}.${fieldName}, which the schema lacks`, ctx.loc, 'project-data');
-  return ref({ type: { name: FIELD_DESCRIBE, args: [] }, fields: new Map(), native: { sobject: d.name, field } satisfies FieldInfo });
+  return ref({ type: { name: FIELD_DESCRIBE, args: [] }, fields: new Map(), native: { sobject: d.name, field, full } satisfies FieldInfo });
 }
 
 export function fieldsValue(d: SObjectDescribe, staticForm: boolean | 'token'): Value {
@@ -34,7 +35,7 @@ export function fieldsValue(d: SObjectDescribe, staticForm: boolean | 'token'): 
 }
 
 const DISPLAY_TYPES = ['STRING', 'BOOLEAN', 'DOUBLE', 'INTEGER', 'PERCENT', 'CURRENCY', 'DATE', 'DATETIME', 'TIME', 'PICKLIST', 'MULTIPICKLIST', 'DATACATEGORYGROUPREFERENCE', 'BASE64', 'ID', 'REFERENCE', 'TEXTAREA', 'PHONE', 'COMBOBOX', 'URL', 'EMAIL', 'ANYTYPE', 'LOCATION', 'ENCRYPTEDSTRING', 'COMPLEXVALUE', 'ADDRESS', 'SOBJECT', 'LONG', 'JSON', 'FLOATARRAY', 'TEXTARRAY'];
-const SOAP_TYPES = ['ANYTYPE', 'BASE64BINARY', 'BOOLEAN', 'DATE', 'DATETIME', 'DOUBLE', 'ID', 'INTEGER', 'STRING', 'TIME'];
+const SOAP_TYPES = ['ADDRESS', 'ANYTYPE', 'BASE64BINARY', 'BOOLEAN', 'CHANGE_EVENT_HEADER', 'DATE', 'DATETIME', 'DOUBLE', 'ID', 'INTEGER', 'JSON', 'JUNCTION_ID_LIST_NAMES', 'LOCATION', 'LONG', 'RECORD_TYPES_SUPPORTED', 'RELATIONSHIP_REFERENCE_TO', 'SEARCH_LAYOUT_BUTTONS_DISPLAYED', 'SEARCH_LAYOUT_FIELDS_DISPLAYED', 'STRING', 'STRING_LIST', 'TIME'];
 
 export function displayTypeOf(ctx: NativeContext, sobject: string, field: FieldDescribe): Value {
   const name = displayTypeName(field);
@@ -42,32 +43,32 @@ export function displayTypeOf(ctx: NativeContext, sobject: string, field: FieldD
   return ctx.enumValue('DisplayType', name);
 }
 
-const NAMESPACED = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*__.+__[a-z]+$/i;
-
-export function localNameOf(ctx: NativeContext, kind: 'field' | 'object', name: string): Value {
-  if (NAMESPACED.test(name)) throw new NotImplementedError(`getLocalName() of the namespaced ${kind} ${name}`, ctx.loc);
-  return string(name);
+export function localNameOf(ctx: NativeContext, name: string): Value {
+  const own = `${ctx.callerNamespace() ?? ''}__`;
+  return string(own !== '__' && name.toLowerCase().startsWith(own.toLowerCase()) ? name.slice(own.length) : name);
 }
 
-const PROPERTIES = new Map<string, [getter: string, type: string]>([
-  ['name', ['getName', 'String']],
-  ['label', ['getLabel', 'String']],
-  ['localname', ['getLocalName', 'String']],
-  ['type', ['getType', 'Schema.DisplayType']],
-  ['referenceto', ['getReferenceTo', 'List<Schema.SObjectType>']],
-  ['relationshipname', ['getRelationshipName', 'String']],
-  ['length', ['getLength', 'Integer']],
-  ['custom', ['isCustom', 'Boolean']],
-  ['nillable', ['isNillable', 'Boolean']],
-  ['createable', ['isCreateable', 'Boolean']],
-  ['updateable', ['isUpdateable', 'Boolean']],
-  ['accessible', ['isAccessible', 'Boolean']],
-  ['calculated', ['isCalculated', 'Boolean']],
-  ['idlookup', ['isIdLookup', 'Boolean']],
-  ['encrypted', ['isEncrypted', 'Boolean']],
-  ['deprecatedandhidden', ['isDeprecatedAndHidden', 'Boolean']],
-  ['permissionable', ['isPermissionable', 'Boolean']],
-]);
+const UNANSWERED = {
+  aggregatable: 'Boolean',
+  aiPredictionField: 'Boolean',
+  byteLength: 'Integer',
+  calculatedFormula: 'String',
+  controller: SOBJECT_FIELD,
+  dataTranslationEnabled: 'Boolean',
+  dependentPicklist: 'Boolean',
+  displayLocationInDecimal: 'Boolean',
+  filteredLookupInfo: 'Schema.FilteredLookupInfo',
+  formulaTreatNullNumberAsZero: 'Boolean',
+  highScaleNumber: 'Boolean',
+  htmlFormatted: 'Boolean',
+  mask: 'String',
+  maskType: 'String',
+  queryByDistance: 'Boolean',
+  referenceTargetField: 'String',
+  restrictedDelete: 'Boolean',
+  searchPrefilterable: 'Boolean',
+  writeRequiresMasterRead: 'Boolean',
+};
 
 function flag(name: string, get: (f: FieldDescribe, ctx: NativeContext, d: SObjectDescribe | undefined) => boolean) {
   return { params: [], returns: 'Boolean', impl: (ctx: NativeContext, self: Value) => { const { sobject, field } = fieldOf(self); return boolean(get(field, ctx, ctx.sobject(sobject))); } };
@@ -85,7 +86,7 @@ function typeList(ctx: NativeContext, element: string, items: Value[]): Value {
 
 function shownFields(ctx: NativeContext, d: SObjectDescribe): FieldDescribe[] {
   if (d.partial) throw new NotImplementedError(`the fields of ${d.name}, which the schema lists only in part`, ctx.loc, 'project-data');
-  return d.fields.filter((f) => !unseen(programOf(ctx), f));
+  return d.fields.filter((f) => !undescribed(programOf(ctx), f));
 }
 
 export const describeFieldsClasses = defineNativeClasses({
@@ -97,15 +98,11 @@ export const describeFieldsClasses = defineNativeClasses({
 
     r.defineClass('DescribeFieldResult', {
       namespace: 'Schema',
-      memberLookup: (ctx, self, name) => {
-        const property = PROPERTIES.get(name.toLowerCase());
-        return property ? { type: property[1], value: ctx.call(ref(self), property[0], []) } : undefined;
-      },
-      instance: {
+      ...readAsProperties('DescribeFieldResult', {
         isPermissionable: flag('isPermissionable', (f, ctx, d) => takesFieldPermissions(ctx.loc, d!, f)),
-        ...identityMethods((self) => `${fieldOf(self).sobject}.${fieldOf(self).field.name}`.toLowerCase()),
+        ...identityMethods((self) => `${fieldOf(self).sobject}.${fieldOf(self).field.name}`.toLowerCase(), (self) => !!fieldOf(self).full),
         getName: { params: [], returns: 'String', impl: (_, self) => string(fieldOf(self).field.name) },
-        getLocalName: { params: [], returns: 'String', impl: (ctx, self) => localNameOf(ctx, 'field', fieldOf(self).field.name) },
+        getLocalName: { params: [], returns: 'String', impl: (ctx, self) => localNameOf(ctx, fieldOf(self).field.name) },
         getSoapType: { params: [], returns: 'Schema.SoapType', impl: (ctx, self) => {
             const { sobject, field } = fieldOf(self);
             const name = soapTypeName(field);
@@ -114,8 +111,19 @@ export const describeFieldsClasses = defineNativeClasses({
           } },
         isNameField: flag('isNameField', (f) => !!f.nameField),
         getSObjectField: { params: [], returns: SOBJECT_FIELD, impl: (_, self) => sobjectFieldValue(fieldOf(self).sobject, fieldOf(self).field.name) },
+        getSObjectType: { params: [], returns: 'Schema.SObjectType', impl: (_, self) => sobjectTypeValue(fieldOf(self).sobject) },
+        isNamePointing: { params: [], returns: 'Boolean', impl: (ctx, self) => {
+            const { sobject, field } = fieldOf(self);
+            if (field.namePointingUnrecorded) throw new NotImplementedError(`isNamePointing() of ${sobject}.${field.name}`, ctx.loc);
+            return boolean(!!field.namePointing);
+          } },
         getLength: { params: [], returns: 'Integer', impl: (_, self) => integer(fieldLength(fieldOf(self).field)) },
         getScale: { params: [], returns: 'Integer', impl: (_, self) => integer(fieldOf(self).field.scale ?? 0) },
+        getDigits: { params: [], returns: 'Integer', impl: (ctx, self) => {
+            const { sobject, field } = fieldOf(self);
+            if (field.digits === undefined && /^(int|integer|long)$/i.test(field.type)) throw new NotImplementedError(`the digits of ${sobject}.${field.name}, which the schema lacks`, ctx.loc, 'project-data');
+            return integer(field.digits ?? 0);
+          } },
         getPrecision: { params: [], returns: 'Integer', impl: (_, self) => integer(fieldOf(self).field.precision ?? 0) },
         getLabel: { params: [], returns: 'String', impl: (ctx, self) => {
             const { sobject, field } = fieldOf(self);
@@ -134,6 +142,12 @@ export const describeFieldsClasses = defineNativeClasses({
             return order === null ? null : integer(order);
           } },
         isCascadeDelete: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!fieldOf(self).field.cascadeDelete) },
+        getCompoundFieldName: { params: [], returns: 'String', impl: (ctx, self) => {
+            const { sobject, field } = fieldOf(self);
+            const { compoundFieldName, compoundFieldUnrecorded } = field;
+            if (compoundFieldUnrecorded) throw new NotImplementedError(`the compound field of ${sobject}.${field.name}`, ctx.loc);
+            return compoundFieldName ? string(compoundFieldName) : null;
+          } },
         getRelationshipName: { params: [], returns: 'String', impl: (_, self) => (fieldOf(self).field.relationshipName ? string(fieldOf(self).field.relationshipName!) : null) },
         getReferenceTo: { params: [], returns: 'List<Schema.SObjectType>', impl: (ctx, self) => {
             const targets = fieldOf(self).field.referenceTo ?? [];
@@ -173,28 +187,18 @@ export const describeFieldsClasses = defineNativeClasses({
             return boolean(false);
           } },
         isDeprecatedAndHidden: flag('isDeprecatedAndHidden', () => false),
-      },
+      }, UNANSWERED),
     });
 
     r.defineClass('PicklistEntry', {
       namespace: 'Schema',
-      instance: {
+      ...readAsProperties('PicklistEntry', {
         ...identityMethods((self) => `${entryOf(self).value}|${entryOf(self).label}|${entryOf(self).active}|${entryOf(self).default}`),
         getValue: { params: [], returns: 'String', impl: (_, self) => string(entryOf(self).value) },
         getLabel: { params: [], returns: 'String', impl: (_, self) => string(entryOf(self).label) },
         isActive: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!entryOf(self).active) },
         isDefaultValue: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!entryOf(self).default) },
-      },
-      memberLookup: (_ctx, self, name) => {
-        const e = self.native as Entry;
-        switch (name.toLowerCase()) {
-          case 'value': return { type: 'String', value: string(e.value) };
-          case 'label': return { type: 'String', value: string(e.label) };
-          case 'active': return { type: 'Boolean', value: boolean(!!e.active) };
-          case 'defaultvalue': return { type: 'Boolean', value: boolean(!!e.default) };
-          default: return undefined;
-        }
-      },
+      }),
     });
 
     r.defineClass('SObjectTypeFields', {

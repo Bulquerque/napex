@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "emptyOutput",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: ConnectApi.CredentialValue[buildVersion=68.0, encrypted=null, id=null, revision=null, value=null]\nConnectApi.CredentialValue[buildVersion=68.0, encrypted=null, id=null, revision=null, value=null]\nConnectApi.CredentialValue[buildVersion=68.0, encrypted=null, id=null, revision=null, value=null]",
+      "stackTrace": "Class.Tst_ConnectApiPrintOutputs.emptyOutput: line 29, column 1"
+    },
+    {
+      "name": "filledOutput",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: ConnectApi.Credential[buildVersion=68.0, authenticationProtocol=null, authenticationProtocolVariant=null, authenticationStatus=null, credentials={a=ConnectApi.CredentialValue[buildVersion=68.0, encrypted=null, id=null, revision=null, value=null], b=ConnectApi.CredentialValue[buildVersion=68.0, encrypted=true, id=null, revision=null, value=sb-dummy]}, externalCredential=Sb_Ec, fingerprint=null, principalName=null, principalType=NamedPrincipal, revision=3]",
+      "stackTrace": "Class.Tst_ConnectApiPrintOutputs.filledOutput: line 36, column 1"
+    },
+    {
+      "name": "insideCollections",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: (ConnectApi.CredentialValue[buildVersion=68.0, encrypted=null, id=null, revision=null, value=null])\n{k=ConnectApi.CredentialValue[buildVersion=68.0, encrypted=null, id=null, revision=null, value=null]}\n{ConnectApi.CredentialValue[buildVersion=68.0, encrypted=null, id=null, revision=null, value=null]}\n(NamedPrincipal)",
+      "stackTrace": "Class.Tst_ConnectApiPrintOutputs.insideCollections: line 53, column 1"
+    },
+    {
+      "name": "nestedList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: ConnectApi.ExternalCredential[buildVersion=68.0, authenticationProtocol=null, authenticationProtocolVariant=null, authenticationStatus=null, createdByNamespace=null, customHeaders=null, developerName=Sb \"Ec\", id=null, masterLabel=null, parameters=(ConnectApi.ExternalCredentialParameter[buildVersion=68.0, id=null, parameterDescription=null, parameterName=null, parameterType=null, parameterValue=null]), principals=(), relatedNamedCredentials=null, url=null]",
+      "stackTrace": "Class.Tst_ConnectApiPrintOutputs.nestedList: line 43, column 1"
+    }
+  ]
+}

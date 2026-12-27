@@ -5,3 +5,6 @@
 # Recordings are written by the recorder: GitHub folds them in a diff.
 packages/conformance/cases/**/*.expected.json linguist-generated
 packages/conformance/cases/**/*.coverage.json linguist-generated
+
+# A line end in these is part of the case.
+packages/conformance/org/main/default/staticresources/*.csv -text

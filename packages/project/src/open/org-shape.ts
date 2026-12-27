@@ -40,8 +40,22 @@ export function keyPrefixes(objects: SObjectSchema[], taken: Iterable<string>): 
 
 const MASTER: RecordType = { developerName: 'Master', name: 'Master', id: '012000000000000AAA', active: true, master: true };
 
-export function withMaster(name: string, recordTypes: readonly RecordType[] | undefined): readonly RecordType[] | undefined {
-  if (!recordTypes?.length && !/__c$/i.test(name)) return recordTypes;
+const MASTER_THE_STANDARD_SCHEMA_LACKS = new Set([
+  'AIInsightAction AIInsightFeedback AIInsightReason AIInsightValue AiJobRun AIRecordInsight AnalyticsUserAttrFuncTkn Announcement ApiAnomalyEventStore',
+  'AppAnalyticsQueryRequest AsyncOperationLog CalendarView CollaborationGroup CollaborationGroupRecord ConversationApiLog ConversationApiLogObjSum',
+  'CredentialStuffingEventStore DevopsEnvDeployment DevopsEnvDeploymentMbr DevopsEnvironment DevopsRequestInfo EntitlementContact EventRelayFeedback ExpressionFilter',
+  'ExpressionFilterCriteria ExtlRecShrStagedRecord FileSearchActivity FlowOrchestration FlowOrchestrationVersion FlowRecord FlowRecordElement FlowRecordElementOccurrence',
+  'FlowRecordRelation FlowRecordVersion FlowRecordVersionOccurrence FlowStageRelation FlowTestResult GisPrvdCnctrJobObjRun GuestUserAnomalyEventStore ListEmail',
+  'ListEmailIndividualRecipient ListEmailRecipientSource ListEmailSentResult LoginAnomalyEventStore MacroInstruction MacroUsage MessagingSessionMetrics MlFeatureValueMetric',
+  'MLModel MLModelFactor MLModelFactorComponent MLModelMetric ObjectMilestonePauseTime OrgMetric OrgMetricScanSummary PaymentGatewayLog PrivacyJobSession',
+  'PrivacyObjectSession PrivacyPolicy PrivacySessionRecordFailure PromptAction PromptError QuickTextUsage RecommendationResponse ReportAnomalyEventStore',
+  'ReportHierarchyObjectField RetentionStoreUsage SearchPromotionRule SecurityHealthCheckAlertRecipient SecurityHealthCheckResult ServiceSetupProvisioning',
+  'SessionHijackingEventStore SetupAssistantStep SfdcPartnerSbscrOffer SfdcPartnerSbscrOfferItem TableauHostMapping UniversalAnomalyEventStore UserEmailPreferredPerson',
+  'UserLocalWebServerIdentity WorkAccess WorkCapacityAvailability WorkCapacityLimit WorkCapacityUsage WorkDemographic WorkforceCapacity WorkforceCapacityUnit WorkloadUnit',
+].flatMap((names) => names.split(' ')));
+
+export function withMaster(name: string, recordTypes: readonly RecordType[] | undefined, standard: boolean): readonly RecordType[] | undefined {
+  if (!recordTypes?.length && !/__c$/i.test(name) && !MASTER_THE_STANDARD_SCHEMA_LACKS.has(name)) return standard ? [] : recordTypes;
   const own = (recordTypes ?? []).filter((r) => !r.master);
   return [...own, own.length ? MASTER : { ...MASTER, default: true }];
 }
@@ -156,7 +170,7 @@ export function withPlatformChildren(o: SObjectSchema, children: readonly ChildR
     ...CUSTOM_CHILDREN,
     ...(o.activities ? ACTIVITY_CHILDREN : []),
     ...(o.history ? [[`${stem}__History`, 'ParentId', 'Histories', true] as PlatformChild] : []),
-    ...(hasShare(o) ? [[`${stem}__Share`, 'ParentId', 'Shares', true] as PlatformChild] : []),
+    ...(hasShare(o) || o.sharingModel === 'ReadWrite' ? [[`${stem}__Share`, 'ParentId', 'Shares', true] as PlatformChild] : []),
   ];
   const have = new Set((children ?? []).filter((r) => r.relationshipName).map((r) => r.relationshipName!.toLowerCase()));
   return [
@@ -165,6 +179,13 @@ export function withPlatformChildren(o: SObjectSchema, children: readonly ChildR
       .filter(([, , name]) => !name || !have.has(name.toLowerCase()))
       .map(([childSObject, field, relationshipName, cascade]) => ({ childSObject, field, ...(relationshipName && { relationshipName }), ...(cascade && { cascadeDelete: true as const }) })),
   ];
+}
+
+const byCodeUnit = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+export function withMetadataChildren(o: SObjectSchema, children: readonly ChildRelationship[] | undefined): readonly ChildRelationship[] | undefined {
+  if (!/__mdt$/i.test(o.name) || o.partial) return children;
+  return (children ?? []).map((c) => ({ ...c, restrictedDelete: true as const })).sort((a, b) => byCodeUnit(a.childSObject, b.childSObject) || byCodeUnit(a.field!, b.field!));
 }
 
 export interface OrgTargets {
@@ -214,7 +235,7 @@ function historyOf(parent: SObjectSchema, name: string): SObjectSchema {
       { name: 'Id', label: 'History ID', type: 'id', defaultedOnCreate: true, idLookup: true },
       audit('IsDeleted', 'Deleted', 'boolean'),
       { name: 'ParentId', label: `${parent.label} ID`, type: 'reference', referenceTo: [parent.name], relationshipName: 'Parent' },
-      audit('CreatedById', 'Created By ID', 'reference', 'User'),
+      { ...audit('CreatedById', 'Created By ID', 'reference', 'User'), namePointing: true },
       audit('CreatedDate', 'Created Date', 'datetime'),
       { name: 'Field', label: 'Field', type: 'picklist', length: 255, restrictedPicklist: true },
       { name: 'DataType', label: 'Data Type', type: 'string', length: 255, nillable: true },
@@ -224,7 +245,7 @@ function historyOf(parent: SObjectSchema, name: string): SObjectSchema {
   };
 }
 
-function shareOf(parent: SObjectSchema, name: string): SObjectSchema {
+function shareOf(parent: SObjectSchema, name: string, cause: FieldSchema): SObjectSchema {
   return {
     name,
     label: `${parent.label} Share`,
@@ -236,9 +257,9 @@ function shareOf(parent: SObjectSchema, name: string): SObjectSchema {
     fields: [
       { name: 'Id', label: 'Share ID', type: 'id', defaultedOnCreate: true, idLookup: true },
       { name: 'ParentId', label: 'Parent ID', type: 'reference', createable: true, cascadeDelete: true, referenceTo: [parent.name], relationshipName: 'Parent' },
-      { name: 'UserOrGroupId', label: 'User/Group ID', type: 'reference', createable: true, referenceTo: ['Group', 'User'], relationshipName: 'UserOrGroup' },
+      { name: 'UserOrGroupId', label: 'User/Group ID', type: 'reference', createable: true, referenceTo: ['Group', 'User'], relationshipName: 'UserOrGroup', namePointing: true },
       { name: 'AccessLevel', label: 'Access Level', type: 'picklist', length: 40, createable: true, updateable: true, restrictedPicklist: true, picklist: ['Read', 'Edit', 'All'].map((value) => ({ value, label: value, active: true })) },
-      { name: 'RowCause', label: 'Row Cause', type: 'picklist', length: 40, nillable: true, createable: true, defaultedOnCreate: true, picklist: [...(parent.sharingReasons ?? []), 'Manual'].map((value) => ({ value, label: value, active: true as const })) },
+      { ...cause, picklist: [...(parent.sharingReasons ?? []), ...(cause.picklist ?? [])] },
       audit('LastModifiedDate', 'Last Modified Date', 'datetime'),
       audit('LastModifiedById', 'Last Modified By ID', 'reference', 'User'),
       audit('IsDeleted', 'Deleted', 'boolean'),
@@ -246,13 +267,13 @@ function shareOf(parent: SObjectSchema, name: string): SObjectSchema {
   };
 }
 
-export function implicitObjects(source: SObjectSchema[]): SObjectSchema[] {
+export function implicitObjects(source: SObjectSchema[], shareCause: () => FieldSchema): SObjectSchema[] {
   const names = new Set(source.map((o) => o.name.toLowerCase()));
   const out: SObjectSchema[] = [];
   for (const o of source.filter((x) => /__c$/i.test(x.name) && !x.customSetting)) {
     const stem = o.name.slice(0, -'__c'.length);
     if (o.history && !names.has(`${stem}__history`.toLowerCase())) out.push(historyOf(o, `${stem}__History`));
-    if (hasShare(o) && !names.has(`${stem}__share`.toLowerCase())) out.push(shareOf(o, `${stem}__Share`));
+    if (hasShare(o) && !names.has(`${stem}__share`.toLowerCase())) out.push(shareOf(o, `${stem}__Share`, shareCause()));
   }
   return out;
 }

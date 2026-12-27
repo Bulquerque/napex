@@ -21,7 +21,8 @@ export function maskIds<T extends { debug: DebugLine[]; exception: Recording['ex
   const mask = (text: string) =>
     text
       .replace(/(Assignee|targetObjectId): ([0-9A-Za-z]{15})([;.])/g, (_, label: string, id: string, end: string) => `${label}: ${number(id)}${end}`)
-      .replace(ID18, (id) => (isId18(id) ? number(id) : id));
+      .replace(ID18, (id) => (isId18(id) ? number(id) : id))
+      .replace(/(Salesforce System Error: )\d+-\d+(?: \(-?\d+\))+/g, '$1<number>');
   return {
     ...run,
     debug: run.debug.map((d) => ({ ...d, message: mask(d.message) })),

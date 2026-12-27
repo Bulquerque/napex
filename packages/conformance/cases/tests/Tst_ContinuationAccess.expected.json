@@ -1,0 +1,61 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "globalMethod",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: opened returned global ran",
+      "stackTrace": "Class.Tst_ContinuationAccess.done: line 11, column 1\nClass.Tst_ContinuationAccess.globalMethod: line 109, column 1"
+    },
+    {
+      "name": "instanceMethodOnType",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: shown System.TypeException: No method 'shown()' on provided controller type.",
+      "stackTrace": "Class.Tst_ContinuationAccess.done: line 11, column 1\nClass.Tst_ContinuationAccess.instanceMethodOnType: line 68, column 1"
+    },
+    {
+      "name": "privateStaticOnInstance",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: secret System.TypeException: Method 'secret' on provided controller type is not visible.",
+      "stackTrace": "Class.Tst_ContinuationAccess.done: line 11, column 1\nClass.Tst_ContinuationAccess.privateStaticOnInstance: line 78, column 1"
+    },
+    {
+      "name": "privateStaticOnType",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: secret System.TypeException: No method 'secret()' on provided controller type.",
+      "stackTrace": "Class.Tst_ContinuationAccess.done: line 11, column 1\nClass.Tst_ContinuationAccess.privateStaticOnType: line 73, column 1"
+    },
+    {
+      "name": "privateTopLevel",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: hidden System.TypeException: Method 'hidden' on provided controller type is not visible.",
+      "stackTrace": "Class.Tst_ContinuationAccess.done: line 11, column 1\nClass.Tst_ContinuationAccess.privateTopLevel: line 99, column 1"
+    },
+    {
+      "name": "protectedMethod",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: guarded System.TypeException: Method 'guarded' on provided controller type is not visible.",
+      "stackTrace": "Class.Tst_ContinuationAccess.done: line 11, column 1\nClass.Tst_ContinuationAccess.protectedMethod: line 104, column 1"
+    },
+    {
+      "name": "testVisibleInner",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: seen System.TypeException: Method 'seen' on provided controller type is not visible.",
+      "stackTrace": "Class.Tst_ContinuationAccess.done: line 11, column 1\nClass.Tst_ContinuationAccess.testVisibleInner: line 88, column 1"
+    },
+    {
+      "name": "testVisibleTopLevel",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: seen System.TypeException: Method 'seen' on provided controller type is not visible. | real []",
+      "stackTrace": "Class.Tst_ContinuationAccess.done: line 11, column 1\nClass.Tst_ContinuationAccess.testVisibleTopLevel: line 94, column 1"
+    },
+    {
+      "name": "unknownOnType",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: Sb_noSuchMethod System.TypeException: No method 'Sb_noSuchMethod()' on provided controller type.",
+      "stackTrace": "Class.Tst_ContinuationAccess.done: line 11, column 1\nClass.Tst_ContinuationAccess.unknownOnType: line 83, column 1"
+    }
+  ]
+}

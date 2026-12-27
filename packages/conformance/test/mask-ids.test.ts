@@ -23,4 +23,12 @@ describe('record Ids', () => {
     expect(m.debug.map((d) => d.message)).toEqual(['Account:{Name=Acme, Id=<Id 001 #1>}', '<Id 003 #2> <Id 001 #1> abcdefghijklmnopqr']);
     expect(m.exception!.message).toBe('Insert failed. First exception on row 0 with id <Id 001 #1>');
   });
+
+  it('masks the number of an error the org could not name', () => {
+    const run = {
+      debug: [{ line: 1, level: 'EXCEPTION', message: 'System.UnexpectedException: Salesforce System Error: 123-456 (-789) (-789)' }],
+      exception: null,
+    };
+    expect(maskIds(run).debug[0]!.message).toBe('System.UnexpectedException: Salesforce System Error: <number>');
+  });
 });

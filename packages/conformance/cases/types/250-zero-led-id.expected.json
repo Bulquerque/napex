@@ -1,0 +1,248 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "000000000000000 assign System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "000000000000000 cast System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "000000000000000 cast Object System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "000000000000000 valueOf System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "000000000000000 instanceof false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "000000000000000 type System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "000000000000000 put 000000000000000AAA"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "000000000000001 assign 000000000000001AAA"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "000000000000001 cast 000000000000001AAA"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "000000000000001 cast Object 000000000000001AAA"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "000000000000001 valueOf 000000000000001AAA"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "000000000000001 instanceof true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "000000000000001 type System.SObjectException: Cannot locate Apex Type for ID: 000000000000001AAA"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "000000000000001 put 000000000000001AAA"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "000000000000000AAA assign 000000000000000AAA"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "000000000000000AAA cast 000000000000000AAA"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "000000000000000AAA cast Object 000000000000000AAA"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "000000000000000AAA valueOf 000000000000000AAA"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "000000000000000AAA instanceof true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "000000000000000AAA type System.SObjectException: Cannot locate Apex Type for ID: 000000000000000AAA"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "000000000000000AAA put 000000000000000AAA"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "000000000000000000 assign 000000000000000000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "000000000000000000 cast 000000000000000000"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "000000000000000000 cast Object 000000000000000000"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "000000000000000000 valueOf System.StringException: Invalid id: 000000000000000000"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "000000000000000000 instanceof true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "000000000000000000 type System.SObjectException: Cannot locate Apex Type for ID: 000000000000000000"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "000000000000000000 put 000000000000000000"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "000000000000000001 assign 000000000000000001"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "000000000000000001 cast 000000000000000001"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "000000000000000001 cast Object 000000000000000001"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "000000000000000001 valueOf System.StringException: Invalid id: 000000000000000001"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "000000000000000001 instanceof true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "000000000000000001 type System.SObjectException: Cannot locate Apex Type for ID: 000000000000000001"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "000000000000000001 put 000000000000000001"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "000000000000001AAA assign 000000000000001AAA"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "000000000000001AAA cast 000000000000001AAA"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "000000000000001AAA cast Object 000000000000001AAA"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "000000000000001AAA valueOf 000000000000001AAA"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "000000000000001AAA instanceof true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "000000000000001AAA type System.SObjectException: Cannot locate Apex Type for ID: 000000000000001AAA"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "000000000000001AAA put 000000000000001AAA"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map 3 one two {000000000000000001, 000000000000000002, 000000000000000003}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "equals false true false false false 2 false"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list (000000000000000001, 000000000000000AAA, 000000000000000002)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "query 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "field System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "json 000000000000000AAA"
+    }
+  ],
+  "exception": null
+}

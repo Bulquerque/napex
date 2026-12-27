@@ -1,7 +1,7 @@
 // Flow runner: running the record-triggered flows of one phase of a save, and which rows they fail.
 
-import { copySObjectState, NotImplementedError, sobjectOf, type ApexObject, type RecordFlowFailure, type RecordFlowRun } from '@napex/apex-model';
-import { compiledFlow, type Flows } from './compile.ts';
+import { copySObjectState, sobjectOf, type ApexObject, type RecordFlowFailure, type RecordFlowRun } from '@napex/apex-model';
+import { activeFlow, compiledFlow, type Flows } from './compile.ts';
 import type { Frame } from './compiled.ts';
 import { recordFailure } from './fault.ts';
 import { newFrame } from './frame.ts';
@@ -15,11 +15,7 @@ function withCopy(record: ApexObject): ApexObject {
 }
 
 export function runRecordFlows(flows: Flows, host: FlowHost, run: RecordFlowRun): RecordFlowFailure[] {
-  const defs = run.flows.map((name) => {
-    const def = flows.get(name.toLowerCase());
-    if (!def) throw new NotImplementedError(`flow ${name}: the project's source has no active flow of this name`, host.loc, 'project-data');
-    return def;
-  });
+  const defs = run.flows.map((name) => activeFlow(flows, host, name));
   const failed = new Map<number, RecordFlowFailure>();
   const ran: typeof defs = [];
   for (const def of inRunOrder(defs)) {

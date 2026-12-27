@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "inserted Id Id Id"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "text field String String"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "boxed Id true true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "reference Id Id"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "reference from text Id Id"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "put text Id Id"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "put boxed text Id Id"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "literal reference Id 001000000000001AAA"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "id in a text field String String"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "constructed Id Id"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "queried Id Id Id Id"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "parent Id Id String"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "owner Id"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "aggregate Id Id"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "populated Id Id"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "clone Id null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "json record Id Id"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "json round Id"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "json strict Id"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "json untyped String"
+    }
+  ],
+  "exception": null
+}

@@ -11,7 +11,8 @@ export interface SObjectDescribe<F extends FieldDescribe = FieldDescribe> {
   publishImmediately?: true;
   translations?: Record<string, ObjectTranslation>;
   trackedFields?: readonly string[];
-  feedEnabled?: true;
+  feedEnabled?: boolean;
+  unrecordedSettings?: boolean;
   custom?: true;
   queryable?: true;
   createable?: true;
@@ -25,7 +26,10 @@ export interface SObjectDescribe<F extends FieldDescribe = FieldDescribe> {
   recordTypeAccess?: RecordTypeAccess;
   fieldSets?: readonly FieldSet[];
   partial?: true;
+  tabbed?: true;
+  describeFacts?: DescribeFacts;
   missingFromStandard?: true;
+  describedOnly?: true;
   fields: readonly F[];
   partialChildren?: true;
   childRelationships?: readonly ChildRelationship[];
@@ -37,8 +41,28 @@ export interface SObjectDescribe<F extends FieldDescribe = FieldDescribe> {
   workflowTasks?: readonly WorkflowTask[];
   leadConvertMappings?: readonly LeadConvertMapping[];
   recordFlows?: readonly RecordFlow[];
+  assignmentRules?: readonly EntryRule[];
+  autoResponseRules?: readonly EntryRule[];
+  escalationRules?: readonly EntryRule[];
+  processes?: readonly Process[];
+  entitlementProcesses?: readonly EntitlementProcess[];
+  eventProcesses?: readonly Process[];
+  eventFlows?: readonly EventFlow[];
   emailAlerts?: readonly EmailAlert[];
   sharingRules?: readonly SharingRule[];
+}
+
+export type DescribeWrite = 'create' | 'edit' | 'delete';
+
+export interface DescribeFacts {
+  flags: readonly string[];
+  writes: readonly DescribeWrite[];
+  urls: readonly (readonly [key: string, path: string])[];
+  associateEntityType?: string;
+  associateParentEntity?: string;
+  implementedBy?: string;
+  implementsInterfaces?: string;
+  junctions?: readonly Required<Pick<ChildRelationship, 'childSObject' | 'field' | 'junctionIdListNames' | 'junctionReferenceTo'>>[];
 }
 
 export interface ObjectTranslation {
@@ -110,12 +134,34 @@ export interface RecordFlow {
   on: readonly ('insert' | 'update' | 'delete')[];
 }
 
-export interface WorkflowRule {
-  name: string;
-  trigger: string;
+export interface RuleCriteria {
   formula?: string;
   items?: readonly { field: string; operation: string; value: string }[];
   filter?: string;
+}
+
+export interface EntryRule {
+  name: string;
+  entries: readonly RuleCriteria[];
+}
+
+export interface Process {
+  name: string;
+  createOnly?: true;
+}
+
+export interface EntitlementProcess {
+  name: string;
+}
+
+export interface EventFlow {
+  name: string;
+  asWorkflowUser?: true;
+}
+
+export interface WorkflowRule extends RuleCriteria {
+  name: string;
+  trigger: string;
   actions?: readonly { type: string; name: string }[];
   timed?: true;
 }
@@ -208,6 +254,7 @@ export interface FieldDescribe<P extends PicklistValue = PicklistValue> {
   type: string;
   length?: number;
   precision?: number;
+  digits?: number;
   scale?: number;
   nillable?: true;
   createable?: true;
@@ -227,8 +274,12 @@ export interface FieldDescribe<P extends PicklistValue = PicklistValue> {
   startingNumber?: number;
   idLookup?: true;
   nameField?: true;
+  compoundFieldName?: string;
+  compoundFieldUnrecorded?: true;
   referenceTo?: readonly string[];
   relationshipName?: string;
+  namePointing?: true;
+  namePointingUnrecorded?: true;
   cascadeDelete?: true;
   defaultValue?: string | number | boolean;
   defaultValueFormula?: string;
@@ -255,9 +306,14 @@ export interface CachePartition {
   sessionCapacity: number;
 }
 
+export interface SObjectLookup {
+  describing?: true;
+  unlisted?: true;
+}
+
 export interface OrgSchema {
   mayBeType(name: string): boolean;
-  sobject(name: string, opts?: { describing?: true }): SObjectDescribe | undefined;
+  sobject(name: string, opts?: SObjectLookup): SObjectDescribe | undefined;
   sobjectNames(): readonly string[];
   sobjectByKeyPrefix(prefix: string): SObjectDescribe | undefined;
   customMetadata(type: string): readonly Readonly<CustomMetadataRecord>[];

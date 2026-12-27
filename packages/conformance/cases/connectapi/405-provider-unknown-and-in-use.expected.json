@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "get Sb_Idp405Nope: ConnectApi.ConnectApiException: The Sb_Idp405Nope External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "delete Sb_Idp405Nope: ConnectApi.ConnectApiException: The Sb_Idp405Nope External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 76,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 1763224669-274043 (-1945407358) (-1945407358)"
+    },
+    {
+      "line": 127,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 205172421-389120 (251558978) (251558978)"
+    },
+    {
+      "line": 164,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 1618014627-647368 (-1945407358) (-1945407358)"
+    },
+    {
+      "line": 215,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 331012003-703011 (251558978) (251558978)"
+    },
+    {
+      "line": 228,
+      "level": "DEBUG",
+      "message": "get bad name: ConnectApi.ConnectApiException: The Sb bad name External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 272,
+      "level": "DEBUG",
+      "message": "delete bad name: ConnectApi.ConnectApiException: The Sb bad name External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 316,
+      "level": "DEBUG",
+      "message": "get null: ConnectApi.ConnectApiException: Parameter required: fullName [MISSING_ARGUMENT]"
+    },
+    {
+      "line": 360,
+      "level": "DEBUG",
+      "message": "delete null: ConnectApi.ConnectApiException: Parameter required: fullName [MISSING_ARGUMENT]"
+    },
+    {
+      "line": 417,
+      "level": "DEBUG",
+      "message": "provider: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp405, id=1IP9O0000004SKH, label=Sb_Idp405, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp405, userInfoUrl=null]"
+    },
+    {
+      "line": 511,
+      "level": "DEBUG",
+      "message": "external: created"
+    },
+    {
+      "line": 530,
+      "level": "DEBUG",
+      "message": "in use: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 543,
+      "level": "DEBUG",
+      "message": "after refused delete: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp405, id=1IP9O0000004SKH, label=Sb_Idp405, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp405, userInfoUrl=null]"
+    },
+    {
+      "line": 607,
+      "level": "DEBUG",
+      "message": "unused: deleted"
+    },
+    {
+      "line": 575,
+      "level": "DEBUG",
+      "message": "deleted: ConnectApi.ConnectApiException: The Sb_Idp405 External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 575,
+      "level": "DEBUG",
+      "message": "twice: ConnectApi.ConnectApiException: The Sb_Idp405 External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 660,
+      "level": "DEBUG",
+      "message": "next transaction: ConnectApi.ConnectApiException: The Sb_Idp405 External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    }
+  ],
+  "exception": null
+}

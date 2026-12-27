@@ -19,12 +19,14 @@ const meta = (type: string) => `<?xml version="1.0" encoding="UTF-8"?><StaticRes
 write('sfdx-project.json', JSON.stringify({ packageDirectories: [{ path: 'force-app' }] }));
 write('force-app/staticresources/Kit.resource-meta.xml', meta('application/zip'));
 write('force-app/staticresources/Kit/readme.txt', 'hello');
+write('force-app/staticresources/Rows.resource-meta.xml', meta('text/csv'));
 write(
   'force-app/classes/KitTest.cls',
   `@IsTest public class KitTest {
     static StaticResource kit() { return [SELECT Name, Body, BodyLength FROM StaticResource WHERE Name = 'Kit']; }
     @IsTest static void body() { System.assertNotEquals(null, kit().Body.toString()); }
     @IsTest static void length() { System.assert(kit().BodyLength > 0); }
+    @IsTest static void missing() { Test.loadData(Account.SObjectType, 'Rows'); }
     @IsTest static void unread() { StaticResource r = kit(); System.assertEquals('Kit', r.Name); System.assert(r.Body != null); System.assertEquals('Kit', r.clone().Name); }
   }`,
 );
@@ -36,6 +38,7 @@ describe('a static resource kept as a folder', () => {
     expect(methods.map((m) => [m.name, m.outcome, m.notImplemented?.replace(/ \(.*/, '')])).toEqual([
       ['body', 'Fail', 'not implemented: the Body of the static resource Kit, a folder a deploy zips'],
       ['length', 'Fail', 'not implemented: the Body of the static resource Kit, a folder a deploy zips'],
+      ['missing', 'Fail', 'not implemented: the Body of the static resource Rows, whose content the project does not have'],
       ['unread', 'Pass', undefined],
     ]);
   });

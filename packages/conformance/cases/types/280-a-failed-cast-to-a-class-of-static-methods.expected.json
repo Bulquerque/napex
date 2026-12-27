@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ApexPages | Invalid conversion from runtime type List<String> to common.apex.runtime.impl.ObjectMethods$StaticMethodsApexObjectType"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Database | Invalid conversion from runtime type List<String> to common.apex.runtime.impl.ObjectMethods$StaticMethodsApexObjectType"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "EventBus | Invalid conversion from runtime type List<String> to common.apex.runtime.impl.ObjectMethods$StaticMethodsApexObjectType"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Limits | Invalid conversion from runtime type List<String> to common.apex.runtime.impl.ObjectMethods$StaticMethodsApexObjectType"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Messaging | Invalid conversion from runtime type List<String> to common.apex.runtime.impl.ObjectMethods$StaticMethodsApexObjectType"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Schema | Invalid conversion from runtime type List<String> to common.apex.runtime.impl.ObjectMethods$StaticMethodsApexObjectType"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Search | Invalid conversion from runtime type List<String> to common.apex.runtime.impl.ObjectMethods$StaticMethodsApexObjectType"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System | Invalid conversion from runtime type List<String> to common.apex.runtime.impl.ObjectMethods$StaticMethodsApexObjectType"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "WebServiceCallout | Invalid conversion from runtime type List<String> to common.apex.runtime.impl.ObjectMethods$StaticMethodsApexObjectType"
+    }
+  ],
+  "exception": null
+}

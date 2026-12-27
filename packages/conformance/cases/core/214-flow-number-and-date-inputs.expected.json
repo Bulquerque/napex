@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vNum2 9 -> 9.0 scale 1 false false false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vNum2 2.5 -> 2.5 scale 1 false false false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vNum2 2.500 -> 2.5 scale 1 false false false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vNum2 100 -> 100.0 scale 1 false false false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vNum0 2.5 -> 2.5 scale 1 false false false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vNum2 10000000 -> 1.0E+7 scale -6 false false false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vNum2 100000000 -> 1.0E+8 scale -7 false false false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vNum2 12345678.50 -> 12345678.5 scale 1 false false false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vNum2 5 -> 5.0 scale 1 false false false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vNum2 100 -> 100.0 scale 1 false false false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vNum2 -100 -> -100.0 scale 1 false false false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vDate 2020-01-02 00:00:00 -> 2020-01-02 00:00:00 false false true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vTime 2020-01-02 03:04:05 -> 2020-01-02 03:04:05 false false true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2024-02-29 00:00:00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "2024-02-29 00:00:00"
+    }
+  ],
+  "exception": null
+}

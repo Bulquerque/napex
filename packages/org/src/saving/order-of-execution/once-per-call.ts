@@ -1,7 +1,7 @@
 // Order of execution, what happens once per call: the DML statement and its rows counted, the callout mark, the null and duplicate checks, the mixed DML check, and the trigger depth across nested saves.
 
 import type { SaveHost } from '../save-host.ts';
-import { ApexException, isPlatformEvent } from '@napex/apex-model';
+import { ApexException } from '@napex/apex-model';
 import { markDml, countDml, countPublishImmediate, runningJob } from '../../records/index.ts';
 import { mixedDmlError } from '../checks/mixed-dml.ts';
 import { dmlException } from './exception.ts';
@@ -10,7 +10,7 @@ import type { RowResult, SaveRequest } from './types.ts';
 
 export function checkCall(host: SaveHost, { verb, rows, allOrNone, uncounted }: SaveRequest): RowResult[] | null {
   if (!uncounted) countCall(host, rows);
-  if (rows.length && !rows.some((r) => isPlatformEvent(sobject(r).describe))) markDml(host.run);
+  if (rows.length && !publishedAtOnce(rows)) markDml(host.run);
   if ((verb === 'insert' || verb === 'upsert') && rows.some((r, i) => rows.indexOf(r) !== i)) {
     throw new ApexException('System.ListException', 'Before Insert or Upsert list must not have two identically equal elements');
   }
@@ -25,8 +25,10 @@ export function checkCall(host: SaveHost, { verb, rows, allOrNone, uncounted }: 
   throw dmlException(host.loc, verb, rows.map((r, index) => ({ ...mixed, index, id: idOf(r) })), rows);
 }
 
+const publishedAtOnce = (rows: SaveRequest['rows']): boolean => rows.length > 0 && rows.every((r) => !!sobject(r).describe.publishImmediately);
+
 function countCall(host: SaveHost, rows: SaveRequest['rows']): void {
-  if (rows.length && rows.every((r) => sobject(r).describe.publishImmediately)) countPublishImmediate(host.run, rows.length, host.loc);
+  if (publishedAtOnce(rows)) countPublishImmediate(host.run, rows.length, host.loc);
   else countDml(host.run, rows.length, host.loc);
 }
 

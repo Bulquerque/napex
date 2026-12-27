@@ -61,7 +61,7 @@ function compileFilter(filter: XmlNode, n: number): Test | { gap: string } {
 
 function formulaTest(expression: string): Test {
   return ({ host, object, what, record, prior }) => {
-    const v = host.evaluateFormula({ object, expression, type: 'boolean', record, ...(prior && { prior }), what });
+    const v = host.evaluateFormula({ object, expression, type: 'boolean', record, ...(prior && { prior }), entry: true, what });
     return v?.t === 'Boolean' && v.v;
   };
 }

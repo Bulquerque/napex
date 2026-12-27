@@ -1,5 +1,6 @@
 // System.JSON: serialize, serializePretty, deserializeUntyped, deserialize and deserializeStrict, with Jackson's messages and format (cases json/*).
 import {
+  LATEST_API_VERSION,
   NotImplementedError,
   gmtDatetime,
   isoDate,
@@ -21,7 +22,7 @@ import {
 import { parse, NULL, type Node } from '@napex/apex-values';
 import { typed, typeOf, untyped } from './json-typed.ts';
 
-const API_VERSION = '68.0';
+const API_VERSION = LATEST_API_VERSION.toFixed(1);
 
 const str = (v: string): Node => ({ k: 'str', v, pos: 0 });
 const num = (text: string): Node => ({ k: 'num', text, pos: 0 });
@@ -66,12 +67,14 @@ export function toNode(ctx: NativeContext, v: Value, suppressNulls: boolean): No
     return str(`${gmtDatetime(temporal.key)}.${String(((temporal.key % 1000) + 1000) % 1000).padStart(3, '0')}Z`.replace(' ', 'T'));
   }
   const obj = v.v;
+  const own = ctx.jsonOf(obj, suppressNulls);
+  if (own !== undefined) return shaped(ctx, own, suppressNulls);
   const constant = ctx.enumName(obj);
   if (constant !== undefined) return str(constant);
   if (isA(v, 'List') || isA(v, 'Set')) return { k: 'arr', items: ctx.items(v)!.map((x) => toNode(ctx, x, suppressNulls)), pos: 0 };
   if (isA(v, 'Map')) {
     const keys = ctx.items(ctx.call(v, 'keySet', []))!;
-    const entries: [string, Node][] = keys.map((k) => [ctx.toString(k), toNode(ctx, ctx.call(v, 'get', [k]), suppressNulls)]);
+    const entries: [string, Node][] = keys.map((k) => [keyText(ctx, k, suppressNulls), toNode(ctx, ctx.call(v, 'get', [k]), suppressNulls)]);
     return { k: 'obj', entries: entries.reverse(), pos: 0 };
   }
   const s = sobjectOf(obj);
@@ -91,9 +94,12 @@ export function toNode(ctx: NativeContext, v: Value, suppressNulls: boolean): No
     const fields = [...obj.fields].filter(([, value]) => !suppressNulls || value !== null);
     return { k: 'obj', entries: fields.map(([k, value]) => [k, toNode(ctx, value, suppressNulls)]), pos: 0 };
   }
-  const own = ctx.jsonOf(obj, suppressNulls);
-  if (own !== undefined) return shaped(ctx, own, suppressNulls);
   throw new NotImplementedError(`JSON.serialize of a ${formatType(obj.type)}`, ctx.loc);
+}
+
+function keyText(ctx: NativeContext, key: Value, suppressNulls: boolean): string {
+  if (key?.t === 'Ref' && ctx.enumName(key.v) !== undefined) ctx.jsonOf(key.v, suppressNulls);
+  return ctx.toString(key);
 }
 
 function shaped(ctx: NativeContext, json: JsonValue, suppressNulls: boolean): Node {

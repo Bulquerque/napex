@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "arguments",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 one user true id=e00xx0000000001AAA (OPERATION_ENQUEUED [uuid] ()) | 2 list system 2 (true id=e00xx0000000001AAA (OPERATION_ENQUEUED [uuid] ()), true id=e00xx0000000002AAA (OPERATION_ENQUEUED [uuid] ())) | 3 empty 0 () | 4 null level one System.NullPointerException: Argument 2 cannot be null | 5 null level empty System.NullPointerException: Argument 2 cannot be null | 6 null event System.NullPointerException: Attempt to de-reference a null object | 7 null list System.NullPointerException: Attempt to de-reference a null object | 8 both null System.NullPointerException: Attempt to de-reference a null object | 9 statements=2 rows=3 immediate=0 | 10 delivered (AFTER_INSERT size=3 executing=true after=true insert=true newMap=false old=true [a/null,b/null,c/null])",
+      "stackTrace": "External entry point\nClass.Tst_PublishAccess.arguments: line 99, column 1"
+    },
+    {
+      "name": "systemModeWithoutCreate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 one true id=e00xx0000000001AAA (OPERATION_ENQUEUED [uuid] ()) | 2 list 2 (true id=e00xx0000000001AAA (OPERATION_ENQUEUED [uuid] ()), true id=e00xx0000000002AAA (OPERATION_ENQUEUED [uuid] ())) | 3 statements=2 rows=3 immediate=0 | 4 delivered (AFTER_INSERT size=3 executing=true after=true insert=true newMap=false old=true [a/null,b/null,c/null])",
+      "stackTrace": "External entry point\nClass.Tst_PublishAccess.systemModeWithoutCreate: line 131, column 1"
+    },
+    {
+      "name": "userModeAsStandardUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 one false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [Access to entity 'Sb_Event__e' denied] ()) | 2 other event false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [Access to entity 'Sb_Event2__e' denied] ()) | 3 statements=2 rows=2 immediate=0 | 4 delivered ()",
+      "stackTrace": "External entry point\nClass.Tst_PublishAccess.userModeAs: line 34, column 1\nClass.Tst_PublishAccess.userModeAsStandardUser: line 49, column 1"
+    },
+    {
+      "name": "userModeWithCreate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 one true id=e00xx0000000001AAA (OPERATION_ENQUEUED [uuid] ()) | 2 other event false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [Access to entity 'Sb_Event2__e' denied] ()) | 3 statements=2 rows=2 immediate=0 | 4 delivered (AFTER_INSERT size=1 executing=true after=true insert=true newMap=false old=true [a/null])",
+      "stackTrace": "External entry point\nClass.Tst_PublishAccess.userModeAs: line 34, column 1\nClass.Tst_PublishAccess.userModeWithCreate: line 39, column 1"
+    },
+    {
+      "name": "userModeWithoutCreate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 one false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [Access to entity 'Sb_Event__e' denied] ()) | 2 list 2 (false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [Access to entity 'Sb_Event__e' denied] ()), false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [Access to entity 'Sb_Event__e' denied] ())) | 3 empty 0 () | 4 immediate false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [Access to entity 'Sb_Imm__e' denied] ()) | 5 statements=3 rows=4 immediate=0 | 6 delivered ()",
+      "stackTrace": "External entry point\nClass.Tst_PublishAccess.userModeWithoutCreate: line 116, column 1"
+    },
+    {
+      "name": "userModeWithReadOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 one false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [DML operation INSERT not allowed on Sb_Event__e] ()) | 2 other event false id=null (CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY [Access to entity 'Sb_Event2__e' denied] ()) | 3 statements=2 rows=2 immediate=0 | 4 delivered ()",
+      "stackTrace": "External entry point\nClass.Tst_PublishAccess.userModeAs: line 34, column 1\nClass.Tst_PublishAccess.userModeWithReadOnly: line 44, column 1"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "top-level enum -1594832563 -1594832562"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "inner enum 384963001"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "system enum 2073766172"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "enum of the script 933740982"
+    }
+  ],
+  "exception": null
+}

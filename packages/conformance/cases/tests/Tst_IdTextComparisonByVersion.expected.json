@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "api31",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: == Invalid id: x|boxed == false|equals Invalid id: x|assert Invalid id: x|not passes",
+      "stackTrace": "Class.Tst_IdTextComparisonByVersion.api31: line 4, column 1"
+    },
+    {
+      "name": "api67",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: == Invalid id: x|boxed == false|equals Invalid id: x|assert Invalid id: x|not passes",
+      "stackTrace": "Class.Tst_IdTextComparisonByVersion.api67: line 5, column 1"
+    }
+  ]
+}

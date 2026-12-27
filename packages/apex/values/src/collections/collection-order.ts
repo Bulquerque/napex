@@ -1,6 +1,6 @@
 // The order of collection keys: how Sets and Maps print them and how List.sort orders primitives (cases collections/*).
 
-import { NotImplementedError, type Value } from '@napex/apex-model';
+import { NotImplementedError, pow10, type Value } from '@napex/apex-model';
 
 export function printOrder<T>(items: T[], keyOf: (t: T) => Value): T[] {
   const tags = new Set(items.map(keyOf).filter((k) => k !== null).map((k) => k!.t));
@@ -13,8 +13,8 @@ export function compareKeys(a: Value, b: Value): number {
   if (a === null || b === null) return a === b ? 0 : a === null ? -1 : 1;
   if (a.t === 'Decimal' && b.t === 'Decimal') {
     const scale = Math.max(a.v.scale, b.v.scale);
-    const x = a.v.unscaled * 10n ** BigInt(scale - a.v.scale);
-    const y = b.v.unscaled * 10n ** BigInt(scale - b.v.scale);
+    const x = a.v.unscaled * pow10(scale - a.v.scale);
+    const y = b.v.unscaled * pow10(scale - b.v.scale);
     return x < y ? -1 : x > y ? 1 : 0;
   }
   if (a.t === 'Ref' || b.t === 'Ref' || a.t === 'Decimal' || b.t === 'Decimal') return 0;

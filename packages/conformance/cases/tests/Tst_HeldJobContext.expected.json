@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "heldAfterACustomException",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1 finalizer: accepted true\n3 stopTest: Tst_HeldJobContext.FailedException boom",
+      "stackTrace": "Class.Tst_HeldJobContext.chain: line 105, column 1\nClass.Tst_HeldJobContext.heldAfterACustomException: line 109, column 1"
+    },
+    {
+      "name": "heldAfterASystemException",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1 finalizer: accepted true\n3 stopTest: System.MathException Divide by 0",
+      "stackTrace": "Class.Tst_HeldJobContext.chain: line 105, column 1\nClass.Tst_HeldJobContext.heldAfterASystemException: line 110, column 1"
+    },
+    {
+      "name": "heldAfterSuccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1 finalizer: accepted true\n2 holder: result SUCCESS\nexception null\nsame job true\nnew job false\nsame request true\nparent is held job true\nboxed SUCCESS true\nlisted SUCCESS true true",
+      "stackTrace": "Class.Tst_HeldJobContext.chain: line 105, column 1\nClass.Tst_HeldJobContext.heldAfterSuccess: line 108, column 1"
+    },
+    {
+      "name": "jsonAfterAnException",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1 json: context System.JSONException Type unsupported in JSON: FailedException\nqueueable {\"jobId\":\"<job>\"}\nbox System.JSONException Type unsupported in JSON: FailedException\nread System.TypeException Cannot deserialize JSON as abstract type: System.FinalizerContext\n2 stopTest: Tst_HeldJobContext.FailedException",
+      "stackTrace": "Class.Tst_HeldJobContext.asJson: line 161, column 1\nClass.Tst_HeldJobContext.jsonAfterAnException: line 165, column 1"
+    },
+    {
+      "name": "jsonAfterSuccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1 json: context {\"result\":\"SUCCESS\",\"jobRequestId\":\"<request>\",\"jobId\":\"<job>\",\"exceptionObj\":null}\nqueueable {\"jobId\":\"<job>\"}\nbox {\"ctx\":{\"result\":\"SUCCESS\",\"jobRequestId\":\"<request>\",\"jobId\":\"<job>\",\"exceptionObj\":null}}\nread System.TypeException Cannot deserialize JSON as abstract type: System.FinalizerContext",
+      "stackTrace": "Class.Tst_HeldJobContext.asJson: line 161, column 1\nClass.Tst_HeldJobContext.jsonAfterSuccess: line 164, column 1"
+    }
+  ]
+}

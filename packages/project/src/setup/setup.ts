@@ -1,6 +1,6 @@
 // Setup records of a run: the default org's built-in ones, the running user shaped by flags, and the profiles, permission sets, groups, queues, roles and email templates of source, by name (docs/explanation/design/project.md).
 
-import { childText, layerFiles, layerProfiles, NAMESPACED, standardSetupRecords, type SourceFolder, type SourceKind } from '@napex/schema';
+import { childText, childrenNamed, layerFiles, layerProfiles, NAMESPACED, standardSetupRecords, type SourceFolder, type SourceKind } from '@napex/schema';
 import { addCustomPermissions, addGrants, addObjectAccess, addProfilePermissionSets, rowNamed } from './setup-permissions.ts';
 import { addRoleHierarchy, type SourceXml } from './setup-hierarchy.ts';
 import { siteSource, type SiteSource } from './setup-sites.ts';
@@ -48,6 +48,7 @@ const SETUP_KINDS: SourceKind[] = [
   'site',
   'experienceSite',
   'staticResource',
+  'assignmentRules',
 ];
 
 const LICENSE_USER_TYPES: Record<string, string> = {
@@ -72,7 +73,11 @@ const LICENSE_USER_TYPES: Record<string, string> = {
 
 export function setupRecords(folders: SourceFolder[], flags: UserFlags = {}, classIds: ReadonlyMap<string, string> = new Map()): SetupSet[] {
   const sets = new Map<string, Row[]>();
-  const add = (sobject: string, row: Row) => sets.set(sobject, [...(sets.get(sobject) ?? []), row]);
+  const add = (sobject: string, row: Row) => {
+    const rows = sets.get(sobject);
+    if (rows) rows.push(row);
+    else sets.set(sobject, [row]);
+  };
   for (const [sobject, rows] of Object.entries(standardSetupRecords())) for (const row of rows) add(sobject, sobject === 'Profile' ? { ...row, CreatedById: RUNNING_USER } : row);
 
   add('Organization', {
@@ -128,6 +133,10 @@ export function setupRecords(folders: SourceFolder[], flags: UserFlags = {}, cla
     if (metadata === 'staticResource') {
       const resource = staticResourceRow(file);
       if (!taken('StaticResource', 'Name', String(resource.Name), namespace)) add('StaticResource', { Id: idOf('081'), ...resource, CreatedById: RUNNING_USER, CreatedDate: '2020-01-01T00:00:00.000Z', ...prefixed(namespace) });
+      continue;
+    }
+    if (metadata === 'assignmentRules') {
+      for (const rule of childrenNamed(file.xml(), 'assignmentRule')) add('AssignmentRule', { Id: idOf('01Q'), Name: childText(rule, 'fullName') ?? '', SobjectType: file.name, Active: childText(rule, 'active') === 'true' });
       continue;
     }
     if (metadata === 'emailFolder') {

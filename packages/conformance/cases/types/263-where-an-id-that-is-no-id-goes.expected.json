@@ -1,0 +1,208 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "variable Id:some text"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "assigned Id:some text"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "taken some text"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "cast Id:some text"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "list init Id:some text"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list add Id:some text"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "set add {some text}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "map key {some text=a}"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "map value Id:some text"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "field Id:some text"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "field assigned Id:some text"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "put back Id:some text"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "put fifteen Id:fifteen letters"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "ternary Id:some text"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "coalesce Id:some text"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "eq null false"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "ne null true"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "null eq false"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "eq nil false"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "eq nid false"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "equals same System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "equals self true"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "string equals false"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "system equals true"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "eq string var System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "string var eq System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "ne string var System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "in strings true"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "list contains false"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "blank eq System.StringException: Invalid id: "
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "blank null System.StringException: Invalid id: "
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "blank contains true"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "blank index System.StringException: Invalid id: "
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "blank get System.StringException: Invalid id: "
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "blank string System.StringException: Invalid id: "
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "blank loop System.StringException: Invalid id: "
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "blank loop object String:"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "blank object String:"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "blank remove System.StringException: Invalid id: "
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "json empty Id:"
+    }
+  ],
+  "exception": null
+}

@@ -19,7 +19,7 @@ export function fillInsertDefaults(at: Attempt, rows: readonly AttemptRow[]): vo
   for (const row of rows) {
     if (row.kind !== 'insert' || !row.incoming) continue;
     const { fields } = sobject(row.incoming);
-    const recordType = fillRecordType(at.host, at.describe, fields, row.filled?.get('recordtypeid')?.value);
+    const recordType = at.entry === 'testData' && !fields.has('recordtypeid') ? undefined : fillRecordType(at.host, at.describe, fields, row.filled?.get('recordtypeid')?.value);
     fillDescribeDefaults(at.describe, fields, runningUserId(at.host.run), true);
     for (const f of formulaDefaults(at.describe)) {
       if (fields.has(f.name.toLowerCase())) continue;

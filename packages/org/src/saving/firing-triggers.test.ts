@@ -90,7 +90,7 @@ describe('the triggers of one event', () => {
     const { host } = fakeHost([ping], { Ping__e: recording(ran, 'after insert', 'First') });
     save(host, { verb: 'insert', rows: [row(ping, { Note__c: 'a' })], allOrNone: false, entry: 'eventBus' });
     expect(ran).toEqual([]);
-    deliverEvents(host.run, host.triggers);
+    deliverEvents(host.run, host);
     expect(ran).toEqual(['First', 'Second', 'Third']);
   });
 });

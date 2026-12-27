@@ -1,5 +1,6 @@
 // Object and field permissions: who may read, create, edit and delete an object and read or edit a field, from what the held sets grant (docs/explanation/design/access.md, cases tests/Tst_FieldAccess, Tst_UserModeAccess).
 
+import { customFieldTakesPermissions } from './permissionable-fields.ts';
 import { NotImplementedError, type FieldDescribe, type SObjectDescribe, type SourceLoc } from '@napex/apex-model';
 import { strictMode, systemMode } from '../access-mode.ts';
 import { BUILT_IN_OBJECTS, OPENED_BY, UNRECORDED_PROFILES, builtInProfile, type BuiltInProfile } from './builtin-profiles.ts';
@@ -158,6 +159,15 @@ function sourceSetupGrant(held: readonly StoredRecord[], d: SObjectDescribe, op:
   return op === 'read' || held.some((s) => flag(s, opener));
 }
 
+export function grantsEvent(run: OrgRun, mine: Restriction | null, d: SObjectDescribe, op: 'read' | 'create'): boolean {
+  if (!mine || mine.modifyAll || mine.admin) return true;
+  const index = indexOf(run);
+  return mine.held.routes.some((route) => {
+    const g = objectGrant(index, route, d.name.toLowerCase());
+    return !!g && (g.modifyAll || g[op]);
+  });
+}
+
 export function permits(run: OrgRun, loc: SourceLoc, mine: Restriction | null, d: SObjectDescribe, op: ObjectOp): boolean {
   if (!mayBeChecked(d) || (!checked(d, mine?.builtIn ?? null) && !(mine && !mine.builtIn && SOURCE_SETUP.has(d.name.toLowerCase())))) return true;
   if (!mine || mine.modifyAll || mine.admin) return true;
@@ -174,7 +184,7 @@ export function permits(run: OrgRun, loc: SourceLoc, mine: Restriction | null, d
 
 function permissionable(run: OrgRun, d: SObjectDescribe, f: FieldDescribe, mine: Restriction | null): boolean {
   if (!checked(d, mine?.builtIn ?? null)) return false;
-  if (/__c$/i.test(f.name)) return (f.nillable === true || f.type === 'boolean') && !f.cascadeDelete && !f.autoNumber;
+  if (/__c$/i.test(f.name)) return customFieldTakesPermissions(f);
   const { permissioned } = indexOf(run);
   if (permissioned.has(`${d.name}.${f.name}`.toLowerCase())) return true;
   if (NO_ACCESS_PROFILES.test(mine?.held.profile?.name ?? '') && (isOptionalActivityPicklist(d, f) || (STANDARD_OBJECTS.has(d.name.toLowerCase()) && !!f.nillable && f.type !== 'reference' && !!(f.createable || f.updateable)))) return true;

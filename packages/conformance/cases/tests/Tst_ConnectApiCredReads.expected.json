@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "getCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: unknown System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredReads.done: line 12, column 1\nClass.Tst_ConnectApiCredReads.getCredential: line 131, column 1"
+    },
+    {
+      "name": "getExternalAuthIdentityProvider",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: unknown System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredReads.done: line 12, column 1\nClass.Tst_ConnectApiCredReads.getExternalAuthIdentityProvider: line 142, column 1"
+    },
+    {
+      "name": "getExternalAuthIdentityProviderCredentials",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: unknown System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredReads.done: line 12, column 1\nClass.Tst_ConnectApiCredReads.getExternalAuthIdentityProviderCredentials: line 153, column 1"
+    },
+    {
+      "name": "getExternalCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: unknown System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredReads.done: line 12, column 1\nClass.Tst_ConnectApiCredReads.getExternalCredential: line 98, column 1"
+    },
+    {
+      "name": "getExternalCredentials",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: list System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredReads.done: line 12, column 1\nClass.Tst_ConnectApiCredReads.getExternalCredentials: line 109, column 1"
+    },
+    {
+      "name": "getNamedCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: unknown System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredReads.done: line 12, column 1\nClass.Tst_ConnectApiCredReads.getNamedCredential: line 120, column 1"
+    },
+    {
+      "name": "getOAuthCredentialAuthUrl",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: unknown System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredReads.done: line 12, column 1\nClass.Tst_ConnectApiCredReads.getOAuthCredentialAuthUrl: line 164, column 1"
+    }
+  ]
+}

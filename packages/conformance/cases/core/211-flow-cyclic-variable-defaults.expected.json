@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "aOne String 1[{!bTwo}]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "bTwo String 2[{!aOne}]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "cSelf String s[{!cSelf}]"
+    }
+  ],
+  "exception": null
+}

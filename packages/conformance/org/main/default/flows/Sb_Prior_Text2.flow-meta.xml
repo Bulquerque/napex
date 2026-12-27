@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Mark</name>
+        <label>Mark</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Hit__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>yes</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <interviewLabel>Sb_Prior_Text2 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Prior Text2</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Mark</targetReference>
+        </connector>
+        <filterFormula>OR(
+AND({!$Record.Probe__c} = &quot;text.blankv&quot;, BLANKVALUE({!$Record__Prior.Text__c}, &quot;z&quot;) = &quot;z&quot;),
+AND({!$Record.Probe__c} = &quot;text.contains&quot;, CONTAINS({!$Record__Prior.Text__c}, &quot;x&quot;)),
+AND({!$Record.Probe__c} = &quot;text.begins&quot;, BEGINS({!$Record__Prior.Text__c}, &quot;x&quot;)),
+AND({!$Record.Probe__c} = &quot;text.same&quot;, {!$Record.Text__c} = {!$Record__Prior.Text__c}),
+AND({!$Record.Probe__c} = &quot;text.notsame&quot;, NOT({!$Record.Text__c} = {!$Record__Prior.Text__c})),
+AND({!$Record.Probe__c} = &quot;text.differs&quot;, {!$Record.Text__c} &lt;&gt; {!$Record__Prior.Text__c}),
+AND({!$Record.Probe__c} = &quot;text.bothnull&quot;, {!$Record.Text__c} = {!$Record__Prior.Text__c}),
+AND({!$Record.Probe__c} = &quot;text.notbothnull&quot;, NOT({!$Record.Text__c} = {!$Record__Prior.Text__c})),
+AND({!$Record.Probe__c} = &quot;text.nullsdiffer&quot;, {!$Record.Text__c} &lt;&gt; {!$Record__Prior.Text__c})
+)</filterFormula>
+        <object>Sb_Prior__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

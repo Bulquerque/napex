@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.equals same name and place true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "System.equals same name true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.equals same place false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.equals other way false true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "== true true false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "=== false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "equals false false false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "object equals true true false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "set false false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "list false false false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "lists false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "system enums false false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assertEquals passes"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "own and system enum true true true true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "name by case false"
+    }
+  ],
+  "exception": null
+}

@@ -5,7 +5,7 @@ import { builtinModules, stripTypeScriptTypes } from "node:module";
 import { dirname, isAbsolute, join, posix, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { init, parse } from "es-module-lexer";
+import { init, parse } from "es-module-lexer/minimal";
 import { foldersByName } from "./package-folders.mjs";
 import { buildInterface } from "../packages/lightning/preview/src/server/interface.ts";
 
@@ -117,7 +117,7 @@ function copySources(folder) {
   }
 }
 
-await init;
+await init();
 await buildInterface();
 rmSync(out, { recursive: true, force: true });
 writeText(join(out, MARKER), "");

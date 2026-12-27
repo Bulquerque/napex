@@ -1,0 +1,623 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "list of String: Invalid conversion from runtime type List<String> to System.SelectOption"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<String> to System.SelectOption"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<String> to System.HttpRequest"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<String> to System.HttpRequest"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<String> to Database.QueryLocator"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "list of SelectOption: Invalid conversion from runtime type List<System.SelectOption> to System.SelectOption"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<System.SelectOption> to System.SelectOption"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<System.SelectOption> to System.HttpRequest"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<System.SelectOption> to System.HttpRequest"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<System.SelectOption> to Database.QueryLocator"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "list of HttpRequest: Invalid conversion from runtime type List<System.HttpRequest> to System.SelectOption"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<System.HttpRequest> to System.SelectOption"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<System.HttpRequest> to System.HttpRequest"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<System.HttpRequest> to System.HttpRequest"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<System.HttpRequest> to Database.QueryLocator"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list of QueryLocator: Invalid conversion from runtime type List<Database.QueryLocator> to System.SelectOption"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Database.QueryLocator> to System.SelectOption"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Database.QueryLocator> to System.HttpRequest"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Database.QueryLocator> to System.HttpRequest"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Database.QueryLocator> to Database.QueryLocator"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "list of list of Object: Invalid conversion from runtime type List<List<ANY>> to System.SelectOption"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<ANY>> to System.SelectOption"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<ANY>> to System.HttpRequest"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<ANY>> to System.HttpRequest"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<ANY>> to Database.QueryLocator"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "map: Invalid conversion from runtime type Map<String,ANY> to System.SelectOption"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Map<String,ANY> to System.SelectOption"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Map<String,ANY> to System.HttpRequest"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Map<String,ANY> to System.HttpRequest"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Map<String,ANY> to Database.QueryLocator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "map of SelectOption: Invalid conversion from runtime type Map<String,System.SelectOption> to System.SelectOption"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Map<String,System.SelectOption> to System.SelectOption"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Map<String,System.SelectOption> to System.HttpRequest"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Map<String,System.SelectOption> to System.HttpRequest"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Map<String,System.SelectOption> to Database.QueryLocator"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "set: Invalid conversion from runtime type Set<Integer> to System.SelectOption"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Set<Integer> to System.SelectOption"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Set<Integer> to System.HttpRequest"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Set<Integer> to System.HttpRequest"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Set<Integer> to Database.QueryLocator"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "set of HttpRequest: Invalid conversion from runtime type Set<System.HttpRequest> to System.SelectOption"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Set<System.HttpRequest> to System.SelectOption"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Set<System.HttpRequest> to System.HttpRequest"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Set<System.HttpRequest> to System.HttpRequest"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Set<System.HttpRequest> to Database.QueryLocator"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "class: Invalid conversion from runtime type Sb_Gadget to System.SelectOption"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Sb_Gadget to System.SelectOption"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Sb_Gadget to System.HttpRequest"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Sb_Gadget to System.HttpRequest"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Sb_Gadget to Database.QueryLocator"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "inner class: Invalid conversion from runtime type Sb_GadgetHolder.Sb_Gadget to System.SelectOption"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Sb_GadgetHolder.Sb_Gadget to System.SelectOption"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Sb_GadgetHolder.Sb_Gadget to System.HttpRequest"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Sb_GadgetHolder.Sb_Gadget to System.HttpRequest"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Sb_GadgetHolder.Sb_Gadget to Database.QueryLocator"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "custom exception: Invalid conversion from runtime type Sb_GadgetException to System.SelectOption"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "enum: Invalid conversion from runtime type Sb_TaKinds.Kind to System.SelectOption"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "list of inner class: Invalid conversion from runtime type List<Sb_GadgetHolder.Sb_Gadget> to System.SelectOption"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Sb_GadgetHolder.Sb_Gadget> to System.SelectOption"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Sb_GadgetHolder.Sb_Gadget> to System.HttpRequest"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Sb_GadgetHolder.Sb_Gadget> to System.HttpRequest"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Sb_GadgetHolder.Sb_Gadget> to Database.QueryLocator"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "sobject: Invalid conversion from runtime type Account to System.SelectOption"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Account to System.SelectOption"
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Account to System.HttpRequest"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Account to System.HttpRequest"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Account to Database.QueryLocator"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "custom sobject: Invalid conversion from runtime type Sb_Child__c to System.SelectOption"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "text: Invalid conversion from runtime type String to System.SelectOption"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "integer: Invalid conversion from runtime type Integer to System.SelectOption"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "blob: Invalid conversion from runtime type Blob to System.SelectOption"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "HttpRequest: Invalid conversion from runtime type System.HttpRequest to System.SelectOption"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "HttpResponse: Invalid conversion from runtime type System.HttpResponse to System.SelectOption"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "Http: Invalid conversion from runtime type System.Http to System.SelectOption"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "SelectOption: ok"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type System.SelectOption to System.HttpRequest"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "PageReference: Invalid conversion from runtime type System.PageReference to System.SelectOption"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "Version: Invalid conversion from runtime type System.Version to System.SelectOption"
+    },
+    {
+      "line": 108,
+      "level": "DEBUG",
+      "message": "Url: Invalid conversion from runtime type System.Url to System.SelectOption"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "Type: Invalid conversion from runtime type System.Type to System.SelectOption"
+    },
+    {
+      "line": 112,
+      "level": "DEBUG",
+      "message": "SObjectType: Invalid conversion from runtime type Schema.SObjectType to System.SelectOption"
+    },
+    {
+      "line": 114,
+      "level": "DEBUG",
+      "message": "SObjectField: Invalid conversion from runtime type Schema.SObjectField to System.SelectOption"
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "DescribeSObjectResult: Invalid conversion from runtime type Schema.DescribeSObjectResult to System.SelectOption"
+    },
+    {
+      "line": 118,
+      "level": "DEBUG",
+      "message": "DescribeFieldResult: Invalid conversion from runtime type Schema.DescribeFieldResult to System.SelectOption"
+    },
+    {
+      "line": 120,
+      "level": "DEBUG",
+      "message": "PicklistEntry: Invalid conversion from runtime type Schema.PicklistEntry to System.SelectOption"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "ChildRelationship: Invalid conversion from runtime type Schema.ChildRelationship to System.SelectOption"
+    },
+    {
+      "line": 124,
+      "level": "DEBUG",
+      "message": "RecordTypeInfo: Invalid conversion from runtime type Schema.RecordTypeInfo to System.SelectOption"
+    },
+    {
+      "line": 126,
+      "level": "DEBUG",
+      "message": "Pattern: Invalid conversion from runtime type System.Pattern to System.SelectOption"
+    },
+    {
+      "line": 128,
+      "level": "DEBUG",
+      "message": "Matcher: Invalid conversion from runtime type System.Matcher to System.SelectOption"
+    },
+    {
+      "line": 130,
+      "level": "DEBUG",
+      "message": "TimeZone: Invalid conversion from runtime type System.TimeZone to System.SelectOption"
+    },
+    {
+      "line": 132,
+      "level": "DEBUG",
+      "message": "Savepoint: Invalid conversion from runtime type System.Savepoint to System.SelectOption"
+    },
+    {
+      "line": 134,
+      "level": "DEBUG",
+      "message": "QueryLocator: Invalid conversion from runtime type Database.QueryLocator to System.SelectOption"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "SaveResult: Invalid conversion from runtime type Database.SaveResult to System.SelectOption"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Database.Error: Invalid conversion from runtime type Database.Error to System.SelectOption"
+    },
+    {
+      "line": 140,
+      "level": "DEBUG",
+      "message": "DmlOptions: Invalid conversion from runtime type Database.DMLOptions to System.SelectOption"
+    },
+    {
+      "line": 142,
+      "level": "DEBUG",
+      "message": "JSONParser: Invalid conversion from runtime type System.JSONParser to System.SelectOption"
+    },
+    {
+      "line": 144,
+      "level": "DEBUG",
+      "message": "JSONGenerator: Invalid conversion from runtime type System.JSONGenerator to System.SelectOption"
+    },
+    {
+      "line": 146,
+      "level": "DEBUG",
+      "message": "Dom.Document: Invalid conversion from runtime type dom.Document to System.SelectOption"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "XmlStreamWriter: Invalid conversion from runtime type System.XmlStreamWriter to System.SelectOption"
+    },
+    {
+      "line": 150,
+      "level": "DEBUG",
+      "message": "SingleEmailMessage: Invalid conversion from runtime type Messaging.SingleEmailMessage to System.SelectOption"
+    },
+    {
+      "line": 152,
+      "level": "DEBUG",
+      "message": "RestRequest: Invalid conversion from runtime type System.RestRequest to System.SelectOption"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "Location: Invalid conversion from runtime type System.Location to System.SelectOption"
+    },
+    {
+      "line": 156,
+      "level": "DEBUG",
+      "message": "ApexPages.Message: Invalid conversion from runtime type ApexPages.Message to System.SelectOption"
+    },
+    {
+      "line": 158,
+      "level": "DEBUG",
+      "message": "StandardController: Invalid conversion from runtime type ApexPages.StandardController to System.SelectOption"
+    },
+    {
+      "line": 160,
+      "level": "DEBUG",
+      "message": "Severity: Invalid conversion from runtime type ApexPages.Severity to System.SelectOption"
+    },
+    {
+      "line": 162,
+      "level": "DEBUG",
+      "message": "LoggingLevel: Invalid conversion from runtime type System.LoggingLevel to System.SelectOption"
+    },
+    {
+      "line": 164,
+      "level": "DEBUG",
+      "message": "DisplayType: Invalid conversion from runtime type Schema.DisplayType to System.SelectOption"
+    },
+    {
+      "line": 166,
+      "level": "DEBUG",
+      "message": "RoundingMode: Invalid conversion from runtime type System.RoundingMode to System.SelectOption"
+    },
+    {
+      "line": 168,
+      "level": "DEBUG",
+      "message": "QueryException: Invalid conversion from runtime type System.QueryException to System.SelectOption"
+    },
+    {
+      "line": 170,
+      "level": "DEBUG",
+      "message": "DmlException: Invalid conversion from runtime type System.DmlException to System.SelectOption"
+    },
+    {
+      "line": 172,
+      "level": "DEBUG",
+      "message": "IllegalArgumentException: Invalid conversion from runtime type System.IllegalArgumentException to System.SelectOption"
+    },
+    {
+      "line": 174,
+      "level": "DEBUG",
+      "message": "OrgLimit: Invalid conversion from runtime type System.OrgLimit to System.SelectOption"
+    },
+    {
+      "line": 176,
+      "level": "DEBUG",
+      "message": "ZipWriter: Invalid conversion from runtime type compression.ZipWriter to System.SelectOption"
+    },
+    {
+      "line": 178,
+      "level": "DEBUG",
+      "message": "AsyncOptions: Invalid conversion from runtime type System.AsyncOptions to System.SelectOption"
+    },
+    {
+      "line": 180,
+      "level": "DEBUG",
+      "message": "DomainCreator list: Invalid conversion from runtime type List<System.DomainType> to System.SelectOption"
+    },
+    {
+      "line": 181,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type String to List<System.SelectOption>"
+    },
+    {
+      "line": 182,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type String to List<System.SelectOption>"
+    },
+    {
+      "line": 183,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type String to Set<System.HttpRequest>"
+    },
+    {
+      "line": 184,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type String to Map<String,System.HttpRequest>"
+    },
+    {
+      "line": 185,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type String to List<Database.QueryLocator>"
+    },
+    {
+      "line": 186,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type String to List<Sb_GadgetHolder.Sb_Gadget>"
+    },
+    {
+      "line": 187,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type String to List<Schema.SObjectType>"
+    },
+    {
+      "line": 188,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type String to Map<System.SelectOption,List<System.HttpRequest>>"
+    }
+  ],
+  "exception": null
+}

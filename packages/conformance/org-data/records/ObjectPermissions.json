@@ -346,5 +346,29 @@
     "PermissionsViewAllRecords": false,
     "PermissionsModifyAllRecords": false,
     "PermissionsViewAllFields": false
+  },
+  {
+    "Id": "110HF00000i6VO0YAM",
+    "ParentId": "0PSHF000001ewhR4AQ",
+    "SobjectType": "Sb_Event__e",
+    "PermissionsCreate": true,
+    "PermissionsRead": true,
+    "PermissionsEdit": false,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false,
+    "PermissionsViewAllFields": false
+  },
+  {
+    "Id": "110HF00000i6VO1YAM",
+    "ParentId": "0PSHF000001ewhS4AQ",
+    "SobjectType": "Sb_Event__e",
+    "PermissionsCreate": false,
+    "PermissionsRead": true,
+    "PermissionsEdit": false,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false,
+    "PermissionsViewAllFields": false
   }
 ]

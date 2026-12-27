@@ -1,0 +1,123 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Custom custom principal with identity ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The \"Sb_P1\" custom principal has an unsupported combination of parameters: Sb_X."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "STS named principal = {\"authenticationProtocol\":\"AwsSv4\",\"authenticationProtocolVariant\":\"AwsSv4_STS\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run219b\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run219b label\",\"parameters\":[{\"id\":\"0pu+15\",\"parameterName\":\"AwsService\",\"parameterType\":\"AuthParameter\",\"parameterValue\":\"s3\"},{\"id\":\"0pu+15\",\"parameterName\":\"AwsRegion\",\"parameterType\":\"AuthParameter\",\"parameterValue\":\"eu-west-1\"}],\"principals\":[{\"authenticationStatus\":\"NotConfigured\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run219b\"}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "STS no principals = {\"authenticationProtocol\":\"AwsSv4\",\"authenticationProtocolVariant\":\"AwsSv4_STS\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run219f\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run219b label\",\"parameters\":[{\"id\":\"0pu+15\",\"parameterName\":\"AwsService\",\"parameterType\":\"AuthParameter\",\"parameterValue\":\"s3\"},{\"id\":\"0pu+15\",\"parameterName\":\"AwsRegion\",\"parameterType\":\"AuthParameter\",\"parameterValue\":\"eu-west-1\"}],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run219f\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "named principal with a parameter ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The \"Sb_X\" parameter can be used only in a custom principal."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "two principals in two cases = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run219d\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run219d label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1},{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"SB_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":2}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run219d\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "two parameters of a name ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterName field must be unique for the following external credential parameter types: AuthParameter."
+    },
+    {
+      "line": 170,
+      "level": "DEBUG",
+      "message": "ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run219n\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run219n label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run219n\"}"
+    },
+    {
+      "line": 144,
+      "level": "DEBUG",
+      "message": "options body only ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the AllowMergeFieldsInHeader field in the request payload."
+    },
+    {
+      "line": 144,
+      "level": "DEBUG",
+      "message": "options body and header ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the GenerateAuthorizationHeader field in the request payload."
+    },
+    {
+      "line": 144,
+      "level": "DEBUG",
+      "message": "two named parameters of a name ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterName field must be unique for the following Named Credential Parameter parameter type: AllowedManagedPackageNamespaces."
+    },
+    {
+      "line": 300,
+      "level": "DEBUG",
+      "message": "name and label of 80 = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run219xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"id\":\"0pt+15\",\"masterLabel\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run219xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+    },
+    {
+      "line": 325,
+      "level": "DEBUG",
+      "message": "named of 80 = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run219xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run219xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"id\":\"0pt+15\",\"masterLabel\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run219xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}],\"id\":\"0XA+15\",\"masterLabel\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run219xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+    },
+    {
+      "line": 355,
+      "level": "DEBUG",
+      "message": "named of 80 deleted"
+    },
+    {
+      "line": 347,
+      "level": "DEBUG",
+      "message": "external of 80 deleted"
+    },
+    {
+      "line": 396,
+      "level": "DEBUG",
+      "message": "clean Sb_Run219o ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run219o\" might not exist."
+    },
+    {
+      "line": 396,
+      "level": "DEBUG",
+      "message": "clean Sb_Run219p ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run219p\" might not exist."
+    },
+    {
+      "line": 396,
+      "level": "DEBUG",
+      "message": "clean Sb_Run219a ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run219a\" might not exist."
+    },
+    {
+      "line": 469,
+      "level": "DEBUG",
+      "message": "clean Sb_Run219b deleted"
+    },
+    {
+      "line": 396,
+      "level": "DEBUG",
+      "message": "clean Sb_Run219c ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run219c\" might not exist."
+    },
+    {
+      "line": 469,
+      "level": "DEBUG",
+      "message": "clean Sb_Run219d deleted"
+    },
+    {
+      "line": 396,
+      "level": "DEBUG",
+      "message": "clean Sb_Run219e ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run219e\" might not exist."
+    },
+    {
+      "line": 469,
+      "level": "DEBUG",
+      "message": "clean Sb_Run219f deleted"
+    },
+    {
+      "line": 469,
+      "level": "DEBUG",
+      "message": "clean Sb_Run219n deleted"
+    }
+  ],
+  "exception": null
+}

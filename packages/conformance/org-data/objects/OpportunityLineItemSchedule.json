@@ -7,6 +7,7 @@
   "createable": true,
   "updateable": true,
   "deletable": true,
+  "recordTypes": [],
   "fields": [
     {
       "name": "Id",
@@ -19,6 +20,7 @@
       "name": "OpportunityLineItemId",
       "label": "Line Item ID",
       "type": "reference",
+      "namePointingUnrecorded": true,
       "createable": true,
       "referenceTo": [
         "OpportunityLineItem"
@@ -95,6 +97,7 @@
       "name": "CreatedById",
       "label": "Created By ID",
       "type": "reference",
+      "namePointingUnrecorded": true,
       "defaultedOnCreate": true,
       "referenceTo": [
         "User"
@@ -111,6 +114,7 @@
       "name": "LastModifiedById",
       "label": "Last Modified By ID",
       "type": "reference",
+      "namePointingUnrecorded": true,
       "defaultedOnCreate": true,
       "referenceTo": [
         "User"

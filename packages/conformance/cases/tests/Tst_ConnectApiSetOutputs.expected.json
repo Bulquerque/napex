@@ -1,0 +1,109 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "capabilities",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: globalNamedPrincipalCredential=true\nmanagedFeatureEnabledCallout=true\nreadOnlyNamedCredential=true\nsystemUserNamedCredential=true",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.capabilities: line 714, column 1"
+    },
+    {
+      "name": "credential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: authenticationProtocol=AwsSv4\nauthenticationProtocolVariant=AwsSv4_STS\nauthenticationStatus=Configured\ncredentials={}\nexternalCredential=sb-externalCredential\nfingerprint=sb-fingerprint\nprincipalName=sb-principalName\nprincipalType=AwsStsPrincipal\nrevision=7",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.credential: line 62, column 1"
+    },
+    {
+      "name": "credentialCustomHeader",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: headerName=sb-headerName\nheaderValue=sb-headerValue\nid=001000000000001\nsequenceNumber=7",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.credentialCustomHeader: line 124, column 1"
+    },
+    {
+      "name": "credentialValue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: encrypted=true\nid=001000000000001\nrevision=7\nvalue=sb-value",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.credentialValue: line 93, column 1"
+    },
+    {
+      "name": "externalCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: authenticationProtocol=AwsSv4\nauthenticationProtocolVariant=AwsSv4_STS\nauthenticationStatus=Configured\ncreatedByNamespace=sb-createdByNamespace\ncustomHeaders=()\ndeveloperName=sb-developerName\nid=001000000000001\nmasterLabel=sb-masterLabel\nparameters=()\nprincipals=()\nrelatedNamedCredentials=()\nurl=sb-url",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.externalCredential: line 203, column 1"
+    },
+    {
+      "name": "externalCredentialList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: externalCredentials=()",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.externalCredentialList: line 327, column 1"
+    },
+    {
+      "name": "externalCredentialParameter",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: id=001000000000001\nparameterDescription=sb-parameterDescription\nparameterName=sb-parameterName\nparameterType=AdditionalRefreshStatusCode\nparameterValue=sb-parameterValue",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.externalCredentialParameter: line 240, column 1"
+    },
+    {
+      "name": "externalCredentialPrincipal",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: authenticationStatus=Configured\nid=001000000000001\nparameters=()\nprincipalAccess=()\nprincipalName=sb-principalName\nprincipalType=AwsStsPrincipal\nsequenceNumber=7",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.externalCredentialPrincipal: line 289, column 1"
+    },
+    {
+      "name": "externalCredentialPrincipalAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: developerName=sb-developerName\nid=001000000000001\ntype=PermissionSet",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.externalCredentialPrincipalAccess: line 314, column 1"
+    },
+    {
+      "name": "idp",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: authenticationFlow=AuthorizationCode\nauthenticationProtocol=OAuth\nauthorizeUrl=sb-authorizeUrl\ncallbackUrl=sb-callbackUrl\nclientAuthentication=ClientSecretBasic\ncreatedByNamespace=sb-createdByNamespace\ncredentials=()\ndescription=sb-description\nfullName=sb-fullName\nid=001000000000001\nlabel=sb-label\nparameters=()\nstandardExternalIdentityProvider=sb-standardExternalIdentityProvider\ntokenUrl=sb-tokenUrl\nurl=sb-url\nuserInfoUrl=sb-userInfoUrl",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.idp: line 614, column 1"
+    },
+    {
+      "name": "idpCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: credentialName=sb-credentialName\ncredentialValue=sb-credentialValue\nencrypted=true",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.idpCredential: line 652, column 1"
+    },
+    {
+      "name": "idpCredentials",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: credentials=()",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.idpCredentials: line 627, column 1"
+    },
+    {
+      "name": "idpParameter",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: parameterName=sb-parameterName\nparameterType=AuthorizeRequestQueryParameter\nparameterValue=sb-parameterValue\nsequenceNumber=7",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.idpParameter: line 683, column 1"
+    },
+    {
+      "name": "namedCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: calloutOptions=ConnectApi.NamedCredentialCalloutOptions[buildVersion=68.0, allowMergeFieldsInBody=null, allowMergeFieldsInHeader=null, generateAuthorizationHeader=null]\ncalloutStatus=Disabled\ncalloutUrl=sb-calloutUrl\ncreatedByNamespace=sb-createdByNamespace\ncustomHeaders=()\ndescription=sb-description\ndeveloperName=sb-developerName\nexternalCredentials=()\nid=001000000000001\nmasterLabel=sb-masterLabel\nnetworkConnection=ConnectApi.NetworkConnection[buildVersion=68.0, developerName=null, id=null, masterLabel=null, namespacePrefix=null]\nparameters=()\ntype=ExternalKnowledge\nurl=sb-url",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.namedCredential: line 418, column 1"
+    },
+    {
+      "name": "namedCredentialCalloutOptions",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: allowMergeFieldsInBody=true\nallowMergeFieldsInHeader=true\ngenerateAuthorizationHeader=true",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.namedCredentialCalloutOptions: line 443, column 1"
+    },
+    {
+      "name": "namedCredentialParameter",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: id=001000000000001\nmanagedByFeatureCapabilities=ConnectApi.NamedCredentialParameterManagedByFeatureCapabilities[buildVersion=68.0, globalNamedPrincipalCredential=null, managedFeatureEnabledCallout=null, readOnlyNamedCredential=null, systemUserNamedCredential=null]\nparameterName=sb-parameterName\nparameterType=AllowedManagedPackageNamespaces\nparameterValue=sb-parameterValue",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.namedCredentialParameter: line 480, column 1"
+    },
+    {
+      "name": "oAuthCredentialAuthUrl",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: authenticationUrl=sb-authenticationUrl\nexternalCredential=sb-externalCredential\nprincipalName=sb-principalName\nprincipalType=AwsStsPrincipal",
+      "stackTrace": "Class.Tst_ConnectApiSetOutputs.oAuthCredentialAuthUrl: line 511, column 1"
+    }
+  ]
+}

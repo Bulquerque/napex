@@ -1,0 +1,55 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "deleteInExecute",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.SerializationException: Not Serializable: Database.DeleteResult; Sb_Keep execute held false transient false; Sb_Keep start held false transient false; Processing | null | 0/1 errors 0",
+      "stackTrace": "Class.Tst_StatefulBatchKeeps.run: line 20, column 1\nClass.Tst_StatefulBatchKeeps.deleteInExecute: line 35, column 1"
+    },
+    {
+      "name": "errorInExecute",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.SerializationException: Not Serializable: Database.Error; Sb_Keep execute held false transient false; Sb_Keep start held false transient false; Processing | null | 0/1 errors 0",
+      "stackTrace": "Class.Tst_StatefulBatchKeeps.run: line 20, column 1\nClass.Tst_StatefulBatchKeeps.errorInExecute: line 25, column 1"
+    },
+    {
+      "name": "errorInFinish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: returned; Sb_Keep execute held false transient false; Sb_Keep finish held false transient false; Sb_Keep start held false transient false; Completed | null | 1/1 errors 0",
+      "stackTrace": "Class.Tst_StatefulBatchKeeps.run: line 20, column 1\nClass.Tst_StatefulBatchKeeps.errorInFinish: line 45, column 1"
+    },
+    {
+      "name": "errorInStart",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.SerializationException: Not Serializable: Database.Error; Sb_Keep start held false transient false; Preparing | null | 0/0 errors 0",
+      "stackTrace": "Class.Tst_StatefulBatchKeeps.run: line 20, column 1\nClass.Tst_StatefulBatchKeeps.errorInStart: line 50, column 1"
+    },
+    {
+      "name": "errorsInExecute",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.SerializationException: Not Serializable: com/salesforce/api/fast/List$$lcom/salesforce/api/Database/Error$$r; Sb_Keep execute held false transient false; Sb_Keep start held false transient false; Processing | null | 0/1 errors 0",
+      "stackTrace": "Class.Tst_StatefulBatchKeeps.run: line 20, column 1\nClass.Tst_StatefulBatchKeeps.errorsInExecute: line 40, column 1"
+    },
+    {
+      "name": "transientInExecute",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: returned; Sb_Keep execute held false transient false; Sb_Keep finish held false transient false; Sb_Keep start held false transient false; Completed | null | 1/1 errors 0",
+      "stackTrace": "Class.Tst_StatefulBatchKeeps.run: line 20, column 1\nClass.Tst_StatefulBatchKeeps.transientInExecute: line 55, column 1"
+    },
+    {
+      "name": "transientInQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: passing false text null kept kept",
+      "stackTrace": "Class.Tst_StatefulBatchKeeps.transientInQueueable: line 63, column 1"
+    },
+    {
+      "name": "upsertInExecute",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.SerializationException: Not Serializable: Database.UpsertResult; Sb_Keep execute held false transient false; Sb_Keep start held false transient false; Sb_Keep upserted null; Processing | null | 0/1 errors 0",
+      "stackTrace": "Class.Tst_StatefulBatchKeeps.run: line 20, column 1\nClass.Tst_StatefulBatchKeeps.upsertInExecute: line 30, column 1"
+    }
+  ]
+}

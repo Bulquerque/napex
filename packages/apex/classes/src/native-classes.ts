@@ -1,6 +1,7 @@
 // Every native class Apex code can call, one line for each file of them: a new class is its file and a line here.
 
 export { cacheClasses } from './cache/cache.ts';
+export { connectApiClasses } from './connectapi/connectapi.ts';
 export { cursorsClasses } from './database/cursors.ts';
 export { databaseAccessClasses } from './database/database-access.ts';
 export { mergeClasses } from './database/database-merge.ts';
@@ -25,6 +26,7 @@ export { invocableActionClasses } from './flows/invocable-action.ts';
 export { invocableResultsClasses } from './flows/invocable-results.ts';
 export { authJwtClasses } from './http/auth-jwt.ts';
 export { authClasses } from './http/auth.ts';
+export { continuationClasses } from './http/continuation.ts';
 export { domainClasses } from './http/domain.ts';
 export { httpClasses } from './http/http.ts';
 export { restClasses } from './http/rest.ts';
@@ -54,6 +56,7 @@ export { formulaBuilderClasses } from './system/formula-builder.ts';
 export { formulaClasses } from './system/formula-recalculate.ts';
 export { idClasses } from './system/id.ts';
 export { installClasses } from './system/install.ts';
+export { labelClasses } from './system/label.ts';
 export { numberFormatsClasses } from './system/number-formats.ts';
 export { orgLimitsClasses } from './system/org-limits.ts';
 export { quiddityClasses } from './system/quiddity.ts';

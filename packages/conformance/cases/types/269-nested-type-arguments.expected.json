@@ -1,0 +1,408 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "List<List<Account>> instanceof List:11110000011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "List<List<Account>> cast List:11110000011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000 from List<List<Account>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "List<List<SObject>> instanceof List:11110000011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "List<List<SObject>> cast List:11110000011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000 from List<List<SObject>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "List<List<Object>> instanceof List:11000000011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "List<List<Object>> cast List:11000000011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000 from List<List<ANY>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "List<List<Integer>> instanceof List:11001100011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "List<List<Integer>> cast List:11001100011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000 from List<List<Integer>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "List<List<Decimal>> instanceof List:11000100011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "List<List<Decimal>> cast List:11000100011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000 from List<List<Decimal>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "List<Set<Integer>> instanceof List:10000001011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "List<Set<Integer>> cast List:10000001011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000 from List<Set<Integer>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "List<Iterable<Account>> instanceof List:10000000011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "List<Iterable<Account>> cast List:10000000011100 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000 from List<System.Iterable>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "List<Map<String, Account>> instanceof List:10000000000011 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "List<Map<String, Account>> cast List:10000000000011 Set:000000 Iterable:1111111111 Iterator:000000 Map:0000000000 from List<Map<String,Account>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Set<List<Account>> instanceof List:00000000000000 Set:000100 Iterable:1111111111 Iterator:000000 Map:0000000000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Set<List<Account>> cast List:00000000000000 Set:000100 Iterable:1111111111 Iterator:000000 Map:0000000000 from Set<List<Account>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Set<List<Integer>> instanceof List:00000000000000 Set:000010 Iterable:1111111111 Iterator:000000 Map:0000000000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Set<List<Integer>> cast List:00000000000000 Set:000010 Iterable:1111111111 Iterator:000000 Map:0000000000 from Set<List<Integer>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<String, List<Account>> instanceof List:00000000000000 Set:000000 Iterable:0000000000 Iterator:000000 Map:1101100100"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Map<String, List<Account>> cast List:00000000000000 Set:000000 Iterable:0000000000 Iterator:000000 Map:1101100100 from Map<String,List<Account>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<String, List<Integer>> instanceof List:00000000000000 Set:000000 Iterable:0000000000 Iterator:000000 Map:1011100100"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Map<String, List<Integer>> cast List:00000000000000 Set:000000 Iterable:0000000000 Iterator:000000 Map:1011100100 from Map<String,List<Integer>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<String, Set<Integer>> instanceof List:00000000000000 Set:000000 Iterable:0000000000 Iterator:000000 Map:0001110100"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Map<String, Set<Integer>> cast List:00000000000000 Set:000000 Iterable:0000000000 Iterator:000000 Map:0001110100 from Map<String,Set<Integer>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<Id, List<Account>> instanceof List:00000000000000 Set:000000 Iterable:0000000000 Iterator:000000 Map:0000000011"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Map<Id, List<Account>> cast List:00000000000000 Set:000000 Iterable:0000000000 Iterator:000000 Map:0000000011 from Map<Id,List<Account>>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Map<String, Iterable<Integer>> instanceof List:00000000000000 Set:000000 Iterable:0000000000 Iterator:000000 Map:0001100100"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Map<String, Iterable<Integer>> cast List:00000000000000 Set:000000 Iterable:0000000000 Iterator:000000 Map:0001100100 from Map<String,System.Iterable>"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "List<List<Account>>.iterator instanceof List:00000000000000 Set:000000 Iterable:0000000000 Iterator:111111 Map:0000000000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "List<List<Account>>.iterator cast List:00000000000000 Set:000000 Iterable:0000000000 Iterator:111111 Map:0000000000 from system.ListIterator"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "List<List<Integer>>.iterator instanceof List:00000000000000 Set:000000 Iterable:0000000000 Iterator:111111 Map:0000000000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "List<List<Integer>>.iterator cast List:00000000000000 Set:000000 Iterable:0000000000 Iterator:111111 Map:0000000000 from system.ListIterator"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<List<Integer>> is printed List<List<Integer>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<List<Decimal>> is printed List<List<Decimal>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<Set<Object>> is printed List<Set<ANY>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<Set<Integer>> is printed List<Set<Integer>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<Set<Decimal>> is printed List<Set<Decimal>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<Map<String, SObject>> is printed List<Map<String,SObject>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<Map<String, Account>> is printed List<Map<String,Account>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Set<Object> is printed Set<ANY>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Set<List<Object>> is printed Set<List<ANY>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Set<List<SObject>> is printed Set<List<SObject>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Set<List<Account>> is printed Set<List<Account>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Set<List<Integer>> is printed Set<List<Integer>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Set<List<Decimal>> is printed Set<List<Decimal>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterator<Object> is printed System.Iterator"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterator<List<Object>> is printed System.Iterator"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterator<List<SObject>> is printed System.Iterator"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterator<List<Account>> is printed System.Iterator"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterator<List<Decimal>> is printed System.Iterator"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterator<Iterable<Account>> is printed System.Iterator"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, List<Object>> is printed Map<String,List<ANY>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, List<SObject>> is printed Map<String,List<SObject>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, List<Decimal>> is printed Map<String,List<Decimal>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, Iterable<Integer>> is printed Map<String,System.Iterable>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, Iterable<Object>> is printed Map<String,System.Iterable>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, Set<Integer>> is printed Map<String,Set<Integer>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, Set<Decimal>> is printed Map<String,Set<Decimal>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<String, Object> is printed Map<String,ANY>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<Id, Iterable<SObject>> is printed Map<Id,System.Iterable>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Map<Id, Object> is printed Map<Id,ANY>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<List<SObject>> is printed List<List<SObject>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<List<Account>> is printed List<List<Account>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<List<Object>> is printed List<List<ANY>>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<Iterable<Object>> is printed List<System.Iterable>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<Iterable<SObject>> is printed List<System.Iterable>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<Iterable<Decimal>> is printed List<System.Iterable>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "List<Object> is printed List<ANY>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterable<Object> is printed System.Iterable"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterable<List<Object>> is printed System.Iterable"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterable<List<SObject>> is printed System.Iterable"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterable<List<Account>> is printed System.Iterable"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterable<List<Decimal>> is printed System.Iterable"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterable<Set<Object>> is printed System.Iterable"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterable<Set<Decimal>> is printed System.Iterable"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterable<Iterable<SObject>> is printed System.Iterable"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterable<Iterable<Account>> is printed System.Iterable"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Iterable<Map<String, SObject>> is printed System.Iterable"
+    }
+  ],
+  "exception": null
+}

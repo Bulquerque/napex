@@ -2,13 +2,13 @@
 
 import { boolean, integer, type NativeInstanceMethod, type Value, javaHash } from '@napex/apex-model';
 
-export function identityMethods(key: (self: Value) => string): { equals: NativeInstanceMethod; hashCode: NativeInstanceMethod } {
+export function identityMethods(key: (self: Value) => string, full: (self: Value) => boolean = () => false): { equals: NativeInstanceMethod; hashCode: NativeInstanceMethod } {
   return {
     equals: {
       params: ['Object'],
       returns: 'Boolean',
-      impl: (_, self, [other]) => boolean(other?.t === 'Ref' && (self as { v: { type: { name: string } } }).v.type.name === other.v.type.name && key(self) === key(other)),
+      impl: (_, self, [other]) => boolean(other?.t === 'Ref' && (self as { v: { type: { name: string } } }).v.type.name === other.v.type.name && key(self) === key(other) && (full(self) || !full(other))),
     },
-    hashCode: { params: [], returns: 'Integer', impl: (_, self) => integer(javaHash(key(self))) },
+    hashCode: { params: [], returns: 'Integer', impl: (_, self) => integer(javaHash(full(self) ? `${key(self)} full` : key(self))) },
   };
 }

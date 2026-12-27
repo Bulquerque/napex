@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E4 / 1E2 => 1E+2 | scale -2 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E4 / 1 => 1E+4 | scale -4 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E2 / 0.5 => 2E+2 | scale -2 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-1E2 / 0.5 => -2E+2 | scale -2 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1.5E3 / 5 => 3E+2 | scale -2 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1.50E3 / 5 => 3.0E+2 | scale -1 precision 2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1.00E3 / 1E1 => 100 | scale 0 precision 3"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2.50E3 / 1E-1 => 2.50E+4 | scale -2 precision 3"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "12E5 / 1E2 => 1.2E+4 | scale -3 precision 2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E5 / 1E5 => 1 | scale 0 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E2 / 1E-3 => 1E+5 | scale -5 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E2 / 1E3 => 0.1 | scale 1 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1000 / 0.1 => 1.000E+4 | scale -1 precision 4"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1000 / 0.5 => 2.00E+3 | scale -1 precision 3"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "100 / 0.01 => 1.00E+4 | scale -2 precision 3"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1000 / 1 => 1000 | scale 0 precision 4"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "3E2 / 1E0 => 3E+2 | scale -2 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E40 / 2 => 5E+39 | scale -39 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E40 / 1E-40 => 1E+80 | scale -80 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E-40 / 1E40 => 1E-80 | scale 80 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "0 / 1E5 => 0.00000 | scale 5 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1E5 / 7 => 14285.7142857142857142857142857143 | scale 28 precision 33"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "123E3 / 1.23 => 1E+5 | scale -5 precision 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "5000 / 2E2 => 25.00 | scale 2 precision 4"
+    }
+  ],
+  "exception": null
+}

@@ -94,7 +94,8 @@ function shadowedByStatic(program: Program, b: Build, owner: UserClass | undefin
 
 export type Left = { value: true } | { cls: UserClass } | { sobject: SObjectDescribe } | { native: NativeClass };
 
-export function leftOfDot(program: Program, b: Build, owner: UserClass | undefined, e: A.Expr, script: CodeFrame | undefined): Left {
+export function leftOfDot(program: Program, b: Build, owner: UserClass | undefined, dot: A.DotExpr, script: CodeFrame | undefined): Left {
+  const e = dot.target;
   if (e.kind === 'Name') {
     if (isValueName(program, b, owner, e, script)) return { value: true };
     const cls = lookupClass(program, e.name, owner);
@@ -103,7 +104,7 @@ export function leftOfDot(program: Program, b: Build, owner: UserClass | undefin
     if (sobject) return { sobject };
     const native = program.natives.findClass(e.name);
     if (native) return { native };
-    throw new NotImplementedError(`variable or type '${e.name}'`, e.loc);
+    throw new NotImplementedError(program.natives.isNamespace(e.name) ? `type ${e.name}.${dot.name}` : `variable or type '${e.name}'`, e.loc);
   }
   const qualified = e.kind === 'Dot' && !e.safe ? qualifiedName(e) : null;
   if (qualified && !isValueName(program, b, owner, e, script)) {

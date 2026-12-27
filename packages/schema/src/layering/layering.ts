@@ -3,7 +3,9 @@ import type { CachePartition, CustomMetadataRecord, FieldDescribe } from '@napex
 import type { ReadSchema, SObjectSchema } from '../format.ts';
 import { layerTranslations } from '../source/translations.ts';
 
-export type Switchable = 'validationRules' | 'duplicateRules' | 'matchingRules' | 'workflowRules';
+export type Switchable = 'validationRules' | 'duplicateRules' | 'matchingRules' | 'workflowRules' | 'assignmentRules' | 'autoResponseRules' | 'escalationRules' | 'entitlementProcesses';
+
+const FLOW_KINDS = ['recordFlows', 'processes', 'eventProcesses', 'eventFlows'] as const;
 
 export type SwitchedOff = (object: string, kind: Switchable, name: string) => void;
 
@@ -37,7 +39,7 @@ const laterSet = <T>(a: T, b: T): T => b ?? a;
 const eitherTrue = <T extends true | undefined>(a: T, b: T): T => a ?? b;
 const bothTrue = <T extends true | undefined>(a: T, b: T): T => (a && b) as T;
 
-const filedFlag = <T extends true | undefined>(a: T, b: T, at: Context): T => (at.belowFiled && at.aboveFiled ? b : (a ?? b));
+const filedFlag = <T extends boolean | undefined>(a: T, b: T, at: Context): T => (at.belowFiled && at.aboveFiled ? b : (a ?? b));
 
 function merged<T>(a: readonly T[] | undefined, b: readonly T[] | undefined, key: (item: T) => string, order?: (x: T, y: T) => number): T[] {
   const replaced = new Set((b ?? []).map(key));
@@ -78,12 +80,17 @@ function folderFields<F extends FieldDescribe>(a: readonly F[], b: readonly F[],
   return merged(earlier, later, fullName, (x, y) => text(x.name, y.name));
 }
 
+const NEVER_IN_SOURCE = ['compoundFieldName', 'compoundFieldUnrecorded', 'namePointing', 'namePointingUnrecorded'] as const;
+
 function standardFields<F extends FieldDescribe>(a: readonly F[], b: readonly F[], at: Context): F[] {
   const placeholder = at.above.partial && a.some((f) => f.name === 'Id');
   const standard = new Map(a.map((f) => [fullName(f), f]));
   const customized = (f: F): F => {
     const own = standard.get(fullName(f));
-    return own?.referenceTo && !f.referenceTo ? { ...f, referenceTo: own.referenceTo, relationshipName: own.relationshipName } : f;
+    if (!own) return f;
+    const { namePointingUnrecorded: _, ...stated } = f;
+    const described = { ...stated, ...(Object.fromEntries(NEVER_IN_SOURCE.filter((k) => own[k] !== undefined).map((k) => [k, own[k]])) as Partial<F>) } as F;
+    return own.referenceTo && !f.referenceTo ? { ...described, referenceTo: own.referenceTo, relationshipName: own.relationshipName } : described;
   };
   return merged(a, (placeholder ? b.filter((f) => f.name !== 'Id') : b).map(customized), fullName);
 }
@@ -99,13 +106,14 @@ export const LAYER_RULES: LayerRules<SObjectSchema> = {
   labelPlural: shape(laterSet),
   translations: shape(layerTranslations, layerTranslations),
   publishImmediately: shape(filedFlag),
-  feedEnabled: shape(filedFlag),
+  feedEnabled: shape(filedFlag, laterSet),
   custom: shape(eitherTrue),
   queryable: shape(eitherTrue),
   createable: shape(eitherTrue),
   updateable: shape(eitherTrue),
   deletable: shape(eitherTrue),
   searchable: shape(filedFlag),
+  unrecordedSettings: shape(filedFlag),
   customSetting: shape(filedFlag, eitherTrue),
   activities: shape(filedFlag, eitherTrue),
   history: shape(filedFlag, eitherTrue),
@@ -116,8 +124,8 @@ export const LAYER_RULES: LayerRules<SObjectSchema> = {
   sharingModel: shape(laterSet, laterSet),
   externalSharingModel: shape(laterSet, laterSet),
   sharingReasons: shape(
-    (a, b) => orNone(merged(a, b, (r) => r.toLowerCase())),
-    (a, b) => orNone(merged(a, b, (r) => r.toLowerCase())),
+    (a, b) => orNone(merged(a, b, (r) => r.value.toLowerCase())),
+    (a, b) => orNone(merged(a, b, (r) => r.value.toLowerCase())),
   ),
   recordTypes: shape(
     (a, b) => orNone(merged(a, b, (r) => r.developerName.toLowerCase(), (x, y) => x.developerName.localeCompare(y.developerName))),
@@ -130,8 +138,11 @@ export const LAYER_RULES: LayerRules<SObjectSchema> = {
     (a, b) => merged(a, b, childKey),
   ),
   partial: shape(bothTrue, bothTrue),
+  tabbed: shape(eitherTrue, eitherTrue),
+  describeFacts: shape(below),
   partialChildren: shape(bothTrue),
   missingFromStandard: shape(bothTrue),
+  describedOnly: shape(bothTrue),
   validationRules: components(identity, listed),
   duplicateRules: components(identity, listed),
   matchingRules: components(identity, listed),
@@ -141,6 +152,13 @@ export const LAYER_RULES: LayerRules<SObjectSchema> = {
   workflowTasks: components(identity),
   leadConvertMappings: components((m) => `${m.output}.${m.from}`.toLowerCase()),
   recordFlows: components(fullName, listed),
+  processes: components(fullName, listed),
+  eventProcesses: components(fullName, listed),
+  eventFlows: components(fullName, listed),
+  assignmentRules: components(identity),
+  autoResponseRules: components(identity),
+  escalationRules: components(identity),
+  entitlementProcesses: components(identity, listed),
   emailAlerts: components(identity, listed),
   sharingRules: components((r, libraries) => `${r.type}.${identity(r, libraries)}`),
 };
@@ -171,7 +189,7 @@ export interface LayeredSource {
   cachePartitions: CachePartition[];
 }
 
-function without<K extends Switchable | 'recordFlows'>(object: SObjectSchema, kind: K, keep: (item: { name: string }) => boolean): SObjectSchema {
+function without<K extends Switchable | (typeof FLOW_KINDS)[number]>(object: SObjectSchema, kind: K, keep: (item: { name: string }) => boolean): SObjectSchema {
   const list: readonly { name: string }[] | undefined = object[kind];
   if (!list || list.every(keep)) return object;
   const out: SObjectSchema = { ...object, [kind]: list.filter(keep) };
@@ -190,7 +208,7 @@ function withdraw(objects: Map<string, SObjectSchema>, folder: SourceRead, libra
     objects.set(name.toLowerCase(), object);
   }
   const flows = new Set(folder.flowNames.map((n) => n.toLowerCase()));
-  for (const [key, object] of objects) objects.set(key, without(object, 'recordFlows', (flow) => !flows.has(fullName(flow))));
+  for (const [key, object] of objects) objects.set(key, FLOW_KINDS.reduce((kept, kind) => without(kept, kind, (flow) => !flows.has(fullName(flow))), object));
   const restated = new Set(folder.objects.flatMap((o) => o.fields.filter((f) => f.fromSource).map((f) => `${o.name}.${f.name}`.toLowerCase())));
   for (const [key, object] of objects) {
     const kept = object.childRelationships?.filter((r) => !restated.has(`${r.childSObject}.${r.field}`.toLowerCase()));

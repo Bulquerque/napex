@@ -1,0 +1,198 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{ System.StringException: Unmatched '{' braces in message \"{\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a { b System.StringException: Unmatched '{' braces in message \"a { b\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0 System.StringException: Unmatched '{' braces in message \"{0\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0} { System.StringException: Unmatched '{' braces in message \"{0} {\""
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "} [}]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "{0}} [X}]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{{0} System.StringException: Bad argument syntax: [at pattern index 1] \"{0}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{{0}} System.StringException: Bad argument syntax: [at pattern index 1] \"{0}}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{} System.StringException: Bad argument syntax: [at pattern index 1] \"}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{a} System.StringException: This method is not available in MessageFormat objects that use alphanumeric argument names."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "{ 0} [X]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "{0 } [X]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{00} System.StringException: Bad argument syntax: [at pattern index 1] \"00}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{01} System.StringException: Bad argument syntax: [at pattern index 1] \"01}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{+0} System.StringException: Bad argument syntax: [at pattern index 1] \"+0}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{-0} System.StringException: Bad argument syntax: [at pattern index 1] \"-0}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{-1} System.StringException: Bad argument syntax: [at pattern index 1] \"-1}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{1.5} System.StringException: Bad argument syntax: [at pattern index 1] \"1.5}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,} System.StringException: Bad argument syntax: [at pattern index 1] \"0,}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,foo} System.StringException: Unknown format type \"foo\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,} System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0, number} System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,NUMBER} System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,} System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,choice} System.StringException: No style field for complex argument: [at pattern index 1] \"0,choice}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{2147483647} System.StringException: Bad argument syntax: [at pattern index 1] \"2147483647}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{2147483648} System.StringException: Bad argument syntax: [at pattern index 1] \"2147483648}\""
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "{1} [{1}]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "{5} {0} [{5} X]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "{10} [{10}]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a'{'b [a{b]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "'{' {0} [{ X]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "{0} {1} [{0} {1}]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "{0} [{0}]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "plain [plain]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{ System.StringException: Unmatched '{' braces in message \"{\""
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": " []"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null pattern System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

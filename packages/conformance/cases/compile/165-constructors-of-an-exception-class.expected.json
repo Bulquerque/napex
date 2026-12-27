@@ -1,0 +1,17 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_CtorRedeclaresText","problem":{"message":"System exception constructor already defined: void <init>(String)","line":4}},
+    {"name":"Sb_CtorRedeclaresNone","problem":{"message":"System exception constructor already defined: void <init>()","line":3}},
+    {"name":"Sb_CtorNoFit","problem":{"message":"Constructor not defined: [Sb_CtorNoFit.OwnException].<Constructor>(Boolean)","line":6}},
+    {"name":"Sb_CtorChainNoFit","problem":{"message":"No constructor defined: void <init>(Boolean)","line":4}},
+    {"name":"Sb_CtorChainItself","problem":null},
+    {"name":"Sb_CtorSuperNoFit","problem":{"message":"No constructor defined: void <init>(Boolean)","line":7}},
+    {"name":"Sb_CtorRedeclaresCause","problem":{"message":"System exception constructor already defined: void <init>(Exception)","line":3}},
+    {"name":"Sb_CtorRedeclaresBoth","problem":{"message":"System exception constructor already defined: void <init>(String, Exception)","line":3}},
+    {"name":"Sb_CtorRedeclaresNarrower","problem":null},
+    {"name":"Sb_CtorSubclassRedeclares","problem":{"message":"System exception constructor already defined: void <init>(String)","line":4}},
+    {"name":"Sb_CtorNotInherited","problem":{"message":"Constructor not defined: [Sb_CtorNotInherited.OwnException].<Constructor>(Integer)","line":7}},
+    {"name":"Sb_CtorNoFitTwo","problem":{"message":"Constructor not defined: [Sb_CtorNoFitTwo.OwnException].<Constructor>(Integer, String)","line":4}}
+  ]
+}

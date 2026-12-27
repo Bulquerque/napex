@@ -26,6 +26,10 @@ export interface ProjectRun {
 
 export const projectClasses = (project: OpenedProject): NativeClasses[] => [...builtInClasses, visualforceComponentsOf(project.components), ...packageStubs(project)];
 
+function namespacesOf(project: OpenedProject): string[] {
+  return [project.namespace, ...[...(project.config.packages ?? []), ...project.sources].map((p) => p.namespace)].filter((n) => n !== undefined);
+}
+
 function runtimeUser(project: OpenedProject): UserSettings | undefined {
   const given = project.user;
   return given && { timeZone: given.timeZone ?? DEFAULT_USER.timeZone, locale: given.locale ?? DEFAULT_USER.locale, ...(given.currency && { currency: given.currency }) };
@@ -41,9 +45,11 @@ export function assembleRun(project: OpenedProject, { seed = [], checkCache, cen
     setupData: [...setup.records, ...seed.filter((r) => isSetupObject(r.sobject))],
     user: runtimeUser(project),
     labels: project.labels,
+    translatedLabels: project.translatedLabels,
+    namespace: project.namespace,
     featureParameters: project.featureParameters,
     pages: project.pages,
-    ...connectedPorts(project.flows),
+    ...connectedPorts(project.flows, namespacesOf(project)),
     checkCache,
     census,
     coverage,

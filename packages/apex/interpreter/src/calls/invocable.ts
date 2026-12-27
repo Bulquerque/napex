@@ -8,6 +8,7 @@ import { invoke } from './frames.ts';
 import { ready } from './members.ts';
 import { userFields } from './objects.ts';
 import { apexType } from '../types/typing.ts';
+import { convert } from '../types/convert.ts';
 import { lookupClass } from '../program/classes.ts';
 import { members } from '../program/declarations.ts';
 
@@ -42,11 +43,15 @@ function narrowed(v: Value, type: ApexType): Value {
   return v;
 }
 
+const TEXTS = new Set(['id', 'string']);
+
+const held = (rt: Run, v: Value, type: ApexType): Value => (TEXTS.has(type.name.toLowerCase()) ? convert(rt.program, v, type.name) : v);
+
 function requestObject(rt: Run, cls: UserClass, loc: SourceLoc, inputs: ReadonlyMap<string, Value>): Value {
   const made = rt.context(loc).construct({ name: cls.name, args: [] }, []);
   const obj = (made as { v: ApexObject }).v;
   const names = new Set(variablesOf(cls).map((v) => v.name));
-  for (const f of userFields(rt, obj) ?? []) if (names.has(f.name) && inputs.has(f.name)) f.set(narrowed(inputs.get(f.name)!, f.type));
+  for (const f of userFields(rt, obj) ?? []) if (names.has(f.name) && inputs.has(f.name)) f.set(held(rt, narrowed(inputs.get(f.name)!, f.type), f.type));
   return made;
 }
 

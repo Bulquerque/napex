@@ -1,0 +1,628 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct \"ERROR\" -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member \"ERROR\" -> holder ERROR 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list \"ERROR\" -> (WARN, ERROR)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map \"ERROR\" -> {x=ERROR}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct \"error\" -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member \"error\" -> holder ERROR 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list \"error\" -> (WARN, ERROR)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map \"error\" -> {x=ERROR}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct \"Error\" -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member \"Error\" -> holder ERROR 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list \"Error\" -> (WARN, ERROR)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map \"Error\" -> {x=ERROR}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct \"eRROR\" -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member \"eRROR\" -> holder ERROR 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list \"eRROR\" -> (WARN, ERROR)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map \"eRROR\" -> {x=ERROR}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct \"nope\" -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member \"nope\" -> System.JSONException: The type System.LoggingLevel does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list \"nope\" -> System.JSONException: The type System.LoggingLevel does not have an enum value nope at [line:1, column:8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map \"nope\" -> System.JSONException: The type System.LoggingLevel does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct \"\" -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member \"\" -> System.JSONException: The type System.LoggingLevel does not have an enum value  at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list \"\" -> System.JSONException: The type System.LoggingLevel does not have an enum value  at [line:1, column:8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map \"\" -> System.JSONException: The type System.LoggingLevel does not have an enum value  at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct \" ERROR \" -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member \" ERROR \" -> System.JSONException: The type System.LoggingLevel does not have an enum value  ERROR  at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list \" ERROR \" -> System.JSONException: The type System.LoggingLevel does not have an enum value  ERROR  at [line:1, column:8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map \" ERROR \" -> System.JSONException: The type System.LoggingLevel does not have an enum value  ERROR  at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct \"ERROR \" -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member \"ERROR \" -> System.JSONException: The type System.LoggingLevel does not have an enum value ERROR  at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list \"ERROR \" -> System.JSONException: The type System.LoggingLevel does not have an enum value ERROR  at [line:1, column:8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map \"ERROR \" -> System.JSONException: The type System.LoggingLevel does not have an enum value ERROR  at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct null -> null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member null -> holder null 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list null -> (WARN, null)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map null -> {x=null}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct 0 -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member 0 -> System.JSONException: The type System.LoggingLevel does not have an enum value 0 at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list 0 -> System.JSONException: The type System.LoggingLevel does not have an enum value 0 at [line:1, column:8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map 0 -> System.JSONException: The type System.LoggingLevel does not have an enum value 0 at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct 1 -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member 1 -> System.JSONException: The type System.LoggingLevel does not have an enum value 1 at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list 1 -> System.JSONException: The type System.LoggingLevel does not have an enum value 1 at [line:1, column:8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map 1 -> System.JSONException: The type System.LoggingLevel does not have an enum value 1 at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct 4 -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member 4 -> System.JSONException: The type System.LoggingLevel does not have an enum value 4 at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list 4 -> System.JSONException: The type System.LoggingLevel does not have an enum value 4 at [line:1, column:8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map 4 -> System.JSONException: The type System.LoggingLevel does not have an enum value 4 at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct 99 -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member 99 -> System.JSONException: The type System.LoggingLevel does not have an enum value 99 at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list 99 -> System.JSONException: The type System.LoggingLevel does not have an enum value 99 at [line:1, column:8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map 99 -> System.JSONException: The type System.LoggingLevel does not have an enum value 99 at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct -1 -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member -1 -> System.JSONException: The type System.LoggingLevel does not have an enum value -1 at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list -1 -> System.JSONException: The type System.LoggingLevel does not have an enum value -1 at [line:1, column:8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map -1 -> System.JSONException: The type System.LoggingLevel does not have an enum value -1 at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct 1.5 -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member 1.5 -> System.JSONException: The type System.LoggingLevel does not have an enum value 1.5 at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list 1.5 -> System.JSONException: The type System.LoggingLevel does not have an enum value 1.5 at [line:1, column:8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map 1.5 -> System.JSONException: The type System.LoggingLevel does not have an enum value 1.5 at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct true -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member true -> System.JSONException: The type System.LoggingLevel does not have an enum value true at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list true -> System.JSONException: The type System.LoggingLevel does not have an enum value true at [line:1, column:8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map true -> System.JSONException: The type System.LoggingLevel does not have an enum value true at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct false -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member false -> System.JSONException: The type System.LoggingLevel does not have an enum value false at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list false -> System.JSONException: The type System.LoggingLevel does not have an enum value false at [line:1, column:8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map false -> System.JSONException: The type System.LoggingLevel does not have an enum value false at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct {} -> null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member {} -> System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list {} -> System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map {} -> System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct {\"name\":\"ERROR\"} -> null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member {\"name\":\"ERROR\"} -> System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list {\"name\":\"ERROR\"} -> System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map {\"name\":\"ERROR\"} -> System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct [] -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member [] -> System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list [] -> System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map [] -> System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct [\"ERROR\"] -> System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member [\"ERROR\"] -> System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list [\"ERROR\"] -> System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map [\"ERROR\"] -> System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct ERROR -> System.JSONException: Unexpected character ('E' (code 69)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,2]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member ERROR -> System.JSONException: Unexpected character ('E' (code 69)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at [line:1, column:11]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list ERROR -> System.JSONException: Unexpected character ('E' (code 69)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at [line:1, column:10]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map ERROR -> System.JSONException: Unexpected character ('E' (code 69)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at [line:1, column:7]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "direct  -> System.JSONException: No content to map to Object due to end of input"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "member  -> System.JSONException: Unexpected character (',' (code 44)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at [line:1, column:11]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list  -> System.JSONException: Unexpected character (']' (code 93)): expected a value at [line:1, column:10]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "map  -> System.JSONException: Unexpected character ('}' (code 125)): expected a value at [line:1, column:7]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value nope at [line:1, column:11]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.JSONException: For input string: \"x\" at [line:1, column:17]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value nope at [line:1, column:11]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value nope at [line:1, column:11]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value 1.50 at [line:1, column:2]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value 1e2 at [line:1, column:2]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value a b.c-d_1 at [line:1, column:2]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value nope at [line:1, column:16]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value nope at [line:1, column:9]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value nope at [line:1, column:6]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value nope at [line:1, column:13]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "holder ERROR null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ERROR 8"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "{\"level\":\"ERROR\",\"after\":2}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "strict ERROR"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value nope at [line:1, column:2]"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "System.JSONException: Unknown field: System.LoggingLevel.a"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "parser WARN"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value a\"b at [line:1, column:2]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value a\\b at [line:1, column:2]"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "holder ERROR null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "System.JSONException: The type System.LoggingLevel does not have an enum value a\tb at [line:1, column:11]"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "{WARN, ERROR}"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "strict null"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "Unknown field: System.LoggingLevel.b"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "strict null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Malformed JSON: Expected '{' at the beginning of object"
+    }
+  ],
+  "exception": null
+}

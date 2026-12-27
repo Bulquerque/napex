@@ -819,10 +819,10 @@
      "name": "CursorFetchResult",
      "runs": [
       "getNextIndex",
+      "getNumDeletedRecords",
       "getRecords"
      ],
      "missing": [
-      "getNumDeletedRecords",
       "isDone"
      ],
      "built": true
@@ -1215,35 +1215,35 @@
     },
     {
      "name": "EventPublishFailureCallback",
-     "runs": [],
-     "missing": [
+     "runs": [
       "onFailure"
      ],
-     "built": false
+     "missing": [],
+     "built": true
     },
     {
      "name": "EventPublishSuccessCallback",
-     "runs": [],
-     "missing": [
+     "runs": [
       "onSuccess"
      ],
-     "built": false
+     "missing": [],
+     "built": true
     },
     {
      "name": "FailureResult",
-     "runs": [],
-     "missing": [
+     "runs": [
       "getEventUuids"
      ],
-     "built": false
+     "missing": [],
+     "built": true
     },
     {
      "name": "SuccessResult",
-     "runs": [],
-     "missing": [
+     "runs": [
       "getEventUuids"
      ],
-     "built": false
+     "missing": [],
+     "built": true
     },
     {
      "name": "TestBroker",
@@ -1257,13 +1257,14 @@
     },
     {
      "name": "TriggerContext",
-     "runs": [],
+     "runs": [
+      "currentContext"
+     ],
      "missing": [
-      "currentContext",
       "getResumeCheckpoint",
       "setResumeCheckpoint"
      ],
-     "built": false
+     "built": true
     }
    ]
   },
@@ -1290,14 +1291,13 @@
      "runs": [
       "build",
       "parseAsTemplate",
+      "treatNumericNullAsZero",
       "withFormula",
       "withGlobalVariables",
       "withReturnType",
       "withType"
      ],
-     "missing": [
-      "treatNumericNullAsZero"
-     ],
+     "missing": [],
      "built": true
     },
     {
@@ -2223,6 +2223,7 @@
      "runs": [
       "getDefaultValue",
       "getDefaultValueFormula",
+      "getDigits",
       "getInlineHelpText",
       "getLabel",
       "getLength",
@@ -2235,6 +2236,7 @@
       "getRelationshipOrder",
       "getSOAPType",
       "getSObjectField",
+      "getSObjectType",
       "getScale",
       "getType",
       "isAccessible",
@@ -2252,6 +2254,7 @@
       "isGroupable",
       "isIdLookup",
       "isNameField",
+      "isNamePointing",
       "isNillable",
       "isPermissionable",
       "isRestrictedPicklist",
@@ -2263,14 +2266,11 @@
       "getByteLength",
       "getCalculatedFormula",
       "getController",
-      "getDigits",
       "getReferenceTargetField",
-      "getSObjectType",
       "isAiPredictionField",
       "isDependentPicklist",
       "isFormulaTreatNullNumberAsZero",
       "isHtmlFormatted",
-      "isNamePointing",
       "isRestrictedDelete",
       "isSearchPrefilterable",
       "isWriteRequiresMasterRead"
@@ -2372,7 +2372,7 @@
      "name": "FieldDescribeOptions",
      "runs": [],
      "missing": [],
-     "built": false
+     "built": true
     },
     {
      "name": "FieldSet",
@@ -2639,13 +2639,13 @@
     },
     {
      "name": "Continuation",
-     "runs": [],
-     "missing": [
+     "runs": [
       "addHttpRequest",
       "getRequests",
       "getResponse"
      ],
-     "built": false
+     "missing": [],
+     "built": true
     },
     {
      "name": "Cookie",
@@ -2665,26 +2665,26 @@
     {
      "name": "Crypto",
      "runs": [
+      "decrypt",
       "decryptWithManagedIV",
+      "encrypt",
       "encryptWithManagedIV",
       "generateAesKey",
       "generateDigest",
       "generateMac",
       "getRandomInteger",
-      "getRandomLong"
+      "getRandomLong",
+      "sign",
+      "verify",
+      "verifyHMac"
      ],
      "missing": [
-      "decrypt",
-      "encrypt",
       "generateKeyPair",
       "getPrivateKey",
       "getPublicKey",
       "parseJwe",
-      "sign",
       "signWithCertificate",
-      "signXML",
-      "verify",
-      "verifyHMac"
+      "signXML"
      ],
      "built": true
     },
@@ -2904,11 +2904,11 @@
     {
      "name": "EventBus",
      "runs": [
-      "publish"
+      "publish",
+      "publishWithAccessLevel"
      ],
      "missing": [
-      "getOperationId",
-      "publishWithAccessLevel"
+      "getOperationId"
      ],
      "built": true
     },
@@ -3218,12 +3218,12 @@
     },
     {
      "name": "Label",
-     "runs": [],
-     "missing": [
+     "runs": [
       "get",
       "translationExists"
      ],
-     "built": false
+     "missing": [],
+     "built": true
     },
     {
      "name": "Limits",
@@ -3399,8 +3399,18 @@
      "name": "Math",
      "runs": [
       "abs",
+      "acos",
+      "asin",
+      "atan",
+      "atan2",
+      "cbrt",
       "ceil",
+      "cos",
+      "cosh",
+      "exp",
       "floor",
+      "log",
+      "log10",
       "max",
       "min",
       "mod",
@@ -3409,25 +3419,14 @@
       "rint",
       "round",
       "roundToLong",
-      "sqrt"
-     ],
-     "missing": [
-      "acos",
-      "asin",
-      "atan",
-      "atan2",
-      "cbrt",
-      "cos",
-      "cosh",
-      "exp",
-      "log",
-      "log10",
       "signum",
       "sin",
       "sinh",
+      "sqrt",
       "tan",
       "tanh"
      ],
+     "missing": [],
      "built": true
     },
     {
@@ -3849,6 +3848,7 @@
      "runs": [
       "abbreviate",
       "capitalize",
+      "center",
       "charAt",
       "compareTo",
       "contains",
@@ -3870,13 +3870,18 @@
       "format",
       "fromCharArray",
       "getChars",
+      "getLevenshteinDistance",
       "hashCode",
       "indexOf",
+      "indexOfAny",
+      "indexOfAnyBut",
+      "indexOfDifference",
       "indexOfIgnoreCase",
       "isAllLowerCase",
       "isAllUpperCase",
       "isAlpha",
       "isAlphanumeric",
+      "isAsciiPrintable",
       "isBlank",
       "isEmpty",
       "isNotBlank",
@@ -3885,6 +3890,7 @@
       "isWhitespace",
       "join",
       "lastIndexOf",
+      "lastIndexOfIgnoreCase",
       "left",
       "leftPad",
       "length",
@@ -3913,6 +3919,7 @@
       "substringBefore",
       "substringBeforeLast",
       "substringBetween",
+      "swapCase",
       "template",
       "toLowerCase",
       "toUpperCase",
@@ -3925,7 +3932,6 @@
       "valueOfGmt"
      ],
      "missing": [
-      "center",
       "codePointAt",
       "codePointBefore",
       "codePointCount",
@@ -3935,20 +3941,13 @@
       "escapeJava",
       "escapeUnicode",
       "getCommonPrefix",
-      "getLevenshteinDistance",
-      "indexOfAny",
-      "indexOfAnyBut",
       "indexOfChar",
-      "indexOfDifference",
       "isAlphaSpace",
       "isAlphanumericSpace",
-      "isAsciiPrintable",
       "isNumericSpace",
       "lastIndexOfChar",
-      "lastIndexOfIgnoreCase",
       "offsetByCodePoints",
       "splitByCharacterTypeCamelCase",
-      "swapCase",
       "unescapeCsv",
       "unescapeEcmaScript",
       "unescapeHtml3",
@@ -3976,19 +3975,20 @@
       "currentTimeMillis",
       "debug",
       "enqueueJob",
+      "equals",
+      "hashCode",
       "isBatch",
       "isFuture",
       "isQueueable",
       "isScheduled",
       "now",
       "schedule",
+      "scheduleBatch",
       "today"
      ],
      "missing": [
-      "equals",
       "getApplicationReadWriteMode",
       "getQuiddityShortCode",
-      "hashCode",
       "isFunctionCallback",
       "isRunningElasticCompute",
       "movePassword",
@@ -4002,7 +4002,6 @@
       "resumeJobById",
       "resumeJobByName",
       "runAs",
-      "scheduleBatch",
       "setPassword",
       "submit"
      ],
@@ -4015,7 +4014,10 @@
       "createStub",
       "getEventBus",
       "getStandardPricebookId",
+      "invokeContinuationMethod",
       "isRunningTest",
+      "loadData",
+      "setContinuationResponse",
       "setCreatedDate",
       "setCurrentPage",
       "setCurrentPageReference",
@@ -4034,11 +4036,8 @@
       "enableChangeDataCapture",
       "enqueueBatchJobs",
       "getFlexQueueOrder",
-      "invokeContinuationMethod",
       "isSoqlStubDefined",
-      "loadData",
       "newSendEmailQuickActionDefaults",
-      "setContinuationResponse",
       "setReadOnlyApplicationMode",
       "testNotificationActionHandler",
       "testSandboxPostCopyScript"

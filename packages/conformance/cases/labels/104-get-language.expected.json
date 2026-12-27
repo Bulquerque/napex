@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "en_US [Hello from the label]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "es [Hello from the label]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "fr [Hello from the label]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ES case [Hello from the label]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "user [Hello from the label]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null System.NullPointerException: Argument 3 cannot be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "empty [Hello from the label]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "xx [Hello from the label]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "word [Hello from the label]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "null ns [Hello from the label]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "unknown es System.InvalidParameterValueException: Invalid or non-existent label: Sb_Nope"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "unknown null lang System.NullPointerException: Argument 3 cannot be null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "unknown bad lang System.InvalidParameterValueException: Invalid or non-existent label: Sb_Nope"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "other ns System.InvalidParameterValueException: Invalid or non-existent label: Sb_Hello"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null name System.NullPointerException: Argument 2 cannot be null"
+    }
+  ],
+  "exception": null
+}

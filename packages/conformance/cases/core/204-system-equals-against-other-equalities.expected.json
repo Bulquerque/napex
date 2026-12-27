@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "case true true true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ids true true true true false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "typed ids true false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "id cases false true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "lists false false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "decimals in lists false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "records false false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "numbers false true true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "type text false false false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "time false"
+    }
+  ],
+  "exception": null
+}

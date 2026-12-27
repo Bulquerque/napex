@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "X one field sent, invocations 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "X one field EmailMessage X one field|to sandbar-a@example.com; sandbar-b@example.com; sandbar-c@example.com|cc null|bcc null|from me|from name true|validated me|3|false|text first line\\nsecond <b>line</b>|html null|related null|activity null|dated true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "X one field relation ToAddress|null|sandbar-a@example.com|null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "X one field relation ToAddress|null|sandbar-b@example.com|null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "X one field relation ToAddress|null|sandbar-c@example.com|null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "X one field relation FromAddress|null|me|null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Y collection sent, invocations 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Y collection EmailMessage Y collection|to sandbar-a@example.com; sandbar-b@example.com|cc null|bcc null|from me|from name true|validated me|3|false|text first line\\nsecond <b>line</b>|html null|related null|activity null|dated true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Y collection relation ToAddress|null|sandbar-a@example.com|null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Y collection relation ToAddress|null|sandbar-b@example.com|null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Y collection relation FromAddress|null|me|null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Z both sent, invocations 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Z both EmailMessage Z both|to sandbar-m@example.com; sandbar-a@example.com; sandbar-z@example.com|cc null|bcc null|from me|from name true|validated me|3|false|text first line\\nsecond <b>line</b>|html null|related null|activity null|dated true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Z both relation ToAddress|null|sandbar-a@example.com|null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Z both relation ToAddress|null|sandbar-m@example.com|null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Z both relation ToAddress|null|sandbar-z@example.com|null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Z both relation FromAddress|null|me|null"
+    }
+  ],
+  "exception": null
+}

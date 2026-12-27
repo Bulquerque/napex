@@ -4,14 +4,15 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SchemaStore, diskTree, openStandardSchema, rulesOnDescribe, type SchemaIndex, type OrgSettings, type SObjectSchema, type SourceFolder } from '@napex/schema';
-import type { CustomMetadataRecord, OrgSchema, SObjectDescribe, SeedRecord } from '@napex/apex-model';
+import type { CustomMetadataRecord, OrgSchema, SObjectDescribe, SObjectLookup, SeedRecord } from '@napex/apex-model';
 import { builtInObjectPermissions, projectSchema, setupRecords, variantRecordTypes, withRunningUser } from '@napex/project';
 import { RUNNING_USER_ID, readSetupRecords } from '@napex/org/records';
+import { variantNamespace } from '../scratch-orgs/variants.ts';
 
 export const CONFORMANCE_API_VERSION = '68.0';
 
 export const ORG_SOURCE_DIR = fileURLToPath(new URL('../../org/main', import.meta.url));
-const VARIANT_SOURCE_DIR = fileURLToPath(new URL('../../org/variant-source', import.meta.url));
+export const VARIANT_SOURCE_DIR = fileURLToPath(new URL('../../org/variant-source', import.meta.url));
 const ORG_DATA_DIR = fileURLToPath(new URL('../../org-data', import.meta.url));
 
 const ORG_ASSIGNED = JSON.parse(readFileSync(join(ORG_DATA_DIR, 'org-assigned.json'), 'utf8')) as { keyPrefixes: Record<string, string>; recordTypeIds: Record<string, string>; hiddenFields: string[] };
@@ -39,7 +40,8 @@ export const RUNNING_USER_SETS = [
 
 function sourceFolders(variant: string): SourceFolder[] {
   const own = join(VARIANT_SOURCE_DIR, variant);
-  return [ORG_SOURCE_DIR, ...(existsSync(own) ? [own] : [])].map((path) => ({ tree: diskTree(path) }));
+  const namespace = variantNamespace(variant);
+  return [{ tree: diskTree(ORG_SOURCE_DIR) }, ...(existsSync(own) ? [{ tree: diskTree(own), ...(namespace && { namespace }) }] : [])];
 }
 
 function caseClassNames(dir: string, out: string[] = []): string[] {
@@ -81,7 +83,7 @@ export function scratchSchema(variant: string, classesDir: string, settings: Par
   const data = orgData(variant);
   const recordTypes = data.setupRecords(RUNNING_USER_ID).filter((s) => s.sobject === 'RecordType').flatMap((s) => s.rows);
   const built = new Map<string, SObjectDescribe | undefined>();
-  const sobject = (name: string) => {
+  const listed = (name: string) => {
     const key = name.toLowerCase();
     if (!built.has(key)) {
       const described = data.sobject(name);
@@ -92,6 +94,7 @@ export function scratchSchema(variant: string, classesDir: string, settings: Par
     }
     return built.get(key);
   };
+  const sobject = (name: string, opts?: SObjectLookup) => listed(name) ?? (opts?.unlisted ? schema.sobject(name, opts) : undefined);
   const org: OrgSchema = {
     ...schema,
     hidesFields: true,

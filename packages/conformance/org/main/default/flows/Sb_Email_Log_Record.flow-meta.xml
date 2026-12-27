@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Recipient</name>
+        <label>Send Recipient</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>recipientId</name><value><elementReference>$Record.Note__c</elementReference></value></inputParameters>
+        <inputParameters><name>emailSubject</name><value><stringValue>logged by a record flow</stringValue></value></inputParameters>
+        <inputParameters><name>emailBody</name><value><stringValue>body</stringValue></value></inputParameters>
+        <inputParameters><name>logEmailOnSend</name><value><booleanValue>true</booleanValue></value></inputParameters>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Address_Recipient</name>
+        <label>Send Address_Recipient</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>emailAddresses</name><value><stringValue>sandbar-nobody@example.com</stringValue></value></inputParameters>
+        <inputParameters><name>recipientId</name><value><elementReference>$Record.Note__c</elementReference></value></inputParameters>
+        <inputParameters><name>emailSubject</name><value><stringValue>logged by a record flow</stringValue></value></inputParameters>
+        <inputParameters><name>emailBody</name><value><stringValue>body</stringValue></value></inputParameters>
+        <inputParameters><name>logEmailOnSend</name><value><booleanValue>true</booleanValue></value></inputParameters>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Address_Related</name>
+        <label>Send Address_Related</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>emailAddresses</name><value><stringValue>sandbar-nobody@example.com</stringValue></value></inputParameters>
+        <inputParameters><name>relatedRecordId</name><value><elementReference>$Record.Name</elementReference></value></inputParameters>
+        <inputParameters><name>emailSubject</name><value><stringValue>logged by a record flow</stringValue></value></inputParameters>
+        <inputParameters><name>emailBody</name><value><stringValue>body</stringValue></value></inputParameters>
+        <inputParameters><name>logEmailOnSend</name><value><booleanValue>true</booleanValue></value></inputParameters>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Recipient_Related</name>
+        <label>Send Recipient_Related</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>recipientId</name><value><elementReference>$Record.Note__c</elementReference></value></inputParameters>
+        <inputParameters><name>relatedRecordId</name><value><elementReference>$Record.Name</elementReference></value></inputParameters>
+        <inputParameters><name>emailSubject</name><value><stringValue>logged by a record flow</stringValue></value></inputParameters>
+        <inputParameters><name>emailBody</name><value><stringValue>body</stringValue></value></inputParameters>
+        <inputParameters><name>logEmailOnSend</name><value><booleanValue>true</booleanValue></value></inputParameters>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Unlogged_Recipient_Related</name>
+        <label>Send Unlogged_Recipient_Related</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>recipientId</name><value><elementReference>$Record.Note__c</elementReference></value></inputParameters>
+        <inputParameters><name>relatedRecordId</name><value><elementReference>$Record.Name</elementReference></value></inputParameters>
+        <inputParameters><name>emailSubject</name><value><stringValue>logged by a record flow</stringValue></value></inputParameters>
+        <inputParameters><name>emailBody</name><value><stringValue>body</stringValue></value></inputParameters>
+        <inputParameters><name>logEmailOnSend</name><value><booleanValue>false</booleanValue></value></inputParameters>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Unlogged_Address_Related</name>
+        <label>Send Unlogged_Address_Related</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>emailAddresses</name><value><stringValue>sandbar-nobody@example.com</stringValue></value></inputParameters>
+        <inputParameters><name>relatedRecordId</name><value><elementReference>$Record.Name</elementReference></value></inputParameters>
+        <inputParameters><name>emailSubject</name><value><stringValue>logged by a record flow</stringValue></value></inputParameters>
+        <inputParameters><name>emailBody</name><value><stringValue>body</stringValue></value></inputParameters>
+        <inputParameters><name>logEmailOnSend</name><value><booleanValue>false</booleanValue></value></inputParameters>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Unlogged_Recipient</name>
+        <label>Send Unlogged_Recipient</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>recipientId</name><value><elementReference>$Record.Note__c</elementReference></value></inputParameters>
+        <inputParameters><name>emailSubject</name><value><stringValue>logged by a record flow</stringValue></value></inputParameters>
+        <inputParameters><name>emailBody</name><value><stringValue>body</stringValue></value></inputParameters>
+        <inputParameters><name>logEmailOnSend</name><value><booleanValue>false</booleanValue></value></inputParameters>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Is_Mode</name>
+        <label>Is Mode</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Is_Recipient</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><stringValue>maillog_recipient</stringValue></rightValue>
+            </conditions>
+            <connector><targetReference>Send_Recipient</targetReference></connector>
+            <label>Is Recipient</label>
+        </rules>
+        <rules>
+            <name>Is_Address_Recipient</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><stringValue>maillog_address_recipient</stringValue></rightValue>
+            </conditions>
+            <connector><targetReference>Send_Address_Recipient</targetReference></connector>
+            <label>Is Address_Recipient</label>
+        </rules>
+        <rules>
+            <name>Is_Address_Related</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><stringValue>maillog_address_related</stringValue></rightValue>
+            </conditions>
+            <connector><targetReference>Send_Address_Related</targetReference></connector>
+            <label>Is Address_Related</label>
+        </rules>
+        <rules>
+            <name>Is_Recipient_Related</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><stringValue>maillog_recipient_related</stringValue></rightValue>
+            </conditions>
+            <connector><targetReference>Send_Recipient_Related</targetReference></connector>
+            <label>Is Recipient_Related</label>
+        </rules>
+        <rules>
+            <name>Is_Unlogged_Recipient_Related</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><stringValue>maillog_unlogged_recipient_related</stringValue></rightValue>
+            </conditions>
+            <connector><targetReference>Send_Unlogged_Recipient_Related</targetReference></connector>
+            <label>Is Unlogged_Recipient_Related</label>
+        </rules>
+        <rules>
+            <name>Is_Unlogged_Address_Related</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><stringValue>maillog_unlogged_address_related</stringValue></rightValue>
+            </conditions>
+            <connector><targetReference>Send_Unlogged_Address_Related</targetReference></connector>
+            <label>Is Unlogged_Address_Related</label>
+        </rules>
+        <rules>
+            <name>Is_Unlogged_Recipient</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><stringValue>maillog_unlogged_recipient</stringValue></rightValue>
+            </conditions>
+            <connector><targetReference>Send_Unlogged_Recipient</targetReference></connector>
+            <label>Is Unlogged_Recipient</label>
+        </rules>
+    </decisions>
+    <interviewLabel>Sb Email Log Record</interviewLabel>
+    <label>Sb Email Log Record</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Is_Mode</targetReference></connector>
+        <object>Sb_Flow__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

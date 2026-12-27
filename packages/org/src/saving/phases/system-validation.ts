@@ -60,7 +60,7 @@ function undeleteRefusal(at: Attempt, row: AttemptRow, saved: StoredRecord | und
 function givenRefusal(at: Attempt, row: AttemptRow): RowError | null {
   if ((row.kind !== 'insert' && row.kind !== 'update') || isPlatformEvent(at.describe)) return null;
   const given = sobject(row.record);
-  const bad = badAddress(at.describe, given.fields, at.host.loc);
+  const bad = at.entry === 'testData' ? null : badAddress(at.describe, given.fields, at.host.loc);
   if (bad) {
     if (row.kind === 'update' && holdsAddress(at.store.records.get(row.id!)?.fields.get(bad.field)?.value, bad.value)) throw new NotImplementedError(`an update that writes the malformed email address ${at.describe.name} already holds`, at.host.loc);
     return bad.error;

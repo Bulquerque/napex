@@ -1,6 +1,6 @@
 {
   "name": "napex",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Run Apex tests and preview Lightning web components on your own machine. No org, no deploy.",
   "keywords": [
     "salesforce",
@@ -49,6 +49,8 @@
     "demo": "node scripts/build-demo.mjs",
     "benchmark": "node scripts/benchmark.mjs",
     "yardstick": "node scripts/yardstick.mjs",
+    "suites": "node scripts/suites.mjs",
+    "rank-gaps": "node scripts/rank-gaps.mjs",
     "docs": "npm run dev --prefix website",
     "docs:build": "npm run build --prefix website",
     "check:hidden": "node scripts/check-hidden.mjs",
@@ -56,11 +58,11 @@
     "check:paths": "node scripts/check-paths.mjs"
   },
   "devDependencies": {
-    "@babel/parser": "^7.29.21",
+    "@babel/parser": "^8.1.9",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/pako": "^1.0.7",
-    "es-module-lexer": "^2.3.2",
+    "es-module-lexer": "^3.0.6",
     "husky": "^9.1.7",
     "knip": "^6.58.0",
     "typescript": "^7.1.2",

@@ -1,0 +1,248 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Disabled"
+    },
+    {
+      "line": 134,
+      "level": "DEBUG",
+      "message": "-- no access"
+    },
+    {
+      "line": 137,
+      "level": "DEBUG",
+      "message": "status=Unknown principal=Unknown"
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": "access=()"
+    },
+    {
+      "line": 143,
+      "level": "DEBUG",
+      "message": "listed status=Unknown access=0"
+    },
+    {
+      "line": 98,
+      "level": "DEBUG",
+      "message": "-- no access, nothing stored"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Sb_Val323 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "-- no access, create"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Sb_Val323 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"one\" revision=1 id=length 18"
+    },
+    {
+      "line": 98,
+      "level": "DEBUG",
+      "message": "-- no access, read"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Sb_Val323 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"one\" revision=1 id=length 18"
+    },
+    {
+      "line": 157,
+      "level": "DEBUG",
+      "message": "no access, callout System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out"
+    },
+    {
+      "line": 243,
+      "level": "DEBUG",
+      "message": "-- no access, next transaction"
+    },
+    {
+      "line": 246,
+      "level": "DEBUG",
+      "message": "status=Unknown principal=Unknown"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "access=()"
+    },
+    {
+      "line": 252,
+      "level": "DEBUG",
+      "message": "listed status=Unknown access=0"
+    },
+    {
+      "line": 266,
+      "level": "DEBUG",
+      "message": "no access, callout System.CalloutException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Val323\" might not exist."
+    },
+    {
+      "line": 349,
+      "level": "DEBUG",
+      "message": "-- row, not assigned"
+    },
+    {
+      "line": 352,
+      "level": "DEBUG",
+      "message": "status=Unknown principal=Unknown"
+    },
+    {
+      "line": 356,
+      "level": "DEBUG",
+      "message": "access=(Sb_Val323 PermissionSet)"
+    },
+    {
+      "line": 358,
+      "level": "DEBUG",
+      "message": "listed status=Unknown access=1"
+    },
+    {
+      "line": 349,
+      "level": "DEBUG",
+      "message": "-- assigned, same transaction"
+    },
+    {
+      "line": 352,
+      "level": "DEBUG",
+      "message": "status=Unknown principal=Unknown"
+    },
+    {
+      "line": 356,
+      "level": "DEBUG",
+      "message": "access=(Sb_Val323 PermissionSet)"
+    },
+    {
+      "line": 358,
+      "level": "DEBUG",
+      "message": "listed status=Unknown access=1"
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "-- assigned, same transaction"
+    },
+    {
+      "line": 283,
+      "level": "DEBUG",
+      "message": "Sb_Val323 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 284,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 294,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"one\" revision=1 id=length 18"
+    },
+    {
+      "line": 448,
+      "level": "DEBUG",
+      "message": "-- assigned, next transaction"
+    },
+    {
+      "line": 451,
+      "level": "DEBUG",
+      "message": "status=Unknown principal=Unknown"
+    },
+    {
+      "line": 455,
+      "level": "DEBUG",
+      "message": "access=(Sb_Val323 PermissionSet)"
+    },
+    {
+      "line": 457,
+      "level": "DEBUG",
+      "message": "listed status=Unknown access=1"
+    },
+    {
+      "line": 412,
+      "level": "DEBUG",
+      "message": "-- assigned, next transaction"
+    },
+    {
+      "line": 382,
+      "level": "DEBUG",
+      "message": "Sb_Val323 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 383,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 388,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 393,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"one\" revision=1 id=length 18"
+    },
+    {
+      "line": 471,
+      "level": "DEBUG",
+      "message": "assigned, callout System.CalloutException: Callout blocked for named credential. Be sure the Enabled for Callouts setting is enabled to allow usage of this credential."
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,55 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "plain",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., soql 5, access rows 6",
+      "stackTrace": "External entry point\nClass.Tst_ConnectApiReads.plain: line 46, column 1"
+    },
+    {
+      "name": "seeingAllData",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Sb_CredCustom, ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Missing\" might not exist., Sb_NamedFull, ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Missing\" might not exist., listed Sb_CredAws Sb_CredBare Sb_CredBasic Sb_CredCustom Sb_CredOauth Sb_CredOrder Sb_CredUser, soql 5, access rows 6",
+      "stackTrace": "External entry point\nClass.Tst_ConnectApiReads.seeingAllData: line 50, column 1"
+    },
+    {
+      "name": "standardUserWithAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Sb_CredCustom, ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Missing\" might not exist., Sb_NamedFull, ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Missing\" might not exist., listed Sb_CredAws Sb_CredBare Sb_CredBasic Sb_CredCustom Sb_CredOauth Sb_CredOrder Sb_CredUser, soql 5, access rows 6",
+      "stackTrace": "External entry point\nClass.Tst_ConnectApiReads.standardUserWithAccess: line 74, column 1"
+    },
+    {
+      "name": "standardUserWithoutAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Sb_CredCustom, ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Missing\" might not exist., Sb_NamedFull, ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Missing\" might not exist., listed Sb_CredAws Sb_CredBare Sb_CredBasic Sb_CredCustom Sb_CredOauth Sb_CredOrder Sb_CredUser, soql 5, access rows 6",
+      "stackTrace": "External entry point\nClass.Tst_ConnectApiReads.standardUserWithoutAccess: line 70, column 1"
+    },
+    {
+      "name": "userWithAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.SecurityException Access to entity 'NamedCredential' denied, System.SecurityException Access to entity 'SetupEntityAccess' denied",
+      "stackTrace": "External entry point\nClass.Tst_ConnectApiReads.userWithAccess: line 58, column 1"
+    },
+    {
+      "name": "userWithAccessSeeingAllData",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: ConnectApi.ConnectApiException The developerName parameter value doesn't exist or you may not have permission to access it., ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Missing\" might not exist., System.NoAccessException Insufficient Privileges: This feature is not currently enabled for this user., System.NoAccessException Insufficient Privileges: This feature is not currently enabled for this user., listed , System.SecurityException Access to entity 'NamedCredential' denied, System.SecurityException Access to entity 'SetupEntityAccess' denied",
+      "stackTrace": "External entry point\nClass.Tst_ConnectApiReads.userWithAccessSeeingAllData: line 66, column 1"
+    },
+    {
+      "name": "userWithoutAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.UnsupportedOperationException ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., System.SecurityException Access to entity 'NamedCredential' denied, System.SecurityException Access to entity 'SetupEntityAccess' denied",
+      "stackTrace": "External entry point\nClass.Tst_ConnectApiReads.userWithoutAccess: line 54, column 1"
+    },
+    {
+      "name": "userWithoutAccessSeeingAllData",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: ConnectApi.ConnectApiException The developerName parameter value doesn't exist or you may not have permission to access it., ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Missing\" might not exist., System.NoAccessException Insufficient Privileges: This feature is not currently enabled for this user., System.NoAccessException Insufficient Privileges: This feature is not currently enabled for this user., listed , System.SecurityException Access to entity 'NamedCredential' denied, System.SecurityException Access to entity 'SetupEntityAccess' denied",
+      "stackTrace": "External entry point\nClass.Tst_ConnectApiReads.userWithoutAccessSeeingAllData: line 62, column 1"
+    }
+  ]
+}

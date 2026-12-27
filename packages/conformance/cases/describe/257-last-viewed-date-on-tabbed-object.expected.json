@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "tabbed (createdbyid, createddate, id, isdeleted, lastmodifiedbyid, lastmodifieddate, lastreferenceddate, lastvieweddate, name, ownerid, ...)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "tabbed lastvieweddate containsKey=true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "LastViewedDate | Last Viewed Date | DATETIME | DATETIME | LastViewedDate"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "accessible=true createable=false updateable=false permissionable=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "nillable=true filterable=true sortable=true groupable=false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "defaulted=false custom=false calculated=false length=0 help=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "tabbed LastReferencedDate containsKey=true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "LastReferencedDate | Last Referenced Date | DATETIME | DATETIME | LastReferencedDate"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "accessible=true createable=false updateable=false permissionable=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "nillable=true filterable=true sortable=true groupable=false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "defaulted=false custom=false calculated=false length=0 help=null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "untabbed (createdbyid, createddate, id, isdeleted, lastactivitydate, lastmodifiedbyid, lastmodifieddate, name, ownerid, systemmodstamp)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "untabbed lastvieweddate containsKey=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "untabbed LastReferencedDate containsKey=false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "LastViewedDate"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "LastReferencedDate"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "LastReferencedDate"
+    }
+  ],
+  "exception": null
+}

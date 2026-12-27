@@ -1,0 +1,263 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given aForward String a[{!zLater}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given bBack String b[{!mBase}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given cChain String c[{!bBack}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given dChain String d[{!eChain}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given eChain String e[{!mBase}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given zLater String z[{!mBase}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given gIn String g[{!vIn}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given vIn String in-default"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given hIn String h[{!vIn}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given iTypes String {!nNum}|{!nBool}|{!nCur}|{!nDate}|{!nTime}|{!nWhole}|{!nNone}|"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given jWords none null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given kWhole String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given lRef String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given lRefLater String z[{!mBase}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given oBool Boolean true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given pNum Decimal 1 1.5"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given qNum Decimal 1 2.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given aForward String a[{!zLater}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given bBack String b[{!mBase}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given cChain String c[{!bBack}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given dChain String d[{!eChain}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given eChain String e[{!mBase}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given zLater String z[{!mBase}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given gIn String g[{!vIn}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given vIn String given"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given hIn String h[{!vIn}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given iTypes String {!nNum}|{!nBool}|{!nCur}|{!nDate}|{!nTime}|{!nWhole}|{!nNone}|"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given jWords none null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given kWhole String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given lRef String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given lRefLater String z[{!mBase}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given oBool Boolean true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given pNum Decimal 1 1.5"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given qNum Decimal 1 2.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null aForward String a[{!zLater}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null bBack String b[{!mBase}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null cChain String c[{!bBack}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null dChain String d[{!eChain}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null eChain String e[{!mBase}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null zLater String z[{!mBase}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null gIn String g[{!vIn}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null vIn none null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null hIn String h[{!vIn}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null iTypes String {!nNum}|{!nBool}|{!nCur}|{!nDate}|{!nTime}|{!nWhole}|{!nNone}|"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null jWords none null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null kWhole String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null lRef String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null lRefLater String z[{!mBase}]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null oBool Boolean true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null pNum Decimal 1 1.5"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null qNum Decimal 1 2.0"
+    }
+  ],
+  "exception": null
+}

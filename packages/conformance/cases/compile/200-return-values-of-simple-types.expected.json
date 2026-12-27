@@ -1,0 +1,32 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_Rs_00","problem":{"message":"Illegal conversion from Integer to String","line":4}},
+    {"name":"Sb_Rs_01","problem":{"message":"Illegal conversion from String to Integer","line":3}},
+    {"name":"Sb_Rs_02","problem":{"message":"Illegal conversion from Integer to Boolean","line":3}},
+    {"name":"Sb_Rs_03","problem":{"message":"Illegal conversion from Decimal to Integer","line":3}},
+    {"name":"Sb_Rs_04","problem":{"message":"Illegal conversion from Decimal to Long","line":3}},
+    {"name":"Sb_Rs_05","problem":{"message":"Illegal conversion from Long to Integer","line":3}},
+    {"name":"Sb_Rs_06","problem":{"message":"Illegal conversion from String to Blob","line":3}},
+    {"name":"Sb_Rs_07","problem":{"message":"Illegal conversion from Datetime to Date","line":3}},
+    {"name":"Sb_Rs_08","problem":{"message":"Illegal conversion from Id to Boolean","line":3}},
+    {"name":"Sb_Rs_09","problem":{"message":"Illegal conversion from Object to String","line":3}},
+    {"name":"Sb_Rs_10","problem":{"message":"Illegal conversion from Object to Integer","line":3}},
+    {"name":"Sb_Rs_11","problem":{"message":"Illegal conversion from Object to Account","line":3}},
+    {"name":"Sb_Rs_12","problem":{"message":"Illegal conversion from Object to List<String>","line":3}},
+    {"name":"Sb_Rs_13","problem":{"message":"Illegal conversion from Decimal to Integer","line":3}},
+    {"name":"Sb_Rs_14","problem":{"message":"Illegal conversion from Integer to String","line":3}},
+    {"name":"Sb_Rs_15","problem":{"message":"Illegal conversion from Integer to String","line":3}},
+    {"name":"Sb_Rs_16","problem":{"message":"Illegal conversion from String to Integer","line":3}},
+    {"name":"Sb_Rs_17","problem":{"message":"Illegal conversion from Integer to String","line":3}},
+    {"name":"Sb_Rs_18","problem":{"message":"Illegal conversion from String to Integer","line":3}},
+    {"name":"Sb_Rs_19","problem":{"message":"Illegal conversion from Account to String","line":3}},
+    {"name":"Sb_Rs_20","problem":{"message":"Illegal conversion from List<Integer> to Integer","line":3}},
+    {"name":"Sb_Rs_21","problem":{"message":"Illegal conversion from Integer to String","line":4}},
+    {"name":"Sb_Rs_22","problem":{"message":"Illegal conversion from Integer to String","line":3}},
+    {"name":"Sb_Rs_23","problem":{"message":"Illegal conversion from Integer to String","line":3}},
+    {"name":"Sb_Rs_24","problem":{"message":"Illegal conversion from Integer to String","line":3}},
+    {"name":"Sb_Rs_25","problem":{"message":"Illegal conversion from Integer to String","line":3}},
+    {"name":"Sb_Rs_26","problem":{"message":"Void method must not return a value","line":3}}
+  ]
+}

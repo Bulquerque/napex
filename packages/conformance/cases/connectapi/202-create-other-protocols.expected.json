@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "basic = {\"authenticationProtocol\":\"Basic\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run202b\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run202b label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"NotConfigured\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run202b\"}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "oauth = {\"authenticationProtocol\":\"OAuth\",\"authenticationProtocolVariant\":\"ClientCredentialsClientSecret\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run202o\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run202o label\",\"parameters\":[{\"id\":\"0pu+15\",\"parameterName\":\"AuthProviderUrl\",\"parameterType\":\"AuthProviderUrl\",\"parameterValue\":\"https://auth.example.com/token\"}],\"principals\":[{\"authenticationStatus\":\"NotConfigured\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run202o\"}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "aws = {\"authenticationProtocol\":\"AwsSv4\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run202a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run202a label\",\"parameters\":[{\"id\":\"0pu+15\",\"parameterName\":\"AwsService\",\"parameterType\":\"AuthParameter\",\"parameterValue\":\"s3\"},{\"id\":\"0pu+15\",\"parameterName\":\"AwsRegion\",\"parameterType\":\"AuthParameter\",\"parameterValue\":\"eu-west-1\"}],\"principals\":[{\"authenticationStatus\":\"NotConfigured\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run202a\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "sts ! ConnectApi.ConnectApiException [INVALID_API_INPUT] The principal type AwsStsPrincipal is not valid for PUT and POST operations."
+    },
+    {
+      "line": 175,
+      "level": "DEBUG",
+      "message": "Sb_Run202b read = {\"authenticationProtocol\":\"Basic\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run202b\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run202b label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"NotConfigured\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run202b\"}"
+    },
+    {
+      "line": 175,
+      "level": "DEBUG",
+      "message": "Sb_Run202o read = {\"authenticationProtocol\":\"OAuth\",\"authenticationProtocolVariant\":\"ClientCredentialsClientSecret\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run202o\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run202o label\",\"parameters\":[{\"id\":\"0pu+15\",\"parameterName\":\"AuthProviderUrl\",\"parameterType\":\"AuthProviderUrl\",\"parameterValue\":\"https://auth.example.com/token\"}],\"principals\":[{\"authenticationStatus\":\"NotConfigured\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run202o\"}"
+    },
+    {
+      "line": 175,
+      "level": "DEBUG",
+      "message": "Sb_Run202a read = {\"authenticationProtocol\":\"AwsSv4\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run202a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run202a label\",\"parameters\":[{\"id\":\"0pu+15\",\"parameterName\":\"AwsService\",\"parameterType\":\"AuthParameter\",\"parameterValue\":\"s3\"},{\"id\":\"0pu+15\",\"parameterName\":\"AwsRegion\",\"parameterType\":\"AuthParameter\",\"parameterValue\":\"eu-west-1\"}],\"principals\":[{\"authenticationStatus\":\"NotConfigured\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run202a\"}"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "Sb_Run202s read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run202s\" might not exist."
+    },
+    {
+      "line": 286,
+      "level": "DEBUG",
+      "message": "clean Sb_Run202b deleted"
+    },
+    {
+      "line": 286,
+      "level": "DEBUG",
+      "message": "clean Sb_Run202o deleted"
+    },
+    {
+      "line": 286,
+      "level": "DEBUG",
+      "message": "clean Sb_Run202a deleted"
+    },
+    {
+      "line": 213,
+      "level": "DEBUG",
+      "message": "clean Sb_Run202s ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run202s\" might not exist."
+    }
+  ],
+  "exception": null
+}

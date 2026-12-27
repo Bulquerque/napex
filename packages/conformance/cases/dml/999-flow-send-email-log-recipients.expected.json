@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "K no email System.DmlException: Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. The target object's email address \"null\" is not valid\\n Error ID: x: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "K no email messages 0 tasks 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "L bad id System.DmlException: Insert failed. First exception on row 0; first error: MALFORMED_ID, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: bad id abc\\n Error ID: x: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "L bad id messages 0 tasks 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "M deleted contact System.DmlException: Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. entity is deleted\\n Error ID: x: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "M deleted contact messages 0 tasks 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "N account as recipient System.DmlException: Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. Only User, Contact, Lead, or Person objects are allowed for targetObjectId: 0019X00002ciwxS.\\n Error ID: x: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "N account as recipient messages 0 tasks 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "O missing related System.DmlException: Insert failed. First exception on row 0; first error: INVALID_CROSS_REFERENCE_KEY, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: invalid cross reference id\\n Error ID: x: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "O missing related messages 0 tasks 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "P no email beside address System.DmlException: Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. The target object's email address \"null\" is not valid\\n Error ID: x: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "P no email beside address messages 0 tasks 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Q bad related System.DmlException: Insert failed. First exception on row 0; first error: MALFORMED_ID, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: bad id abc\\n Error ID: x: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Q bad related messages 0 tasks 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "R lead and account System.DmlException: Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. WhatId is not available with saveAsActivity for sending emails to Leads.\\n Error ID: x: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "R lead and account messages 0 tasks 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "S contact related System.DmlException: Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. SaveAsActivity is not allowed with whatId that is not supported as a task whatId.\\n Error ID: x: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "S contact related messages 0 tasks 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "T not logged, recipient and related System.DmlException: Insert failed. First exception on row 0; first error: EMAIL_NOT_PROCESSED_DUE_TO_PRIOR_ERROR, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: 0 recipients\\n Error ID: x: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "T not logged, recipient and related messages 0 tasks 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "U not logged, address and related saved"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "U not logged, address and related messages 0 tasks 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "V not logged, recipient System.DmlException: Insert failed. First exception on row 0; first error: EMAIL_NOT_PROCESSED_DUE_TO_PRIOR_ERROR, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: 0 recipients\\n Error ID: x: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "V not logged, recipient messages 0 tasks 0"
+    }
+  ],
+  "exception": null
+}

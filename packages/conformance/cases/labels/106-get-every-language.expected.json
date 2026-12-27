@@ -1,0 +1,358 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "en_US [Hello from the label] true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "en [Hello from the label] true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "en_GB [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "en_AU [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "en_IN [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "en_CA [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "en_IE [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "en_SG [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "en_ZA [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "en_NZ [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "es [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "es_ES [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "es_MX [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "es_US [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "es_AR [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "fr [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "fr_CA [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "fr_BE [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "fr_CH [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "de [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "de_AT [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "de_CH [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "it [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "it_CH [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ja [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ko [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "sv [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "da [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "fi [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ru [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "nl_NL [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "nl_BE [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "pt_BR [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "pt_PT [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "zh_CN [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "zh_TW [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "zh_HK [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "th [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "cs [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "pl [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "tr [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "hu [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "el [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "bg [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ro [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "vi [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "uk [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "in [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "iw [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "he [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "id [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ar [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ar_EG [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "hr [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "sk [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "sl [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "et [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "lv [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "lt [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ms [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "is [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "sr [Hello from the label] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "EN_US [Hello from the label] true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "en-US [Hello from the label] true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": " es [Hello from the label] true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "xx [Hello from the label] true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "zz [Hello from the label] true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "english [Hello from the label] true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "spanish [Hello from the label] true"
+    }
+  ],
+  "exception": null
+}

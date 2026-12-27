@@ -1,11 +1,12 @@
 // Saving: what happens to rows from a DML statement to the stored record.
 
 export { isSetupObject, mixedDmlError } from './checks/mixed-dml.ts';
+export { publishChecked } from './checks/publish-access.ts';
 export { recordNamedById, saveChecked } from './checks/save-access.ts';
 export type { DuplicateFound } from './order-of-execution/types.ts';
 export { type Checked, dropLookups, findDuplicates, givenToCheck, matchRecordQuery, storedToCheck } from './duplicates/duplicate-search.ts';
 export * from './email/index.ts';
-export { deliverEvents, enqueueEvent, queuedEvents, unrunEvents } from './platform-events/event-bus.ts';
+export { deliverEvents, deliverBeforeFlows, enqueueEvent, publishWithCallback, queuedEvents, subscriberContext, unrunEvents, type PublishCallback, type SubscriberContext } from './platform-events/event-bus.ts';
 export { merge, type Merged } from './merge.ts';
 export { PLATFORM } from './objects/index.ts';
 export { ROLE_GROUP_TYPES } from './objects/setup-objects.ts';
@@ -17,8 +18,9 @@ export type { DmlRow, RowError, RowResult, SaveOptions, Verb } from './order-of-
 export { idOf } from './order-of-execution/rows.ts';
 export { save } from './order-of-execution/save.ts';
 export { OWN_PHASES, standardPlan } from './phases/names.ts';
-export type { FlowPort, SaveHost, TriggerPort } from './save-host.ts';
+export type { FlowPort, SaveHost, DeliveryHost, TriggerPort } from './save-host.ts';
 export { undelete, undeleteRows } from './recycle-bin/undelete.ts';
 export { emptyRecycleBin } from './recycle-bin/recycle-bin-emptying.ts';
 export { loadFieldDefaults } from './new-record-defaults.ts';
 export * from './lead-conversion/index.ts';
+export { loadData } from './test-data/load-data.ts';

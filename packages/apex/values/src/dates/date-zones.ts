@@ -18,20 +18,34 @@ function formatter(tz: string): Intl.DateTimeFormat {
 
 const MINUTE = 60_000;
 const WHOLE_MINUTES = Date.UTC(1973, 0, 1);
-const offsets = new Map<string, Map<number, number>>();
+const MOST_HELD = 50_000;
+
+interface ZoneOffsets {
+  readonly days: Map<number, number | 'changes'>;
+  readonly minutes: Map<number, number>;
+}
+const offsets = new Map<string, ZoneOffsets>();
+
+function held<V>(known: Map<number, V>, key: number, work: () => V): V {
+  let value = known.get(key);
+  if (value === undefined) {
+    value = work();
+    if (known.size > MOST_HELD) known.clear();
+    known.set(key, value);
+  }
+  return value;
+}
 
 export function offsetAt(tz: string, ms: number): number {
   if (!(ms >= WHOLE_MINUTES)) return offsetOf(tz, ms);
   let known = offsets.get(tz);
-  if (!known) offsets.set(tz, (known = new Map()));
-  const minute = Math.floor(ms / MINUTE);
-  let offset = known.get(minute);
-  if (offset === undefined) {
-    offset = offsetOf(tz, ms);
-    if (known.size > 50_000) known.clear();
-    known.set(minute, offset);
-  }
-  return offset;
+  if (!known) offsets.set(tz, (known = { days: new Map(), minutes: new Map() }));
+  const day = Math.floor(ms / MS_PER_DAY);
+  const ofDay = held(known.days, day, () => {
+    const start = offsetOf(tz, day * MS_PER_DAY);
+    return start === offsetOf(tz, (day + 1) * MS_PER_DAY) ? start : 'changes';
+  });
+  return ofDay === 'changes' ? held(known.minutes, Math.floor(ms / MINUTE), () => offsetOf(tz, ms)) : ofDay;
 }
 
 function offsetOf(tz: string, ms: number): number {

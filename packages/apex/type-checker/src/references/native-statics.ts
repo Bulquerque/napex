@@ -2,8 +2,8 @@
 
 import type * as A from '@napex/apex-parser';
 import { formatStatic, type StaticType } from '../types/static-type.ts';
-import { declaredTypeRefused } from '../types/overload-rules.ts';
-import { type NativeSig, Checker, hasUnknown } from '../checker.ts';
+import { declaredTypeRefused, isNumberParam } from '../types/overload-rules.ts';
+import { type NativeSig, type NativeTypeInfo, Checker, hasUnknown } from '../checker.ts';
 import { parseSig } from '../types/typing.ts';
 
 function refuses(ck: Checker, arg: StaticType, param: StaticType): boolean {
@@ -16,6 +16,20 @@ export function refusesNativeStatic(ck: Checker, methods: ReadonlyMap<string, Na
   const sigs = (methods.get(name.toLowerCase()) ?? []).filter((s) => s.params.length === args.length);
   if (!sigs.length || args.some(hasUnknown)) return false;
   return sigs.every((s) => s.params.some((p, i) => refuses(ck, args[i]!, parseSig(ck, p, () => undefined))));
+}
+
+const INSTANCE_FORMS: Record<string, { ownArity: number; shown: string }> = {
+  equals: { ownArity: 1, shown: 'boolean System.equals(Object)' },
+  hashcode: { ownArity: 0, shown: 'int System.hashCode()' },
+};
+
+export function refusesSystemComparison(ck: Checker, native: NativeTypeInfo, e: A.CallExpr, args: StaticType[]): boolean {
+  const key = e.name.toLowerCase();
+  const method = native.name === 'System' ? INSTANCE_FORMS[key] : undefined;
+  if (!method || native.statics.get(key)?.some((s) => s.params.length === args.length)) return false;
+  if (args.length === method.ownArity) ck.report(`Non static method cannot be referenced from a static context: ${method.shown}`, e.loc);
+  else ck.report(`Method does not exist or incorrect signature: void ${e.name}(${args.map(formatStatic).join(', ')}) from the type System`, e.loc);
+  return true;
 }
 
 export function checkDatabaseArguments(ck: Checker, e: A.CallExpr, args: StaticType[]): void {
@@ -31,5 +45,15 @@ function checkInlineLocator(ck: Checker, e: A.CallExpr, args: StaticType[]): voi
 
 function checkNullDelete(ck: Checker, e: A.CallExpr, args: StaticType[]): void {
   if (e.name.toLowerCase() !== 'delete' || args[0]?.kind !== 'null' || args.length > 2) return;
+  reportAmbiguous(ck, e, args);
+}
+
+export function checkNullNumbers(ck: Checker, methods: ReadonlyMap<string, NativeSig[]>, e: A.CallExpr, args: StaticType[]): void {
+  if (!args.length || args.some((a) => a.kind !== 'null')) return;
+  const sigs = (methods.get(e.name.toLowerCase()) ?? []).filter((s) => s.params.length === args.length);
+  if (sigs.length > 1 && sigs.every((s) => s.params.every(isNumberParam))) reportAmbiguous(ck, e, args);
+}
+
+function reportAmbiguous(ck: Checker, e: A.CallExpr, args: StaticType[]): void {
   ck.report(`Ambiguous method signature: void ${e.name}(${args.map(formatStatic).join(', ')})`, e.loc);
 }

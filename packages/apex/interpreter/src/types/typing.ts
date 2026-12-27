@@ -1,14 +1,15 @@
 // Interpreter: types at run time — casts, instanceof, resolving written types. `owner` is the class whose code writes the type.
 
 import type * as A from '@napex/apex-parser';
-import { ApexException, NotImplementedError, datetimeOfDate, string, idFromText, isIdText, temporalOf, toApexString, sobjectOf, type ApexObject, type ApexType, type Value, type SObjectDescribe } from '@napex/apex-model';
+import { ApexException, NotImplementedError, asString, datetimeOfDate, formatRuntimeType, toId, isIdText, readAsIds, temporalOf, toApexString, sobjectOf, type ApexObject, type ApexType, type Value, type SObjectDescribe } from '@napex/apex-model';
 import { isNumber, narrowCast, numericTag, widenCast } from '../operators/ops.ts';
 import { splitTop, type UserClass } from '@napex/apex-type-checker';
-import { PRIMITIVE_NAMES, PRIMITIVE_CONFORMS, sameType, formatTypeTight } from '../program/type-names.ts';
+import { PRIMITIVE_NAMES, PRIMITIVE_CONFORMS, isIdTypeName } from '../program/type-names.ts';
 import type { Build, CodeFrame } from '../program/scope.ts';
-import { classOf, lineage, lookupClass, nativeBase, nativeClassOfObject, sobjectType, typeNames } from '../program/classes.ts';
+import { classOf, lookupClass, nativeBase, nativeClassOfObject, sobjectType, typeNames } from '../program/classes.ts';
 import { staticType } from './static-types.ts';
-import { subtype } from './subtyping.ts';
+import { erasesTypeArgs, subtype } from './subtyping.ts';
+import { castSourceName, castTargetName } from './cast-names.ts';
 import type { NativeClass } from '../program/registry.ts';
 import { Program } from '../program/program.ts';
 
@@ -16,14 +17,14 @@ export type ResolvedType = { user: UserClass } | { native: NativeClass } | { sob
 
 export function cast(program: Program, e: A.CastExpr, v: Value, owner: UserClass | undefined, b: Build, script: CodeFrame | undefined): Value {
   if (v === null) return null;
-  if (/^(system\.)?id$/i.test(e.type.name)) {
-    if (v.t === 'String') return string(idFromText(v.v));
+  if (isIdTypeName(e.type.name)) {
+    if (v.t === 'String') return toId(v);
     throw new ApexException('System.TypeException', `Invalid id: ${toApexString(v)}`);
   }
   if (v.t === 'Ref' && v.v.queryResult && (e.type.name.toLowerCase() === 'sobject' || sobjectType(program, e.type.name))) {
     const row = onlyRow(v.v);
     if (conforms(program, row!, e.type, owner)) return row;
-    throw new ApexException('System.TypeException', `Invalid conversion from runtime type ${formatRuntimeType(v.v.type)} to ${formatCastTarget(program, e.type, owner)}`);
+    throw new ApexException('System.TypeException', `Invalid conversion from runtime type ${castSourceName(program, v, owner, e.loc)} to ${formatCastTarget(program, e.type, owner)}`);
   }
   if (/^(system\.)?datetime$/i.test(e.type.name)) {
     const midnight = datetimeOfDate(v);
@@ -35,33 +36,104 @@ export function cast(program: Program, e: A.CastExpr, v: Value, owner: UserClass
     const from = staticType(program, e.value, owner, b, script);
     if (from === undefined) throw new NotImplementedError(`narrowing cast to ${to} of an expression whose static type is unknown`, e.loc);
     if (numericTag(from) && to !== 'Decimal' && to !== 'Double') return narrowCast(v, to);
-  } else if (conforms(program, v, e.type, owner)) return v;
+  } else if (conforms(program, v, e.type, owner, () => castReadsTexts(program, e, owner, b, script))) return /^(system\.)?string$/i.test(e.type.name) ? asString(v) : v;
   const written = e.type.name.replace(/^system\./i, '');
   const target = numericTag(written) ?? (PRIMITIVE_NAMES[written.toLowerCase()] ? written : formatCastTarget(program, e.type, owner));
-  throw new ApexException('System.TypeException', `Invalid conversion from runtime type ${v.t === 'Ref' ? formatRuntimeType(v.v.type) : v.t} to ${target}`);
+  throw new ApexException('System.TypeException', `Invalid conversion from runtime type ${iteratorClassName(program, v, e.loc) ?? castSourceName(program, v, owner, e.loc)} to ${target}`);
 }
 
 export function instanceOf(program: Program, e: A.InstanceOfExpr, v: Value, owner: UserClass | undefined): boolean {
-  if (v === null) return false;
-  if (temporalOf(v)?.kind === 'Date' && e.type.name.toLowerCase().replace(/^system\./, '') === 'datetime') return true;
-  return conforms(program, v, e.type, owner);
+  return v !== null && isOfType(program, v, e.type, owner);
 }
 
-function formatRuntimeType(t: ApexType): string {
-  const arg = (a: ApexType): string => (a.name === 'Object' && !a.args.length ? 'ANY' : formatRuntimeType(a));
-  return t.args.length ? `${t.name}<${t.args.map(arg).join(',')}>` : t.name;
+function isOfType(program: Program, v: Exclude<Value, null>, type: A.TypeRef, owner: UserClass | undefined): boolean {
+  if (v.t === 'Ref' && type.args.length === 2 && v.v.type.name === 'Map' && program.natives.findClass(type.name)?.name === 'Map') {
+    const texts = textsReadAsIds(v.v, apexType(program, type, owner).args);
+    if (texts) {
+      readAsIds(texts);
+      return true;
+    }
+  }
+  if (temporalOf(v)?.kind === 'Date' && type.name.toLowerCase().replace(/^system\./, '') === 'datetime') return true;
+  return conforms(program, v, type, owner);
 }
 
-function isBatchable(program: Program, t: A.TypeRef): boolean {
-  return program.natives.findClass(t.name)?.name.toLowerCase() === 'batchable';
+const written = (t: ApexType, loc: A.Loc): A.TypeRef => ({ name: t.name, args: t.args.map((a) => written(a, loc)), loc });
+
+export function isInstanceOfType(program: Program, v: Exclude<Value, null>, type: ApexType, loc: A.Loc): boolean {
+  return isOfType(program, v, written(type, loc), undefined);
 }
 
 function formatCastTarget(program: Program, t: A.TypeRef, owner: UserClass | undefined): string {
-  if (isBatchable(program, t)) return 'Database.Batchable';
-  return formatTypeTight(knownType(program, t, owner));
+  return castTargetName(program, t, knownType(program, t, owner), owner);
 }
 
-export function conforms(program: Program, v: Exclude<Value, null>, t: A.TypeRef, owner: UserClass | undefined): boolean {
+const JAVA_CLASSES: Record<string, string> = {
+  object: 'java.lang.Object',
+  string: 'java.lang.String',
+  boolean: 'java.lang.Boolean',
+  integer: 'java.lang.Integer',
+  long: 'java.lang.Long',
+  double: 'java.lang.Double',
+  decimal: 'java.math.BigDecimal',
+  date: 'com.force.swag.soap.DateOnlyWrapper',
+  datetime: 'java.util.Calendar',
+  time: 'com.force.swag.soap.Time',
+  blob: 'core.filemanager.BlobValue',
+  id: 'com.force.swag.id.ID',
+  sobject: 'com.salesforce.api.entity.SObject',
+  aggregateresult: 'com.salesforce.api.entity.AggregateResult',
+  type: 'System.Type',
+  sobjecttype: 'com.salesforce.api.Schema.SObjectType',
+  sobjectfield: 'com.salesforce.api.Schema.SObjectField',
+  exception: 'java.lang.Exception',
+  nullpointerexception: 'com.salesforce.api.exception.NullPointerException',
+  http: 'com.salesforce.api.System.Http',
+  httprequest: 'com.salesforce.api.System.HttpRequest',
+  version: 'com.salesforce.api.System.Version',
+  iterable: 'System.Iterable',
+};
+
+const NESTING = new Set(['list', 'set', 'map']);
+
+const PACKAGED = /__.+__/;
+
+function javaName(program: Program, type: ApexType): string | undefined {
+  const user = program.world.named(type.name.toLowerCase());
+  if (user) return type.args.length ? undefined : type.name;
+  const name = type.name.toLowerCase().replace(/^(system|schema)\./, '');
+  if (NESTING.has(name)) {
+    const inner = type.args.map((a) => javaName(program, a));
+    return inner.length && inner.every(Boolean) ? `com.salesforce.api.fast.${program.natives.findClass(name)!.name}..l${inner.join('..c')}..r` : undefined;
+  }
+  if (JAVA_CLASSES[name]) return JAVA_CLASSES[name];
+  const sobject = sobjectType(program, type.name);
+  return sobject && !PACKAGED.test(sobject.name) ? `com.salesforce.api.entity.${sobject.name}` : undefined;
+}
+
+function iteratorClassName(program: Program, v: Exclude<Value, null>, loc: A.Loc): string | undefined {
+  const source = v.t === 'Ref' && v.v.type.name === 'Iterator' ? (v.v.native as { over?: 'List' | 'Set' }).over : undefined;
+  if (!source) return undefined;
+  if (source === 'List') return 'system.ListIterator';
+  const element = (v as { v: ApexObject }).v.type.args[0]!;
+  const java = javaName(program, element);
+  if (!java) throw new NotImplementedError(`the runtime type of an iterator over a set of ${formatRuntimeType(element)}`, loc);
+  return `com.salesforce.api.fast.SetIterator..l${java}..r`;
+}
+
+function castReadsTexts(program: Program, e: A.CastExpr, owner: UserClass | undefined, b: Build, script: CodeFrame | undefined): boolean | undefined {
+  const from = staticType(program, e.value, owner, b, script)?.toLowerCase().replace(/^system\./, '');
+  return from === undefined ? undefined : from === 'list' || from === 'map';
+}
+
+function textsReadAsIds(v: ApexObject, wanted: readonly ApexType[]): Value[] | undefined {
+  const base = v.type.name.toLowerCase();
+  if ((base !== 'list' && base !== 'map') || v.type.args.at(-1)?.name !== 'String' || wanted.at(-1)?.name.toLowerCase() !== 'id') return undefined;
+  const state = v.native as { items: Value[]; store: { entries(): { value: Value }[] } };
+  return base === 'list' ? state.items : state.store.entries().map((entry) => entry.value);
+}
+
+export function conforms(program: Program, v: Exclude<Value, null>, t: A.TypeRef, owner: UserClass | undefined, readsTexts: () => boolean | undefined = () => true): boolean {
   const target = t.name.toLowerCase().replace(/^system\./, '');
   if (target === 'object') return true;
   if (target === 'id') return v.t === 'String' && isIdText(v.v);
@@ -72,34 +144,15 @@ export function conforms(program: Program, v: Exclude<Value, null>, t: A.TypeRef
   }
   if (PRIMITIVE_NAMES[target]) return false;
   if (!isInstance(program, v.v, resolveType(program, t, owner))) return false;
-  if (!t.args.length) return true;
-  if (isBatchable(program, t)) return true;
-  const wanted = apexType(program, t, owner).args;
-  const declared = implementedArgs(program, v.v, t);
-  if (declared) return declared.length === wanted.length && declared.every((a, i) => sameType(a, wanted[i]));
-  const actual = v.v.type.args;
-  const base = program.natives.findClass(t.name)?.name.toLowerCase();
-  if (base === 'list' && actual[0]?.name.toLowerCase() === 'sobject' && !actual[0].args.length && wanted[0] && !wanted[0].args.length && sobjectType(program, wanted[0].name)) return true;
-  if (base === 'list' && actual[0]?.name === 'String' && wanted[0]?.name.toLowerCase() === 'id') {
-    for (const item of (v.v.native as { items: Value[] }).items) if (item?.t === 'String' && item.v !== '') idFromText(item.v);
-    return true;
+  if (!t.args.length || erasesTypeArgs(program, t.name)) return true;
+  const wanted = apexType(program, t, owner);
+  const texts = textsReadAsIds(v.v, wanted.args);
+  if (texts?.some((x) => x?.t === 'String' && x.v !== '' && !isIdText(x.v))) {
+    const reads = readsTexts();
+    if (reads === undefined) throw new NotImplementedError('a cast to Ids of texts that are no Ids, from an expression whose static type is unknown', t.loc);
+    if (reads) readAsIds(texts);
   }
-  if (base === 'list') return subtype(program, actual[0], wanted[0], t.loc);
-  if (base === 'set') return sameType(actual[0], wanted[0]);
-  if (base === 'map') return sameType(actual[0], wanted[0]) && subtype(program, actual[1], wanted[1], t.loc);
-  return actual.length === wanted.length && actual.every((a, i) => sameType(a, wanted[i]));
-}
-
-function implementedArgs(program: Program, obj: ApexObject, t: A.TypeRef): ApexType[] | undefined {
-  const cls = classOf(program, obj);
-  const native = program.natives.findClass(t.name);
-  if (!cls || !native) return undefined;
-  for (const c of lineage(program, cls)) {
-    for (const i of c.decl.implements) {
-      if (program.natives.findClass(i.name) === native && i.args.length) return i.args.map((a) => apexType(program, a, c));
-    }
-  }
-  return undefined;
+  return subtype(program, v.v.type, wanted, t.loc);
 }
 
 export function requireType(program: Program, t: A.TypeRef, owner: UserClass | undefined): void {
@@ -138,7 +191,9 @@ export function isInstance(program: Program, obj: ApexObject, t: ResolvedType): 
   if ('user' in t) return !!cls && typeNames(program, cls).has(t.user.name.toLowerCase());
   if ('sobject' in t) return !!sobjectOf(obj) && obj.type.name.toLowerCase() === t.sobject.name.toLowerCase();
   if (cls && t.native.namespace && typeNames(program, cls).has(`${t.native.namespace}.${t.native.name}`.toLowerCase())) return true;
-  return program.natives.lineage(cls ? nativeBase(program, cls) : nativeClassOfObject(program, obj)).some((c) => c === t.native || c.interfaces?.some((i) => program.natives.findClass(i) === t.native));
+  const native = cls ? nativeBase(program, cls) : nativeClassOfObject(program, obj);
+  if (t.native.name === 'Iterable' && program.natives.typeNames(native).has('iterable')) return true;
+  return program.natives.lineage(native).some((c) => c === t.native || c.interfaces?.some((i) => program.natives.findClass(i) === t.native));
 }
 
 export function apexType(program: Program, t: A.TypeRef, owner: UserClass | undefined): ApexType {
@@ -149,18 +204,18 @@ export function apexType(program: Program, t: A.TypeRef, owner: UserClass | unde
   return { name, args: t.args.map((a) => apexType(program, a, owner)) };
 }
 
-export function findTypeByName(program: Program, name: string): ApexType | null {
+export function findTypeByName(program: Program, name: string, byName = false): ApexType | null {
   const m = /^\s*([\w.]+)\s*(?:<(.*)>)?\s*$/.exec(name);
   if (!m) return null;
   const [, base, rest] = m as unknown as [string, string, string | undefined];
   if (rest !== undefined) {
     const native = program.natives.findClass(base);
-    const resolved = splitTop(rest).map((a) => findTypeByName(program, a));
+    const resolved = splitTop(rest).map((a) => findTypeByName(program, a, byName));
     if (!native || resolved.some((a) => a === null)) return null;
     return { name: native.name, args: resolved as ApexType[] };
   }
   const user = lookupClass(program, base, undefined);
-  if (user) return { name: user.name, args: [] };
+  if (user) return byName && isPrivateInner(user) ? null : { name: user.name, args: [] };
   const native = program.natives.findClass(base);
   if (native) return { name: native.name, args: [] };
   if (/^object$/i.test(base)) return { name: 'Object', args: [] };
@@ -168,6 +223,8 @@ export function findTypeByName(program: Program, name: string): ApexType | null 
   const sobject = sobjectType(program, base);
   return sobject ? { name: sobject.name, args: [] } : null;
 }
+
+const isPrivateInner = (cls: UserClass): boolean => !!cls.outer && !cls.decl.modifiers.some((m) => m === 'public' || m === 'global');
 
 export function onlyRow(list: ApexObject): Value {
   const rows = (list.native as { items: Value[] }).items;

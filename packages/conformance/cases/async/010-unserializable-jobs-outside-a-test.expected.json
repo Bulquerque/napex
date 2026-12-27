@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "scheduleBatch returned"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "cron=1 jobs=0 async=1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "schedule returned"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cron=2 jobs=1 async=2"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "executeBatch returned"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "cron=2 jobs=2 async=3"
+    }
+  ],
+  "exception": null
+}

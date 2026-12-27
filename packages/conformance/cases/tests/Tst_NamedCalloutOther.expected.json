@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "continuationDisabled",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added callout:Sb_NamedOff/later | callback 200 ok | callouts 0",
+      "stackTrace": "Class.Tst_NamedCalloutOther.done: line 11, column 1\nClass.Tst_NamedCalloutOther.continuationDisabled: line 121, column 1"
+    },
+    {
+      "name": "continuationKnown",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added callout:Sb_NamedFull/later?q=1 | callback 200 ok | callouts 0",
+      "stackTrace": "Class.Tst_NamedCalloutOther.done: line 11, column 1\nClass.Tst_NamedCalloutOther.continuationKnown: line 111, column 1"
+    },
+    {
+      "name": "continuationUnknown",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: added callout:Sb_Missing/later | callback 200 ok | callouts 0",
+      "stackTrace": "Class.Tst_NamedCalloutOther.done: line 11, column 1\nClass.Tst_NamedCalloutOther.continuationUnknown: line 116, column 1"
+    },
+    {
+      "name": "soapDisabled",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: mock got callout:Sb_NamedOff/soap, stub callout:Sb_NamedOff/soap | invoked, callouts 1",
+      "stackTrace": "Class.Tst_NamedCalloutOther.done: line 11, column 1\nClass.Tst_NamedCalloutOther.soapDisabled: line 106, column 1"
+    },
+    {
+      "name": "soapKnown",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: mock got callout:Sb_NamedFull/soap?q=1, stub callout:Sb_NamedFull/soap?q=1 | invoked, callouts 1 | mock got callout:sb_namedfull/soap, stub callout:sb_namedfull/soap | invoked, callouts 2",
+      "stackTrace": "Class.Tst_NamedCalloutOther.done: line 11, column 1\nClass.Tst_NamedCalloutOther.soapKnown: line 96, column 1"
+    },
+    {
+      "name": "soapUnknown",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: mock got callout:Sb_Missing/soap, stub callout:Sb_Missing/soap | invoked, callouts 1",
+      "stackTrace": "Class.Tst_NamedCalloutOther.done: line 11, column 1\nClass.Tst_NamedCalloutOther.soapUnknown: line 101, column 1"
+    }
+  ]
+}

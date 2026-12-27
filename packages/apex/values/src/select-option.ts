@@ -1,6 +1,6 @@
 // SelectOption, the item of a Visualforce picklist: value, label, disabled, escape (case types/060).
 
-import { ApexException, boolean, defineNativeClasses, string, type ApexObject, type Value } from '@napex/apex-model';
+import { ApexException, boolean, defineNativeClasses, integer, javaHash, string, type ApexObject, type Value } from '@napex/apex-model';
 
 type Option = { value: string; label: string; disabled: boolean; escape: boolean };
 
@@ -10,6 +10,11 @@ function text(v: Value | undefined, position: number): string {
   if (v?.t !== 'String') throw new ApexException('System.NullPointerException', `Argument ${position} cannot be null`);
   return v.v;
 }
+
+const optionHash = (o: Option): number =>
+  [o.disabled ? 1231 : 1237, o.escape ? 1231 : 1237, javaHash(o.label), javaHash(o.value)].reduce((h, part) => (Math.imul(31, h) + part) | 0, 1);
+
+const sameOption = (a: Option, b: Option): boolean => a.value === b.value && a.label === b.label && a.disabled === b.disabled && a.escape === b.escape;
 
 export function selectOptionValue(v: Value): string | undefined {
   const native = v?.t === 'Ref' && v.v.type.name === 'SelectOption' ? (v.v.native as Option | undefined) : undefined;
@@ -37,6 +42,8 @@ export const selectOptionClasses = defineNativeClasses({
         setLabel: { params: ['String'], returns: 'void', impl: (_, self, [v]) => void (optionOf(self).label = text(v, 1)) },
         setDisabled: { params: ['Boolean'], returns: 'void', impl: (_, self, [v]) => void (optionOf(self).disabled = v?.t === 'Boolean' && v.v) },
         setEscapeItem: { params: ['Boolean'], returns: 'void', impl: (_, self, [v]) => void (optionOf(self).escape = v?.t === 'Boolean' && v.v) },
+        equals: { params: ['Object'], returns: 'Boolean', impl: (_, self, [other]) => boolean(other?.t === 'Ref' && other.v.type.name === 'SelectOption' && sameOption(optionOf(self), optionOf(other))) },
+        hashCode: { params: [], returns: 'Integer', impl: (_, self) => integer(optionHash(optionOf(self))) },
         toString: {
           params: [],
           returns: 'String',

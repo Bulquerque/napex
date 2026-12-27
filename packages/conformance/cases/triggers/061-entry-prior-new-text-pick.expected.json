@@ -1,0 +1,143 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.blank yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.isnull null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.eqempty yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.neempty null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.eqx null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.nex yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.noteqx yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.len0 yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.concat yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.blankv yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.contains null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.begins null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.same null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.notsame yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.differs yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.bothnull yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.notbothnull null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "text.nullsdiffer null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "pick.tblank yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "pick.tnull null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "pick.tempty yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "pick.tsame null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "pick.tnotsame yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "pick.pval yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "pick.npval yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "pick.mblank yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "pick.mincl null"
+    }
+  ],
+  "exception": null
+}

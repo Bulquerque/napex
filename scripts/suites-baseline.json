@@ -1,0 +1,1254 @@
+{
+ "NebulaLogger": {
+  "total": 1449,
+  "pass": 1448,
+  "open": {
+   "LogManagementDataSelector_Tests_Flow": [
+    "it_returns_matching_flow_definition_view_for_specified_flow_api_name"
+   ]
+  }
+ },
+ "declarative-lookup-rollup-summaries": {
+  "total": 863,
+  "pass": 858,
+  "open": {
+   "fflib_QueryFactoryTest": [
+    "checkFieldRead_fail",
+    "checkObjectRead_fail"
+   ],
+   "fflib_SecurityUtilsTest": [
+    "readonly_field_access",
+    "readonly_objectAndField_access",
+    "readonly_object_access"
+   ]
+  }
+ },
+ "soql-lib": {
+  "total": 1062,
+  "pass": 1061,
+  "open": {
+   "SOQL_Full_Test": [
+    "toListWithTypeOfElse"
+   ]
+  }
+ },
+ "fflib-apex-common": {
+  "total": 194,
+  "pass": 190,
+  "open": {
+   "fflib_QueryFactoryTest": [
+    "checkFieldRead_fail",
+    "checkObjectRead_fail"
+   ],
+   "fflib_SObjectSelectorTest": [
+    "toSOQL_When_UserModeAndUserCannnotReadField_Expect_QueryException",
+    "toSOQL_When_UserModeAndUserCannnotReadObject_Expect_QueryException"
+   ]
+  }
+ },
+ "apex-fp": {
+  "total": 337,
+  "pass": 336,
+  "open": {
+   "FnTest": [
+    "isInSkipsNaN"
+   ]
+  }
+ },
+ "force-di": {
+  "total": 61,
+  "pass": 56,
+  "open": {
+   "di_BindingParamTest": [
+    "givenStringsWhenGetParameterThenGetValues"
+   ],
+   "di_InjectorCMPFlowProxyControllerTest": "none pass",
+   "di_InjectorComponentControllerTest": [
+    "givenApexPageComponentGetInjectorIsValid",
+    "givenFlowNameWhenGetInjectorFlowProxyInstanceThenMethodCall"
+   ],
+   "di_PlatformCacheTest": [
+    "givenANewConfigSettingThenGetThatInstance"
+   ]
+  }
+ },
+ "apex-mockery": {
+  "total": 133,
+  "pass": 130,
+  "open": {
+   "ArgumentTest": [
+    "givenEqualsMatchable_matchesPrimitive",
+    "givenListOf10MixType_whenOfListIsCalledWithList_matchesElementsInOrder",
+    "givenTypeMatchable_matchesCollection"
+   ]
+  }
+ },
+ "selector": {
+  "total": 160,
+  "pass": 160,
+  "open": {}
+ },
+ "SObjectFabricator": {
+  "total": 124,
+  "pass": 123,
+  "open": {
+   "sfab_FabricatedSObjectTest": [
+    "toSObject_whenBlobSetOnEventLogFile_expectBlobValueSet"
+   ]
+  }
+ },
+ "dreamhouse-sfdx": {
+  "total": 38,
+  "pass": 27,
+  "open": {
+   "BotTest": [
+    "testFindProperties",
+    "testFindPropertiesByBedrooms"
+   ],
+   "PostPriceChangeToSlackTest": "none pass",
+   "PropertyControllerTest": "none pass",
+   "PushPriceChangeNotificationTest": "none pass",
+   "RejectDuplicateFavoriteTest": "none pass"
+  }
+ },
+ "NPSP": {
+  "total": 3999,
+  "pass": 3956,
+  "open": {
+   "ADDR_Validator_TEST": [
+    "hasAccessShouldReturnFalseWhenUserHasNoAcceessOnAddress"
+   ],
+   "BDE_BatchDataEntry_TEST": "none pass",
+   "BDI_DataImportFLSService_TEST": [
+    "givenRecordHasLookupFieldPopulatedInMemoryThenAssertFieldInvalidated"
+   ],
+   "BDI_DataImport_TEST2": [
+    "givenUserHasOnlyReadAccessWhenUsingCMTMapThenImportsShouldFail",
+    "givenUserHasOnlyReadAccessWhenUsingHelpTextMapThenImportsShouldFail"
+   ],
+   "CONV_Account_Conversion_BATCH_TEST": [
+    "testAccountConversion1to1"
+   ],
+   "CON_ContactMerge_TEST": [
+    "loadMergePageFailsWithNoDeleteRecordAccess",
+    "shouldDisplayErrorWithNoDeletePermission"
+   ],
+   "CRLP_RecalculateBTN_TEST": [
+    "test_nopermissions"
+   ],
+   "DonationHistoryController_TEST": [
+    "shouldThrowAccessException"
+   ],
+   "ERR_Notifier_TEST": [
+    "shouldNotEmailErrorsWithHeapLimit",
+    "shouldNotPostErrorsToChatterWithHeapLimit"
+   ],
+   "HH_ManageHH_TEST": [
+    "testExistingHHObject",
+    "testNewHHObject"
+   ],
+   "OPP_OpportunityNaming_TEST": [
+    "shouldGenerateOppNameWhenNonEnglishUserClicksRefreshName",
+    "shouldGenerateOppNameWhenNonEnglishUserCreatesAnOpp",
+    "shouldGenerateOppNameWhenNonEnglishUserExecutesTheBatch"
+   ],
+   "PMT_RefundController_TEST": [
+    "userWithNoPermissionShouldNotBeAbleToPerformAnyRefundAction"
+   ],
+   "RD2_ElevateInformation_TEST": [
+    "shouldReturnCorrectPermsForLimitedAccessUser",
+    "shouldReturnFalseWhenUserCannotModifyRD"
+   ],
+   "RD2_EntryFormController_TEST": [
+    "shouldReturnFalseWhenUserIsMissingPermissions"
+   ],
+   "RD2_PauseForm_TEST": [
+    "shouldNotReturnPauseDataWhenUserDoesNotHaveCreateAndEditPermissions"
+   ],
+   "STG_SettingsManager_TEST": [
+    "shouldBlockUpdateRDSettingWhenUserDoesNotHaveUpdatePermission",
+    "shouldPreventUpdateErrorSettingsWhenUserDoesNotHaveUpdatePermission"
+   ],
+   "UTIL_Permissions_TEST": [
+    "readOnlyUserCannotReadCustomFieldException",
+    "readOnlyUserCannotReadCustomObjectException",
+    "readOnlyUserCannotUpdateStandardFieldException",
+    "readOnlyUserCannotUpdateStandardObjectException",
+    "shouldReturnFalseForReadOnlyUserOnCustomObjectAndFields",
+    "shouldReturnFalseForUserWithoutCreateAccessToFieldByString",
+    "shouldReturnFalseForUserWithoutDeleteAccessToCustomFieldByString",
+    "shouldReturnFalseForUserWithoutReadAccessToCustomFieldByString",
+    "shouldReturnFalseForUserWithoutUpdateAccessToFieldByString",
+    "shouldThrowExceptionForUserWithoutCreateAccessToFieldByDescribeFieldResult",
+    "shouldThrowExceptionForUserWithoutCreateAccessToObjectByString",
+    "shouldThrowExceptionForUserWithoutDeleteAccessToObjectByString",
+    "shouldThrowExceptionForUserWithoutEditAccessToObjectByString",
+    "shouldThrowExceptionForUserWithoutReadAccessToObjectByString"
+   ],
+   "fflib_QueryFactoryTest": [
+    "checkFieldRead_fail",
+    "checkObjectRead_fail"
+   ],
+   "fflib_SecurityUtilsTest": [
+    "readonly_field_access",
+    "readonly_objectAndField_access",
+    "readonly_object_access"
+   ]
+  }
+ },
+ "EDA": {
+  "total": 2357,
+  "pass": 2341,
+  "open": {
+   "ACCT_AdministrativeNameRefresh_TEST": [
+    "newContactNewAdminAccSpanish",
+    "shouldAppendPrefixSuffixAdministrativeAcctSpanish"
+   ],
+   "ACCT_IndividualAccounts_TEST": [
+    "newContactNewHHAccSpanish",
+    "shouldAppendPrefixSuffixHHSpanish"
+   ],
+   "ADDR_Addresses_UTIL_TEST": [
+    "testGetMapParentIdListAddrsNull"
+   ],
+   "ADDR_AdminAcc_TEST": [
+    "updateAdminAccountBillingStreetWithMultilineStreetValue"
+   ],
+   "ADDR_Contact_TEST": [
+    "updateContactMailingStreetWithMultiLineStreetValue"
+   ],
+   "ADDR_HouseholdAcc_TEST": [
+    "insertContactWithMultilineStreetValue"
+   ],
+   "AFFL_AccRecordType_TEST": [
+    "insertAfflWAccRecTypeEnforced_FieldNames_Spanish"
+   ],
+   "CON_PrimaryAffls_TEST": [
+    "insertContactPrimaryAfflWAccRecTypeUnenforced_Spanish",
+    "updateContactPrimaryAfflWAccRecTypeUnenforced_Spanish",
+    "updateMultipleContactPrimaryAfflWAccRecTypeUnenforced_Spanish"
+   ],
+   "COS_StartEndTime_TEST": [
+    "setTimeBlockOnUpdateWithExistingStartEndTimesThrowsError"
+   ],
+   "ERR_Notifier_TEST": [
+    "shouldNotEmailErrorsWithHeapLimit"
+   ],
+   "RenameLeadConvertedAccounts_TEST": [
+    "convertLeadAdminRecordType"
+   ],
+   "STG_InstallScript_TEST": [
+    "changeAdminAccAddressParent"
+   ]
+  }
+ },
+ "trigger-lib": {
+  "total": 1549,
+  "pass": 1548,
+  "open": {
+   "AfterInsertTest": [
+    "mockWithParentWithoutRealQuery"
+   ]
+  }
+ },
+ "Portwood": {
+  "total": 2719,
+  "pass": 2566,
+  "open": {
+   "DocGenAiEditGuardTest": [
+    "aDroppedMergeTagIsReportedByName",
+    "aGrowingEditIsNotFlaggedAsShrinkage",
+    "aLostTableIsReported",
+    "addingATableIsNotFlagged",
+    "closingLoopTagsAreNotReportedSeparately",
+    "droppedPageRuleIsReported",
+    "faithfulEditReportsNothing",
+    "severalDroppedTagsAreCounted",
+    "truncationIsReported"
+   ],
+   "DocGenAiHtmlValidatorTest": [
+    "visualforceStyleTagsAreRewritten"
+   ],
+   "DocGenBrowserPdfTest": [
+    "keepIndividualFilesAttachesEachPdfToItsRecordAndTheJob",
+    "keepIndividualFilesServesARecordFileLargerThanOneMiB",
+    "keepIndividualFilesSurvivesAnObjectThatRejectsPublishLocation",
+    "readsOnePinnedPdfAtTheSourceLimit",
+    "readsPinnedVersionsInOrdinalOrderAndRejectsUnavailableBytes",
+    "rejectsReadWhoseCombinedSizeExceedsOneMiB",
+    "rendersOnlyMissingSourceAndSavesAStandalonePrivatePdf",
+    "rendersWordOutputTemplateIntoStandalonePrivateDocxAndServesSources"
+   ],
+   "DocGenBulkFlowActionTest": [
+    "testUnknownReportFailsOnOutputsNotTheInterview"
+   ],
+   "DocGenButtonControllerTest": [
+    "sendGeneratedEmail_generatesAttachmentAndSends",
+    "sendGeneratedEmail_pinnedButton_ignoresTheClientsTemplateChoice",
+    "sendGeneratedEmail_unpinnedButton_acceptsTemplateForTheRecordObject"
+   ],
+   "DocGenCanvasSaveTests": [
+    "aBlankBodyCannotReplaceARealOne",
+    "activatingTheSavedVersionLeavesTheTemplateIntact",
+    "newVersionClonesEveryAuthoringField",
+    "saveSweepsEveryPriorActiveVersion",
+    "savedBodyIsWhatTheVersionServesBack"
+   ],
+   "DocGenControllerCoverageTest": [
+    "generatePdfAsyncEnqueuesQueueable",
+    "pdfStatusIgnoresNewerPdfsFromElsewhere",
+    "pdfStatusReturnsTheFileEachJobSaved"
+   ],
+   "DocGenControllerTests": [
+    "guardDoesNotBlockLegitimateEditsOrNewTemplates",
+    "testDeleteContentVersionDocument_unauthorizedAccessDenied",
+    "testGetContentVersionBase64_unauthorizedAccessDenied",
+    "testGetContentVersionSize_unauthorizedAccessDenied",
+    "testImportReportConfigInvalidId",
+    "testSaveDocumentChunkMultiChunk"
+   ],
+   "DocGenDeclineToggleTest": [
+    "declineSignature_allowedByDefault"
+   ],
+   "DocGenEinsteinProviderTest": [
+    "aBlankSettingFallsBackToTheDefaultTemplate",
+    "aRealPromptExercisesTheCalloutPathAndFailsUsefully",
+    "theConfiguredTemplateNameIsResolved"
+   ],
+   "DocGenEmailTemplateTest": [
+    "assetTags_resolveInEmailBody",
+    "controller_resolveAssetPublicUrl",
+    "messageOverride_replacesMessage"
+   ],
+   "DocGenFieldWritebackCoverageTest": [
+    "performWritebackLogsUnusableRelatedRecordIds"
+   ],
+   "DocGenFlowActionVersionTest": [
+    "fileUserCannotSee_reportsNotFound",
+    "viewOnlyUser_getsClearPermissionError"
+   ],
+   "DocGenFontTest": [
+    "authorCanUseVerifiedFontsWithoutManagementPermission",
+    "exactFaceAndMissingMergedGlyph",
+    "fileSpecimenAndCurrentProofRequired",
+    "fontTagCatalogAndAuthorAccess",
+    "fontTagKeepsRetiredRevisionAndFallsBackOnMissingGlyphs",
+    "fontTagsRejectMisuseAndUnverifiedFaces",
+    "fontTagsSurviveGiantParentResolution",
+    "giantRowsArePresentBeforeFontsAndGlyphsArePrepared",
+    "htmlTemplateFontTagMergesBodyAndChrome",
+    "immutableRegistryAndImageIsolation",
+    "importantFontValuesStillRequireExactFace",
+    "importantLayoutStylesPreserveVerifiedFaces",
+    "missingOrChangedFontFileCannotRender",
+    "nativeFileProofRunsInBackground",
+    "nativeFileUploadAndPrivateJobResult",
+    "nestedFontTagsUseExactRegularAndBoldFaces",
+    "newerFileVersionDoesNotChangePinnedFont",
+    "originalLicenseWhitespaceSurvivesPublication",
+    "pinnedRuntimeDoesNotLoadFontBytes",
+    "preserveCustomGlyphsWithoutChangingLegacyText",
+    "stableApiNameFontTagSurvivesRevisionChanges",
+    "stagedIsNotPublishedOrRetired"
+   ],
+   "DocGenGiantOfficeTest": [
+    "excelLoopRowIsLiftedAndTheSheetMakesRoomForEveryRecord",
+    "powerPointTableRowLoopIsLifted"
+   ],
+   "DocGenGuidedSigningTest": [
+    "compositeFinalizeAndCertificate",
+    "compositedDrawnPath_firesWriteback",
+    "compositedPath_stampsDocumentHashOnAudit",
+    "multiSigner_uploadVerificationReturnsAllSigners",
+    "sequentialComposite_handsOffToTriggerForNextSigner"
+   ],
+   "DocGenHtmlTemplateTest": [
+    "richTextAbsoluteFileUrlUsesRelativePdfPath",
+    "richTextForeignFileUrlIsDiscarded",
+    "saveAndPublishHtmlBodyUsesTemplatePageSetupWhenActiveVersionHasNone"
+   ],
+   "DocGenLargeBodyTest": [
+    "pageCounterScanMatchesTheRegexOnEdgeCases"
+   ],
+   "DocGenLargeSigningPdfTest": [
+    "stagedUpload_roundTripFinalizesAndCleansUp"
+   ],
+   "DocGenMiscTests": [
+    "testAsyncExcelRenumberAllowsPeakAboveBudgetUnderLimit",
+    "testExcelDateAndCheckboxMergeValuesAreTypedCells",
+    "testExcelFormulaRemapSharedAbsoluteAndRunningTotals",
+    "testExcelGenerationRecalculatesAndDropsCalcChain",
+    "testExcelLoopFormulasFollowClonedRows",
+    "testExcelMultilineValueStaysSpreadsheetml",
+    "testExcelNestedLoopInOneRowKeepsOuterFieldOnEveryRow",
+    "testExcelNumericMergeValuesAreNumericCells",
+    "testExcelRenumberRewritesHeadAndTailTogether",
+    "testExcelSelfClosingCellBeforeSharedString",
+    "testExcelSheetRangesFollowLoopRows",
+    "testGetRecordDataV3MultiLevel",
+    "testWordTableRowFieldBeforeLoopRepeatsWithEveryRecord"
+   ],
+   "DocGenPdfMergeFlowActionTest": [
+    "rejectsInaccessiblePrivateFiles"
+   ],
+   "DocGenPdfMergerTest": [
+    "differentNonLatinCharsetsAreNotDeduped",
+    "identicalNonLatinDocumentsDedupeFontWithoutCorruption"
+   ],
+   "DocGenRichTextBoundaryTest": [
+    "scannerMatchesTheRegexChainOnEdgeCases",
+    "scannerMatchesTheRegexChainOnGeneratedInput"
+   ],
+   "DocGenSarahFixesTest": [
+    "testSaveCompositedSignedPdfNamesFromFormat",
+    "testSendSignerCompletionEmailsNoThrow"
+   ],
+   "DocGenSignatureControllerCoverageTest": [
+    "certificateRosterIncludesAuditOfCompletedSigner",
+    "fetchDocumentDataConvertsLegacyDocxAndReusesPublicLink",
+    "resolveClientIpPrefersServerObservedHeaders",
+    "savePdfSignatureReportsRemainingSigners"
+   ],
+   "DocGenSignatureImmutabilityTest": [
+    "protectedSignedFileBlocksDeleteEditAndNewVersion",
+    "unprotectedFilesRemainEditableAndVersionable"
+   ],
+   "DocGenSignaturePdfTests": [
+    "testGuestContext_completionEmails_noSilentFailures",
+    "testSavePdfSignature_noStampingEvent",
+    "testSavePdfSignature_snapshotBacked_leavesInProgressForFinalizer",
+    "testSavePdfSignature_success",
+    "testSnapshotFinalizeQueueable_attachesSignedDocAndHash"
+   ],
+   "DocGenSignatureSenderCoverageTest": [
+    "buildSignaturePreviewImageMap_reusesLinksAndSkipsBadSources"
+   ],
+   "DocGenSignatureServiceCoverageTest": [
+    "signaturePdfQueueableFinalizesRequest",
+    "signaturePdfQueueableToleratesTempCleanupFailure"
+   ],
+   "DocGenSignatureTests": [
+    "compositedPdfDmlFailure_rollsBackSignerAuditAndLogsError",
+    "saveSignature_ignoresFutureSignerPendingPlacements",
+    "saveSignature_persistsValidatedFormFieldJson",
+    "testBuildSignaturePreviewImageMap_createsPublicLinkForHtmlImageSource",
+    "testCaptureClientIp_viaTestContext",
+    "testCompletionEmails_attachmentOverloads_neverThrow",
+    "testDeclineSignature",
+    "testFetchDocumentData_returnsDeclinedCardAfterDecline",
+    "testMultiSignerFlow_twoSigners",
+    "testResolveClientIp_rejectsGarbage",
+    "testSaveSignature_expiredSigner",
+    "testSaveSignature_success",
+    "testTemplateSignaturePdfQueueable_execute",
+    "testTemplateSignaturePdfQueueable_execute_noRelatedRecord",
+    "testTemplateSignaturePdfQueueable_execute_noTemplate",
+    "testTemplateSignaturePdfQueueable_execute_withAuditRecords",
+    "testTemplateSignaturePdfQueueable_withTitleFormat_emptyFalls_v180Issue42",
+    "testTemplateSignaturePdfQueueable_withTitleFormat_v180Issue42",
+    "testTrigger_allSignedWithTemplate"
+   ],
+   "DocGenSignerConsentTest": [
+    "auditConsentText_cannotChange",
+    "certificate_printsAgreedTextEscaped",
+    "saveCompositedSignedPdf_storesBuiltInText",
+    "savePdfSignature_storesTemplateText"
+   ],
+   "DocGenTemplateSigQueueableCoverageTest": [
+    "finalizeAttachesSignedPdfStampsAuditHashAndMarksSigned",
+    "finalizeClearsAndPurgesTheFrozenSnapshot",
+    "signerFormValuesDoNotBlockFinalize",
+    "titleFormatResolvesAgainstRelatedRecord",
+    "unparseableTitleFormatFallsBackToTemplateName"
+   ],
+   "DocGenTests": [
+    "testVersioning"
+   ],
+   "DocGenTimeFormatTest": [
+    "documentTitleSupportsTimeAndZone",
+    "fallbackCoversBlankAndInvalidFieldValues",
+    "giantQueryParentTagsResolveZoneFromRelatedRecord",
+    "literalZoneOverridesRunningUser",
+    "zoneReadFromRecordField",
+    "zoneWithDateKeywordAndNoPattern"
+   ],
+   "DocGenUploadedPdfFeatureTest": [
+    "sequentialCompletionPreservesOriginalAndRejectsStaleOutput"
+   ],
+   "DocGenZeroCoverageTest": [
+    "pdfSaveQueueableEnqueuesAndExecutes",
+    "signaturePdfQueueableExecutesAndShortcircuits",
+    "templateSignaturePdfQueueableExecutesAndShortcircuits"
+   ]
+  }
+ },
+ "rflib": {
+  "total": 1041,
+  "pass": 1010,
+  "open": {
+   "rflib_ApplicationEventArchiverTest": [
+    "testExecuteWithNumberOfRetainedDays",
+    "testExecuteWithQueryLimit"
+   ],
+   "rflib_BigObjectQueryControllerTest": [
+    "testDescribeConfig_DropsFieldsTheUserCannotRead",
+    "testDescribeConfig_RejectsUsersWithoutObjectAccess"
+   ],
+   "rflib_CustomSettingsEditorControllerTest": [
+    "testDeleteCustomSettingRecord_NonExistentRecordId",
+    "testSaveCustomSetting_Insert"
+   ],
+   "rflib_DatabaseDmlExecutorTest": "none pass",
+   "rflib_DatabaseQueryExecutorTest": [
+    "testFetch"
+   ],
+   "rflib_DefaultLoggerTest": [
+    "testBatchLogEventPublisher_MixedEventTypes"
+   ],
+   "rflib_HttpRequestTest": [
+    "testSetBodyAsDocument"
+   ],
+   "rflib_PermissionsExplorerControllerTest": [
+    "testGetApexSecurityForAllProfiles_RestApiDisabled",
+    "testGetApexSecurityForAllProfiles_RestApiDisabled_ResultOfMoreThanMaxRecordLimitUsesApexCursor",
+    "testGetApexSecurityForAllProfiles_RestApiEnabled_ResultOfLessThanMaxRecordLimitUsesApex",
+    "testGetApexSecurityUser_RestApiDisabled",
+    "testGetFieldLevelSecurityForAllProfiles_RestApiDisabled",
+    "testGetFieldLevelSecurityForAllProfiles_RestApiDisabled_ResultOfMoreThanMaxRecordLimitUsesApexCursor",
+    "testGetFieldLevelSecurityForAllProfiles_RestApiEnabled_ResultOfLessThanMaxRecordLimitUsesApex",
+    "testGetFieldLevelSecurityUser_RestApiDisabled",
+    "testGetNonPermissionableFields_StopsBeforeHeapLimit",
+    "testGetObjectLevelSecurityForAllProfiles_RestApiDisabled",
+    "testGetObjectLevelSecurityForAllProfiles_RestApiDisabled_ResultOfMoreThanMaxRecordLimitUsesApexCursor",
+    "testGetObjectLevelSecurityForAllProfiles_RestApiEnabled_ResultOfLessThanMaxRecordLimitUsesApex",
+    "testGetObjectLevelSecurityUser_RestApiDisabled"
+   ],
+   "rflib_PublicGroupMemberManagerCtrlTest": [
+    "testAddUserToGroup_OpsCenterUserWithoutPermission",
+    "testRemoveUserFromGroup_OpsCenterUserWithoutPermission",
+    "testRemoveUserFromGroup_Success"
+   ],
+   "rflib_RetryableActionManagerTest": [
+    "testExecute_HandlerThrowsException"
+   ],
+   "rflib_SOQL_Test": [
+    "toListWithTypeOfElse"
+   ],
+   "rflib_UserPermSetManagerControllerTest": [
+    "testAssignPermissionSet_InvalidPermissionSetId",
+    "testAssignPermissionSet_OpsCenterUserWithoutAssignPermission",
+    "testDeletePermissionSetAssignment_OpsCenterUserWithoutAssignPermission"
+   ]
+  }
+ },
+ "kerndx": {
+  "total": 6882,
+  "pass": 6498,
+  "open": {
+   "API_Base_TEST": [
+    "shouldCompleteASynchronousInboundSaveOfALongestSecretBearingJsonRequest"
+   ],
+   "API_Outbound_TEST": [
+    "shouldNotResendAfterASuccessfulResponseUnlessTheRequestIsSafeToRepeat",
+    "shouldNotScheduleARetryForAFailureTheStrategyDenylists",
+    "shouldRetryAHandlerExceptionOnlyWhenItsTypeIsOptedIn",
+    "shouldRetryAPostThatGotNoResponseWhenTheHandlerListsCalloutException"
+   ],
+   "API_PostExample_TEST": [
+    "getBaseUrl"
+   ],
+   "CTRL_ChainMonitorRedrive_TEST": [
+    "shouldMapEngineFailureToRetryFailedLabel",
+    "shouldMapSnapshotOverflowToRestartFailedLabel",
+    "shouldRefuseRestartForBystander",
+    "shouldRefuseRestartNotDeclaredForGrantee",
+    "shouldRefuseRestartWhenSnapshotIsNotAnObjectForGrantee",
+    "shouldRefuseRetryForBystander",
+    "shouldRefuseRetryForIneligibleChain",
+    "shouldRefuseRetryOfPermanentFailureForGrantee",
+    "shouldRefuseRetryWhenCapabilityFlagInactive",
+    "shouldRefuseRetryWhenContextUnparseableForGrantee",
+    "shouldRefuseRetryWhenDuplicateRunForGrantee",
+    "shouldRefuseRetryWhileSuspendedForGrantee",
+    "shouldRestartDeclaredChainAsGrantee",
+    "shouldRetryFailedChainAsGrantee"
+   ],
+   "CTRL_ChainMonitor_TEST": [
+    "shouldPopulateSummaryDtoFields",
+    "shouldReturnChainDetailWithParsedSteps"
+   ],
+   "CTRL_ExecuteSearch_TEST": "none pass",
+   "CTRL_HealthCheck_TEST": [
+    "repairRestoresTheConfiguredIntervalWhenPlatformJobsAreMissingAndTheJobRunnerRowNamesIt",
+    "shouldWarnWhenAMaskingTargetNamesACallerClassOnAnotherObject"
+   ],
+   "CTRL_LogConsole_TEST": [
+    "shouldFilterOffsetBearingCustomRangeByAbsoluteInstant"
+   ],
+   "CTRL_MaskingAdvisor_TEST": [
+    "describeFieldsShowsTheRuleOfADeployedTargetOnTheFieldItNames",
+    "getOrgPostureInventoryResolvesObjectIdentityViaSelectorSeams",
+    "getOrgPostureSummaryCountsCallerClassOnAStandardObject",
+    "listObjectsReturnsSelectableObjectOptions",
+    "shouldShowTheTargetOnItsFieldWhenFieldDetailsCannotBeRead"
+   ],
+   "CTRL_RetryApiIssueBulkRetry_TEST": [
+    "shouldStopBeforeTheCpuTimeRunsOut"
+   ],
+   "CTRL_ScheduledJob_TEST": [
+    "shouldNotStoreTheListInOrgCache",
+    "shouldReturnSchedulableClasses",
+    "shouldTellTheEditorThatNoResolverIsRegistered"
+   ],
+   "CTRL_TableDataSource_TEST": [
+    "invalidControllerName"
+   ],
+   "DML_Builder_TEST": [
+    "allowPartialUpdateWithoutEditPermissionReportsWhatTheUserModeRefusalDoes",
+    "bypassSharingAloneRefusesAChildOfAnotherObjectWhoseParentFieldTheUserCannotCreate",
+    "bypassSharingAloneRefusesAChildWhoseParentIsFoundByAKeyTheUserCannotRead",
+    "bypassSharingAloneRefusesAnUpsertOnAKeyTheUserCannotRead",
+    "bypassSharingAloneSavesAChildWhoseParentIsFoundByAKeyTheUserCanRead",
+    "bypassSharingAloneWithAllowPartialReportsTheRefusalPerRow",
+    "shouldApplyExpectedRefusalOnTheAsyncLeg",
+    "shouldReturnErrorsForPartialUndeleteFailure",
+    "shouldReturnResultMetricsForUndeleteOperation",
+    "userModeRefusesAnUpsertByIdFromAUserWhoCannotCreate"
+   ],
+   "DML_SharingProxy_TEST": [
+    "shouldBypassSharingForAllOperations",
+    "shouldEnforceSharingForExternalIdUpsert"
+   ],
+   "DML_Transaction_TEST": [
+    "commitWorkFalseRefusesAnUpdateWhoseParentFieldTheUserCannotEdit",
+    "commitWorkShouldReissueLockRefusedRowsForEveryOperationKind"
+   ],
+   "DTO_ChangeEventHeader_TEST": [
+    "shouldCopyEveryHeaderFieldFromPlatformHeader"
+   ],
+   "FLOW_CallApiAsync_TEST": [
+    "shouldChangeNothingWhenTheRefusalNamesNoCall",
+    "shouldCountNoWaitingCallWhenEverySaveWasRefused",
+    "shouldCountTheUnsavedCallsInTheWaitingWarning",
+    "shouldKeepTheWaitAtTwoHundredFortyMinutesWhenTheLastWaitWasTwoHundredForty",
+    "shouldLeaveACallTheSaveRefusedOutOfTheWaitingWarning",
+    "shouldNotSendACallWhoseRetryingSaveWasRefused",
+    "shouldReturnNormallyWhenTheSameSavedCallIsGivenTwice",
+    "shouldReturnNormallyWhenTheSaveOfANewCallWasRefused",
+    "shouldSaveAnUnsavedCallAtRetryWhenTheStartIsRefused",
+    "shouldScheduleARefusedCallTheRunningUserCannotEdit",
+    "shouldStartNoJobWhenEveryRetryingSaveWasRefused",
+    "shouldStartTheLadderWhenTheLastWaitCannotBeRead",
+    "shouldWaitByStatusWhenOneLaunchMixesQueuedAndRetryCalls",
+    "shouldWaitFifteenMinutesWhenAQueuedCallIsRefused",
+    "shouldWaitOneHundredTwentyMinutesWhenTheLastWaitWasSixty",
+    "shouldWaitSixtyMinutesWhenTheLastWaitWasThirty",
+    "shouldWaitThirtyMinutesWhenTheLastWaitWasFifteen",
+    "shouldWaitTwoHundredFortyMinutesWhenTheLastWaitWasOneHundredTwenty",
+    "shouldWriteNoErrorEntryForARefusalTheCallerHandles"
+   ],
+   "FLOW_CallApi_TEST": [
+    "executeWithMalformedJsonResponse"
+   ],
+   "FLOW_GetPicklistValues_TEST": [
+    "shouldRetrievePicklistValuesSuccessfully",
+    "shouldReturnCachedResponseOnSecondCall"
+   ],
+   "FLOW_SendEmailSender_TEST": [
+    "shouldDecideTheSenderForEachRequestOfOneCall",
+    "shouldFailWithAMessageOfItsOwnWhenSalesforceGivesNoReason",
+    "shouldFailWithTheMessageOfSalesforceWhenTheFlowCannotSend",
+    "shouldLogTheSameFlowMessageOnceForEachCall",
+    "shouldSendFromTheRunningUserWhenTheSenderIsEmptyOrOnlySpaces",
+    "shouldSendFromTheStoredOrgWideAddressWhateverItsCase"
+   ],
+   "FLOW_SendEmail_TEST": [
+    "activityLoggingEmptiesTheMemoryCache",
+    "failedEmailConstructionBadId",
+    "failedFlowInvocation",
+    "failedLogActivityDmlError",
+    "failedUsingDeletedRecordIdNoActivity",
+    "shouldWriteNoBypassEntryWhenTheRecipientEmailIsRead",
+    "successfulCustomLoggingActivityUsingUserId",
+    "successfulLogActivity",
+    "successfulStandardLoggingWithoutActivityUsingContactId",
+    "successfulStandardLoggingWithoutActivityUsingUserId",
+    "successfulUsingContactId",
+    "successfulUsingEmailAddress",
+    "successfulUsingUserIdNoActivity"
+   ],
+   "LOG_Builder_TEST": [
+    "builderEmitsErrorWithExceptionAndRecord",
+    "builderEmitsErrorWithExceptionAndSummary",
+    "builderEmitsErrorWithExceptionWithoutRecord",
+    "errorWithIdWritesCorrectValuesForException",
+    "errorWritesCorrectValuesForException",
+    "setGlobalContextFallsBackForNonSerializableObjects"
+   ],
+   "LOG_Engine_TEST": [
+    "logUndeleteResult",
+    "setGlobalContextStoresEveryValueAsText",
+    "shouldCarryTheRefusedRowIdForEveryResultType",
+    "shouldLogUndeleteResults",
+    "shouldResolveSourceAsTheWritersPlainName",
+    "shouldStoreTheSourceWithoutANamespaceApexCanSee"
+   ],
+   "MAP_SObject_TEST": [
+    "shouldMatchCaseInsensitivelyWithMapLookup",
+    "shouldNotMatchDifferentCaseWhenCaseSensitive"
+   ],
+   "QRY_BuilderBypassSharing_TEST": [
+    "bypassSharingAloneChecksATypeofWhoseWhenNamesLocationLikeAnyObject",
+    "bypassSharingAloneCountsWithAChildQueryTheCountDoesNotRead",
+    "bypassSharingAloneLeavesAPathThroughMoreThanFiveParentsToSoql",
+    "bypassSharingAloneNeverReturnsAnAggregateFunctionWrittenAsSelectedText",
+    "bypassSharingAloneReadsAChildRelationshipNameWrittenAsSoqlAcceptsIt",
+    "bypassSharingAloneReadsANameRecordFieldThatTheRelatedObjectHides",
+    "bypassSharingAloneReadsTheUserFieldsOfTheNameRecordForAStandardUser",
+    "bypassSharingAloneRefusesAChildQueryThroughALookupTheUserCannotRead",
+    "bypassSharingAloneRefusesAPathInAChildQueryThroughAnotherLookupTheUserCannotRead",
+    "bypassSharingAloneRefusesAPathThroughALookupTheUserCannotRead",
+    "bypassSharingAloneRefusesAPathThroughAParentObjectTheUserCannotRead",
+    "bypassSharingAloneRefusesASelectedPathThroughALookupTheUserCannotRead",
+    "bypassSharingAloneRefusesATypeofWithATypeTheUserCannotRead",
+    "bypassSharingAloneRefusesSelectedTextItCannotCheckForAUserWhoCanReadEverything",
+    "bypassSharingAloneRefusesTheTypeOfTheRelatedRecordWithoutReadOnTheLookup",
+    "bypassSharingAloneRefusesTheUserFieldsOfTheNameRecordForAMinimumAccessUser"
+   ],
+   "QRY_Builder_TEST": [
+    "calendarMonthBucketsUnderUserModeReturnBuckets",
+    "countKeepsTheDataCategoryFilter",
+    "dateBucketReportReturnsCountsPerCalendarMonth",
+    "dayOnlyBucketReadsBackAsDate",
+    "distinctCalendarMonthsReadBackWithoutAggregate",
+    "getPageGuardCountsOnlyTheRowsInScope",
+    "havingCountListAboveIntegerRangeThrowsQueryException",
+    "proximityConditionExecutesAsValidSoql",
+    "shouldKeepTheQueryTextForDistanceCoordinatesInEveryNumberForm",
+    "shouldKeepTheQueryTextForReleasedFieldNameShapes"
+   ],
+   "QRY_Engine_TEST": [
+    "memoryCacheReportsHeapGuardDecline",
+    "shouldKeepABypassedCachedReadThatDependsOnTheUserPerUser",
+    "shouldNotCacheWhenLockForReferenceEnabled",
+    "shouldNotCacheWhenLockForViewEnabled",
+    "shouldReturnEveryMockWhenALongConditionHasNoListToSplit",
+    "shouldReturnEveryMockWhenAReadNeedsTooManyChecks",
+    "shouldReturnEveryMockWhenAReadNeedsTooManyFormulas",
+    "shouldReturnEveryMockWhenOneValueIsTooLongForAFormula",
+    "shouldReturnTheMatchingMocksForAPicklistCondition",
+    "shouldShareABypassedCachedReadThatIsTheSameForEveryUser",
+    "systemModeReadStepsDownToMemoryWhenPlatformCacheRefuses"
+   ],
+   "SEL_ApexTypeImplementor_TEST": [
+    "shouldReturnTheConcreteSchedulableClassesOfThisPackage"
+   ],
+   "SEL_ApiIssue_TEST": [
+    "shouldHideARowFromAUserWithoutSharing",
+    "shouldLetAUserWithoutAccessToTheReusableDataProtectionUpdateAnIssueLoadedByFindById",
+    "shouldReturnARowToAUserItIsSharedWith",
+    "shouldThrowForAUserWithoutFieldRead"
+   ],
+   "SEL_CustomPermission_TEST": [
+    "realGroupAssignmentGrantsPermissionHeldByItsPermissionSet"
+   ],
+   "SEL_EntityDefinition_TEST": [
+    "findSelectableObjectsExcludesNonTriggerableObjects",
+    "findSelectableObjectsQueriesNamespacePrefix",
+    "findSelectableObjectsReturnsCustomizableObjects"
+   ],
+   "SEL_FieldDefinition_TEST": [
+    "findByDurableIdsReturnsTheFieldForAUserWithoutAccessToItsObject",
+    "findByDurableIdsReturnsTheFieldWithTheNameOfItsObject",
+    "findByEntityReturnsFieldsForKnownObject"
+   ],
+   "SEL_Hierarchy_TEST": [
+    "findAllAncestorsHandlesInaccessibleParentDueToSharing",
+    "findUltimateParentHandlesInaccessibleParentDueToSharing",
+    "findUltimateParentsHandlesInaccessibleParentDueToSharingBulk"
+   ],
+   "SEL_MaskingTarget_TEST": [
+    "findAllForSObjectTypeLoadsShippedConfigurationViaProductionPath",
+    "shouldFindNoFieldNameForATargetWithoutAFieldDurableId",
+    "shouldFindTheFieldNameOfATargetThatStoresTheFieldDurableId",
+    "shouldShipAJwtTargetOnApiCallAndApiIssue"
+   ],
+   "SEL_User_TEST": [
+    "getCurrentUser"
+   ],
+   "SEL_ValidationRules_TEST": [
+    "cacheOverrideAllowsInjectedRules",
+    "cacheOverrideIsUsedInsteadOfRealCache",
+    "groupsOverrideExercisesLoadingPath",
+    "loadingHandlesBlankTimingAndOperations",
+    "loadingHandlesMultipleOperations",
+    "loadingIgnoresInvalidOperationCombinations",
+    "loadingSkipsGroupsWithNullTriggerSetting",
+    "shouldResolveObjectApiNameFromEntityDefinition",
+    "validationRuleWithGroupHandlesNamespacedObjects",
+    "validationRuleWithGroupHandlesNullTriggerSetting",
+    "validationRuleWithGroupSetsPropertiesCorrectly"
+   ],
+   "SVC_EncryptedValue_TEST": [
+    "readsAMissingKeyRowOnlyOnce",
+    "shouldHoldAKeyMadeByAnEarlierTransaction"
+   ],
+   "TRG_LogBatchApexError_TEST": "does not run",
+   "TRG_PersistLogEntry_TEST": [
+    "shouldAggregateFullChunkWithinGovernorBudget"
+   ],
+   "TST_BuilderInternal_TEST": [
+    "factoryGetListSObjectInstanceWithoutInsertAppliesReadOnlyMocks",
+    "factoryPutSObjectWithMetadataRelationship"
+   ],
+   "TST_Builder_TEST": [
+    "buildListWithReadOnlySObjectListAsRelationship",
+    "buildNonCreatableSObjectThrowsException",
+    "shouldThrowErrorWhenFactoryProviderDoesNotSupportChildren",
+    "withDefaultedFieldAcceptsFieldNamesForStandardLookups",
+    "withoutInsertionTrueShouldAssignMockIdsToDefaultedParentRecords"
+   ],
+   "TST_Factory_TEST": [
+    "createPermissionSetAssignments",
+    "insertUserWithOneHiddenFieldShouldHideOnlyThatField",
+    "insertUserWithOneHiddenFieldShouldWorkOnAccount",
+    "shouldRecordOneEntryForEachObjectOfASetupRecordInsert"
+   ],
+   "UTIL_AsyncChainApi_TEST": [
+    "shouldAnswerExceptionAwareFinalityProbeInsideWork",
+    "shouldFailOpenToRetryableForUnfilterableStatusCodes",
+    "shouldNotInheritRetryDelayAfterRecovery",
+    "shouldRestampFinalityBeforeErrorHandlerAfterFilterDenial"
+   ],
+   "UTIL_AsyncChainRecovery_TEST": [
+    "shouldBoundOperatorSweepAtCandidateCeiling",
+    "shouldCarryNoManualRetryOntoARestartedRun",
+    "shouldFinishARunOlderThanTheDurationFieldCanHold",
+    "shouldGiveRetriedStepFreshAttemptBudget",
+    "shouldKeepOtherStepsMessagesWhenTheMarkerHasNoRoom",
+    "shouldKeepTheSourcesRootAndContextValuesOnRestart",
+    "shouldLaunchNestedChainsFromARestartedRun",
+    "shouldLeaveSourceRecordUntouchedByRestart",
+    "shouldLeaveTailUntouchedWhenDmlBudgetRunsShort",
+    "shouldLeaveTheMarkerOffWhenTheStepLogHasNoRoomAndStillRetry",
+    "shouldLeaveTheWaitUnknownWhenTheFailedRunRecordedNoEnd",
+    "shouldLeaveTheWaitUnknownWhenTheRecordedEndIsLaterThanTheRetry",
+    "shouldLoadNewRunCorrelationIdIntoCloneContext",
+    "shouldNotTreatAContinuedFailureAsTheStepTheChainStoppedAt",
+    "shouldOverwriteTheMarkerAndTheStampOnASecondManualRetry",
+    "shouldReclaimDeclaredDeduplicationKeyOnRestartClone",
+    "shouldReclaimDeclaredDeduplicationKeyOnRetry",
+    "shouldRefuseADifferentChainOnARetriedStep",
+    "shouldRefuseRestartForNonTerminalOrCompletedStatus",
+    "shouldRefuseRestartWhenDeduplicationKeyHeldByLiveRun",
+    "shouldRefuseRestartWhenSnapshotIsNotAnObject",
+    "shouldRefuseRestartWhenSnapshotUnparseable",
+    "shouldRefuseRestartWhenStepLogUnparseableOrEmpty",
+    "shouldRefuseRestartWhileChainProcessingSuspended",
+    "shouldRefuseRestartWithoutDeclaration",
+    "shouldRefuseRestartWithoutInitialContextSnapshot",
+    "shouldRefuseRetryForNonFailedStatus",
+    "shouldRefuseRetryWhenContextIsNotAJsonObject",
+    "shouldRefuseRetryWhenContextUnparseable",
+    "shouldRefuseRetryWhenDeduplicationKeyHeldByLiveRun",
+    "shouldRefuseRetryWhenFailedStepNotIdempotent",
+    "shouldRefuseRetryWhenFailureDeclaredPermanent",
+    "shouldRefuseRetryWhenNoTerminalFailedStepRecorded",
+    "shouldRefuseRetryWhenStepLogUnparseable",
+    "shouldRefuseRetryWhileChainProcessingSuspended",
+    "shouldReserveRoomForEveryStepYetToRecordBeforeKeepingTheMarker",
+    "shouldResolveRestartAvailableForDeclaredAbortedChain",
+    "shouldResolveRestartAvailableForDeclaredFailedChain",
+    "shouldResolveRetryAvailableForIdempotentFailedStep",
+    "shouldRestartChainAsFreshCloneAndComplete",
+    "shouldRethrowNonDuplicateFailureFromRestartInsert",
+    "shouldRethrowNonDuplicateFailureFromRetryUpdate",
+    "shouldRetryFailedChainFromFailedStepAndComplete",
+    "shouldStampTheManualRetryAndKeepItsMarkerThroughTheRecoveredRun"
+   ],
+   "UTIL_AsyncChain_TEST": [
+    "shouldLaunchTheChildOnceWhenTheLaunchingStepIsRetried",
+    "shouldLeaveNoRunWhenThePlatformRefusesTheFirstJob",
+    "shouldStartAChainLaunchedFromATriggerFiredByAChainStep",
+    "shouldUseTheCallersOptionsForAChainLaunchedFromATriggerFiredByAChainStep"
+   ],
+   "UTIL_AsynchronousJobLauncher_TEST": [
+    "shouldCarryEveryItemWhenTheFirstParallelEnqueueIsRefused",
+    "shouldCarryTheChunksAfterTheOneADuplicateSignatureRefused",
+    "shouldLogTheItemsHandedBackWhenTheirJobIsRefused",
+    "shouldStillWriteAnErrorEntryForAnyOtherFailure",
+    "unexpectedErrorThrown"
+   ],
+   "UTIL_BulkUpdates_TEST": [
+    "shouldRefuseATargetFieldTheUserCanReadButNotEdit"
+   ],
+   "UTIL_Cache_TEST": [
+    "shouldFailWhenEntryExceedsMaximumSize",
+    "shouldHandleCompressionFailureGracefully",
+    "shouldHandleSimulatedGetException",
+    "shouldHandleSimulatedPutException",
+    "shouldReturnFalseWhenScopeProbeThrowsException",
+    "shouldSaveNothingFromPutAllWhenOneEntryIsTooLarge",
+    "transactionMemoryCacheEvictionMakesRoomForANewEntry",
+    "transactionMemoryCacheEvictionSkipsPastClearedEntries",
+    "transactionMemoryCachesEvictOldestAcrossOwnersUnderHeapPressure"
+   ],
+   "UTIL_CircuitBreaker_TEST": [
+    "shouldHandleCacheLoadFailure",
+    "shouldHandleCacheSaveFailure"
+   ],
+   "UTIL_Email_TEST": [
+    "shouldSendEmailWithAttachments"
+   ],
+   "UTIL_FeatureFlag_TEST": [
+    "permissionSetInsideAssignedGroupDoesNotEnableFlag",
+    "userWithAssignedPermissionSetGroupEnablesFlag"
+   ],
+   "UTIL_FormulaContext_TEST": [
+    "caseContextHandlesAllScenarios"
+   ],
+   "UTIL_FormulaFilter_TEST": [
+    "bulkContextPreLoadQueriesOncePerBatch",
+    "bulkContextPreLoadSkippedForEmptyBatch"
+   ],
+   "UTIL_FrameworkMasker_TEST": [
+    "shouldCompleteOnEveryHostileCardShape",
+    "shouldFailMaskingWhenTheFieldATargetNamesCannotBeFound",
+    "shouldFallBackWhenJsonKeyBatchParseFails",
+    "shouldIdentifyEveryShippedLogEventTargetAsALogEntryTarget",
+    "shouldIdentifyTheShippedLogEventTargetsWhenTheSelectorFallsBackToAQuery",
+    "shouldKeepTheSecondObjectWhenTheFirstHoldsASecret",
+    "shouldLeaveTheSpacedDigitShapesUnchangedThroughTheTextPass",
+    "shouldMarkJsonJustOverTheLineInASynchronousTransaction",
+    "shouldMarkTheWholeValueWhenAFullStopFollowsTheSecretText",
+    "shouldMaskALongEscapedKeyAcrossAPieceEndOverTheLineInASynchronousTransaction",
+    "shouldMaskAMatchThatStartsJustBeforeAPieceEnd",
+    "shouldMaskANumberUnderASecretKeyInAValueThatStartsLikeJsonWithTrailingText",
+    "shouldMaskASecretWhenSpacesAroundItsColonStayBelowTheReadLength",
+    "shouldMaskAndNotMarkAValueWithANumberTooLargeToCopy",
+    "shouldMaskBrokenJsonAboveTheStructureLineWhenTheRuleHasAMinimumLength",
+    "shouldMaskEveryScalarSecretWhenAValueTakesTheTextPass",
+    "shouldMaskEveryTokenInALongestPlainTextValue",
+    "shouldMaskSecretKeysWrittenWithEscapesOverTheLineInASynchronousTransaction",
+    "shouldMaskShortBrokenJsonWhenTheRuleHasAMinimumLength",
+    "shouldMaskTheCardInsideAFullLengthSpacedDigitWall",
+    "shouldMaskTheFieldADeployedTargetNames",
+    "shouldMaskTheFieldADeployedTargetNamesWhenTheSelectorFallsBackToAQuery",
+    "shouldNotFailTheRuleForANumberTooLargeToCopy",
+    "shouldNotReturnASecretWhenSpacesAfterItsColonRunPastTheReadLength",
+    "shouldNotReturnASecretWhenSpacesBeforeItsColonRunPastTheReadLength",
+    "shouldSaveAValueWithANumberTooLargeToCopyMaskedUnderBlockDml",
+    "shouldSendBrokenJsonToTheTextPass",
+    "shouldSendTextThatIsNotJsonToTheTextPass",
+    "shouldStoreNoSecretFromAShortValueWithoutAJsonOutlineWhenTheRuleHasAMinimumLength",
+    "shouldStoreNoSecretFromAValueAfterAList",
+    "shouldStoreNoSecretFromAnObjectAfterAValueAboveTheStructureLine",
+    "shouldStoreNoSecretFromTheSecondOfTwoObjects",
+    "shouldStoreNoSecretFromTwoObjectsWithNothingBetweenThem",
+    "shouldStoreNoSecretFromTwoShortObjectsWhenTheRuleHasAMinimumLength",
+    "shouldWriteNoWarningWhenARuleFailsOnADeployedLogEventTarget"
+   ],
+   "UTIL_Retry_TEST": [
+    "shouldMatchAnExceptionByItsExactTypeNameOnly",
+    "shouldRestrictRetryWhenExceptionNotInAllowList",
+    "shouldSuppressRetryWhenExceptionInDenyList"
+   ],
+   "UTIL_SObjectBuilderDefaultProvider_TEST": [
+    "givenCaseWithRelatedIdWhenMapGeneratedThenRelatedRequiredFieldsPopulated",
+    "givenDeeplyNestedOverridesWhenMapGeneratedThenOverridesPreserved",
+    "givenPolymorphicFieldWhenDefaultedThenSkippedAndLogged"
+   ],
+   "UTIL_SObjectDescribe_ConnectApi_TEST": [
+    "shouldReturnEmptyListWhenPicklistFieldValuesNull",
+    "shouldReturnPicklistValuesForRecordType",
+    "shouldReturnTransformedPicklistValues",
+    "shouldTransformPicklistValueWithValidFor"
+   ],
+   "UTIL_SObjectDescribe_TEST": [
+    "shouldAnswerObjectUndeleteAccessForTheRunningUser",
+    "shouldRefuseAPathToAnObjectTheUserCannotRead"
+   ],
+   "UTIL_ScheduledJobRunner_TEST": [
+    "aStampWriteThatFailsForAUserWhoCannotCallOffTheRunThrowsSoTheCheckRollsBack",
+    "aThrowingJobRecordsFailedWithNoReasonAndAMaskedErrorEntry"
+   ],
+   "UTIL_SessionEncryption_TEST": [
+    "shouldReportAvailability",
+    "shouldThrowExceptionOnCacheReadFailure",
+    "shouldThrowExceptionOnCacheWriteFailure",
+    "shouldThrowExceptionWhenCacheUnavailable"
+   ],
+   "UTIL_Sharing_TEST": [
+    "shareDeletionProcessorShouldDeleteShares"
+   ],
+   "UTIL_String_TEST": [
+    "maskJsonKeysShouldEscapeDollarSignInReplacementFallback",
+    "maskJsonKeysShouldFallBackToRegexOnParseFailure",
+    "maskJsonKeysShouldHandleNullReplacementInFallback",
+    "shouldFindAMatchCutByThePieceEndWholeInTheNextPiece",
+    "shouldGiveTheFailureMarkerForABackslashAnchorOnALongValue",
+    "shouldGiveTheFailureMarkerForAnAnchorInLineModeOrCommentsMode",
+    "shouldGiveTheFailureMarkerWhenAnEscapeLeavesTheAnchorStanding",
+    "shouldKeepTheSecondObjectWhenTheFirstHoldsASecret",
+    "shouldLeaveACardEndingAtThePieceEndAndFollowedByALetterAlone",
+    "shouldLeaveAKeyWithoutAColonAtTheEndOfTheValueAlone",
+    "shouldLeaveALongDigitRunThatCrossesThePieceEndAlone",
+    "shouldLeaveAnOrdinaryKeyBeforeLongSpacesAlone",
+    "shouldMarkALongSecretOfEscapedQuotesInsteadOfEndingTheTransaction",
+    "shouldMarkALongSecretOfPlainLettersInsteadOfEndingTheTransaction",
+    "shouldMarkAPairWhoseSpacesRunPastTheReadLength",
+    "shouldMarkASecretOfLettersAndEscapedQuotesLongerThanOneRead",
+    "shouldMarkASecretTooLongToReadInOneTryInsteadOfEndingTheTransaction",
+    "shouldMarkTheWholeValueWhenASecretStringIsUnterminated",
+    "shouldMaskACardSpanningASliceBoundary",
+    "shouldMaskALongEscapedKeyThatCrossesTheEndOfAPiece",
+    "shouldMaskALongStringSecretWithoutHittingTheRegexLimit",
+    "shouldMaskANumberSecretInTheTextPass",
+    "shouldMaskANumberUnderASecretKeyInTheTextSearch",
+    "shouldMaskASecretInAValueAfterAList",
+    "shouldMaskASecretInAnObjectAfterAValueAboveTheStructureLine",
+    "shouldMaskASecretInPairsAfterTheFirstObject",
+    "shouldMaskASecretInTheSecondOfTwoObjects",
+    "shouldMaskASecretInTwoObjectsWithNothingBetweenThem",
+    "shouldMaskASecretKeyWrittenWithEscapesInTheTextSearch",
+    "shouldMaskASecretOfLettersAndEscapedQuotesThatFitsInOneRead",
+    "shouldMaskASecretWhenSpacesAfterItsKeyCrossTheEndOfAPiece",
+    "shouldMaskASecretWhoseValueCrossesTheEndOfAPiece",
+    "shouldMaskAStringSecretWithAnEscapedQuoteWhole",
+    "shouldMaskATokenThatCrossesTheEndOfTheFirstPieceOnce",
+    "shouldMaskAValueAboveTheStructureLineThatHoldsANumberTooLargeToCopy",
+    "shouldMaskBooleanAndNullSecretsInTheTextPass",
+    "shouldMaskRepeatedKeysInTheTextPass",
+    "shouldMaskTheSecretsOfTwoObjectsWrittenOneAfterTheOther",
+    "shouldMaskTokensAtTheStartMiddleAndEndOfALongestValue",
+    "shouldMatchOneReplaceAllAtEveryOffsetAroundAPieceEnd",
+    "shouldMatchOneReplaceAllWhenACutMatchHidesAnEarlierStart",
+    "shouldNotReadAnEscapedQuoteAtThePieceStartAsAKey",
+    "shouldReturnAWallOfOrdinaryPairsUnchanged",
+    "shouldReturnAWallOfQuotesUnchanged",
+    "shouldSendBrokenJsonAboveTheLineToTheTextSearch",
+    "shouldSendJsonCutInsideATextValueToTheTextSearch",
+    "shouldSendJsonCutInsideAnObjectToTheTextSearch",
+    "shouldTolerateWhitespaceAroundTheColon",
+    "shouldWriteGroupReferencesInALongValueAsOneSearchDoes"
+   ],
+   "UTIL_System_TEST": [
+    "getRuntimeTypeNameReturnsSelectOptionType",
+    "isClassInNamespaceAnswersFromTheClassRegistryAndRemembers"
+   ],
+   "UTIL_ValidationRule_TEST": [
+    "shouldProcessMergeFieldsWarnsOnceWhenContextCannotBeTurnedIntoJson"
+   ]
+  }
+ },
+ "expression": {
+  "total": 733,
+  "pass": 721,
+  "open": {
+   "DateAndTimeFunctionsTest": [
+    "formatDurationFormatsTheTimeBetweenTwoTimes_firstTimeGreaterThanSecond",
+    "formatDurationFormatsTheTimeBetweenTwoTimes_hoursDifference",
+    "formatDurationFormatsTheTimeBetweenTwoTimes_minutesDifference",
+    "formatDurationFormatsTheTimeBetweenTwoTimes_multipleDifferences",
+    "formatDurationFormatsTheTimeBetweenTwoTimes_secondsDifference"
+   ],
+   "EvaluatorNullRecordIdTest": [
+    "refusesAMergeFieldWhenThereIsNoRecordToResolveItAgainst"
+   ],
+   "FormulaEvaluatorUiControllerTest": [
+    "whenAnErrorOccursDuringExecutionAnAuraHandledExceptionIsThrown"
+   ],
+   "OrganizationSettingsVariableTest": "none pass",
+   "StaticResourcesGlobalVariableTest": "none pass",
+   "UserSettingsVariableTest": "none pass"
+  }
+ },
+ "uow-transaction-orchestrator": {
+  "total": 682,
+  "pass": 65,
+  "open": {
+   "UoWAuditArchivalServiceTests": [
+    "test_archival_handlesBulkTransactions",
+    "test_archival_handlesSpecialCharactersInCorrelationId",
+    "test_archival_preservesParentTransactionReference",
+    "test_archival_preservesTransactionFields",
+    "test_archival_preservesWorkItemFields",
+    "test_archiveTransactions_handlesMultipleWorkItems",
+    "test_archiveTransactions_handlesTransactionWithoutWorkItems",
+    "test_archiveTransactions_processesValidTransactions",
+    "test_batch_endToEnd_archivesEligibleTransactions",
+    "test_batch_execute_processesScope",
+    "test_batch_start_returnsQueryLocator",
+    "test_executeNow_startsDefaultBatch"
+   ],
+   "UoWAuditControllerTests": "none pass",
+   "UoWAuditCoreServicesTests": "none pass",
+   "UoWAuditDataSelectorTests": "none pass",
+   "UoWAuditStorageWriterTests": [
+    "test_customObjectWriter_blankRecordIds_createsNoIndexRows",
+    "test_customObjectWriter_createsRecordIndexRows",
+    "test_customObjectWriter_deleteTransaction_cascadesIndexRows",
+    "test_customObjectWriter_singleRecord_populatesRecordIdSingle",
+    "test_customObjectWriter_writeAuditData_createsWorkItemRecord",
+    "test_customObjectWriter_writeAuditData_linksWorkItemToTransaction",
+    "test_customObjectWriter_writeAuditData_mapsAllWorkItemFields"
+   ],
+   "UoWAuditUtilitiesTests": [
+    "test_originSource_captureOriginMetadata_apexClass_queriesMetadata",
+    "test_originSource_captureOriginMetadata_existingTrigger"
+   ],
+   "UoWCacheServiceTests": "none pass",
+   "UoWContextTests": "none pass",
+   "UoWCoreErrorHandlingTests": "none pass",
+   "UoWCoreExtensibilityTests": "none pass",
+   "UoWCoreSerializationTests": "none pass",
+   "UoWCoreTests": "none pass",
+   "UoWCorrelationPropagationTests": "none pass",
+   "UoWDefaultImplementationTests": "none pass",
+   "UoWFlowActionsTests": "none pass",
+   "UoWMaskingServiceTests": "none pass",
+   "UoWMessageTracerTests": "none pass",
+   "UoWParameterTests": "none pass",
+   "UoWPlanExecutionTests": "none pass",
+   "UoWStackTraceParserTests": "none pass",
+   "UoWUtilsTests": "none pass"
+  }
+ },
+ "watson-salesforce-sdk": {
+  "total": 585,
+  "pass": 578,
+  "open": {
+   "IBMAssistantV2Test": [
+    "testMessageContextSkills"
+   ],
+   "IBMCompareComplyV1Test": [
+    "testCompareDocuments",
+    "testCreateBatch"
+   ],
+   "IBMLanguageTranslatorV3Test": [
+    "testCreateModel"
+   ],
+   "IBMNaturalLanguageClassifierV1Test": [
+    "testCreateClassifier"
+   ],
+   "IBMVisualRecognitionV3Test": [
+    "testCreateClassifier",
+    "testUpdateClassifier"
+   ]
+  }
+ },
+ "apex-queue": {
+  "total": 601,
+  "pass": 578,
+  "open": {
+   "QueuesAsyncApexJobRepositoryTest": [
+    "should_reorder_batch_jobs_in_flex_queue"
+   ],
+   "QueuesBatchApexErrorEventTriggerTest": "none pass",
+   "QueuesErrorEventRepositoryTest": [
+    "should_delegate_failure_result_to_handle_failure",
+    "should_fallback_to_direct_insert_when_publish_throws",
+    "should_insert_queue_errors_for_failed_event_uuids",
+    "should_map_invalid_job_ids_to_null_when_callback_materializes_errors",
+    "should_publish_system_mode_queue_error_events_as_queue_user",
+    "should_retry_failed_callback_bulk_insert_one_error_at_a_time",
+    "should_swallow_repository_failures_when_callback_insert_fails"
+   ],
+   "QueuesErrorServiceTest": [
+    "should_record_queue_error_context_when_job_and_async_identifiers_are_present",
+    "should_record_queue_error_when_exception_is_present"
+   ],
+   "QueuesJobExecutionServiceTest": [
+    "should_return_single_execution_snapshot_when_job_disappears_before_finalize"
+   ],
+   "QueuesQueueEventRepositoryTest": [
+    "should_persist_queue_errors_for_async_publish_failures"
+   ],
+   "QueuesQueueEventServiceTest": [
+    "should_publish_enabled_terminal_job_events_in_one_batch"
+   ],
+   "QueuesServiceTest": [
+    "should_bridge_initial_dispatcher_from_future_when_stack_is_exhausted",
+    "should_submit_native_initial_dispatcher_with_compressed_dedupe_signature_when_key_is_long",
+    "should_submit_native_initial_dispatcher_with_dedupe_signature_when_key_is_provided"
+   ],
+   "QueuesSharingModelTest": [
+    "should_block_read_only_facade_job_mutation",
+    "should_block_read_only_queue_cancel",
+    "should_block_read_only_scheduler_cancel",
+    "should_grant_read_only_facade_job_lookup_through_permission_set",
+    "should_grant_read_only_facade_stats_through_permission_set"
+   ],
+   "QueuesUtilsTest": [
+    "should_handle_null_enum_sets_hash_inputs_and_queue_scoped_ids_when_values_are_missing"
+   ]
+  }
+ },
+ "apex-recipes": {
+  "total": 303,
+  "pass": 261,
+  "open": {
+   "BasicDataWeaveInApexRecipes_Tests": "does not run",
+   "CalloutRecipes_Tests": [
+    "insertAccountAndContactsFromUntypedResponsePositive"
+   ],
+   "CanTheUser_Tests": [
+    "getBulkFLSAccessibleWithAccountPositive",
+    "getBulkFLSAccessibleWithAccountPositiveWithNegativeResults",
+    "getBulkFLSUpdatableWithAccountPositive",
+    "getBulkFLSUpdatableWithAccountPositiveWithNegativeResults",
+    "getFLSofAccountIDNegative",
+    "getFLSofAccountNamePositive"
+   ],
+   "CsvToJsonConversionRecipes_Tests": "does not run",
+   "CustomRestEndpointRecipes_Tests": [
+    "httpPatchUpdateAccountRecordsNegativeJSONException",
+    "httpPostParseAndCreateNewContactsNegative",
+    "httpPutUpsertContactRecordsNegativeJSONException"
+   ],
+   "DMLRecipes_Tests": [
+    "testUndeleteAccountViaDatabaseMethodInSystemModeNegative",
+    "testUndeleteAccountViaDatabaseMethodInSystemModePositive",
+    "testUndeleteAccountViaDatabaseMethodInUserModeNegative",
+    "testUndeleteAccountViaDatabaseMethodInUserModePositive",
+    "testUpsertAccountViaDatabaseMethodInSystemModeNegative",
+    "testUpsertAccountViaDatabaseMethodInUserModeNegative",
+    "testUpsertAccountViaUpsertKeywordInSystemModeNegative",
+    "testUpsertAccountViaUpsertKeywordInUserModeNegative"
+   ],
+   "DataWeaveErrorRecipes_Tests": "does not run",
+   "FilesRecipes_Tests": [
+    "testGetFilteredAttachmentsForRecords",
+    "testPublishContent"
+   ],
+   "FormattedRecipeDisplayController_Tests": "none pass",
+   "FormattingRecipes_Tests": "does not run",
+   "InboundEmailHandlerRecipes_tests": "does not run",
+   "LoggingRecipes_Tests": "does not run",
+   "MultipleInputRecipes_Tests": "does not run",
+   "ObjectConversionRecipes_Tests": "does not run",
+   "OrderAppMenu_Tests": "none pass",
+   "OrgShape_Tests": "none pass",
+   "PSGTestingRecipes": "none pass",
+   "PlatformCacheBuilderRecipes_Tests": "none pass",
+   "PlatformEventRecipes_Tests": [
+    "testEventPublishCallbackFailure",
+    "testEventPublishCallbackSuccess",
+    "testEventPublishNegativeMinAccessUser"
+   ],
+   "SOQLRecipes_Tests": [
+    "testGetChunksOfLargeNumbersOfRecords"
+   ],
+   "Safely_Tests": [
+    "testDoQueryThrowsRemovedFieldsException",
+    "testMarketingProfileGeneratesInsertExceptionPositive",
+    "testMarketingProfileGeneratesUpdateExceptionPositive",
+    "testMarketingProfileGeneratesUpsertExceptionPositive"
+   ],
+   "StripInaccessibleRecipes_Tests": [
+    "testStripInaccessibleFromSubQueryMinAccessWithpermsetPositive",
+    "testStripInaccessibleFromUntrustedDataMinAccessWithPermSetPositive"
+   ]
+  }
+ }
+}

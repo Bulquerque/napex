@@ -10,5 +10,5 @@ export const runHost: RunHost = {
   accessor: (rt, prop, accessor) => accessorBody(modeOf(rt), prop, accessor),
   initializers: (rt, decl, isStatic) => initializersOf(modeOf(rt), decl, isStatic),
   script: runScript,
-  context: (rt, loc, stack, calling) => new CallContext(rt, loc, stack, calling),
+  context: (rt, loc, stack) => new CallContext(rt, loc, stack),
 };

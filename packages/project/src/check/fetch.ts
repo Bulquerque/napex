@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { diskTree, slashed } from '@napex/schema';
-import type { OpenedProject, ProjectFlags } from '../open/index.ts';
+import { readSfdxProject, type OpenedProject, type ProjectFlags } from '../open/index.ts';
 import { runSf, sfReason } from '@napex/real-org';
 import { openAndCheck, packageXml, type CheckResult } from './check-project.ts';
 import type { MissingItem } from './retrievable.ts';
@@ -50,8 +50,7 @@ export function filesUnder(root: string): RetrievedFile[] {
 }
 
 export function defaultPackageDir(root: string): string {
-  const sfdx = JSON.parse(readFileSync(join(root, 'sfdx-project.json'), 'utf8')) as { packageDirectories?: { path: string; default?: boolean }[] };
-  const dirs = sfdx.packageDirectories ?? [];
+  const dirs = readSfdxProject(root).packageDirectories;
   const dir = dirs.find((d) => d.default) ?? dirs[0];
   if (!dir) throw new Error('sfdx-project.json names no package directory');
   return resolve(root, dir.path);

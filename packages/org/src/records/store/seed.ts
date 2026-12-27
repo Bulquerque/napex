@@ -91,9 +91,11 @@ export function readSeed(files: SeedFile[], sobject: (name: string) => SObjectDe
 }
 
 export const ZIPPED_FOLDER = '<zipped folder>';
+export const MISSING_CONTENT = '<missing content>';
 
-function unreadFolderZip(field: FieldDescribe, resource: string): Value {
+function unreadContent(field: FieldDescribe, resource: string, why: string): Value {
   const refuse = (): never => {
+    if (why === MISSING_CONTENT) throw new NotImplementedError(`the Body of the static resource ${resource}, whose content the project does not have`, undefined, 'project-data');
     throw new NotImplementedError(`the Body of the static resource ${resource}, a folder a deploy zips`);
   };
   if (field.type === 'base64') return unreadBlob(refuse);
@@ -116,9 +118,9 @@ export function readSetupRecords(sets: { sobject: string; rows: Record<string, s
       for (const [name, raw] of Object.entries(row)) {
         const field = findField(describe, name);
         if (!field || field.name.toLowerCase() === 'id') continue;
-        if (raw === ZIPPED_FOLDER) {
+        if (raw === ZIPPED_FOLDER || raw === MISSING_CONTENT) {
           held.add(field.name);
-          fields.push({ name: field.name, value: unreadFolderZip(field, String(row.Name)) });
+          fields.push({ name: field.name, value: unreadContent(field, String(row.Name), raw) });
           continue;
         }
         held.add(field.name);

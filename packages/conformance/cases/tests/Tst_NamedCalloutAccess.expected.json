@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "withAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: mock got GET callout:Sb_NamedFull/path | status 200, callouts 1 | mock got GET callout:Sb_NamedBare/path | status 200, callouts 2",
+      "stackTrace": "Class.Tst_NamedCalloutAccess.done: line 11, column 1\nClass.Tst_NamedCalloutAccess.callAs: line 54, column 1\nClass.Tst_NamedCalloutAccess.withAccess: line 62, column 1"
+    },
+    {
+      "name": "withoutAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: mock got GET callout:Sb_NamedFull/path | status 200, callouts 1 | mock got GET callout:Sb_NamedBare/path | status 200, callouts 2",
+      "stackTrace": "Class.Tst_NamedCalloutAccess.done: line 11, column 1\nClass.Tst_NamedCalloutAccess.callAs: line 54, column 1\nClass.Tst_NamedCalloutAccess.withoutAccess: line 58, column 1"
+    },
+    {
+      "name": "withoutAccessSeeingAllData",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: mock got GET callout:Sb_NamedFull/path | status 200, callouts 1 | mock got GET callout:Sb_NamedBare/path | status 200, callouts 2",
+      "stackTrace": "Class.Tst_NamedCalloutAccess.done: line 11, column 1\nClass.Tst_NamedCalloutAccess.callAs: line 54, column 1\nClass.Tst_NamedCalloutAccess.withoutAccessSeeingAllData: line 66, column 1"
+    }
+  ]
+}

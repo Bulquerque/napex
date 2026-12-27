@@ -100,6 +100,7 @@ export function compileTemplate(b: Build, element: string, template: FlowTextTem
         .map((p) => {
           if (typeof p === 'string') return p;
           const v = p(fr);
+          if (v?.t === 'Decimal' && v.v.scale < 0) throw flowGap(fr, element, 'a number with a negative scale in a text template');
           return v === null ? '' : v.t === 'Decimal' ? plain(v.v.toString()) : fr.host.textOf(v);
         })
         .join(''),

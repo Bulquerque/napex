@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedBare/path"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.CalloutException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_CredBasic\" might not exist."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "callout:Sb_NamedBare/path"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "callout:Sb_Missing/path"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "0"
+    }
+  ],
+  "exception": null
+}

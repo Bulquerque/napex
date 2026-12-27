@@ -10,6 +10,9 @@ import {
   isNamed,
   isPrimitive,
   refusedScalars,
+  isTextOrId,
+  objectSide,
+  refusesTextAndId,
   named,
   areNamesakes,
   sobjectType,
@@ -20,12 +23,16 @@ import {
 import { checkClass, checkMethod } from './classes/declarations.ts';
 import { checkLoadedClass, type CheckCache } from './walk/cache.ts';
 import { assignExpr, block, condition } from './walk/statements.ts';
-import { missingName, targetOf, binary, instanceOf, newExpr } from './walk/expressions.ts';
+import { missingName, targetOf, binary, castExpr, instanceOf, newExpr } from './walk/expressions.ts';
 import { call } from './walk/calls.ts';
+import { unaryExpr, updateExpr } from './walk/operands.ts';
 import { constructorChain } from './types/user-overloads.ts';
 import type { NativeUse } from './references/missing-members.ts';
 import { soql, sobjectDescribe } from './database/soql.ts';
-import { isInvalidType, refuseSystemName, classType, nativeNamed, genericInterfaceMismatch, qualifiedNative } from './types/typing.ts';
+import { refuseReservedName } from './classes/reserved-names.ts';
+import { refuseUntypedCollection } from './types/narrowing.ts';
+import { UNRANKED } from './classes/problem-order.ts';
+import { genericFits, isInvalidType, isPrimitiveBesideException, refuseSystemName, classType, nativeNamed, genericInterfaceMismatch, qualifiedNative, enumName, platformEnum } from './types/typing.ts';
 export interface NativeSig {
   readonly params: readonly string[];
   returns: string;
@@ -40,21 +47,25 @@ export interface NativeTypeInfo {
   removedStatics?: ReadonlyMap<string, number>;
   absentStatics?: ReadonlySet<string>;
   documentedMethods?: ReadonlySet<string>;
+  declaredNames?: ReadonlyMap<string, string>;
   noInequality?: true;
+  noClone?: true;
   constructors?: readonly { readonly params: readonly string[] }[];
   exactConstructors?: boolean;
   namespace?: string;
   readOnlyFields?: ReadonlySet<string>;
+  unreadableFields?: ReadonlySet<string>;
   enumConstants?: readonly { native?: unknown }[];
   getters?: ReadonlyMap<string, { type: string }>;
   fields?: ReadonlyMap<string, unknown>;
-  properties?: ReadonlyMap<string, unknown>;
+  properties?: ReadonlyMap<string, { type: string; final?: true }>;
   staticLookup?: unknown;
   memberLookup?: unknown;
 }
 
 export interface NativeTypes {
   findClass(name: string): NativeTypeInfo | undefined;
+  namespaceRequired(written: string): boolean;
   lineage(cls: NativeTypeInfo | undefined): readonly NativeTypeInfo[];
   typeNames(cls: NativeTypeInfo | undefined): ReadonlySet<string>;
 }
@@ -62,11 +73,19 @@ export interface NativeTypes {
 export interface CompileProblem {
   message: string;
   loc: A.Loc;
+  rank?: number;
 }
 
 export type StaticTypes = WeakMap<A.Expr, StaticType>;
 
-export type Choices = WeakMap<A.Expr, A.MethodDecl | A.ConstructorDecl>;
+interface InheritedConstructor {
+  readonly kind: 'InheritedConstructor';
+  readonly signature: readonly string[];
+}
+
+export type ConstructorChoice = A.ConstructorDecl | InheritedConstructor;
+
+export type Choices = WeakMap<A.Expr, A.MethodDecl | ConstructorChoice>;
 
 export interface MissingField {
   object: string;
@@ -116,7 +135,11 @@ export interface Ctx {
   instance: boolean;
   scope: Scope;
   scriptBody: boolean;
+  initializing?: A.Loc;
+  returns?: Returns;
 }
+
+export type Returns = StaticType | 'constructor' | 'initializer' | 'trigger';
 
 export type Target = { type: StaticType } | { cls: UserClass } | { native: NativeTypeInfo } | { foreign: true };
 
@@ -128,11 +151,13 @@ export class Checker {
   scriptMethods = new Map<string, A.MethodDecl[]>();
   topLevelNames = new Set<string>();
   invalid = new WeakSet<A.TypeRef>();
+  stored = new WeakSet<A.Expr>();
   readonly types: StaticTypes;
   readonly choices: Choices;
   readonly cache: CheckCache | undefined;
   readonly orgTypes: OrgSchema | undefined;
   asUser = false;
+  private rank = UNRANKED;
   get hidesFields(): boolean {
     return this.asUser && !!this.orgTypes?.hidesFields;
   }
@@ -160,6 +185,7 @@ export class Checker {
 
   checkLoaded(only: Iterable<UserClass> = this.table.loaded.values()): CheckResult {
     this.asUser = false;
+    this.rank = UNRANKED;
     for (const cls of new Set(only)) if (!cls.outer) checkLoadedClass(this, cls);
     return this.result();
   }
@@ -169,30 +195,44 @@ export class Checker {
   }
 
   checkTrigger(decl: A.TriggerDecl): CheckResult {
-    return this.checkUnit(decl.unit, false);
+    return this.checkUnit(decl.unit, false, 'trigger');
   }
 
-  checkUnit(unit: A.AnonymousUnit, asUser: boolean): CheckResult {
+  checkUnit(unit: A.AnonymousUnit, asUser: boolean, returns?: Returns): CheckResult {
     const script = new Map(unit.classes.flatMap((d) => allClasses(buildClass(d))));
     this.table = new ClassTable(this.table.loaded, script);
     this.asUser = asUser;
+    this.rank = UNRANKED;
     this.scriptMethods = groupMethods(unit.methods);
+    for (const m of unit.methods) for (const p of m.params) refuseReservedName(this, p.name, p.loc);
     for (const s of unit.body.stmts) if (s.kind === 'LocalVar') for (const d of s.decls) this.topLevelNames.add(d.name.toLowerCase());
     for (const cls of script.values()) if (!cls.outer) checkClass(this, cls, false, true);
     for (const m of unit.methods) checkMethod(this, m, undefined);
-    block(this, unit.body, { instance: false, scope: new Scope(null, true), scriptBody: true }, true);
+    this.rank = UNRANKED;
+    block(this, unit.body, { instance: false, scope: new Scope(null, true), scriptBody: true, returns }, true);
     return this.result();
   }
 
   result(): CheckResult {
-    const problems = this.problems.splice(0).sort((a, b) => a.loc.line - b.loc.line || a.loc.col - b.loc.col);
+    const problems = this.problems.splice(0).sort((a, b) => (a.rank ?? UNRANKED) - (b.rank ?? UNRANKED) || a.loc.line - b.loc.line || a.loc.col - b.loc.col);
     const nativeUse = this.nativeUse;
     this.nativeUse = { uses: 0, unresolved: 0, missing: [] };
     return { problems, missingFields: this.missingFields.splice(0), nativeUse, types: this.types, choices: this.choices };
   }
 
-  report(message: string, loc: A.Loc) {
-    this.problems.push({ message, loc });
+  report(message: string, loc: A.Loc, rank = this.rank) {
+    this.problems.push({ message, loc, rank });
+  }
+
+  rankFrom(rank: number) {
+    this.rank = rank;
+  }
+
+  ranked(rank: number, check: () => void) {
+    const outside = this.rank;
+    this.rank = rank;
+    check();
+    this.rank = outside;
   }
 
   expr(e: A.Expr, ctx: Ctx): StaticType {
@@ -231,28 +271,26 @@ export class Checker {
         return call(this, e, ctx);
       case 'Binary':
         return binary(this, e, ctx);
-      case 'Unary': {
-        const t = this.expr(e.operand, ctx);
-        return e.op === '!' ? named('Boolean') : t;
-      }
+      case 'Unary':
+        return unaryExpr(this, e, ctx);
       case 'Update':
-        return this.expr(e.target, ctx);
+        return updateExpr(this, e, ctx);
       case 'Assign':
         return assignExpr(this, e, ctx);
       case 'Conditional': {
         condition(this, e.cond, ctx);
         const a = this.expr(e.then, ctx);
         const b = this.expr(e.else, ctx);
-        return sameStatic(a, b) ? a : UNKNOWN;
+        return sameStatic(a, b) || (isTextOrId(a) && isTextOrId(b)) ? a : (objectSide(a, b) ?? UNKNOWN);
       }
       case 'Cast':
-        this.expr(e.value, ctx);
-        return this.resolveRef(e.type, ctx.owner);
+        return castExpr(this, e, ctx);
       case 'InstanceOf':
         instanceOf(this, e, ctx);
         return named('Boolean');
       case 'TypeLiteral':
         refuseSystemName(this, e.type);
+        refuseUntypedCollection(this, e.type, ctx.owner);
         return nativeNamed(this, 'Type');
       case 'Index': {
         const list = this.expr(e.target, ctx);
@@ -273,7 +311,7 @@ export class Checker {
     const user = this.table.lookup(t.name, from);
     if (user) return classType(this, user);
     const native = this.natives.findClass(t.name);
-    if (native) return named(qualifiedNative(native, t.name), t.args.map((a) => this.resolveRef(a, from)));
+    if (native) return named(native.enumConstants ? enumName(native) : qualifiedNative(native, t.name), t.args.map((a) => this.resolveRef(a, from)));
     const sobject = sobjectDescribe(this, t.name);
     if (sobject) return sobjectType(sobject);
     if (isInvalidType(this, t, from)) this.report(`Invalid type: ${t.name}`, t.loc);
@@ -285,6 +323,13 @@ export class Checker {
     if (from.kind === 'null') return to.kind === 'void' ? 'no' : 'yes';
     if (from.kind === 'void' || to.kind !== 'named') return 'maybe';
     if (isNamed(to, 'Object')) return 'yes';
+    const constantOf = platformEnum(this, from);
+    if (constantOf) {
+      const target = platformEnum(this, to);
+      if (target) return target === constantOf ? 'yes' : 'no';
+      if (isPrimitive(to)) return 'no';
+    }
+    if (isPrimitive(from) && platformEnum(this, to)) return 'no';
     const fu = from.user;
     const tu = to.user;
     if (fu && tu) {
@@ -292,6 +337,8 @@ export class Checker {
       const concrete = (c: UserClass) => c.decl.typeKind !== 'interface';
       return concrete(fu) && concrete(tu) ? 'no' : 'maybe';
     }
+    const generic = genericFits(this, from, to);
+    if (generic !== undefined) return generic ? 'yes' : 'no';
     if (genericInterfaceMismatch(this, from, to)) return 'no';
     if (fu || tu) return isPrimitive(fu ? to : from) ? 'no' : 'maybe';
     if (refusedScalars(from, to)) return 'no';
@@ -302,6 +349,8 @@ export class Checker {
       if (a >= 0 && b >= 0) return a >= 2 && b >= 2 ? 'maybe' : a < b ? 'yes' : 'no';
       return 'no';
     }
+    if (isTextOrId(from) && refusesTextAndId(to)) return 'no';
+    if (isPrimitiveBesideException(this, from, to)) return 'no';
     if (isPrimitive(from) || isPrimitive(to)) {
       const other = isPrimitive(from) ? to : from;
       return ['list', 'set', 'map'].includes(other.name.toLowerCase()) ? 'no' : 'maybe';

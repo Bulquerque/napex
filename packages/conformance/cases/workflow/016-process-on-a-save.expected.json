@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(PROC/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(PROC/null/null/null/false) old=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "met 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(PROC/null/null/null/false) old=(PROC/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(PROC/null/null/null/false) old=(PROC/null/null/null/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "met, saved again 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(NOPROC/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(NOPROC/null/null/null/false) old=null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "unmet 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(PROC/null/null/null/false) old=(NOPROC/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(PROC/null/null/null/false) old=(NOPROC/null/null/null/false)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "unmet, updated to meet 1"
+    }
+  ],
+  "exception": null
+}

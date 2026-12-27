@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.QueryException: Entities should be explictly specified in SOSL call in Apex"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.QueryException: Entities should be explictly specified in SOSL call in Apex"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.QueryException: Entities should be explictly specified in SOSL call in Apex"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.QueryException: Entities should be explictly specified in SOSL call in Apex"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "0"
+    }
+  ],
+  "exception": null
+}

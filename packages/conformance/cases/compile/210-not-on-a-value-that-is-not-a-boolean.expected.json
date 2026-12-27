@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_NotInteger","problem":{"message":"! operator can only be applied to boolean expressions","line":4}},
+    {"name":"Sb_NotLong","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotDecimal","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotDouble","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotString","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotId","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotDate","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotNull","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotObject","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotAccount","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotSObject","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotPlatformEnum","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotVoid","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotList","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotMap","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotTextField","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotBlob","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotTypeLiteral","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotCastObject","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotSObjectGet","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotDmlFailure","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_NotUserEnum","problem":{"message":"! operator can only be applied to boolean expressions","line":4}},
+    {"name":"Sb_NotUserClass","problem":{"message":"! operator can only be applied to boolean expressions","line":3}}
+  ]
+}

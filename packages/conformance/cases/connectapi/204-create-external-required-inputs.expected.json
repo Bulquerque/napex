@@ -1,0 +1,123 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null input ! ConnectApi.ConnectApiException [INVALID_API_INPUT] This operation requires a request body."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "empty ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the developerName field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "developerName only ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the masterLabel field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "plus masterLabel ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the authenticationProtocol field in the request payload."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "plus protocol = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run204\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run204 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run204\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no developerName ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the developerName field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no masterLabel ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the masterLabel field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no protocol ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the authenticationProtocol field in the request payload."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "null principals = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run204d\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run204d label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run204d\"}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "empty principals = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"NotConfigured\",\"customHeaders\":[],\"developerName\":\"Sb_Run204e\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run204e label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run204e\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "a null principal ! ConnectApi.ConnectApiException [UNKNOWN_EXCEPTION] An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N)."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no principalName ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Required field is missing: parameterName"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no principalType ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Required field is missing: parameterType"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no sequenceNumber ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] The parameter type \"NamedPrincipal\" requires these fields: SequenceNumber."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "empty parameter ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Required field is missing: parameterName"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "empty header ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Required field is missing: parameterName"
+    },
+    {
+      "line": 214,
+      "level": "DEBUG",
+      "message": "clean Sb_Run204 deleted"
+    },
+    {
+      "line": 214,
+      "level": "DEBUG",
+      "message": "clean Sb_Run204d deleted"
+    },
+    {
+      "line": 214,
+      "level": "DEBUG",
+      "message": "clean Sb_Run204e deleted"
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": "clean Sb_Run204f ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run204f\" might not exist."
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": "clean Sb_Run204i ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run204i\" might not exist."
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": "clean Sb_Run204j ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run204j\" might not exist."
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": "clean Sb_Run204k ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run204k\" might not exist."
+    }
+  ],
+  "exception": null
+}

@@ -1,4 +1,4 @@
-// Flow runner: the Apex action element, which calls the @InvocableMethod of a user class with the inputs of an interview and maps its outputs back to flow variables.
+// Flow runner: the Apex action element, which calls the @InvocableMethod of a user class with the inputs of an interview and maps its outputs back to flow variables. In a flow a platform event triggers, an action in a new transaction never runs in a test, nor does what follows it (case events/Tst_EventFlow). An action that throws loses what it saved, also when a fault path handles it (case events/Tst_PublishThenCallout).
 
 import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
 import type { Value } from '@napex/apex-model';
@@ -12,6 +12,21 @@ import { compileValue, compileWrite } from '../resources/references.ts';
 type Request = Map<string, Value>;
 
 export function compileActionCall(b: Build, el: FlowElement): Element {
+  const action = compileAction(b, el);
+  const model = childText(el.node, 'flowTransactionModel') ?? 'CurrentTransaction';
+  if (model === 'CurrentTransaction') return action;
+  const neverRuns = model === 'NewTransaction' && childText(el.node, 'actionType') === 'apex';
+  return {
+    name: el.name,
+    run(fr) {
+      if (!fr.onEvent) return action.run(fr);
+      if (neverRuns && b.def.start.triggerType === 'PlatformEvent') return null;
+      throw flowGap(fr, el.name, `an action of the transaction model ${model} in a flow a platform event triggers`);
+    },
+  };
+}
+
+function compileAction(b: Build, el: FlowElement): Element {
   if (b.def.start.triggerType === 'RecordBeforeSave') return gapElement(el.name, 'an action in a before-save flow');
   const actionType = childText(el.node, 'actionType') ?? '';
   if (actionType === 'emailSimple') return compileSendEmail(b, el);
@@ -32,7 +47,7 @@ export function compileActionCall(b: Build, el: FlowElement): Element {
       for (const { request } of entries) for (const p of action.inputs) if (p.required && (request.get(p.name) ?? null) === null) throw unhandledFault();
       let results: readonly ReadonlyMap<string, Value>[];
       try {
-        results = action.call(entries.map((e) => e.request));
+        results = first.host.undoneIfItFails(() => action.call(entries.map((e) => e.request)));
       } catch (e) {
         if (!isFault(e)) throw e;
         const fault = apexFault(e, first.host.runningTest());

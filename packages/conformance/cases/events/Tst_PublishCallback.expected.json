@@ -1,0 +1,151 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "aThrowingCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 (throwing, success after call=1 events=(1) seen=0) triggers=1",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.aThrowingCallback: line 259, column 1"
+    },
+    {
+      "name": "atStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 () | 2 (success stop call=1 events=(0) seen=0) triggers=1",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.atStopTest: line 115, column 1"
+    },
+    {
+      "name": "callbackDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 (inserted 1 statements=2 queries=1) rows=1 | 2 (inserted 2 statements=4 queries=3) rows=2 statements=4 queries=4",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.callbackDml: line 303, column 1"
+    },
+    {
+      "name": "context",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 (user=Automated Process type=AutomatedProcess trigger=false statements=2 queries=0 queueable=false future=false batch=false) | 2 rows=1 statements=3 me=0",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.context: line 126, column 1"
+    },
+    {
+      "name": "emptyListNotACallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 0 () | then () triggers=0",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.emptyListNotACallback: line 216, column 1"
+    },
+    {
+      "name": "emptyListWithCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 0 () | dml=0 | then () triggers=0",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.emptyListWithCallback: line 185, column 1"
+    },
+    {
+      "name": "failureOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: true e00xx0000000001AAA OPERATION_WITH_CALLBACK_ENQUEUED | then () triggers=1",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.failureOnly: line 144, column 1"
+    },
+    {
+      "name": "notACallback",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Something went wrong while attempting to publish events with a callback. Try again later.",
+      "stackTrace": "Class.Tst_PublishCallback.attempt: line 71, column 1\nClass.Tst_PublishCallback.notACallback: line 174, column 1"
+    },
+    {
+      "name": "nullCallback",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Something went wrong while attempting to publish events with a callback. Try again later.",
+      "stackTrace": "Class.Tst_PublishCallback.attempt: line 71, column 1\nClass.Tst_PublishCallback.nullCallback: line 150, column 1"
+    },
+    {
+      "name": "nullCallbackEmptyList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 0 () | then () triggers=0",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.nullCallbackEmptyList: line 168, column 1"
+    },
+    {
+      "name": "nullCallbackList",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Something went wrong while attempting to publish events with a callback. Try again later.",
+      "stackTrace": "Class.Tst_PublishCallback.attempt: line 66, column 1\nClass.Tst_PublishCallback.nullCallbackList: line 158, column 1"
+    },
+    {
+      "name": "nullEventNotACallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.NullPointerException: Argument 3 cannot be null | then () triggers=0",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.nullEventNotACallback: line 230, column 1"
+    },
+    {
+      "name": "nullEventWithCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.NullPointerException: Attempt to de-reference a null object | then () triggers=0",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.nullEventWithCallback: line 201, column 1"
+    },
+    {
+      "name": "nullLevelNullCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.NullPointerException: Argument 3 cannot be null | then () triggers=0",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.nullLevelNullCallback: line 223, column 1"
+    },
+    {
+      "name": "nullLevelWithCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.NullPointerException: Argument 3 cannot be null | then () triggers=0",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.nullLevelWithCallback: line 209, column 1"
+    },
+    {
+      "name": "nullListWithCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.NullPointerException: Attempt to de-reference a null object | then () triggers=0",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.nullListWithCallback: line 193, column 1"
+    },
+    {
+      "name": "oneCallbackForSeveralCalls",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 (success renamed call=1 events=(0) seen=0, success other call=1 events=(1) seen=0, success renamed call=2 events=(2) seen=0) held calls=2 | 2 (success renamed call=3 events=(3) seen=1) held calls=3",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.oneCallbackForSeveralCalls: line 104, column 1"
+    },
+    {
+      "name": "publishImmediately",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 true e02xx0000000001AAA OPERATION_WITH_CALLBACK_ENQUEUED | 2 before () dml=0 immediate=1 | 3 after (success imm call=1 events=(unknown) seen=0)",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.publishImmediately: line 136, column 1"
+    },
+    {
+      "name": "publishingFromTheCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 (run 1 events=(0)) triggers=(AFTER_INSERT size=2 executing=true after=true insert=true newMap=false old=true [a/null,again/null]) | 2 (run 2 events=(1)) triggers=(AFTER_INSERT size=2 executing=true after=true insert=true newMap=false old=true [a/null,again/null], AFTER_INSERT size=1 executing=true after=true insert=true newMap=false old=true [again/null]) | 3 (run 3 events=(2)) triggers=(AFTER_INSERT size=2 executing=true after=true insert=true newMap=false old=true [a/null,again/null], AFTER_INSERT size=1 executing=true after=true insert=true newMap=false old=true [again/null]) | 4 () triggers=(AFTER_INSERT size=2 executing=true after=true insert=true newMap=false old=true [a/null,again/null], AFTER_INSERT size=1 executing=true after=true insert=true newMap=false old=true [again/null])",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.publishingFromTheCallback: line 314, column 1"
+    },
+    {
+      "name": "refusedInUserMode",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 false | 2 ()",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.refusedInUserMode: line 251, column 1"
+    },
+    {
+      "name": "rolledBackWithCallback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 (success rolled call=1 events=(0) seen=0) triggers=1",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.rolledBackWithCallback: line 344, column 1"
+    },
+    {
+      "name": "twoTypesInOneCall",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: All events in the sObject list must be from the same event topic to use the publish callback",
+      "stackTrace": "Class.Tst_PublishCallback.attempt: line 66, column 1\nClass.Tst_PublishCallback.twoTypesInOneCall: line 333, column 1"
+    },
+    {
+      "name": "uuidsTheOrgMade",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 held true true | 2 handed 1 is message true is held true one message is uuid 36",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.uuidsTheOrgMade: line 328, column 1"
+    },
+    {
+      "name": "whenItRuns",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 one true e00xx0000000001AAA OPERATION_WITH_CALLBACK_ENQUEUED | 2 list 2 (true e00xx0000000001AAA OPERATION_WITH_CALLBACK_ENQUEUED, true e00xx0000000002AAA OPERATION_WITH_CALLBACK_ENQUEUED) | 3 before () dml=2 rows=3 | 4 after (success one call=1 events=(0) seen=0, success list call=1 events=(1, 2) seen=0) triggers=1 dml=2 | 5 again ()",
+      "stackTrace": "External entry point\nClass.Tst_PublishCallback.whenItRuns: line 88, column 1"
+    }
+  ]
+}

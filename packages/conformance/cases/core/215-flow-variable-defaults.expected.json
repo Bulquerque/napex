@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vTrue Boolean true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vFalse Boolean false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vNum0 Decimal 1 7.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vNum5 Decimal 1 1.5"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vNumTrail Decimal 1 2.5"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vNum2 Decimal 1 1.5"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vNumNeg Decimal 3 -7.125"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vNumWhole Decimal 1 3.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vCur Decimal 2 3.45"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vCurWhole Decimal 1 10.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vDate Datetime 2024-02-29 00:00:00"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vTime Datetime 2024-02-29 13:45:30"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "vText String plain"
+    }
+  ],
+  "exception": null
+}

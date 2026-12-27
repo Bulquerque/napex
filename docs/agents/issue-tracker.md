@@ -13,6 +13,45 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 
 Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone.
 
+## Rules for an issue
+
+1. **One issue is one fix.** One pull request can close it. Two causes are two issues, also when one review found both.
+2. **No parents and no children.** No sub-issues, no maps and no trackers. The one issue that holds several fixes is a spec.
+3. **A spec** has the label `spec` and a title that starts with `Spec:`. It exists only after the idea was grilled and written up as a spec with the user. Its parts are a checklist in its body, not issues.
+4. **The title says what changes**, and starts with a verb: Add, Fix, Read, Refuse, Record, Settle.
+5. **The body starts with two lines.** `**In short:**` says in plain words what is wrong or missing. `**Impact:**` says how many tests stop there, in which suites, or that none do. Then what is known, `## Where` and `## Done when`.
+6. **Three labels, one of each kind**, from the table below.
+7. **File a cause, not a symptom.** A failing test whose cause nobody has looked up stays in `scripts/suites-baseline.json`. So does a cause that stops fewer than five tests, unless it holds up a suite of the first milestone or gives a wrong answer in silence.
+8. **Search first**, closed issues too: `gh issue list --state all --search "<class or method>"`. Add to the issue that is there. Close a duplicate and name the one that stays.
+9. **Close, do not delete.** Commits, decision records and branches name the numbers.
+
+| Kind | Labels |
+| --- | --- |
+| Type | `bug` (a wrong answer), `enhancement` (missing), `recording` (find out what an org does), `chore` (no behaviour changes), `spec` |
+| Area | `area:language`, `area:values`, `area:schema`, `area:soql`, `area:dml`, `area:access`, `area:async`, `area:flow`, `area:formula`, `area:apis`, `area:preview`, `area:tooling` |
+| State | `ready-for-agent`, `ready-for-human`, `needs-triage`, `needs-info` ([Triage labels](triage-labels.md)) |
+
+`gh label list` says what each area covers. `blocks-release` comes on top of the three.
+
+## The board
+
+The GitHub Project [Napex](https://github.com/orgs/napex-dev/projects/1) holds the open issues with these fields:
+
+- **Status**: `Todo`, `In Progress` or `Done`. Set `In Progress` and assign the issue before the first change.
+- **Lane**: `Factory` has a recipe, can be recorded in a pool org and stays in one class or element. `Workshop` is everything else. `Needs you` waits for a person: a login, a purchase or a private org.
+- **Size**: `S`, `M` or `L`.
+- **Importance**: `High`, `Medium` or `Low`. `npm run rank-gaps -- <folder of project clones>` ranks missing classes by how many test classes use them directly, then by how many reach them. Rank public projects only: figures from a private org stay out of the board.
+- **Tests blocked**: how many tests of the public suites stop at the cause, as in the issue's Impact line.
+
+A small card for missing members covers one class, so that two agents do not edit one file.
+
+## The roadmap
+
+The roadmap is public test suites that must go green. A **milestone** is a group of suites from `scripts/suites.json`, with the same number and name. It holds the causes that stop those suites, and a cause stands in the first milestone it holds up. A suite has no issue of its own: `npm run suites -- <suite>` says what is left, and `scripts/suites-baseline.json` names the tests.
+
+- To choose work, take an open issue of the lowest open milestone, the highest **Tests blocked** first.
+- Its pull request runs `npm run suites` with `--update` and commits the baseline.
+
 ## Pull requests as a triage surface
 
 **PRs as a request surface: no.** _(Set to `yes` if this repo treats external PRs as feature requests; `/triage` reads this flag.)_
@@ -33,13 +72,10 @@ Create a GitHub issue.
 
 Run `gh issue view <number> --comments`.
 
-## Wayfinding operations
+## When a skill wants a map, a parent or child tickets
 
-Used by `/wayfinder`. The **map** is a single issue with **child** issues as tickets.
+This repo has none. Write one spec issue by the rules above, with the parts as a checklist in its body, and keep the notes and decisions there. An order between two issues is a native dependency:
 
-- **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. `gh issue create --label wayfinder:map`.
-- **Child ticket**: an issue linked to the map as a GitHub sub-issue (`gh api` on the sub-issues endpoint). Where sub-issues aren't enabled, add the child to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, the ticket is assigned to the driving dev.
-- **Blocking**: GitHub's **native issue dependencies**, the canonical, UI-visible representation. Add an edge with `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`, where `<blocker-db-id>` is the blocker's numeric **database id** (`gh api repos/<owner>/<repo>/issues/<n> --jq .id`, _not_ the `#number` or `node_id`). GitHub reports `issue_dependencies_summary.blocked_by` (open blockers only, the live gate). Where dependencies aren't available, fall back to a `Blocked by: #<n>, #<n>` line at the top of the child body. A ticket is unblocked when every blocker is closed.
-- **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to the map's sub-issues / task list), drop any with an open blocker (`issue_dependencies_summary.blocked_by > 0`, or an open issue in the `Blocked by` line) or an assignee; first in map order wins.
-- **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
-- **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+```sh
+gh api --method POST repos/<owner>/<repo>/issues/<number>/dependencies/blocked_by -F issue_id=<database id of the blocker>
+```

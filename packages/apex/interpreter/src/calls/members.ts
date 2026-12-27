@@ -1,9 +1,8 @@
 // Reading and writing a class's members: statics, readied once in a run, initializers and properties.
 
 import type * as A from '@napex/apex-parser';
-import { type ApexObject, NotImplementedError, type Value, ref } from '@napex/apex-model';
+import { type ApexObject, NotImplementedError, type Value, ref, type EnumConstant } from '@napex/apex-model';
 import { ClassInfo } from '../program/world.ts';
-import type { EnumConstant } from '../operators/literals.ts';
 import type { Frame } from '../program/scope.ts';
 import { type InstanceMember, type Member, instanceMember, staticMember } from '../program/names.ts';
 import { Run } from '../run/run.ts';

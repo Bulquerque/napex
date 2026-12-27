@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.IllegalArgumentException: Formula type cannot be null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.IllegalArgumentException: Formula type cannot be null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.IllegalArgumentException: Formula type cannot be null"
+    }
+  ],
+  "exception": null
+}

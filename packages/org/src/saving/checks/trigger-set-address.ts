@@ -8,7 +8,8 @@ import { badAddress, holdsAddress } from './email-address.ts';
 
 function newlyBad(at: Attempt, row: AttemptRow) {
   const bad = badAddress(at.describe, sobject(row.incoming!).fields, at.host.loc);
-  const stored = bad && row.outgoing ? sobjectOf(row.outgoing)!.fields.get(bad.field)?.value : undefined;
+  const before = at.entry === 'testData' ? row.record : row.outgoing;
+  const stored = bad && before ? sobjectOf(before)!.fields.get(bad.field)?.value : undefined;
   return bad && holdsAddress(stored, bad.value) ? null : bad;
 }
 

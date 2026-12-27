@@ -1,6 +1,6 @@
 // Where a query's rows come from: the views the org computes when a query runs, and the org store's records for every other object. A new view is one entry of `VIEWS`.
 
-import { isCustomMetadata, isPlatformEvent, type FieldDescribe, type Query, type SObjectDescribe } from '@napex/apex-model';
+import { NotImplementedError, isCustomMetadata, isPlatformEvent, type FieldDescribe, type Query, type SObjectDescribe } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
 import { reachesParent } from '../../formulas/index.ts';
 import { entityRecord, fieldRecord, hiddenFromQuery, isEntityLookup, isFieldLookup, mdtTarget, type StoredRecord } from '../../records/index.ts';
@@ -16,10 +16,16 @@ interface View {
   children?(at: Asking, d: SObjectDescribe, linkField: string, parentId: string, q: Query): StoredRecord[];
 }
 
+function entitlementProcessRows(at: Asking, d: SObjectDescribe, q: Query): StoredRecord[] {
+  if (['Case', 'WorkOrder'].some((name) => at.sobject(name)?.entitlementProcesses?.length)) throw new NotImplementedError("a query of SlaProcess, the project's entitlement processes", at.loc);
+  return at.run.store.records.rowsOf(d, { deleted: q.allRows }).filter((r) => !hiddenFromQuery(r, q));
+}
+
 const VIEWS: readonly View[] = [
   { of: isCustomMetadata, rows: (at, d) => customMetadataRows(at, d) },
   { of: isEventBusSubscriber, rows: subscriberRows, refuseAggregate: refuseSubscriberAggregate },
   { of: isUserRecordAccess, rows: accessRows, refuseAggregate: refuseAccessAggregate },
+  { of: (d) => d.name === 'SlaProcess', rows: entitlementProcessRows },
   { of: (d) => isActivityView(d.name), children: activityViewRows },
 ];
 
@@ -36,6 +42,17 @@ export function refuseViewAggregate(at: Asking, d: SObjectDescribe, q: Query): v
 
 export function sourceRows(at: Asking, d: SObjectDescribe, q: Query): StoredRecord[] {
   return viewOf(d)?.rows?.(at, d, q) ?? at.run.store.records.rowsOf(d, { deleted: q.allRows }).filter((r) => !hiddenFromQuery(r, q));
+}
+
+export function rowsById(at: Asking, d: SObjectDescribe, q: Query): (id: string) => StoredRecord | undefined {
+  if (viewOf(d)?.rows) {
+    const rows = new Map(sourceRows(at, d, q).map((r) => [r.id, r]));
+    return (id) => rows.get(id);
+  }
+  return (id) => {
+    const r = at.run.store.records.get(id);
+    return r && !r.deleted && !hiddenFromQuery(r, q) ? r : undefined;
+  };
 }
 
 export function childRows(at: Asking, d: SObjectDescribe, link: FieldDescribe, parentId: string, q: Query): StoredRecord[] {

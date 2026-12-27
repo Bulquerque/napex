@@ -1,0 +1,22 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_NlListAddAll","problem":{"message":"Ambiguous method signature: void addAll(NULL)","line":5}},
+    {"name":"Sb_NlSetAddAll","problem":{"message":"Ambiguous method signature: void addAll(NULL)","line":4}},
+    {"name":"Sb_NlSetContainsAll","problem":{"message":"Ambiguous method signature: void containsAll(NULL)","line":4}},
+    {"name":"Sb_NlSetRemoveAll","problem":{"message":"Ambiguous method signature: void removeAll(NULL)","line":4}},
+    {"name":"Sb_NlSetRetainAll","problem":{"message":"Ambiguous method signature: void retainAll(NULL)","line":4}},
+    {"name":"Sb_NlMapPutAll","problem":{"message":"Ambiguous method signature: void putAll(NULL)","line":4}},
+    {"name":"Sb_NlListAddNull","problem":null},
+    {"name":"Sb_NlSObjectGet","problem":{"message":"Ambiguous method signature: void get(NULL)","line":4}},
+    {"name":"Sb_NlSObjectPut","problem":{"message":"Ambiguous method signature: void put(NULL, NULL)","line":4}},
+    {"name":"Sb_NlSObjectPutName","problem":null},
+    {"name":"Sb_NlSObjectIsSet","problem":{"message":"Ambiguous method signature: void isSet(NULL)","line":4}},
+    {"name":"Sb_NlGetSObject","problem":{"message":"Ambiguous method signature: void getSObject(NULL)","line":4}},
+    {"name":"Sb_NlPutSObject","problem":{"message":"Ambiguous method signature: void putSObject(NULL, NULL)","line":4}},
+    {"name":"Sb_NlAddError","problem":{"message":"Ambiguous method signature: void addError(NULL)","line":4}},
+    {"name":"Sb_NlAddErrorBoth","problem":{"message":"Ambiguous method signature: void addError(NULL, NULL)","line":4}},
+    {"name":"Sb_NlAddErrorEscape","problem":{"message":"Ambiguous method signature: void addError(NULL, Boolean)","line":4}},
+    {"name":"Sb_NlDivideNull","problem":null}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "addError",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.SObjectException: Refused by the load trigger|",
+      "stackTrace": "Class.Tst_LoadDataSaves.addError: line 61, column 1"
+    },
+    {
+      "name": "chunks",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: BEFORE_INSERT 205; AFTER_INSERT 205",
+      "stackTrace": "Class.Tst_LoadDataSaves.chunks: line 56, column 1"
+    },
+    {
+      "name": "flows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Description=[before], Name=flowing, Site=Sbg auto] (Sbg after flowing)",
+      "stackTrace": "Class.Tst_LoadDataSaves.flows: line 81, column 1"
+    },
+    {
+      "name": "numbersStored",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 6 [Name=a, Score__c=1.75 / Name=b, Score__c=1000 / Name=c, Score__c=5 / Name=d, Score__c=0.5 / Name=e, Score__c=5 / Name=f, Score__c=7]",
+      "stackTrace": "Class.Tst_LoadDataSaves.numbersStored: line 87, column 1"
+    },
+    {
+      "name": "throws",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.SObjectException: Sb_LoadTrg: execution of BeforeInsert\n\ncaused by: System.IllegalArgumentException: Thrown by the load trigger\n\nTrigger.Sb_LoadTrg: line 12, column 1|",
+      "stackTrace": "Class.Tst_LoadDataSaves.throws: line 66, column 1"
+    },
+    {
+      "name": "triggers",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 [Mode__c=loadset, Name=first, Score__c=7.00 / Mode__c=loadafter, Name=second, Note__c=after] BEFORE_INSERT 2; AFTER_INSERT 2; BEFORE_UPDATE 1 2 3",
+      "stackTrace": "Class.Tst_LoadDataSaves.triggers: line 50, column 1"
+    },
+    {
+      "name": "uncaughtThrow",
+      "outcome": "Fail",
+      "message": "System.SObjectException: Sb_LoadTrg: execution of BeforeInsert\n\ncaused by: System.IllegalArgumentException: Thrown by the load trigger\n\nTrigger.Sb_LoadTrg: line 12, column 1",
+      "stackTrace": "(System Code)\nClass.Tst_LoadDataSaves.uncaughtThrow: line 71, column 1"
+    }
+  ]
+}

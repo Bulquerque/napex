@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_QualifiedGetMessageException","problem":{"message":"Invalid type: System.String","line":2}},
+    {"name":"Sb_QualifiedGetCauseException","problem":null},
+    {"name":"Sb_QualifiedGetLineException","problem":{"message":"Invalid type: System.Integer","line":2}},
+    {"name":"Sb_QualifiedSetMessageException","problem":{"message":"@Override specified for non-overriding method: void Sb_QualifiedSetMessageException.setMessage(System.String)","line":2}},
+    {"name":"Sb_WrongToStringException","problem":{"message":"@Override specified for non-overriding method: Integer Sb_WrongToStringException.toString()","line":2}},
+    {"name":"Sb_BareWrongToStringException","problem":null},
+    {"name":"Sb_PrivateToStringException","problem":{"message":"override methods require at least one of the following global, public, protected","line":2}},
+    {"name":"Sb_BarePrivateToStringException","problem":null},
+    {"name":"Sb_UnmarkedToStringException","problem":null},
+    {"name":"Sb_ProtectedToStringException","problem":null},
+    {"name":"Sb_UnmarkedOverrideException","problem":{"message":"Cannot reduce the visibility of method: String Sb_UnmarkedOverrideException.getMessage()","line":2}},
+    {"name":"Sb_ProtectedOverrideException","problem":{"message":"Cannot reduce the visibility of method: String Sb_ProtectedOverrideException.getMessage()","line":2}},
+    {"name":"Sb_UnmarkedPlainException","problem":{"message":"Method must use the override keyword: String Sb_UnmarkedPlainException.getMessage()","line":2}},
+    {"name":"Sb_WrongGetMessageException","problem":{"message":"Invalid type: System.Integer","line":2}}
+  ]
+}

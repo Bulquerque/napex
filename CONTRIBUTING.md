@@ -30,13 +30,8 @@ npm test
 ## Before you open a pull request
 
 ```sh
-npm run typecheck
+node scripts/run-checks.mjs
 npm test
-npm run check:structure
-npm run check:comments
-npm run check:hidden
-npm run check:exports
-npm run check:paths
 npm run check:conformance
 ```
 

@@ -44,7 +44,7 @@ write('sfdx-project.json', JSON.stringify({ packageDirectories: [{ path: 'force-
 write('force-app/layouts/Thing__c-Thing__c Layout.layout-meta.xml', xml('Layout', '<layoutSections><label>Main</label><layoutColumns><layoutItems><behavior>Edit</behavior><field>Name</field></layoutItems></layoutColumns></layoutSections>'));
 write('force-app/classes/Who.cls', WHO);
 write('force-app/classes/Stamp.cls', `public class Stamp implements Queueable { public void execute(QueueableContext c) { insert new Thing__c(Name = 'job ' + UserInfo.getUserId()); } }`);
-write('force-app/classes/Closed.cls', `public class Closed { @AuraEnabled public static String hi() { return new Inner().hi(); } public class Inner { public String hi() { return 'hi'; } } }`);
+write('force-app/classes/Closed.cls', `public class Closed { @AuraEnabled public static String hi() { return new Nested().hi(); } public class Nested { public String hi() { return 'hi'; } } }`);
 write(
   'force-app/objects/Thing__c/Thing__c.object-meta.xml',
   xml('CustomObject', '<label>Thing</label><pluralLabel>Things</pluralLabel><nameField><label>Name</label><type>Text</type></nameField><deploymentStatus>Deployed</deploymentStatus><sharingModel>Private</sharingModel>'),

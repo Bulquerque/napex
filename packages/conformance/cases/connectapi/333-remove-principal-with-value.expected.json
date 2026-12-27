@@ -1,0 +1,243 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- store Sb_Q"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val333 Sb_Q NamedPrincipal Custom null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"q\" revision=1 id=length 18"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- store Sb_R"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val333 Sb_R NamedPrincipal Custom null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"r\" revision=1 id=length 18"
+    },
+    {
+      "line": 227,
+      "level": "DEBUG",
+      "message": "keep (Sb_P, Sb_R) ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 186,
+      "level": "DEBUG",
+      "message": "-- after removing Sb_Q, same transaction"
+    },
+    {
+      "line": 189,
+      "level": "DEBUG",
+      "message": "external=Unknown"
+    },
+    {
+      "line": 193,
+      "level": "DEBUG",
+      "message": "Sb_P NamedPrincipal Unknown access=0"
+    },
+    {
+      "line": 193,
+      "level": "DEBUG",
+      "message": "Sb_R NamedPrincipal Unknown access=0"
+    },
+    {
+      "line": 195,
+      "level": "DEBUG",
+      "message": "listed=Unknown"
+    },
+    {
+      "line": 307,
+      "level": "DEBUG",
+      "message": "-- next transaction"
+    },
+    {
+      "line": 310,
+      "level": "DEBUG",
+      "message": "external=Unknown"
+    },
+    {
+      "line": 314,
+      "level": "DEBUG",
+      "message": "Sb_P NamedPrincipal Unknown access=0"
+    },
+    {
+      "line": 314,
+      "level": "DEBUG",
+      "message": "Sb_R NamedPrincipal Unknown access=0"
+    },
+    {
+      "line": 316,
+      "level": "DEBUG",
+      "message": "listed=Unknown"
+    },
+    {
+      "line": 274,
+      "level": "DEBUG",
+      "message": "-- removed"
+    },
+    {
+      "line": 278,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 346,
+      "level": "DEBUG",
+      "message": "kept (Sb_P, Sb_Q, Sb_R)"
+    },
+    {
+      "line": 274,
+      "level": "DEBUG",
+      "message": "-- added again"
+    },
+    {
+      "line": 244,
+      "level": "DEBUG",
+      "message": "Sb_Val333 Sb_Q NamedPrincipal Custom null"
+    },
+    {
+      "line": 245,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 255,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"q\" revision=1 id=length 18"
+    },
+    {
+      "line": 397,
+      "level": "DEBUG",
+      "message": "-- next transaction"
+    },
+    {
+      "line": 367,
+      "level": "DEBUG",
+      "message": "Sb_Val333 Sb_Q NamedPrincipal Custom null"
+    },
+    {
+      "line": 368,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 373,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 378,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"q\" revision=1 id=length 18"
+    },
+    {
+      "line": 421,
+      "level": "DEBUG",
+      "message": "-- delete the value of Sb_R"
+    },
+    {
+      "line": 424,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 545,
+      "level": "DEBUG",
+      "message": "kept (Sb_P, Sb_Q)"
+    },
+    {
+      "line": 506,
+      "level": "DEBUG",
+      "message": "-- after removing Sb_R"
+    },
+    {
+      "line": 509,
+      "level": "DEBUG",
+      "message": "external=Unknown"
+    },
+    {
+      "line": 513,
+      "level": "DEBUG",
+      "message": "Sb_P NamedPrincipal Unknown access=0"
+    },
+    {
+      "line": 513,
+      "level": "DEBUG",
+      "message": "Sb_Q NamedPrincipal Unknown access=0"
+    },
+    {
+      "line": 515,
+      "level": "DEBUG",
+      "message": "listed=Unknown"
+    },
+    {
+      "line": 666,
+      "level": "DEBUG",
+      "message": "kept (Sb_P, Sb_Q, Sb_R)"
+    },
+    {
+      "line": 594,
+      "level": "DEBUG",
+      "message": "-- Sb_R added again"
+    },
+    {
+      "line": 564,
+      "level": "DEBUG",
+      "message": "Sb_Val333 Sb_R NamedPrincipal Custom null"
+    },
+    {
+      "line": 565,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 570,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    }
+  ],
+  "exception": null
+}

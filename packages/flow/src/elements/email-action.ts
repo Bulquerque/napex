@@ -80,16 +80,33 @@ export function compileSendEmail(b: Build, el: FlowElement): Element {
   const inputs = childrenNamed(el.node, 'inputParameters').map((p) => compileInput(b, el.name, p));
   const next = b.link(el.node);
   const hasFaultPath = hasChild(el.node, 'faultConnector');
-  const refuse = (fr: Frame, code: string, text: string): Step => {
+  const refuse = (fr: Frame, code: string, text: string, hidesCode?: true): Step => {
     if (hasFaultPath) throw flowGap(fr, el.name, `Send Email that fails (${code}) on a path with a fault connector`);
-    return { batch: refusal, request: { code, message: text, unhandled: `${text} Error ID: 1-1 (1)` }, then: next() };
+    return { batch: refusal, request: { code, message: text, unhandled: `${text} Error ID: 1-1 (1)`, ...(hidesCode && { hidesCode }) }, then: next() };
   };
   const named = (fr: Frame, name: string) => inputs.find((i) => i.name === name)?.read(fr);
+  const log = (fr: Frame): Step => {
+    const gap = (what: string) => flowGap(fr, el.name, `Send Email that logs ${what}`);
+    if (isTrue(named(fr, 'useEmailTemplate')) || inputs.some((i) => i.name === 'emailTemplateId')) throw gap('an email from a template');
+    if (isTrue(named(fr, 'sendRichBody'))) throw gap('a rich text body');
+    const sender = named(fr, 'senderType');
+    if (sender !== undefined && !(sender?.t === 'String' && sender.v === 'CurrentUser')) throw gap('an email from another sender');
+    const list = inputs.find((i) => i.name === 'recipientAddresses');
+    if (list && !list.list) throw gap('an email to a collection of addresses');
+    const addresses = [named(fr, 'emailAddresses'), ...(list?.list?.(fr) ?? [])].flatMap((a) => (a?.t === 'String' && !isBlank(a) ? [a.v] : []));
+    const subject = named(fr, 'emailSubject');
+    const body = named(fr, 'emailBody');
+    if (subject?.t !== 'String' || isBlank(subject) || body?.t !== 'String' || isBlank(body)) throw gap('an email without a subject or a body');
+    const refused = fr.host.logEmail({ addresses, recipientId: idOf(named(fr, 'recipientId')), relatedId: idOf(named(fr, 'relatedRecordId')), subject: subject.v, body: body.v });
+    if (refused) return refuse(fr, refused.code, refused.text, refused.hidesCode);
+    for (const i of inputs) i.read(fr);
+    return next();
+  };
   return {
     name: el.name,
     run(fr) {
       for (const i of inputs) if (!SEND_INPUTS.has(i.name) && !threadingOff(fr, i)) throw flowGap(fr, el.name, `Send Email with the input ${i.name}`);
-      if (isTrue(named(fr, 'logEmailOnSend'))) throw flowGap(fr, el.name, 'Send Email that logs the email (logEmailOnSend)');
+      if (isTrue(named(fr, 'logEmailOnSend'))) return log(fr);
       const listed = inputs.find((i) => i.name === 'recipientAddresses')?.list?.(fr).some((a) => !isBlank(a)) ?? false;
       if (isTrue(named(fr, 'useEmailTemplate'))) {
         const refused = renderTemplate(fr, el.name, named);
@@ -97,7 +114,7 @@ export function compileSendEmail(b: Build, el: FlowElement): Element {
       }
       else if (inputs.some((i) => i.name === 'emailTemplateId')) throw flowGap(fr, el.name, 'Send Email with a template without useEmailTemplate');
       else if (!listed && isBlank(named(fr, 'emailAddresses'))) {
-        if (!inputs.some((i) => i.name === 'recipientAddresses')) throw flowGap(fr, el.name, 'Send Email without an address');
+        if (!inputs.some((i) => i.name === 'recipientAddresses') && idOf(named(fr, 'recipientId')) === null) throw flowGap(fr, el.name, 'Send Email without an address');
         return refuse(fr, 'EMAIL_NOT_PROCESSED_DUE_TO_PRIOR_ERROR', '0 recipients\n');
       }
       const sender = named(fr, 'senderType');

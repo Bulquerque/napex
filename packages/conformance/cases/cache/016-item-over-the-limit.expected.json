@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "300,000 characters that compress: 300000"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "135,000 that do not: 135000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "org 136000 cache.ItemSizeLimitExceededException Value exceeded maximum size limit (100KB): 100.64 KB, 100.6% of limit."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "session 136000 cache.ItemSizeLimitExceededException Value exceeded maximum size limit (100KB): 100.64 KB, 100.6% of limit."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "org 146000 cache.ItemSizeLimitExceededException Value exceeded maximum size limit (100KB): 108.09 KB, 108.1% of limit."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "session 146000 cache.ItemSizeLimitExceededException Value exceeded maximum size limit (100KB): 108.09 KB, 108.1% of limit."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "still held: 135000, null"
+    }
+  ],
+  "exception": null
+}

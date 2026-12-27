@@ -25,17 +25,18 @@ export function mapFieldAsLocal(mp: Mapper, ctx: FieldDeclarationContext): A.Loc
   return mapLocalVar(mp, ctx.typeRef(), ctx.variableDeclarators(), ctx);
 }
 
-function mapLocalVarDecl(mp: Mapper, ctx: LocalVariableDeclarationContext): A.LocalVarDecl {
-  return mapLocalVar(mp, ctx.typeRef(), ctx.variableDeclarators(), ctx);
+function mapLocalVarDecl(mp: Mapper, ctx: LocalVariableDeclarationContext, inFor = false): A.LocalVarDecl {
+  return mapLocalVar(mp, ctx.typeRef(), ctx.variableDeclarators(), ctx, inFor);
 }
 
-function mapLocalVar(mp: Mapper, type: TypeRefContext, decls: VariableDeclaratorsContext, ctx: ParserRuleContext): A.LocalVarDecl {
+function mapLocalVar(mp: Mapper, type: TypeRefContext, decls: VariableDeclaratorsContext, ctx: ParserRuleContext, inFor = false): A.LocalVarDecl {
   return {
     kind: 'LocalVar',
     type: mapTypeRef(mp, type),
-    decls: decls.variableDeclarator_list().map((d) => {
+    decls: decls.variableDeclarator_list().map((d, i) => {
       const init = d.expression();
-      return { name: d.id().getText(), init: init ? mapExpr(mp, init) : null, loc: mp.loc(d) };
+      const name = mp.declared(d.id(), inFor ? undefined : { kind: 'local', initialized: !!init, first: i === 0 }, type);
+      return { name, init: init ? mapExpr(mp, init) : null, loc: mp.loc(d) };
     }),
     loc: mp.loc(ctx),
   };
@@ -87,7 +88,7 @@ export function mapStmt(mp: Mapper, ctx: StatementContext): A.Stmt {
       return {
         kind: 'ForEach',
         type: mapTypeRef(mp, each.typeRef()),
-        name: each.id().getText(),
+        name: mp.declared(each.id(), undefined, each.typeRef()),
         iterable: mapExpr(mp, each.expression()),
         body: body ? mapStmt(mp, body) : { kind: 'Block', stmts: [], loc },
         nameLine: mp.pos(each.id()).line,
@@ -100,7 +101,7 @@ export function mapStmt(mp: Mapper, ctx: StatementContext): A.Stmt {
     const body = fs.statement();
     return {
       kind: 'For',
-      init: lvd ? mapLocalVarDecl(mp, lvd) : init ? init.expressionList().expression_list().map((e) => mapExpr(mp, e)) : null,
+      init: lvd ? mapLocalVarDecl(mp, lvd, true) : init ? init.expressionList().expression_list().map((e) => mapExpr(mp, e)) : null,
       cond: cond ? mapExpr(mp, cond) : null,
       update: control.forUpdate()?.expressionList().expression_list().map((e) => mapExpr(mp, e)) ?? [],
       body: body ? mapStmt(mp, body) : { kind: 'Block', stmts: [], loc },
@@ -124,7 +125,7 @@ export function mapStmt(mp: Mapper, ctx: StatementContext): A.Stmt {
       body: mapBlock(mp, ts.block()),
       catches: ts.catchClause_list().map((c) => ({
         type: { name: c.qualifiedName().getText(), args: [], loc: mp.loc(c.qualifiedName()) },
-        name: c.id().getText(),
+        name: mp.declared(c.id()),
         body: mapBlock(mp, c.block()),
         loc: mp.loc(c),
       })),

@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "A address sent, invocations 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "A address EmailMessage A address|to sandbar-nobody@example.com|cc null|bcc null|from me|from name true|validated me|3|false|text first line\\nsecond <b>line</b>|html null|related null|activity null|dated true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "A address relation ToAddress|null|sandbar-nobody@example.com|null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "A address relation FromAddress|null|me|null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "B contact sent, invocations 0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "B contact Task Email: B contact|Completed|Normal|Email|true|who the contact|what null|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: B contact\\nBody:\\nfirst line\\nsecond <b>line</b>"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "B contact EmailMessage B contact|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|text first line\\nsecond <b>line</b>|html null|related null|activity the task|dated true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "B contact relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "B contact relation FromAddress|null|me|null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "C lead sent, invocations 0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "C lead Task Email: C lead|Completed|Normal|Email|true|who the lead|what null|owner me|due 0|To: sandbar-lead@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: C lead\\nBody:\\nfirst line\\nsecond <b>line</b>"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "C lead EmailMessage C lead|to sandbar-lead@example.com|cc null|bcc null|from me|from name true|validated me|3|false|text first line\\nsecond <b>line</b>|html null|related null|activity the task|dated true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "C lead relation ToAddress|the lead|sandbar-lead@example.com|Lead"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "C lead relation FromAddress|null|me|null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "D contact and account sent, invocations 0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "D contact and account Task Email: D contact and account|Completed|Normal|Email|true|who the contact|what the account|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: D contact and account\\nBody:\\nfirst line\\nsecond <b>line</b>"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "D contact and account EmailMessage D contact and account|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|text first line\\nsecond <b>line</b>|html null|related the account|activity the task|dated true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "D contact and account relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "D contact and account relation FromAddress|null|me|null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "E address and opportunity sent, invocations 0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "E address and opportunity Task Email: E address and opportunity|Completed|Normal|Email|true|who null|what the opportunity|owner me|due 0|To: sandbar-nobody@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: E address and opportunity\\nBody:\\nfirst line\\nsecond <b>line</b>"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "E address and opportunity EmailMessage E address and opportunity|to sandbar-nobody@example.com|cc null|bcc null|from me|from name true|validated me|3|false|text first line\\nsecond <b>line</b>|html null|related the opportunity|activity the task|dated true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "E address and opportunity relation ToAddress|null|sandbar-nobody@example.com|null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "E address and opportunity relation FromAddress|null|me|null"
+    }
+  ],
+  "exception": null
+}

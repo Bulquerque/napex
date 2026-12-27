@@ -77,7 +77,7 @@ function build(at: Asking, d: SObjectDescribe, r: StoredRecord, q: Query, first:
     s.queried.add(key);
     const parent = parentRow(at, r, lookup, q.allRows);
     if (isPolymorphic(lookup)) {
-      setParent(s, lookup, parent ? ref(nameRecord(at, parent, selectedPaths(query))) : null);
+      setParent(s, lookup, parent ? ref(nameRecord(at, lookup, parent, selectedPaths(query))) : null);
       continue;
     }
     const parentId = parent && findField(parent.describe, 'Id');

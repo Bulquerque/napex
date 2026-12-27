@@ -1,6 +1,6 @@
 // What a save needs from whatever runs it: the org run, the schema, and the ports that run triggers and flows (docs/explanation/design/saves.md).
 
-import type { Census, OrgSettings, RecordFlowFailure, RecordFlowRun, RunnableTrigger, SObjectDescribe, SourceLoc, TriggerEvent, Value } from '@napex/apex-model';
+import type { Census, EventFlowRun, OrgSettings, RecordFlowFailure, RecordFlowRun, RunnableTrigger, SObjectDescribe, SourceLoc, TriggerEvent, UnbuiltFlowStart, Value } from '@napex/apex-model';
 import type { Caller } from '../access/index.ts';
 import type { FormulaHost } from '../formulas/index.ts';
 import type { OrgRun } from '../records/index.ts';
@@ -11,6 +11,8 @@ export interface TriggerPort {
 
 export interface FlowPort {
   run(run: RecordFlowRun): RecordFlowFailure[];
+  runOnEvents(run: EventFlowRun): number[];
+  unbuiltActs(start: UnbuiltFlowStart): boolean;
 }
 
 export interface SaveHost {
@@ -29,6 +31,11 @@ export interface SaveHost {
   hidesFields(): boolean;
   textOf(value: Value): string;
   equals(a: Value, b: Value): boolean;
+}
+
+export interface DeliveryHost extends Pick<SaveHost, 'loc' | 'census' | 'triggers' | 'flows'> {
+  freshStatics(): void;
+  warn(message: string): void;
 }
 
 export type SchemaLookup = Pick<SaveHost, 'sobject'>;

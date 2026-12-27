@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Sb_Held custom 1 finalizer"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "json System.JSONException Type unsupported in JSON: Sb_HeldException\naccepted true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Sb_Held custom 2 holder"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "result UNHANDLED_EXCEPTION\ntype Sb_HeldException\nmessage boom\nline -1\nstack External entry point\nCaused by\nClass.Sb_HeldParent.execute: line 11, column 1\nsame stack true\ncause System.MathException\ncode 7\nsame job true\nnew job false\nsame request true\nown request true\nparent is held job true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Sb_Held ok 1 finalizer"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "json {\"result\":\"SUCCESS\",\"jobRequestId\":\"<request>\",\"jobId\":\"<job>\",\"exceptionObj\":null}\naccepted true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Sb_Held ok 2 holder"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "result SUCCESS\nexception null\nsame job true\nnew job false\nsame request true\nown request true\nparent is held job true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Sb_Held system 1 finalizer"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "json System.JSONException Type unsupported in JSON: MathException\naccepted true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Sb_Held system 2 holder"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "result UNHANDLED_EXCEPTION\ntype System.MathException\nmessage Divide by 0\nline 14\nstack Class.Sb_HeldParent.execute: line 14, column 1\nsame stack true\ncause null\nsame job true\nnew job false\nsame request true\nown request true\nparent is held job true"
+    }
+  ],
+  "exception": null
+}

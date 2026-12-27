@@ -9,7 +9,7 @@ import type { Later } from './later.ts';
 
 export type LoadedTrigger = A.TriggerDecl & { readonly apiVersion?: number | null };
 
-export type Natives = Readonly<Pick<NativeRegistry, 'findClass' | 'lineage' | 'typeNames' | 'hidesObject' | 'queryEngine' | 'searchEngine' | 'statementHooks' | 'emailRenderer'>>;
+export type Natives = Readonly<Pick<NativeRegistry, 'findClass' | 'lineage' | 'typeNames' | 'hidesObject' | 'isNamespace' | 'namespaceRequired' | 'queryEngine' | 'searchEngine' | 'statementHooks' | 'emailRenderer'>>;
 
 export interface ProgramParts {
   readonly natives: Natives;
@@ -20,6 +20,8 @@ export interface ProgramParts {
   readonly triggers?: readonly LoadedTrigger[];
   readonly schema?: OrgSchema;
   readonly labels?: ReadonlyMap<string, string>;
+  readonly translatedLabels?: ReadonlySet<string>;
+  readonly namespace?: string;
   readonly featureParameters?: ReadonlyMap<string, FeatureParameter>;
   readonly pages?: ReadonlySet<string>;
   readonly flowRunner?: FlowRunnerPort;
@@ -36,6 +38,8 @@ export class Program {
   readonly triggers: readonly LoadedTrigger[];
   readonly schema: OrgSchema | undefined;
   readonly labels: ReadonlyMap<string, string> | undefined;
+  readonly translatedLabels: ReadonlySet<string> | undefined;
+  readonly namespace: string | undefined;
   readonly featureParameters: ReadonlyMap<string, FeatureParameter> | undefined;
   readonly pages: ReadonlySet<string> | undefined;
   readonly flowRunner: FlowRunnerPort | undefined;
@@ -53,6 +57,8 @@ export class Program {
     this.triggers = parts.triggers ?? [];
     this.schema = parts.schema;
     this.labels = parts.labels;
+    this.translatedLabels = parts.translatedLabels;
+    this.namespace = parts.namespace;
     this.featureParameters = parts.featureParameters;
     this.pages = parts.pages;
     this.flowRunner = parts.flowRunner;

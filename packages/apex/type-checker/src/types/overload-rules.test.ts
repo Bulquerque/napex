@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NULL, UNKNOWN, atLeastAsSpecific, chooseOverload, named, nativeParamRefused, sobjectType, type Named, type StaticType, type Subtype, type UserClass } from '@napex/apex-type-checker';
+import { NULL, UNKNOWN, atLeastAsSpecific, chooseOverload, named, nativeParamRefused, nearestNative, sobjectType, type Named, type StaticType, type Subtype, type UserClass } from '@napex/apex-type-checker';
 
 const RECORDS = ['account', 'contact'];
 
@@ -127,5 +127,20 @@ describe('the native parameters a declared type does not go to', () => {
     ['class money', 'String', true],
   ])('a null of %s for %s: %s', (declared, param, expected) => {
     expect(refused(declared, param, true)).toBe(expected);
+  });
+});
+
+describe('the nearest of the native overloads that fit', () => {
+  const nearest = (...overloads: string[]) => nearestNative(overloads.map((o) => ({ params: o.split(' ') })))?.params.join(' ');
+  it.each([
+    [['Decimal', 'Double'], 'Double'],
+    [['Double', 'Decimal', 'Long'], 'Long'],
+    [['Decimal Decimal', 'Double Double', 'Integer Integer'], 'Integer Integer'],
+    [['Decimal'], 'Decimal'],
+    [['String', 'Decimal'], undefined],
+    [['Integer Decimal', 'Decimal Integer'], undefined],
+    [[], undefined],
+  ])('%j is %s', (overloads, expected) => {
+    expect(nearest(...overloads)).toBe(expected);
   });
 });

@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "negative",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: -1 made, reads -1",
+      "stackTrace": "Class.Tst_ContinuationTimeout.done: line 11, column 1\nClass.Tst_ContinuationTimeout.negative: line 72, column 1"
+    },
+    {
+      "name": "nothing",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null System.NullPointerException: Attempt to de-reference a null object",
+      "stackTrace": "Class.Tst_ContinuationTimeout.done: line 11, column 1\nClass.Tst_ContinuationTimeout.nothing: line 77, column 1"
+    },
+    {
+      "name": "oneAndUp",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 1 made, reads 1 | 60 made, reads 60 | 120 made, reads 120",
+      "stackTrace": "Class.Tst_ContinuationTimeout.done: line 11, column 1\nClass.Tst_ContinuationTimeout.oneAndUp: line 57, column 1"
+    },
+    {
+      "name": "over",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 121 made, reads 121",
+      "stackTrace": "Class.Tst_ContinuationTimeout.done: line 11, column 1\nClass.Tst_ContinuationTimeout.over: line 67, column 1"
+    },
+    {
+      "name": "setInside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set 1, reads 1 | added | set 120, reads 120 | added",
+      "stackTrace": "Class.Tst_ContinuationTimeout.done: line 11, column 1\nClass.Tst_ContinuationTimeout.setInside: line 83, column 1"
+    },
+    {
+      "name": "setNegative",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set -1, reads -1 | added",
+      "stackTrace": "Class.Tst_ContinuationTimeout.done: line 11, column 1\nClass.Tst_ContinuationTimeout.setNegative: line 98, column 1"
+    },
+    {
+      "name": "setNull",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set null System.NullPointerException: Attempt to de-reference a null object",
+      "stackTrace": "Class.Tst_ContinuationTimeout.done: line 11, column 1\nClass.Tst_ContinuationTimeout.setNull: line 103, column 1"
+    },
+    {
+      "name": "setOver",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set 121, reads 121 | added",
+      "stackTrace": "Class.Tst_ContinuationTimeout.done: line 11, column 1\nClass.Tst_ContinuationTimeout.setOver: line 93, column 1"
+    },
+    {
+      "name": "setZero",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set 0, reads 0 | added",
+      "stackTrace": "Class.Tst_ContinuationTimeout.done: line 11, column 1\nClass.Tst_ContinuationTimeout.setZero: line 88, column 1"
+    },
+    {
+      "name": "zero",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 0 made, reads 0",
+      "stackTrace": "Class.Tst_ContinuationTimeout.done: line 11, column 1\nClass.Tst_ContinuationTimeout.zero: line 62, column 1"
+    }
+  ]
+}

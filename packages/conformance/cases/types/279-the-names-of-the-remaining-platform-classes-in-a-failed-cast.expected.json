@@ -1,0 +1,328 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Database.DMLOptions.AssignmentRuleHeader | Invalid conversion from runtime type List<Boolean> to Database.DMLOptions.AssignmentRuleHeader"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Database.DMLOptions.DuplicateRuleHeader | Invalid conversion from runtime type List<Boolean> to Database.DMLOptions.DuplicateRuleHeader"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Database.DMLOptions.duplicateruleheader | Invalid conversion from runtime type List<Boolean> to Database.DMLOptions.DuplicateRuleHeader"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Database.DMLOptions.EmailHeader | Invalid conversion from runtime type List<Boolean> to Database.DMLOptions.EmailHeader"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Comparator<String> | Invalid conversion from runtime type List<Boolean> to System.Comparator"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.Comparator<String> | Invalid conversion from runtime type List<Boolean> to System.Comparator"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Iterable<String> | ok"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Iterator<String> | Invalid conversion from runtime type List<Boolean> to System.Iterator"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.Iterator<String> | Invalid conversion from runtime type List<Boolean> to System.Iterator"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Database.Batchable<SObject> | Invalid conversion from runtime type List<Boolean> to Database.Batchable"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Object | ok"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Exception | Invalid conversion from runtime type List<Boolean> to Exception"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.Exception | Invalid conversion from runtime type List<Boolean> to Exception"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SObject | Invalid conversion from runtime type List<Boolean> to SObject"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Blob | Invalid conversion from runtime type List<Boolean> to Blob"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Date | Invalid conversion from runtime type List<Boolean> to Date"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Datetime | Invalid conversion from runtime type List<Boolean> to Datetime"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Time | Invalid conversion from runtime type List<Boolean> to Time"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Long | Invalid conversion from runtime type List<Boolean> to Long"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Double | Invalid conversion from runtime type List<Boolean> to Double"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Decimal | Invalid conversion from runtime type List<Boolean> to Decimal"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Boolean | Invalid conversion from runtime type List<Boolean> to Boolean"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Domain | Invalid conversion from runtime type List<Boolean> to Domain"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.Domain | Invalid conversion from runtime type List<Boolean> to System.Domain"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Site | Invalid conversion from runtime type List<Boolean> to Site"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "System.Site | Invalid conversion from runtime type List<Boolean> to System.Site"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "ApexPages.Component | Invalid conversion from runtime type List<Boolean> to ApexPages.Component"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Component.apex.outputText | Invalid conversion from runtime type List<Boolean> to Component.apex.outputtext"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "List<Id> | Invalid conversion from runtime type List<Boolean> to List<Id>"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "List<Integer> | Invalid conversion from runtime type List<Boolean> to List<Integer>"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "List<Object> | ok"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "Map<Id, Object> | Invalid conversion from runtime type List<Boolean> to Map<Id,ANY>"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "List<Domain> | Invalid conversion from runtime type List<Boolean> to List<Domain>"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "List<System.Domain> | Invalid conversion from runtime type List<Boolean> to List<System.Domain>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<Site> | Invalid conversion from runtime type List<Boolean> to Set<Site>"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Database.DMLOptions.DuplicateRuleHeader to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Database.DMLOptions.AssignmentRuleHeader to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Database.DMLOptions.EmailHeader to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Database.DMLOptions.AssignmentRuleHeader to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Schema.SObjectTypeFields to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Schema.SObjectTypeFieldSets to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Id> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Set<Id> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Set<Date> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Datetime> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Time> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Long> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Double> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Decimal> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Boolean> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Blob> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<SObject> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Exception> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type system.ListIterator to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<System.Iterable> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<Component.apex.outputtext> to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Long to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Decimal to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Date to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Datetime to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Time to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Boolean to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Double to System.SelectOption"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type String to System.SelectOption"
+    }
+  ],
+  "exception": null
+}

@@ -51,8 +51,8 @@ const TESTS: Record<keyof typeof elements, () => void> = {
     const prefilled = (dataType: string, use: string) => `<variables><name>vOut</name><dataType>${dataType}</dataType><${use}>true</${use}><value>${literal('start-')}</value></variables>`;
     const defaulted = flow('Defaulted', `${variable('vIn', 'String', 'input')}${prefilled('String', 'isOutput')}${add('vOut')}`);
     expect(fakeFlows([defaulted]).invoke({ vIn: string('a') })).toEqual({ vOut: 'start-a' });
-    const unrecorded = flow('Unrecorded', `${variable('vIn', 'String', 'input')}${prefilled('Date', 'isOutput')}${add('vOut')}`);
-    expect(() => fakeFlows([unrecorded]).invoke()).toThrow('flow Unrecorded.vOut: the default value of a Date variable');
+    const unrecorded = flow('Unrecorded', `${variable('vIn', 'String', 'input')}${prefilled('Percent', 'isOutput')}${add('vOut')}`);
+    expect(() => fakeFlows([unrecorded]).invoke()).toThrow('flow Unrecorded.vOut: the default value of a Percent variable');
   },
 
   customErrors() {
@@ -143,7 +143,7 @@ describe('an element the runner cannot run', () => {
     ['a fault connector beside filters', saving(`<recordUpdates><name>Upd</name><object>Widget__c</object>${to('Upd', 'faultConnector')}${where('Name', 'EqualTo', literal('w'))}${tagged}</recordUpdates>`, 'Upd'), 'flow Triggered.Upd: Update Records with filters and faultConnector'],
     ['a class without an @InvocableMethod', saving(call('apex', 'Missing_Class', ''), 'Call'), "flow Triggered.Call: Apex class Missing_Class has no @InvocableMethod in the project's source"],
     ['Send Email without an address', saving(call('emailSimple', 'emailSimple', input('emailSubject', literal('s'))), 'Call'), 'flow Triggered.Call: Send Email without an address'],
-    ['Send Email that logs the email', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs the email (logEmailOnSend)'],
+    ['Send Email that logs a rich text body', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('sendRichBody', '<booleanValue>true</booleanValue>') + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs a rich text body'],
     ['an email alert the source lacks', saving(call('emailAlert', 'Widget__c.Missing', ''), 'Call'), "flow Triggered.Call: email alert Widget__c.Missing is not in the project's source"],
     ['a subflow that is not in the source', stops(flow('Outer', `<subflows><name>Call</name><flowName>Gone</flowName></subflows>${startAt('Call')}`)), 'flow Outer.Call: subflow Gone is not in the source'],
     ['a screen flow as a subflow', stops(flow('Outer', `<subflows><name>Call</name><flowName>Screen</flowName></subflows>${startAt('Call')}`), [flow('Screen', '', 'Flow')]), 'subflow Screen of the process type Flow, which the org does not deploy'],

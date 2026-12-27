@@ -1,0 +1,163 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given aWhole String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given bRef String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given cHop String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given dHop String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given eHop String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given fIn String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given gIn String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given hWord String fixed"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given kText String hi {!zBase}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given lCase String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given mNone none null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given nTwice none null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given oTail String x {!zBase}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given pDate Datetime 2024-02-29 00:00:00"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given qTime Datetime 2024-02-29 13:45:30"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given rCur Decimal 1 1.3"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given sNum Decimal 2 1.25"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given tHalf Decimal 1 3.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given uHalf Decimal 1 1.3"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given uOdd Decimal 1 4.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given uNeg Decimal 1 -3.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given vIn String base"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "not given wIn Decimal 1 1.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given fIn String given"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given gIn String given"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given vIn String given"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "given wIn Decimal 1 7.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null fIn none null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null gIn none null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null vIn none null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null wIn none null"
+    }
+  ],
+  "exception": null
+}

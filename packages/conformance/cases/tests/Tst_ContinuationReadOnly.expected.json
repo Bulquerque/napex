@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "describeKeyAdd",
+      "outcome": "Fail",
+      "message": "System.FinalException: Collection is read-only",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "keySetAdd",
+      "outcome": "Fail",
+      "message": "System.FinalException: Collection is read-only",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "metadataPut",
+      "outcome": "Fail",
+      "message": "System.FinalException: Collection is read-only",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "populatedPut",
+      "outcome": "Fail",
+      "message": "System.FinalException: Collection is read-only",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "settingPut",
+      "outcome": "Fail",
+      "message": "System.FinalException: Collection is read-only",
+      "stackTrace": "External entry point"
+    }
+  ]
+}

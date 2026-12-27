@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "changedAfterAdd",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: callout:Sb_NamedFull/changed POST late | === added true, == added true | === next read true | after set on held: read callout:Sb_NamedFull/through-held, original callout:Sb_NamedFull/through-held",
+      "stackTrace": "Class.Tst_ContinuationRequests.done: line 11, column 1\nClass.Tst_ContinuationRequests.changedAfterAdd: line 46, column 1"
+    },
+    {
+      "name": "sameRequestTwice",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: labels equal false, size 2 | callout:Sb_NamedFull/b callout:Sb_NamedFull/b",
+      "stackTrace": "Class.Tst_ContinuationRequests.done: line 11, column 1\nClass.Tst_ContinuationRequests.sameRequestTwice: line 57, column 1"
+    }
+  ]
+}

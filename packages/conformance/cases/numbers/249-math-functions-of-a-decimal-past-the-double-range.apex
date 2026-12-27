@@ -1,0 +1,19 @@
+// The Math functions of a Decimal too large, or too close to zero, for a Double.
+Decimal large = Decimal.valueOf('1' + '0'.repeat(400));
+Decimal small = Decimal.valueOf('0.' + '0'.repeat(400) + '1');
+Map<String, Decimal> inputs = new Map<String, Decimal>{ 'large' => large, 'negative large' => -large, 'small' => small, 'negative small' => -small };
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('acos ' + name + ' ' + Math.acos(x)); } catch (Exception e) { System.debug('acos ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('asin ' + name + ' ' + Math.asin(x)); } catch (Exception e) { System.debug('asin ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('atan ' + name + ' ' + Math.atan(x)); } catch (Exception e) { System.debug('atan ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('cbrt ' + name + ' ' + Math.cbrt(x)); } catch (Exception e) { System.debug('cbrt ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('cos ' + name + ' ' + Math.cos(x)); } catch (Exception e) { System.debug('cos ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('cosh ' + name + ' ' + Math.cosh(x)); } catch (Exception e) { System.debug('cosh ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('exp ' + name + ' ' + Math.exp(x)); } catch (Exception e) { System.debug('exp ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('log ' + name + ' ' + Math.log(x)); } catch (Exception e) { System.debug('log ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('log10 ' + name + ' ' + Math.log10(x)); } catch (Exception e) { System.debug('log10 ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('signum ' + name + ' ' + Math.signum(x)); } catch (Exception e) { System.debug('signum ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('sin ' + name + ' ' + Math.sin(x)); } catch (Exception e) { System.debug('sin ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('sinh ' + name + ' ' + Math.sinh(x)); } catch (Exception e) { System.debug('sinh ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('tan ' + name + ' ' + Math.tan(x)); } catch (Exception e) { System.debug('tan ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('tanh ' + name + ' ' + Math.tanh(x)); } catch (Exception e) { System.debug('tanh ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }
+for (String name : inputs.keySet()) { Decimal x = inputs.get(name); try { System.debug('atan2 ' + name + ' ' + Math.atan2(x, 2.0)); } catch (Exception e) { System.debug('atan2 ' + name + ' ' + e.getTypeName() + ': ' + e.getMessage()); } }

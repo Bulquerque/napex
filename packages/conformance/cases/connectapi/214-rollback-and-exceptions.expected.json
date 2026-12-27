@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "create = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run214a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run214a label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run214a\"}"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "create nc = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run214n\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run214a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run214a label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run214a\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run214n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run214n\"}"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "rolled back"
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "dml=4 rows=2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Run214a read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run214a\" might not exist."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Run214n read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run214n\" might not exist."
+    },
+    {
+      "line": 132,
+      "level": "DEBUG",
+      "message": "Sb_Run214a read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run214a\" might not exist."
+    },
+    {
+      "line": 132,
+      "level": "DEBUG",
+      "message": "Sb_Run214n read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run214n\" might not exist."
+    },
+    {
+      "line": 158,
+      "level": "DEBUG",
+      "message": "keep = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run214k\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run214k label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run214k\"}"
+    },
+    {
+      "line": 343,
+      "level": "DEBUG",
+      "message": "update = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run214k\",\"id\":\"0pt+15\",\"masterLabel\":\"changed\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run214k\"}"
+    },
+    {
+      "line": 306,
+      "level": "DEBUG",
+      "message": "Sb_Run214k read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run214k\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run214k label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run214k\"}"
+    },
+    {
+      "line": 321,
+      "level": "DEBUG",
+      "message": "delete deleted"
+    },
+    {
+      "line": 363,
+      "level": "EXCEPTION",
+      "message": "System.CalloutException: Attempted to rollback in another transaction, probably after a callout."
+    },
+    {
+      "line": 371,
+      "level": "DEBUG",
+      "message": "Sb_Run214k read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run214k\" might not exist."
+    },
+    {
+      "line": 511,
+      "level": "DEBUG",
+      "message": "then throws = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run214u\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run214u label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run214u\"}"
+    },
+    {
+      "line": 593,
+      "level": "EXCEPTION",
+      "message": "System.IllegalArgumentException: uncaught"
+    },
+    {
+      "line": 600,
+      "level": "DEBUG",
+      "message": "Sb_Run214u read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run214u\" might not exist."
+    },
+    {
+      "line": 740,
+      "level": "DEBUG",
+      "message": "then caught = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run214c\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run214c label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run214c\"}"
+    },
+    {
+      "line": 825,
+      "level": "DEBUG",
+      "message": "caught"
+    },
+    {
+      "line": 891,
+      "level": "DEBUG",
+      "message": "Sb_Run214c read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run214c\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run214c label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run214c\"}"
+    },
+    {
+      "line": 947,
+      "level": "DEBUG",
+      "message": "clean Sb_Run214n ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run214n\" might not exist."
+    },
+    {
+      "line": 947,
+      "level": "DEBUG",
+      "message": "clean Sb_Run214a ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run214a\" might not exist."
+    },
+    {
+      "line": 947,
+      "level": "DEBUG",
+      "message": "clean Sb_Run214k ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run214k\" might not exist."
+    },
+    {
+      "line": 947,
+      "level": "DEBUG",
+      "message": "clean Sb_Run214u ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run214u\" might not exist."
+    },
+    {
+      "line": 1020,
+      "level": "DEBUG",
+      "message": "clean Sb_Run214c deleted"
+    }
+  ],
+  "exception": null
+}

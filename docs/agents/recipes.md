@@ -4,14 +4,14 @@ The steps and files for the changes made most often. Each recipe names every fil
 
 ## Every change
 
-1. **Worktree ready.** In a new worktree run `npm ci --ignore-scripts --prefer-offline`. It takes about a second and links `@napex/*` to this worktree's own packages. A symlink to the main checkout's `node_modules` points them at the main checkout's copy instead. Done when `npm run typecheck` passes.
+1. **Worktree ready.** In a new worktree run `npm ci --ignore-scripts --prefer-offline && npx husky`. It takes about a second, links `@napex/*` to this worktree's own packages and sets up its git hooks, which no other command does: without them a commit and a push run no checks and say nothing. A symlink to the main checkout's `node_modules` points them at the main checkout's copy instead. Done when `npm run typecheck` passes.
 2. **Find what to record.** New behaviour has a recording, or it stops with a [Gap](#gaps) (docs/explanation/design/principles.md). `npm run -s napex -- docs <Class.member | topic>` prints what Salesforce's guides say, which tells what to probe and is not evidence. If it says the index is not built, run `npm run -s napex -- docs build` once per machine. Done when you have a list of the values, errors, nulls and orders the change depends on.
-3. **Record** every one of them. Write the change's cases (see [Cases](#cases)) and record them all in one run, since every run first connects through `sf` and deploys the classes the org does not hold yet. A run takes a free org of the pool, and waits when every one is taken. A variant's case names its org with `--target-org`:
+3. **Record** every one of them. Write the change's cases (see [Cases](#cases)) and record them all in one run, since every run first connects through `sf` and deploys the classes the org does not hold yet. A run takes a free org of the pool, and waits when every one is taken. Every pool org has a managed package, Async Lib (`btcdev`), so what code sees of a package's names from outside its namespace can be recorded in any of them. A variant's case names its org with `--target-org`:
    `npm run -s napex -- conformance record <filter> <filter>...`
    A filter is a substring of the case path. Done when every case has its `*.expected.json`, and what cannot be recorded raises a Gap. The recording is the spec, error text included, and wins over the docs. When the org's behaviour looks wrong, it is still the behaviour to match.
-4. **Red.** `npm run -s napex -- conformance check <filter> --verbose` fails or reports `not implemented`.
+4. **Red.** `npm run -s napex -- conformance check <filter> --verbose` fails or reports `not implemented`. Go by its list, and open a case and its recording when you build it: printed all at once, they fill the context.
 5. **Build** by the recipe for the change, below.
-6. **Green.** While building, run only what covers the change: `npm run -s napex -- conformance check <filter>` and `npx vitest run <path>`. A filtered run starts at once; a full conformance check or full test run waits while another one runs on this machine, in any worktree. Finish with one full run of each: `npm run typecheck`, `npm test` and every `npm run check:*` script, all passing. A case that now passes comes off `packages/conformance/known-gaps.json`, which holds how each other case does not match: `check:conformance` fails on a change either way.
+6. **Green.** Run what covers the change: `npm run -s napex -- conformance check <filter>` and `npx vitest run <path>`. A filtered run starts at once; a full conformance check, full test run, `npm run suites` or `npm run yardstick` waits while another one runs on this machine, in any worktree. Then commit and push: the hooks run every check, as "Checks" in `CLAUDE.md` says. After a failed push, rerun only what failed, and push again. Done when the push goes through. A case that now passes comes off `packages/conformance/known-gaps.json`, which holds how each other case does not match: `check:conformance` fails on a change either way.
 
 ## Cases
 
@@ -24,7 +24,7 @@ Each kind is an adapter listed in `packages/conformance/src/kinds.ts`: how its c
 | Script | `NNN-name.apex` | Anonymous Apex |
 | Script with classes | `NNN-name.apex` and `classes/*.cls`, `classes/*.trigger` in the area | Anonymous Apex, after the recorder deploys the classes |
 | Several transactions | `NNN-name.apex` with `// next transaction` lines | The scripts between the lines, one after another, each committed; an uncaught exception is a debug line of level EXCEPTION and the next one still runs. The async jobs a script queued run after it. `// next transaction after 8 seconds` waits first: the recorder in real time, Napex by moving its clock |
-| Compile | `NNN-name.compile.cls` in `cases/compile/`: classes between `// next class` lines, a class at another version after its own `// apiVersion: 66.0` line | A check-only deploy; each class's problem and line, or none |
+| Compile | `NNN-name.compile.cls` in `cases/compile/`: classes and triggers between `// next class` lines, a class at another version after its own `// apiVersion: 66.0` line | A check-only deploy; each class's problem and line, or none |
 | Test class | `cases/tests/Tst_Name.cls` | An Apex test run, outcome per method |
 | UI API | `NNN-name.uiapi.json` in `cases/uiapi/` | A request to the org's UI API; the status and body go to `NNN-name.expected.json` ([UI API cases](#ui-api-cases)) |
 | Coverage | `cases/coverage/Tst_Name.cls` with a `// coverage` line at the top, the code under test in `classes/` | A test run; the lines the org counted and covered go to `Tst_Name.coverage.json` |
@@ -129,13 +129,15 @@ Syntax, types and statements go through the parser, the checker and the runtime.
 
 ## The suites
 
-Napex's yardsticks (docs/explanation/design/principles.md). Each runs in seconds; run them all before and after a change that could move them, with `S` set to the Napex checkout under test (a worktree) and `P` to the `private/` folder of the main checkout (it is ignored, so a worktree has none):
+Napex's yardsticks (docs/explanation/design/principles.md). "Checks" in `CLAUDE.md` says when to run them. Run them when the code is done, with `S` set to the Napex checkout under test (a worktree) and `P` to the `private/` folder of the main checkout (it is ignored, so a worktree has none):
 
 - Nebula Logger: `cd <NebulaLogger clone> && NAPEX_NO_RC=1 $S/bin/napex test --all --json`
 - SOQL Lib: `cd $P/vendor/btcdev/soql-lib && NAPEX_NO_RC=1 $S/bin/napex test --all --json`
 - DML Lib: `cd $P/vendor/btcdev/dml-lib-4.0.0 && NAPEX_NO_RC=1 $S/bin/napex test --all --json`
 
-`npm run yardstick -- <folder that holds the NebulaLogger and npsp clones> --against <checkout>` runs this checkout and another one in turn and says what differs: each project's passes before and after, what is lost and what is gained (conformance cases and test methods, named one by one), and whether a warm run, a cold run or a one-line script is slower. Only a lost result (a method or case that passed, a class that ran) or a time over its limit fails it. `--against` is a second checkout with its own `node_modules`, such as the tip of the branch you merge into, or a commit unpacked with `git archive <commit> | tar -x -C <folder>`. A time difference is sure when every round falls on the same side. Run it on an otherwise idle machine.
+`npm run suites -- --fetch` clones the public projects of `scripts/suites.json` into `~/.cache/napex/suites` (another folder: `--folder <path>`), each at its pinned commit with the packages it builds on, runs them all and says how many tests each milestone has left. Name suites to run only those: `npm run suites -- kerndx`. Leave the code as it is until a run ends: one that saw it change is refused. It fails when a test that passed in `scripts/suites-baseline.json` no longer does; when more pass, `--update` writes the new baseline, which goes into the same pull request. A test that an org fails too goes under `failsInOrg` of its suite, with the path of the recording in `packages/conformance/cases` that shows it, and is not counted.
+
+`npm run yardstick -- --against <checkout>` loads the suites marked `timed` in `scripts/suites.json` and runs this checkout and another one in turn and says what differs: each project's passes before and after, what is lost and what is gained (conformance cases and test methods, named one by one), and whether a warm run, a cold run or a one-line script is slower. Only a lost result (a method or case that passed, a class that ran) or a time over its limit fails it. `--against` is a second checkout with its own `node_modules`, such as the tip of the branch you merge into, or a commit unpacked with `git archive <commit> | tar -x -C <folder>`. A time difference is sure when every round falls on the same side. Run it on an otherwise idle machine.
 
 `jq '.summary.methods, .summary.gaps'` shows the counts and the Gaps ranked by methods. A behaviour question no recording settles is not handed to the user: record it, or raise a Gap (docs/explanation/design/principles.md).
 

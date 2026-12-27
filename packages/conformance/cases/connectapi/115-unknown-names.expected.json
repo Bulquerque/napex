@@ -1,0 +1,183 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[Sb_Missing]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Missing\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Missing\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException Parameter developerName is required."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException Parameter developerName is required."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[   ]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException Parameter developerName is required."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException Parameter developerName is required."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "INVALID_API_INPUT"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[null]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException Parameter required: developerName"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "MISSING_ARGUMENT"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException Parameter required: developerName"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "MISSING_ARGUMENT"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[Sb Missing!]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb Missing!\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb Missing!\" might not exist."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    }
+  ],
+  "exception": null
+}

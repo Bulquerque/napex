@@ -1,0 +1,16 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_FxFormulaInteger","problem":{"message":"Method does not exist or incorrect signature: void withFormula(Integer) from the type formulaeval.FormulaBuilder","line":5}},
+    {"name":"Sb_FxFormulaId","problem":null},
+    {"name":"Sb_FxReturnTypeText","problem":{"message":"Method does not exist or incorrect signature: void withReturnType(String) from the type formulaeval.FormulaBuilder","line":4}},
+    {"name":"Sb_FxTemplateText","problem":{"message":"Method does not exist or incorrect signature: void parseAsTemplate(String) from the type formulaeval.FormulaBuilder","line":4}},
+    {"name":"Sb_FxTemplateNull","problem":null},
+    {"name":"Sb_FxGlobalsStrings","problem":{"message":"Method does not exist or incorrect signature: void withGlobalVariables(List<String>) from the type formulaeval.FormulaBuilder","line":4}},
+    {"name":"Sb_FxTypeInteger","problem":{"message":"Method does not exist or incorrect signature: void withType(Integer) from the type formulaeval.FormulaBuilder","line":4}},
+    {"name":"Sb_FxTypeClass","problem":null},
+    {"name":"Sb_FxEvaluateInteger","problem":null},
+    {"name":"Sb_FxRequestEndpoint","problem":{"message":"Method does not exist or incorrect signature: void setEndpoint(Integer) from the type System.HttpRequest","line":4}},
+    {"name":"Sb_FxRequestTimeoutLong","problem":{"message":"Method does not exist or incorrect signature: void setTimeout(Long) from the type System.HttpRequest","line":4}}
+  ]
+}

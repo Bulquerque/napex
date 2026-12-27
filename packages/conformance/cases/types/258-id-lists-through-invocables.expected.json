@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ids to ids ids [String:001000000000001AAA ] texts null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "ids to ids out [String:001000000000001AAA ] null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "texts to texts ids null texts [String:001000000000001 ]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "texts to texts out null [String:001000000000001 ]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ids to texts ids null texts [String:001000000000001AAA null:null ]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "ids to texts out null [String:001000000000001AAA null:null ]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "texts to ids ids [String:001000000000001 null:null ] texts null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "texts to ids out [String:001000000000001 null:null ] null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "empty text to ids ids [String: ] texts null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "empty text to ids out [String: ] null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "boxed ids to texts APEX_FAILED An Apex error occurred: System.TypeException: Invalid conversion from runtime type List<ANY> to List<String>"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "boxed texts to ids APEX_FAILED An Apex error occurred: System.TypeException: Invalid conversion from runtime type List<ANY> to List<Id>"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,79 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "ownHiddenElsewhere",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: one null, empty null, null null",
+      "stackTrace": "External entry point\nClass.Tst_TypeForName.ownHiddenElsewhere: line 11, column 1"
+    },
+    {
+      "name": "ownHiddenInside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: one null, empty null, null null",
+      "stackTrace": "External entry point\nClass.Tst_TypeForName.ownHiddenInside: line 7, column 1"
+    },
+    {
+      "name": "ownHiddenMade",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: not found",
+      "stackTrace": "External entry point\nClass.Tst_TypeForName.ownHiddenMade: line 15, column 1"
+    },
+    {
+      "name": "ownShownElsewhere",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: one Tst_TypeForName.Shown, empty Tst_TypeForName.Shown, null Tst_TypeForName.Shown",
+      "stackTrace": "External entry point\nClass.Tst_TypeForName.ownShownElsewhere: line 23, column 1"
+    },
+    {
+      "name": "ownShownInside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: one Tst_TypeForName.Shown, empty Tst_TypeForName.Shown, null Tst_TypeForName.Shown",
+      "stackTrace": "External entry point\nClass.Tst_TypeForName.ownShownInside: line 19, column 1"
+    },
+    {
+      "name": "ownShownMade",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: new Shown:[], json Shown:[]",
+      "stackTrace": "External entry point\nClass.Tst_TypeForName.ownShownMade: line 27, column 1"
+    },
+    {
+      "name": "plainHiddenElsewhere",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: one null, empty null, null null",
+      "stackTrace": "External entry point\nClass.Tst_TypeForName.plainHiddenElsewhere: line 35, column 1"
+    },
+    {
+      "name": "plainHiddenInside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: one null, empty null, null null",
+      "stackTrace": "External entry point\nClass.Tst_TypeForName.plainHiddenInside: line 31, column 1"
+    },
+    {
+      "name": "plainHiddenMade",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: not found",
+      "stackTrace": "External entry point\nClass.Tst_TypeForName.plainHiddenMade: line 39, column 1"
+    },
+    {
+      "name": "plainShownElsewhere",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: one Sb_TtHolder.Shown, empty Sb_TtHolder.Shown, null Sb_TtHolder.Shown",
+      "stackTrace": "External entry point\nClass.Tst_TypeForName.plainShownElsewhere: line 47, column 1"
+    },
+    {
+      "name": "plainShownInside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: one Sb_TtHolder.Shown, empty Sb_TtHolder.Shown, null Sb_TtHolder.Shown",
+      "stackTrace": "External entry point\nClass.Tst_TypeForName.plainShownInside: line 43, column 1"
+    },
+    {
+      "name": "plainShownMade",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: new Shown:[], json Shown:[]",
+      "stackTrace": "External entry point\nClass.Tst_TypeForName.plainShownMade: line 51, column 1"
+    }
+  ]
+}

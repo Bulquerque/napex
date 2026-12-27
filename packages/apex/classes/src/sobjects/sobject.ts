@@ -2,6 +2,7 @@
 import { dmlOptionsOf } from '../database/dml-options.ts';
 import {
   ApexException,
+  NotImplementedError,
   boolean,
   copySObjectState,
   defineNativeClasses,
@@ -17,6 +18,7 @@ import {
   nullArgument, sobjectFieldOf,
   sobjectTypeName,
   sobjectTypeValue,
+  typedByField,
   string,
   type ApexObject,
   type NativeContext,
@@ -48,6 +50,10 @@ function field(s: SObjectState, name: Value, foreignToken: 'refuse' | 'by name' 
 function token(name: Value | undefined): Value {
   if (name === null || name === undefined) throw nullArgument();
   return name;
+}
+
+function childRecordsOfField(ctx: NativeContext): never {
+  throw new NotImplementedError('SObject.getSObjects of a field token', ctx.loc);
 }
 
 const setFields = (s: SObjectState) => [...s.fields].filter(([key, slot]) => slot.value !== null || (!s.queried?.has(key) && key !== 'id'));
@@ -85,7 +91,12 @@ function cloneSObject(ctx: NativeContext, self: Value, flags: Value[]): Value {
 
 function populatedFields(ctx: NativeContext, self: Value): Value {
   const s = state(self);
-  const entries: [Value, Value][] = [...orderedFields(s), ...s.parents.values(), ...s.children.values()].map((slot) => [string(slot.name), slot.value]);
+  const fields = orderedFields(s).map((slot): [Value, Value] => {
+    const f = findField(s.describe, slot.name);
+    return [string(slot.name), f ? typedByField(f, slot.value) : slot.value];
+  });
+  const related = [...s.parents.values(), ...s.children.values()].map((slot): [Value, Value] => [string(slot.name), slot.value]);
+  const entries = [...fields, ...related];
   return readOnlyMap(ctx, { name: 'String', args: [] }, { name: 'Object', args: [] }, entries);
 }
 
@@ -123,7 +134,9 @@ export const sobjectClasses = defineNativeClasses({
           returns: 'void',
           impl: (_, self, [options]) => {
             if (options === null || options === undefined) throw new ApexException('System.NullPointerException', 'Argument cannot be null.');
-            state(self).allowFieldTruncation = !!dmlOptionsOf(options).allowFieldTruncation;
+            const given = dmlOptionsOf(options);
+            state(self).allowFieldTruncation = !!given.allowFieldTruncation;
+            state(self).asksRules = given.asksRules;
             return null;
           },
         },
@@ -141,7 +154,10 @@ export const sobjectClasses = defineNativeClasses({
           { params: ['String'], returns: 'SObject', impl: (_, self, [name]) => getParentRecord(self, name ?? null) },
           { params: ['Schema.SObjectField'], returns: 'SObject', impl: (_, self, [name]) => getParentRecord(self, name ?? null) },
         ],
-        getSObjects: { params: ['String'], returns: 'List<SObject>', impl: (ctx, self, [name]) => childRecords(ctx, self, name ?? null) },
+        getSObjects: [
+          { params: ['String'], returns: 'List<SObject>', impl: (ctx, self, [name]) => childRecords(ctx, self, name ?? null) },
+          { params: ['Schema.SObjectField'], returns: 'List<SObject>', impl: childRecordsOfField },
+        ],
         putSObject: [
           { params: ['String', 'SObject'], returns: 'SObject', impl: (_, self, [name, v]) => putParentRecord(self, name ?? null, v ?? null) },
           { params: ['Schema.SObjectField', 'SObject'], returns: 'SObject', impl: (_, self, [name, v]) => putParentRecord(self, name ?? null, v ?? null) },
@@ -170,10 +186,7 @@ export const sobjectClasses = defineNativeClasses({
           params: [],
           returns: 'Integer',
           impl: (ctx, self) => {
-            const s = state(self);
-            let h = javaHash(s.describe.name.toLowerCase());
-            for (const [k, slot] of setFields(s)) h = (h + (javaHash(k) ^ ctx.hashCode(slot.value))) | 0;
-            return integer(h);
+            return integer(orderedFields(state(self)).reduce((h, f) => (h + (javaHash(f.name) ^ ctx.hashCode(f.value))) | 0, 0));
           },
         },
       },

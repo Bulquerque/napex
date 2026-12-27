@@ -175,7 +175,7 @@ function deploysOf(project: string): { name: string; paths: string[] }[] {
   const later = ['flows', 'classes'];
   return [
     { name: 'settings', paths: [`${root}/settings`] },
-    ...['Sb_Event__e', 'Sb_Event2__e', 'Sb_Imm__e'].map((event) => ({ name: `the platform event ${event}, in the order of the reference org's key prefixes`, paths: [`${root}/objects/${event}`] })),
+    ...['Sb_Event__e', 'Sb_Event2__e', 'Sb_Imm__e', 'Sb_Flow_Event__e', 'Sb_Flow_Event2__e'].map((event) => ({ name: `the platform event ${event}, in the order of the reference org's key prefixes`, paths: [`${root}/objects/${event}`] })),
     { name: 'metadata', paths: readdirSync(join(project, root)).filter((f) => !later.includes(f)).map((f) => `${root}/${f}`) },
     { name: 'the Apex actions of the flows', paths: [`${root}/classes`] },
     { name: 'everything', paths: [root] },

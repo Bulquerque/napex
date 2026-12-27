@@ -1,11 +1,11 @@
 // The contract of native classes: each is registered on the Registry and asks the running program through NativeContext.
 import type { ApexException, SourceLoc, TriggerChain } from './errors.ts';
 import type { ApexObject, ApexType, Value } from './values.ts';
-import type { SObjectDescribe } from './sobject-schema.ts';
+import type { SObjectDescribe, SObjectLookup } from './sobject-schema.ts';
 import type { Query } from './query.ts';
 import type { SoslSearch } from './sosl.ts';
 import type { OrgSettings } from './org-settings.ts';
-import type { FlowInvocation, InterviewState, RecordFlowFailure, RecordFlowRun } from './flows.ts';
+import type { EventFlowRun, FlowInvocation, InterviewState, RecordFlowFailure, RecordFlowRun, UnbuiltFlowStart } from './flows.ts';
 
 export interface NativeClasses {
   name: string;
@@ -18,6 +18,20 @@ export interface Registry {
   defineSearchEngine(engine: (ctx: NativeContext, search: SoslSearch) => Value): void;
   defineStatementHooks(hooks: StatementHooks): void;
   defineEmailRenderer(renderer: (ctx: NativeContext, templateId: string | null, whoId: string | null, whatId: string | null) => RenderedEmail): void;
+}
+
+export interface LoggedEmail {
+  addresses: string[];
+  recipientId: string | null;
+  relatedId: string | null;
+  subject: string;
+  body: string;
+}
+
+export interface LogRefusal {
+  code: string;
+  text: string;
+  hidesCode?: true;
 }
 
 export interface RenderedEmail {
@@ -58,9 +72,11 @@ export interface FlowRunnerPort {
   readonly names: ReadonlySet<string>;
   interviewTypes(): NativeClasses;
   invokeFlow(ctx: NativeContext, name: string, inputs: Value): FlowInvocation | undefined;
-  newInterview(ctx: NativeContext, name: string, inputs: Value): InterviewState | undefined;
+  newInterview(ctx: NativeContext, name: string, inputs: Value, namespace?: string): InterviewState | undefined;
   startInterview(ctx: NativeContext, interview: InterviewState): void;
   runRecordFlows(ctx: NativeContext, run: RecordFlowRun): RecordFlowFailure[];
+  runEventFlow(ctx: NativeContext, run: EventFlowRun): number[];
+  unbuiltFlowActs(ctx: NativeContext, start: UnbuiltFlowStart): boolean;
 }
 
 export interface NativeClassDef {
@@ -78,23 +94,29 @@ export interface NativeClassDef {
   extensible?: boolean;
   raised?(ctx: NativeContext, self: ApexObject, error: ApexException): void;
   copy?(ctx: NativeContext, self: ApexObject, copy: (v: Value) => Value): unknown;
+  notSerializable?: 'unrecorded' | { inSetsAndMaps?: true };
+  namespaceRequired?: true;
   fields?: Record<string, string>;
   namedArgument?(ctx: NativeContext, self: ApexObject, name: string, value: Value): boolean;
   writeOnlyFields?: string[];
+  unreadableFields?: string[];
   removedStatics?: Record<string, number>;
   absentStatics?: string[];
   documentedMethods?: string[];
-  getters?: Record<string, { type: string; get(self: ApexObject): Value }>;
+  getters?: Record<string, { type: string; get(self: ApexObject, ctx: NativeContext): Value }>;
   noInequality?: true;
+  noClone?: true;
   readOnlyFields?: string[];
   properties?: Record<string, NativeProperty>;
   staticLookup?(ctx: NativeContext, name: string): { type: string; value: Value } | undefined;
   memberLookup?(ctx: NativeContext, self: ApexObject, name: string): { type: string; value: Value } | undefined;
   enumValues?: string[];
+  nullNamesNoConstant?: true;
 }
 
 export interface NativeProperty {
   type: string;
+  final?: true;
   get(ctx: NativeContext): Value;
   set?(ctx: NativeContext, value: Value): void;
 }
@@ -112,6 +134,7 @@ export interface TriggerFailure {
   message: string;
   stackTrace: string;
   chain?: TriggerChain;
+  retry?: { message: string | null };
 }
 
 export interface RunnableTrigger {
@@ -124,6 +147,7 @@ export type AsyncKind = 'future' | 'queueable' | 'batch' | 'scheduled';
 export interface NativeSignature {
   params: string[];
   returns: string;
+  answersString?: true;
 }
 
 export interface NativeMethod extends NativeSignature {
@@ -131,6 +155,7 @@ export interface NativeMethod extends NativeSignature {
 }
 
 export interface NativeInstanceMethod extends NativeSignature {
+  takesTextAsWritten?: true;
   impl(ctx: NativeContext, self: Value, args: Value[]): Value | void;
 }
 
@@ -143,10 +168,12 @@ export interface NativeContext extends ApexValues, ApexObjects, ApexTypes, CallS
 
 export interface ApexValues {
   equals(a: Value, b: Value): boolean;
+  equalsMethod(a: Value, b: Value): boolean | undefined;
+  systemEquals(a: Value, b: Value): boolean;
   hashCode(v: Value): number;
+  systemHashCode(v: Value): number;
   toString(v: Value): string;
   instanceOf(v: Value, type: string): boolean;
-  declaredType(args: Value[], i: number): string | undefined;
   call(self: Value, method: string, args: Value[]): Value;
   items(collection: Value): readonly Value[] | undefined;
   entries(map: Value): [Value, Value][] | undefined;
@@ -164,14 +191,17 @@ export interface ApexObjects {
   blankObject(type: ApexType): Value;
   createStub(type: ApexType | null, provider: Value): Value;
   userFields(obj: ApexObject): UserField[] | null;
+  userMethods(obj: ApexObject, name: string): UserMethod[] | null;
   enumValue(type: string, name: string): Value;
   userEnumValue(type: string, name: string): Value | undefined;
+  enumType(type: string): { native: string | undefined; constants: Value[] } | undefined;
   enumName(obj: ApexObject): string | undefined;
   qualifiedTypeName(obj: ApexObject): string;
 }
 
 export interface ApexTypes {
-  findType(name: string): ApexType | null;
+  findType(name: string, opts?: { byName: true }): ApexType | null;
+  namespaceRequired(name: string): boolean;
   isAssignable(to: ApexType, from: ApexType): boolean;
 }
 
@@ -184,10 +214,11 @@ export interface CallSite {
   debug(level: string, message: string): void;
   warn(message: string): void;
   runState<T>(key: object, init: () => T, carry?: (state: T, next: NativeContext) => T): T;
+  classState<T>(key: object, init: () => T): T;
 }
 
 export interface ProjectFacts {
-  sobject(name: string, opts?: { describing?: true }): SObjectDescribe | undefined;
+  sobject(name: string, opts?: SObjectLookup): SObjectDescribe | undefined;
   sobjectNames(): readonly string[];
   sobjectByKeyPrefix(prefix: string): SObjectDescribe | undefined;
   orgDomain(): string | undefined;
@@ -200,6 +231,7 @@ export interface ProjectFacts {
 
 export interface OrgQuestions {
   query(soql: string, binds?: Map<string, Value> | null): Value;
+  parseQuery(soql: string, binds?: Map<string, Value> | null): Query;
   sosl(text: string): SoslSearch;
 }
 
@@ -213,6 +245,14 @@ export interface UserField {
   property?: true;
   get(): Value;
   set(v: Value): void;
+}
+
+export interface UserMethod {
+  parameters: number;
+  access: 'global' | 'public' | 'protected' | 'private';
+  inherited: boolean;
+  stubbed: boolean;
+  call(): Value;
 }
 
 export interface FeatureParameter {

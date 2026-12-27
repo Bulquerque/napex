@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(PROCNEW/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(PROCNEW/null/null/null/false) old=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "met on insert 1"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,15 @@
+export const ENUMS: Record<string, string[]> = {
+  CalloutStatus: ['Disabled', 'Enabled'],
+  CredentialAuthenticationProtocol: ['AwsSv4', 'Basic', 'Custom', 'Jwt', 'OAuth'],
+  CredentialAuthenticationProtocolVariant: ['AwsSv4_STS', 'ClientCredentialsClientSecret', 'ClientCredentialsClientSecretBasic', 'ClientCredentialsJwtAssertion', 'JwtBearer', 'NoAuthentication', 'RolesAnywhere'],
+  CredentialAuthenticationStatus: ['Configured', 'NotConfigured', 'Unknown'],
+  CredentialPrincipalType: ['AwsStsPrincipal', 'CustomPrincipal', 'NamedPrincipal', 'PerUserPrincipal'],
+  ExternalAuthIdentityProviderParamType: ['AuthorizeRequestQueryParameter', 'IdentityProviderOptions', 'ManagedByComponent', 'ManagedByFeature', 'RefreshRequestBodyParameter', 'RefreshRequestHttpHeader', 'RefreshRequestQueryParameter', 'SfHttpRequestExtensionName', 'TokenRequestBodyParameter', 'TokenRequestHttpHeader', 'TokenRequestQueryParameter'],
+  ExternalCredentialParameterType: ['AdditionalRefreshStatusCode', 'AuthParameter', 'AuthProvider', 'AuthProviderUrl', 'AuthProviderUrlQueryParameter', 'ExternalAuthIdentityProvider', 'JwtBodyClaim', 'JwtHeaderClaim', 'ManagedByComponent', 'ManagedByFeature', 'PrincipalIdentity', 'SfHttpRequestExtensionName', 'SigningCertificate'],
+  ExternalCredentialPrincipalAccessType: ['PermissionSet', 'PermissionSetGroup', 'Profile'],
+  IdentityProviderAuthFlow: ['AuthorizationCode', 'ClientCredentials', 'SalesforceDefined'],
+  IdentityProviderAuthProtocol: ['OAuth', 'SalesforceDefined'],
+  IdentityProviderClientAuth: ['ClientSecretBasic', 'ClientSecretPost', 'Custom'],
+  NamedCredentialParameterType: ['AllowedManagedPackageNamespaces', 'ClientCertificate', 'ConnectionStatus', 'CustomParameter', 'ManagedByComponent', 'ManagedByFeature', 'ManagedByNamespace', 'SfHttpRequestExtensionName'],
+  NamedCredentialType: ['ExternalKnowledge', 'PrivateEndpoint', 'SecuredEndpoint'],
+};

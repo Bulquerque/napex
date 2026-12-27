@@ -2,7 +2,7 @@
 import { dmlOptionsJson } from '../json/json-dml-options.ts';
 import { STATUS_CODES } from './status-codes.ts';
 import { OPS, RESULT, allOrNone, dml, dmlOptions } from './dml-call.ts';
-import { errorsOf, queryText, bindMap, resultValue, result, rowError, statusCode, strings, succeeded, RESULT_MEMBERS, resultJson, type ResultState } from './database-results.ts';
+import { errorsOf, queryText, bindMap, copySaveResult, resultValue, result, rowError, statusCode, strings, succeeded, RESULT_MEMBERS, resultJson, type ResultState } from './database-results.ts';
 import { setSavepoint, releaseSavepoint, rollback, type UndoPoint } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
 import { defineLimits } from '../system/limits-class.ts';
@@ -15,6 +15,7 @@ import {
   defineNativeClasses,
   nullPointer,
   string,
+  idValue,
   type ApexObject,
   type NativeContext,
   type Value,
@@ -92,7 +93,7 @@ export const databaseClasses = defineNativeClasses({
     defineLimits(r);
 
     const header = (name: string, fields: Record<string, string>) =>
-      r.defineClass(name, { namespace: 'Database', fields, json: dmlOptionsJson, constructors: [{ params: [], impl: () => {} }] });
+      r.defineClass(name, { namespace: 'Database', aliases: [`Database.DMLOptions.${name}`], fields, json: dmlOptionsJson, constructors: [{ params: [], impl: () => {} }] });
     header('DuplicateRuleHeader', { allowSave: 'Boolean', runAsCurrentUser: 'Boolean' });
     header('AssignmentRuleHeader', { assignmentRuleId: 'String', useDefaultRule: 'Boolean' });
     header('EmailHeader', { triggerAutoResponseEmail: 'Boolean', triggerOtherEmail: 'Boolean', triggerUserEmail: 'Boolean' });
@@ -122,13 +123,14 @@ export const databaseClasses = defineNativeClasses({
     const errorsMember = (ctx: NativeContext, self: ApexObject, name: string) => {
       const res = (self.native as ResultState).result;
       const key = name.toLowerCase();
-      if (key === 'id') return { type: 'Id', value: res.id === null ? null : string(res.id) };
+      if (key === 'id') return { type: 'Id', value: res.id === null ? null : idValue(res.id) };
       if (key === 'created' && self.type.name.toLowerCase().endsWith('upsertresult')) return { type: 'Boolean', value: boolean(!!res.created) };
       return key === 'errors' ? { type: 'List<Database.Error>', value: errorsOf(ctx, res) } : key === 'success' ? { type: 'Boolean', value: boolean(succeeded(res)) } : undefined;
     };
     r.defineClass('SaveResult', {
       namespace: 'Database',
       json: resultJson,
+      copy: copySaveResult,
       memberLookup: errorsMember,
       instance: {
         ...RESULT_MEMBERS,
@@ -144,13 +146,15 @@ export const databaseClasses = defineNativeClasses({
     });
     r.defineClass('UpsertResult', {
       namespace: 'Database',
+      notSerializable: {},
       json: resultJson,
       memberLookup: errorsMember,
       instance: { ...RESULT_MEMBERS, isCreated: { params: [], returns: 'Boolean', impl: (_: NativeContext, self: Value) => boolean(!!result(self).result.created) } },
     });
-    r.defineClass('DeleteResult', { namespace: 'Database', json: resultJson, memberLookup: errorsMember, instance: RESULT_MEMBERS });
+    r.defineClass('DeleteResult', { namespace: 'Database', notSerializable: {}, json: resultJson, memberLookup: errorsMember, instance: RESULT_MEMBERS });
     r.defineClass('Error', {
       namespace: 'Database',
+      notSerializable: { inSetsAndMaps: true },
       memberLookup: (ctx, self, name) => {
         const e = self.native as ReturnType<typeof rowError>;
         const key = name.toLowerCase();

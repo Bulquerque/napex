@@ -1,16 +1,17 @@
 // Reachability: the classes and triggers that a test class or a script can reach, following the names its source mentions.
 
 import { TestRunError, type LaterUnits } from '@napex/apex-interpreter';
+import { spellingsWithin } from '@napex/apex-model';
 import { customMetadataUnder, type XmlNode } from '@napex/schema';
-import { codeOnly, withoutComments, type Project, type SourceClass, type SourceTrigger, type SourceUnit } from '../open/index.ts';
+import { codeOnly, withoutComments, type OpenedProject, type SourceClass, type SourceTrigger, type SourceUnit } from '../open/index.ts';
 
 function identifiers(source: string): Set<string> {
   return new Set(codeOnly(source).match(/[A-Za-z_][A-Za-z0-9_]*/g)?.map((s) => s.toLowerCase()) ?? []);
 }
 
-const byBareName = new WeakMap<Project, Map<string, SourceClass[]>>();
+const byBareName = new WeakMap<OpenedProject, Map<string, SourceClass[]>>();
 
-function classesNamed(project: Project, word: string): SourceClass[] {
+function classesNamed(project: OpenedProject, word: string): SourceClass[] {
   let index = byBareName.get(project);
   if (!index) {
     index = new Map();
@@ -35,13 +36,13 @@ export function isTestClass(source: string): boolean {
   return !!head && /@istest\b/i.test(code.slice(0, head.index));
 }
 
-export function reachable(project: Project, root: string, { literals = false } = {}): SourceUnit[] {
+export function reachable(project: OpenedProject, root: string, { literals = false } = {}): SourceUnit[] {
   const cls = project.classes.get(root.toLowerCase());
   if (!cls) throw new TestRunError(`no class ${root} in the project`);
   return reachableFrom(project, [cls], new Set(), { literals });
 }
 
-export function namedBy(project: Project, root: string): SourceUnit[] {
+export function namedBy(project: OpenedProject, root: string): SourceUnit[] {
   const cls = project.classes.get(root.toLowerCase());
   if (!cls) throw new TestRunError(`no class ${root} in the project`);
   return [...new Set([cls, ...[...identifiersOf(cls)].flatMap((id) => classesNamed(project, id))])];
@@ -52,26 +53,29 @@ function objectOfTrigger(t: SourceTrigger): string {
   return sobject.toLowerCase().replace(/^schema\./, '');
 }
 
-export function namesUnit(project: Project, root: string, unit: SourceUnit): boolean {
+function namesOfTriggerObject(project: OpenedProject, t: SourceTrigger): string[] {
+  return spellingsWithin(t.namespace ?? project.namespace, objectOfTrigger(t)).map((name) => name.toLowerCase());
+}
+
+export function namesUnit(project: OpenedProject, root: string, unit: SourceUnit): boolean {
   const cls = project.classes.get(root.toLowerCase());
   if (!cls) throw new TestRunError(`no class ${root} in the project`);
   if (cls === unit) return true;
   const ids = identifiersOf(cls);
   const quoted = quotedWords(cls.source);
   if (unit.kind === 'trigger') {
-    const sobject = objectOfTrigger(unit);
-    return ids.has(sobject) || quoted.has(sobject);
+    return namesOfTriggerObject(project, unit).some((name) => ids.has(name) || quoted.has(name));
   }
   const name = unit.name.toLowerCase();
   return (ids.has(name) || quoted.has(name)) && classesNamed(project, name).includes(unit);
 }
 
-export function reachableFromScript(project: Project, source: string): SourceUnit[] {
+export function reachableFromScript(project: OpenedProject, source: string): SourceUnit[] {
   const ids = identifiers(source);
   return reachableFrom(project, [...ids].flatMap((id) => classesNamed(project, id)), ids);
 }
 
-export function unitsWhenNeeded(project: Project): LaterUnits {
+export function unitsWhenNeeded(project: OpenedProject): LaterUnits {
   return {
     classNamed(name) {
       const parts = name.toLowerCase().split('.');
@@ -80,10 +84,14 @@ export function unitsWhenNeeded(project: Project): LaterUnits {
     },
     triggersOn(sobject) {
       const on = sobject.toLowerCase();
-      const triggers = project.triggers.filter((t) => objectOfTrigger(t) === on || `${t.namespace}__${objectOfTrigger(t)}`.toLowerCase() === on);
+      const triggers = project.triggers.filter((t) => namesOfTriggerObject(project, t).includes(on));
       return triggers.length ? reachableFrom(project, triggers, new Set(), { triggers: false }) : [];
     },
   };
+}
+
+interface Names {
+  has(name: string): boolean;
 }
 
 const unitIdentifiers = new WeakMap<SourceUnit, Set<string>>();
@@ -94,7 +102,17 @@ function identifiersOf(unit: SourceUnit): Set<string> {
   return ids;
 }
 
-function namedOutsideCode(project: Project, names: ReadonlySet<string>): SourceClass[] {
+const neighbours = new WeakMap<OpenedProject, Map<SourceUnit, SourceClass[]>>();
+
+function neighboursOf(project: OpenedProject, unit: SourceUnit): SourceClass[] {
+  let known = neighbours.get(project);
+  if (!known) neighbours.set(project, (known = new Map()));
+  let next = known.get(unit);
+  if (!next) known.set(unit, (next = [...identifiersOf(unit)].flatMap((id) => classesNamed(project, id)).filter((c) => c !== unit)));
+  return next;
+}
+
+function namedOutsideCode(project: OpenedProject, names: Names): SourceClass[] {
   const called = (node: XmlNode): SourceClass[] => {
     const text = (name: string) => node.children.find((c) => c.name === name)?.text.trim();
     const action = node.name === 'actionCalls' && text('actionType') === 'apex' ? text('actionName')?.toLowerCase() : undefined;
@@ -107,26 +125,24 @@ function namedOutsideCode(project: Project, names: ReadonlySet<string>): SourceC
   return [...flows.flatMap(({ node }) => called(node)), ...words.flatMap((w) => classesNamed(project, w.toLowerCase()))];
 }
 
-function reachableFrom(project: Project, roots: SourceUnit[], rootIds: Set<string> = new Set(), { triggers = true, literals = false } = {}): SourceUnit[] {
+function reachableFrom(project: OpenedProject, roots: SourceUnit[], rootIds: Set<string> = new Set(), { triggers = true, literals = false } = {}): SourceUnit[] {
   const seen = new Map<string, SourceUnit>();
-  const names = new Set(rootIds);
+  const mentioned: ReadonlySet<string>[] = [rootIds];
+  const names: Names = { has: (name) => mentioned.some((words) => words.has(name)) };
   const queue: SourceUnit[] = [...roots];
   while (queue.length) {
     while (queue.length) {
       const unit = queue.pop()!;
       if (seen.has(unit.file)) continue;
       seen.set(unit.file, unit);
-      for (const id of identifiersOf(unit)) {
-        names.add(id);
-        for (const next of classesNamed(project, id)) if (!seen.has(next.file)) queue.push(next);
-      }
+      mentioned.push(identifiersOf(unit));
+      for (const next of neighboursOf(project, unit)) if (!seen.has(next.file)) queue.push(next);
       if (!literals) continue;
-      for (const word of quotedWords(unit.source)) {
-        names.add(word);
-        queue.push(...classesNamed(project, word).filter((c) => !seen.has(c.file)));
-      }
+      const quoted = quotedWords(unit.source);
+      mentioned.push(quoted);
+      for (const word of quoted) queue.push(...classesNamed(project, word).filter((c) => !seen.has(c.file)));
     }
-    if (triggers) queue.push(...project.triggers.filter((t) => !seen.has(t.file) && names.has(objectOfTrigger(t))));
+    if (triggers) queue.push(...project.triggers.filter((t) => !seen.has(t.file) && namesOfTriggerObject(project, t).some((name) => names.has(name))));
     if (literals) queue.push(...namedOutsideCode(project, names).filter((c) => !seen.has(c.file)));
   }
   return [...seen.values()];

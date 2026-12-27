@@ -3,8 +3,9 @@
 import { join } from 'node:path';
 import ora, { type Ora } from 'ora';
 import pc from 'picocolors';
-import { CASES_DIR, cacheCaseParses, casesMatching, casesToRecord, checkCase, inFullRunTurn, newCase, recordingRun, type CaseResult, type Outcome, type RecordingEvent } from '@napex/conformance';
-import { header, outcomeLine, shownBlock, summary, sym } from '../format.ts';
+import { CASES_DIR, cacheCaseParses, casesMatching, casesToRecord, checkCase, isKnownGap, knownGaps, newCase, recordingRun, type CaseResult, type Outcome, type RecordingEvent } from '@napex/conformance';
+import { inFullRunTurn } from '@napex/project';
+import { header, knownGapLine, outcomeLine, shownBlock, summary, sym } from '../format.ts';
 import { CliError, need, type Invocation } from '../invocation.ts';
 
 export async function conformanceCheckCommand(inv: Invocation): Promise<void> {
@@ -24,11 +25,18 @@ function checkCases(inv: Invocation): void {
     console.log(JSON.stringify({ summary: counts, passed: outcomes.filter((o) => o.status === 'pass').map((o) => o.id), failures: outcomes.filter((o) => o.status !== 'pass') }, null, 2));
   } else {
     console.log(header('conformance', `${cases.length} cases`));
+    const listed = knownGaps();
+    const known = outcomes.filter((o) => isKnownGap(o, listed));
     for (const o of outcomes) {
+      if (!inv.verbose && known.includes(o)) {
+        console.log(knownGapLine(o));
+        continue;
+      }
       console.log(outcomeLine(o));
       if (inv.verbose || o.status === 'fail') console.log(shownBlock(o.shown, '     '));
     }
     console.log(summary(outcomes, elapsed));
+    if (known.length) console.log(` ${known.length} of them known gaps${inv.verbose ? '' : ', which --verbose shows in full'}`);
   }
   process.exitCode = outcomes.some((o) => o.status !== 'pass') ? 1 : 0;
 }

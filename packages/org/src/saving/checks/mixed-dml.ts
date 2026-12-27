@@ -1,7 +1,7 @@
 // Mixed DML: setup objects and other objects do not mix in one transaction, except inside a `System.runAs` block (cases tests/Tst_RunAs).
 
 import type { RowError } from '../order-of-execution/types.ts';
-import { findField, getField, isPlatformEvent, sobjectOf, type ApexObject } from '@napex/apex-model';
+import { findField, getField, isCustomMetadata, isPlatformEvent, sobjectOf, type ApexObject } from '@napex/apex-model';
 
 const SETUP_NAMES = new Set([
   'UserRole',
@@ -36,7 +36,7 @@ export function isSetupObject(name: string): boolean {
 function isSetup(row: ApexObject): boolean | null {
   const s = sobjectOf(row)!;
   const name = s.describe.name;
-  if (SETUP_NAMES.has(name)) return true;
+  if (SETUP_NAMES.has(name) || isCustomMetadata(s.describe)) return true;
   if (name === 'Group') return null;
   if (name === 'User') {
     const role = findField(s.describe, 'UserRoleId');

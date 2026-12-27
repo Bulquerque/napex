@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { SchemaStore, TypeNames, parseXml, type SchemaIndex, type SObjectSchema } from '@napex/schema';
+import { SchemaStore, TypeNames, acrossFolders, layerFolders, memoryTree, parseXml, schemaFromSource, type SchemaIndex, type SObjectSchema } from '@napex/schema';
 import type { CustomMetadataRecord } from '@napex/apex-model';
-import { schemaOf, put, type Files } from '../../test/source-folder.ts';
+import { schemaOf, put, xmlns, type Files } from '../../test/source-folder.ts';
 
 const tmp = (): Files => ({});
 
@@ -223,6 +223,22 @@ describe('TypeNames', () => {
 
   it('judges nothing when the lists are not whole', () => {
     expect(new TypeNames([], undefined, false).mayExist('Foo')).toBe(true);
+  });
+});
+
+describe('schemaFromSource object tabs', () => {
+  const tab = `<CustomTab ${xmlns}><customObject>true</customObject><motif>Custom59: Can</motif></CustomTab>`;
+  const object = `<CustomObject ${xmlns}><label>Thing</label></CustomObject>`;
+  const viewed = ['LastReferencedDate', 'LastViewedDate'];
+
+  it('gives an object the last-viewed fields when another folder holds its tab, and makes no object of a tab alone', () => {
+    const folders = [{ tree: memoryTree({ 'objects/Thing__c/Thing__c.object-meta.xml': object }) }, { tree: memoryTree({ 'tabs/Thing__c.tab-meta.xml': tab, 'tabs/Gone__c.tab-meta.xml': tab }) }];
+    const across = acrossFolders(folders);
+    const read = folders.map((f) => schemaFromSource(f.tree, undefined, across));
+    const { objects } = layerFolders(read.map((source) => ({ ...source, cachePartitions: [] })));
+
+    expect([...objects.keys()]).toEqual(['thing__c']);
+    expect(objects.get('thing__c')!.fields.map((f) => f.name).filter((n) => viewed.includes(n))).toEqual(viewed);
   });
 });
 

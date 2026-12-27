@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Aaa Sb Own Queue|Queue|Aaa Sb Own Queue|null|null|null|null|null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "(Id, Name, Type, Username)"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Alias=null, Email=null, LastName=null, n=1"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: duplicate alias: Name"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Name=Sb Own Account, o=me, n=1"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Name=Aaa Sb Own Queue, n=1"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: Field must be grouped or aggregated: Name"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: Ordered field must be grouped or aggregated: Name"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: Grouped field should not be aggregated: Name"
+    }
+  ],
+  "exception": null
+}

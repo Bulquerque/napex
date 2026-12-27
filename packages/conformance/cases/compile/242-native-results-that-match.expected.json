@@ -1,0 +1,26 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_Nr_063","problem":null},
+    {"name":"Sb_Nr_064","problem":null},
+    {"name":"Sb_Nr_065","problem":null},
+    {"name":"Sb_Nr_081","problem":{"message":"Initial expression is of incorrect type, expected: Account but was: Object","line":3}},
+    {"name":"Sb_Nr_082","problem":{"message":"Illegal assignment from Object to Account","line":3}},
+    {"name":"Sb_Nr_083","problem":{"message":"Illegal conversion from Object to Account","line":3}},
+    {"name":"Sb_Nr_084","problem":{"message":"Initial expression is of incorrect type, expected: String but was: Object","line":3}},
+    {"name":"Sb_Nr_085","problem":{"message":"Illegal assignment from Object to String","line":3}},
+    {"name":"Sb_Nr_086","problem":{"message":"Illegal conversion from Object to String","line":3}},
+    {"name":"Sb_Nr_087","problem":{"message":"Initial expression is of incorrect type, expected: Integer but was: Object","line":3}},
+    {"name":"Sb_Nr_088","problem":{"message":"Illegal assignment from Object to Integer","line":3}},
+    {"name":"Sb_Nr_089","problem":{"message":"Illegal conversion from Object to Integer","line":3}},
+    {"name":"Sb_Nr_090","problem":null},
+    {"name":"Sb_Nr_091","problem":null},
+    {"name":"Sb_Nr_092","problem":null},
+    {"name":"Sb_Nr_093","problem":null},
+    {"name":"Sb_Nr_094","problem":null},
+    {"name":"Sb_Nr_095","problem":null},
+    {"name":"Sb_Nr_105","problem":null},
+    {"name":"Sb_Nr_106","problem":null},
+    {"name":"Sb_Nr_107","problem":null}
+  ]
+}

@@ -1,7 +1,7 @@
 // Interpreter: conversion — a value as a slot of a written type holds it.
 
 import type * as A from '@napex/apex-parser';
-import { ApexException, datetimeOfDate, idFromText, string, type Value } from '@napex/apex-model';
+import { ApexException, asString, datetimeOfDate, string, toId, type Value } from '@napex/apex-model';
 import type { UserClass } from '@napex/apex-type-checker';
 import { formatTypeTight } from '../program/type-names.ts';
 import { coerce } from '../operators/ops.ts';
@@ -23,6 +23,7 @@ function makeConverter(typeName: string): Converter {
   const lower = typeName.toLowerCase();
   const bare = lower.replace(/^system\./, '');
   const takesId = bare === 'id';
+  const takesString = bare === 'string';
   const takesDatetime = bare === 'datetime';
   const takesNumber = lower === 'long' || lower === 'decimal' || lower === 'double';
   return (program, v) => {
@@ -35,9 +36,8 @@ function makeConverter(typeName: string): Converter {
         }
         return takesDatetime ? (datetimeOfDate(v) ?? v) : v;
       case 'String': {
-        if (!takesId) return v;
-        const id = idFromText(v.v);
-        return id === v.v ? v : string(id);
+        if (!takesId) return takesString && v.id ? string(v.v) : v;
+        return toId(v);
       }
       case 'Boolean':
         return v;
@@ -48,6 +48,8 @@ function makeConverter(typeName: string): Converter {
 }
 
 export const convert = (program: Program, v: Value, typeName: string): Value => converter(typeName)(program, v);
+
+export const asElement = (given: Value, converted: Value): Value => (given?.t === 'String' && !given.id ? asString(converted) : converted);
 
 export function slotConverter(type: A.TypeRef): (program: Program, v: Value, owner: UserClass | undefined) => Value {
   const plain = converter(type.name);

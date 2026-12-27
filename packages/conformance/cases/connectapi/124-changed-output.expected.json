@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException Output properties may only be written in objects built for tests"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException Output properties may only be written in objects built for tests"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "done 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "done 3"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException ConnectApi.ExternalCredentialParameter cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb CredOrder 0 2 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Sb CredOrder 3 3 2 Sb_Gamma"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException Output properties may only be written in objects built for tests"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "0 2"
+    }
+  ],
+  "exception": null
+}

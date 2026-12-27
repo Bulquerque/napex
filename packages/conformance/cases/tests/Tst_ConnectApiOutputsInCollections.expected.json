@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "cloned",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: === false\n== true\nnested === true\nSb_Ec",
+      "stackTrace": "Class.Tst_ConnectApiOutputsInCollections.cloned: line 60, column 1"
+    },
+    {
+      "name": "mapKey",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: equal key 1\nmutated key null",
+      "stackTrace": "Class.Tst_ConnectApiOutputsInCollections.mapKey: line 34, column 1"
+    },
+    {
+      "name": "sorted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.ListException: One or more of the items in this list is not Comparable.",
+      "stackTrace": "Class.Tst_ConnectApiOutputsInCollections.sorted: line 47, column 1"
+    },
+    {
+      "name": "typeTests",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: own true\nother false\ninput false",
+      "stackTrace": "Class.Tst_ConnectApiOutputsInCollections.typeTests: line 70, column 1"
+    }
+  ]
+}

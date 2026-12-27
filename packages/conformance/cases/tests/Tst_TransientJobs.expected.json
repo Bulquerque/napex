@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "batch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Sbpass batch execute: passing null counted null kept kept; Sbpass batch finish: passing null counted null kept kept; Sbpass batch start: passing null counted null kept kept",
+      "stackTrace": "Class.Tst_TransientJobs.batch: line 24, column 1"
+    },
+    {
+      "name": "scheduled",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Sbpass sched: passing null counted null kept kept",
+      "stackTrace": "Class.Tst_TransientJobs.scheduled: line 16, column 1"
+    }
+  ]
+}

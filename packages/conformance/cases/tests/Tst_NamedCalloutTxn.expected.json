@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "createThenCallout",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: create worked, dml 1 | System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out, callouts 0 | System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out, callouts 0",
+      "stackTrace": "Class.Tst_NamedCalloutTxn.done: line 11, column 1\nClass.Tst_NamedCalloutTxn.createThenCallout: line 108, column 1"
+    },
+    {
+      "name": "createThenStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: create worked, dml 1 | mock got GET callout:Sb_NamedFull/path | status 200, callouts 1 | mock got GET https://example.com/path | status 200, callouts 2",
+      "stackTrace": "Class.Tst_NamedCalloutTxn.done: line 11, column 1\nClass.Tst_NamedCalloutTxn.createThenStartTest: line 123, column 1"
+    },
+    {
+      "name": "credentialThenCallout",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: credential worked, dml 1 | System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out, callouts 0 | System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out, callouts 0",
+      "stackTrace": "Class.Tst_NamedCalloutTxn.done: line 11, column 1\nClass.Tst_NamedCalloutTxn.credentialThenCallout: line 138, column 1"
+    },
+    {
+      "name": "credentialThenStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: credential worked, dml 1 | mock got GET callout:Sb_NamedFull/path | status 200, callouts 1 | mock got GET https://example.com/path | status 200, callouts 2",
+      "stackTrace": "Class.Tst_NamedCalloutTxn.done: line 11, column 1\nClass.Tst_NamedCalloutTxn.credentialThenStartTest: line 153, column 1"
+    },
+    {
+      "name": "readThenCallout",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: read worked, dml 0 | mock got GET callout:Sb_NamedFull/path | status 200, callouts 1 | mock got GET https://example.com/path | status 200, callouts 2",
+      "stackTrace": "Class.Tst_NamedCalloutTxn.done: line 11, column 1\nClass.Tst_NamedCalloutTxn.readThenCallout: line 78, column 1"
+    },
+    {
+      "name": "readThenStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: read worked, dml 0 | mock got GET callout:Sb_NamedFull/path | status 200, callouts 1 | mock got GET https://example.com/path | status 200, callouts 2",
+      "stackTrace": "Class.Tst_NamedCalloutTxn.done: line 11, column 1\nClass.Tst_NamedCalloutTxn.readThenStartTest: line 93, column 1"
+    }
+  ]
+}

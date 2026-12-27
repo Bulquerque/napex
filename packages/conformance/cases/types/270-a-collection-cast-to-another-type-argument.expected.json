@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "decimals read 1 true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "decimals add whole (1, 2)"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "fraction System.TypeException: Collection store exception adding Decimal to List<Integer>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "object loop true 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "object loop true 2"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "longs hold integer false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "longs System.TypeException: Collection store exception adding Long to List<Integer>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "integers of decimals System.TypeException: Invalid conversion from runtime type List<Decimal> to List<Integer>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "iterable true a false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "iterable for a"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "same true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "iterator x false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "iterator decimal 7 false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "set System.TypeException: Invalid conversion from runtime type Set<Integer> to Set<Decimal>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "user iterable false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "comparator sorted 2"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "null null null false false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "same  ok"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "wider  ok"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "other Not ok"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "built  ok"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "set Not ok"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "iterable  ok"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "map  ok"
+    }
+  ],
+  "exception": null
+}

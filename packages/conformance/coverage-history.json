@@ -1,10 +1,10 @@
 [
   {
     "conformance": {
-      "cases": 1983,
-      "pass": 1961,
-      "fail": 7,
-      "notImplemented": 15
+      "cases": 2598,
+      "pass": 2414,
+      "fail": 28,
+      "notImplemented": 156
     }
   }
 ]

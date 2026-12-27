@@ -1,0 +1,663 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "null instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "null cast List:1111111111111 Set:1111111111111 Iterable:1111111111111 Iterator:1111111111111 Comparator:1111111111111 from "
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Object> instanceof List:1000000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Object> cast List:1000000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<ANY>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<SObject> instanceof List:1111000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<SObject> cast List:1111000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<SObject>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Account> instanceof List:1110000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Account> cast List:1110000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<Account>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Contact> instanceof List:1101000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Contact> cast List:1101000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<Contact>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<String> instanceof List:1000110000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<String> cast List:1000110000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<String>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Id> instanceof List:1000110000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Id> cast List:1000110000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<Id>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Integer> instanceof List:1000001111000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Integer> cast List:1000001111000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<Integer>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Long> instanceof List:1000000111000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Long> cast List:1000000111000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<Long>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Decimal> instanceof List:1000000011000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Decimal> cast List:1000000011000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<Decimal>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Double> instanceof List:1000000011000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Double> cast List:1000000011000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<Double>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Base> instanceof List:1000000000100 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Base> cast List:1000000000100 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<Sb_TaTypes.Base>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Child> instanceof List:1000000000111 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Child> cast List:1000000000111 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<Sb_TaTypes.Child>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Face> instanceof List:1000000000001 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Face> cast List:1000000000001 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<Sb_TaTypes.Face>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<Object> instanceof List:0000000000000 Set:1000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<Object> cast List:0000000000000 Set:1000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<ANY>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<SObject> instanceof List:0000000000000 Set:0100000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<SObject> cast List:0000000000000 Set:0100000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<SObject>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<Account> instanceof List:0000000000000 Set:0010000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<Account> cast List:0000000000000 Set:0010000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<Account>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<Contact> instanceof List:0000000000000 Set:0001000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<Contact> cast List:0000000000000 Set:0001000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<Contact>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<String> instanceof List:0000000000000 Set:0000100000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<String> cast List:0000000000000 Set:0000100000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<String>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<Id> instanceof List:0000000000000 Set:0000010000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<Id> cast List:0000000000000 Set:0000010000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<Id>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<Integer> instanceof List:0000000000000 Set:0000001000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<Integer> cast List:0000000000000 Set:0000001000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<Integer>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<Long> instanceof List:0000000000000 Set:0000000100000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<Long> cast List:0000000000000 Set:0000000100000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<Long>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<Decimal> instanceof List:0000000000000 Set:0000000010000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<Decimal> cast List:0000000000000 Set:0000000010000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<Decimal>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<Double> instanceof List:0000000000000 Set:0000000001000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<Double> cast List:0000000000000 Set:0000000001000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<Double>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<Base> instanceof List:0000000000000 Set:0000000000100 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<Base> cast List:0000000000000 Set:0000000000100 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<Sb_TaTypes.Base>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<Child> instanceof List:0000000000000 Set:0000000000010 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<Child> cast List:0000000000000 Set:0000000000010 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<Sb_TaTypes.Child>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Set<Face> instanceof List:0000000000000 Set:0000000000001 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Set<Face> cast List:0000000000000 Set:0000000000001 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from Set<Sb_TaTypes.Face>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<SObject> of an Account instanceof List:1111000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<SObject> of an Account cast List:1111000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<SObject>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Object> of an Integer instanceof List:1000000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Object> of an Integer cast List:1000000000000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<ANY>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "List<Integer> of one instanceof List:1000001111000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "List<Integer> of one cast List:1000001111000 Set:0000000000000 Iterable:1111111111111 Iterator:0000000000000 Comparator:0000000000000 from List<Integer>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "a text instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "a text cast List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000 from String"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "an Integer instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "an Integer cast List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000 from Integer"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "an Account instanceof List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "an Account cast List:0000000000000 Set:0000000000000 Iterable:0000000000000 Iterator:0000000000000 Comparator:0000000000000 from Account"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<SObject> is printed List<SObject>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<Account> is printed List<Account>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<Contact> is printed List<Contact>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<String> is printed List<String>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<Id> is printed List<Id>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<Integer> is printed List<Integer>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<Long> is printed List<Long>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<Decimal> is printed List<Decimal>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<Double> is printed List<Double>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<Sb_TaTypes.Base> is printed List<Sb_TaTypes.Base>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<Sb_TaTypes.Child> is printed List<Sb_TaTypes.Child>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<Sb_TaTypes.Face> is printed List<Sb_TaTypes.Face>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<Object> is printed Set<ANY>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<SObject> is printed Set<SObject>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<Account> is printed Set<Account>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<Contact> is printed Set<Contact>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<String> is printed Set<String>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<Id> is printed Set<Id>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<Integer> is printed Set<Integer>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<Long> is printed Set<Long>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<Decimal> is printed Set<Decimal>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<Double> is printed Set<Double>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<Sb_TaTypes.Base> is printed Set<Sb_TaTypes.Base>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<Sb_TaTypes.Child> is printed Set<Sb_TaTypes.Child>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Set<Sb_TaTypes.Face> is printed Set<Sb_TaTypes.Face>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<Object> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<SObject> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<Account> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<Contact> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<String> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<Id> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<Integer> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<Long> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<Decimal> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<Double> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<Sb_TaTypes.Base> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<Sb_TaTypes.Child> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterator<Sb_TaTypes.Face> is printed System.Iterator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<Object> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<SObject> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<Account> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<Contact> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<String> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<Id> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<Integer> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<Long> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<Decimal> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<Double> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<Sb_TaTypes.Base> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<Sb_TaTypes.Child> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Comparator<Sb_TaTypes.Face> is printed System.Comparator"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "List<Object> is printed List<ANY>"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<Object> is printed System.Iterable"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<SObject> is printed System.Iterable"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<Account> is printed System.Iterable"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<Contact> is printed System.Iterable"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<String> is printed System.Iterable"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<Id> is printed System.Iterable"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<Integer> is printed System.Iterable"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<Long> is printed System.Iterable"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<Decimal> is printed System.Iterable"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<Double> is printed System.Iterable"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<Sb_TaTypes.Base> is printed System.Iterable"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<Sb_TaTypes.Child> is printed System.Iterable"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Iterable<Sb_TaTypes.Face> is printed System.Iterable"
+    }
+  ],
+  "exception": null
+}

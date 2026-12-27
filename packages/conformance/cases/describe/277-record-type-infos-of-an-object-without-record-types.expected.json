@@ -1,0 +1,268 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "User 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Group 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "UserRole 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Profile 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Organization 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "PermissionSet 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ApexClass 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Attachment 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "OpportunityLineItem 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "GroupMember 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ContentDocument 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AccountHistory 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AccountShare 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AccountChangeEvent 0 0 0 0 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "{}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{}"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "{}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "CollaborationGroup 1 Master 012000000000000AAA true true true true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "true Master"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ListEmail 1 Master 012000000000000AAA true true true true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "true Master"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Announcement 1 Master 012000000000000AAA true true true true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "true Master"
+    }
+  ],
+  "exception": null
+}

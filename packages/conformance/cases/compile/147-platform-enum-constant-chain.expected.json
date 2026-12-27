@@ -1,0 +1,20 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_EcChain","problem":{"message":"Static field cannot be referenced from a non static context: ERROR from the type System.LoggingLevel","line":4}},
+    {"name":"Sb_EcChainCase","problem":{"message":"Static field cannot be referenced from a non static context: ERROR from the type System.LoggingLevel","line":3}},
+    {"name":"Sb_EcChainQualified","problem":{"message":"Static field cannot be referenced from a non static context: ERROR from the type System.LoggingLevel","line":3}},
+    {"name":"Sb_EcChainSelf","problem":{"message":"Static field cannot be referenced from a non static context: WARN from the type System.LoggingLevel","line":3}},
+    {"name":"Sb_EcChainThree","problem":{"message":"Variable does not exist: ERROR","line":3}},
+    {"name":"Sb_EcChainSchema","problem":{"message":"Static field cannot be referenced from a non static context: BOOLEAN from the type Schema.DisplayType","line":3}},
+    {"name":"Sb_EcChainSchemaBare","problem":{"message":"Static field cannot be referenced from a non static context: BOOLEAN from the type Schema.DisplayType","line":3}},
+    {"name":"Sb_EcChainDom","problem":{"message":"Static field cannot be referenced from a non static context: ELEMENT from the type Dom.XmlNodeType","line":3}},
+    {"name":"Sb_EcChainConnect","problem":{"message":"Static field cannot be referenced from a non static context: Enabled from the type ConnectApi.CalloutStatus","line":3}},
+    {"name":"Sb_EcChainPages","problem":{"message":"Static field cannot be referenced from a non static context: FATAL from the type ApexPages.Severity","line":3}},
+    {"name":"Sb_EcChainNoSuch","problem":{"message":"Variable does not exist: nope","line":3}},
+    {"name":"Sb_EcChainArgument","problem":{"message":"Static field cannot be referenced from a non static context: ERROR from the type System.LoggingLevel","line":3}},
+    {"name":"Sb_EcChainReceiver","problem":{"message":"Static field cannot be referenced from a non static context: ERROR from the type System.LoggingLevel","line":3}},
+    {"name":"Sb_EcChainStore","problem":{"message":"Final members can only be assigned in their declaration, init blocks, or constructors: ERROR","line":3}},
+    {"name":"Sb_EcConstantStore","problem":{"message":"Final members can only be assigned in their declaration, init blocks, or constructors: WARN","line":3}}
+  ]
+}

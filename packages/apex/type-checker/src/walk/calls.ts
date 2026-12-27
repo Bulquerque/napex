@@ -1,29 +1,32 @@
 // Checker: calls — method candidates, overload choice, native signatures.
 
 import type * as A from '@napex/apex-parser';
-import type { UserClass } from '../classes/classes.ts';
-import { UNKNOWN, VOID, formatStatic, isNamed, named, sameStatic, sobjectType, type StaticType } from '../types/static-type.ts';
+import { isStatic, type UserClass } from '../classes/classes.ts';
+import { UNKNOWN, VOID, formatStatic, isNamed, isPrimitive, isTextAndId, isTextOrId, refusesTextAndId, named, sameStatic, sobjectType, type Named, type StaticType } from '../types/static-type.ts';
 import { sobjectDescribe } from '../database/soql.ts';
-import { type NativeSig, type Candidate, type Ctx, Checker } from '../checker.ts';
+import { type NativeSig, type NativeTypeInfo, type Candidate, type Ctx, Checker, signature } from '../checker.ts';
 import { checkCustomMetadataDml, checkEventPublish, checkUpsertField, isDatabaseDmlCall } from '../database/dml.ts';
-import { declaredTypeRefused, mostSpecific, type Rank } from '../types/overload-rules.ts';
-import { checkSplitAfterType, targetOf } from './expressions.ts';
+import { declaredTypeRefused, mostSpecific, nearestNative, type Rank } from '../types/overload-rules.ts';
+import { checkSplitAfterType, checkUnreachableField, targetOf } from './expressions.ts';
+import { refusesNativeArguments } from '../references/native-arguments.ts';
 import { noteNativeCall } from '../references/missing-members.ts';
-import { checkDatabaseArguments, refusesNativeStatic } from '../references/native-statics.ts';
+import { checkDatabaseArguments, checkNullNumbers, refusesNativeStatic, refusesSystemComparison } from '../references/native-statics.ts';
 import { lacksMethod } from '../references/unknown-methods.ts';
+import { refusesInstanceThroughType, refusesStaticThroughValue } from '../references/wrong-receiver.ts';
 import { chooseAt } from '../types/user-overloads.ts';
-import { classType, nativeNamed, parseSig } from '../types/typing.ts';
+import { exceptionBase } from '../classes/declarations.ts';
+import { classType, enumName, fullNativeName, nativeNamed, parseSig } from '../types/typing.ts';
 
 export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
   ck.choices.delete(e);
   if (e.target?.kind === 'Super') {
     const args = e.args.map((a) => ck.expr(a, ctx));
-    const parent = ctx.owner && ck.table.superOf(ctx.owner);
-    return parent ? choose(ck, candidates(ck, parent, e.name, false), args, e) ?? UNKNOWN : UNKNOWN;
+    return superCall(ck, e, args, ctx);
   }
   const target = e.target ? targetOf(ck, e.target, ctx) : undefined;
   const args = e.args.map((a) => ck.expr(a, ctx));
   if (target) checkSplitAfterType(ck, e, target, ctx);
+  if (target) checkUnreachableField(ck, e.target!, target, ctx);
   if (target) noteNativeCall(ck, e, target, ctx);
   const missing = (type: string) => {
     const shown = settingStaticOfRecord(target, e.name, args.length) ? e.name : `void ${e.name}(${args.map(formatStatic).join(', ')})`;
@@ -42,6 +45,7 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
       const cands = candidates(ck, c, e.name, true);
       const builtin = objectMethod(ck, c, e.name, args);
       const picked = cands.length ? choose(ck, cands, args, e) : undefined;
+      if (picked && c === ctx.owner && !ctx.instance) refuseNonStatic(ck, c, cands, args, e);
       if (picked) return picked;
       if (builtin) return builtin;
       if (cands.length) named ??= c;
@@ -55,7 +59,9 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
   if ('cls' in target) {
     const cls = target.cls;
     const cands = candidates(ck, cls, e.name, false);
-    if (cands.length) return choose(ck, cands, args, e) ?? (missing(cls.name), UNKNOWN);
+    const picked = cands.length ? choose(ck, cands, args, e) : undefined;
+    if (picked) refuseNonStatic(ck, cls, cands, args, e);
+    if (cands.length) return picked ?? (missing(cls.name), UNKNOWN);
     if (cls.decl.typeKind === 'enum') return enumStatic(ck, cls, e.name, args) ?? (missing(cls.name), UNKNOWN);
     if (!ck.table.foreignBase(cls)) missing(cls.name);
     return UNKNOWN;
@@ -68,13 +74,52 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
     const removed = target.native.removedStatics?.get(e.name.toLowerCase());
     if (removed !== undefined && (ctx.owner?.apiVersion ?? Infinity) > removed) ck.report(`Method was removed after version ${removed}.0: ${e.name}`, e.loc);
     if (target.native.absentStatics?.has(e.name.toLowerCase())) return missing(target.native.name), UNKNOWN;
-    if (refusesNativeStatic(ck, target.native.statics, e.name, args)) return missing(target.native.name), UNKNOWN;
+    if (lacksMethod(ck.natives, target.native, e)) return missing(shownNative(target.native)), UNKNOWN;
+    if (refusesInstanceThroughType(ck, target.native, e, args, ctx)) return UNKNOWN;
+    if (refusesNativeStatic(ck, target.native.statics, e.name, args)) return missing(shownNative(target.native)), UNKNOWN;
+    if (refusesSystemComparison(ck, target.native, e, args)) return UNKNOWN;
+    if (target.native.name === 'Math') checkNullNumbers(ck, target.native.statics, e, args);
     return nativeCall(ck, target.native.statics, e.name, args, []) ?? UNKNOWN;
   }
   if ('foreign' in target) return settingInstance(ck, e) ?? UNKNOWN;
   comparatorMismatch(ck, target.type, e, args);
   return instanceCall(ck, target.type, e.name, args, missing, e);
 }
+
+function superCall(ck: Checker, e: A.CallExpr, args: StaticType[], ctx: Ctx): StaticType {
+  if (!ctx.owner) return UNKNOWN;
+  if (!ctx.instance) {
+    ck.report('Super cannot be referenced in a static context', e.loc);
+    return UNKNOWN;
+  }
+  const parent = ck.table.superOf(ctx.owner);
+  const cands = parent ? candidates(ck, parent, e.name, false) : [];
+  const picked = cands.length ? choose(ck, cands, args, e) : undefined;
+  if (picked) return picked;
+  const exception = exceptionBase(ck, ctx.owner);
+  if (!exception) return UNKNOWN;
+  const inherited = nativeCall(ck, exception.instance, e.name, args, []);
+  if (inherited) return inherited;
+  const from = parent?.name ?? (/^(system\.)?exception$/i.test(ck.table.foreignBase(ctx.owner)?.name ?? '') ? 'System.ApexBaseException' : undefined);
+  if (!cands.length && from) ck.report(`Method does not exist or incorrect signature: void ${e.name}(${args.map(formatStatic).join(', ')}) from the type ${from}`, e.loc);
+  return UNKNOWN;
+}
+
+function refusesArguments(ck: Checker, native: NativeTypeInfo, receiver: Named, args: StaticType[], at: A.CallExpr): boolean {
+  const key = at.name.toLowerCase();
+  const sigs = ck.natives.lineage(native).flatMap((n) => n.instance.get(key) ?? []).filter((s) => s.params.length === args.length);
+  return refusesNativeArguments({ ck, at, receiver, args }, native, sigs, shownReceiver(native));
+}
+
+const BARE_RECEIVERS = new Set(['Date', 'Datetime', 'Time']);
+
+function shownReceiver(native: NativeTypeInfo): string {
+  if (BARE_RECEIVERS.has(native.name)) return native.name;
+  const [namespace, inner] = native.name.split('.');
+  return inner ? `${namespace!.toLowerCase()}.${inner}` : shownNative(native);
+}
+
+const shownNative = (native: NativeTypeInfo): string => (isPrimitive(named(native.name)) || native.name === 'SObject' ? native.name : fullNativeName(native));
 
 const SETTING_STATIC_ARITY: Record<string, number> = { getall: 0, getinstance: 0, getvalues: 1, getorgdefaults: 0 };
 
@@ -96,7 +141,7 @@ function comparatorMismatch(ck: Checker, receiver: StaticType, e: A.CallExpr, ar
   if (arg.user) {
     const implemented = arg.user.decl.implements.find((t) => /^(system\.)?comparator$/i.test(t.name));
     compares = implemented?.args[0]?.name;
-  } else if (/^comparator$/i.test(arg.name) && arg.args[0]?.kind === 'named') compares = arg.args[0].name;
+  } else if (/^(system\.)?comparator$/i.test(arg.name) && arg.args[0]?.kind === 'named') compares = arg.args[0].name;
   if (!compares) return;
   const [elem, cmp] = [list.name.toLowerCase(), compares.toLowerCase()];
   if (cmp === elem || cmp === 'object') return;
@@ -112,19 +157,20 @@ function instanceCall(ck: Checker, t: StaticType, name: string, args: StaticType
   if (!cls) {
     const sobject = t.sobject && ck.natives.findClass('SObject');
     if (at && sobject && lacksMethod(ck.natives, sobject, at)) return missing(formatStatic(t)), UNKNOWN;
+    if (at && sobject && refusesArguments(ck, sobject, t, args, at)) return UNKNOWN;
     const native = t.sobject ? undefined : ck.natives.findClass(t.name);
     if (!native && t.sobject && name.toLowerCase() === 'get' && args.length === 1) return named('Object');
+    if (!native && t.sobject && name.toLowerCase() === 'getsobjecttype' && !args.length) return named('Schema.SObjectType');
     if (!native) return UNKNOWN;
+    if (at && native.enumConstants && !native.instance.has(name.toLowerCase())) return enumCall(ck, native, t, at, args, missing);
     if (at && !args.length && native.name.toLowerCase() === 'map' && name.toLowerCase() === 'entryset') {
       ck.report(`Method is not visible: Object ${formatStatic(t)}.entrySet()`, at.loc);
       return UNKNOWN;
     }
     if (at && lacksMethod(ck.natives, native, at)) return missing(formatStatic(t)), UNKNOWN;
-    if (native.name.toLowerCase() === 'set' && name.toLowerCase() === 'removeall' && args[0]?.kind === 'named') {
-      const element = t.args[0];
-      const source = args[0].args[0];
-      if (element?.kind === 'named' && source?.kind === 'named' && !sameStatic(element, source)) return missing(formatStatic(t)), UNKNOWN;
-    }
+    if (at && !args.length && native.noClone && name.toLowerCase() === 'clone') return missing(`System.${native.name}`), UNKNOWN;
+    if (at && refusesStaticThroughValue(ck, native, at, args)) return UNKNOWN;
+    if (at && refusesArguments(ck, native, t, args, at)) return UNKNOWN;
     for (const n of ck.natives.lineage(native)) {
       const r = nativeCall(ck, n.instance, name, args, t.args, n.typeParams);
       if (r) return r;
@@ -144,6 +190,23 @@ function instanceCall(ck: Checker, t: StaticType, name: string, args: StaticType
   if (!ck.table.foreignBase(cls) && ck.table.interfacesKnown(cls)) missing(cls.name);
   return UNKNOWN;
 }
+
+function enumCall(ck: Checker, native: NativeTypeInfo, t: StaticType, e: A.CallExpr, args: StaticType[], missing: (type: string) => void): StaticType {
+  const key = `${e.name.toLowerCase()}/${args.length}`;
+  const returns = ENUM_INSTANCE_METHODS[key];
+  if (returns) return named(returns);
+  const type = enumName(native);
+  const throughType = e.target?.kind === 'Name' && e.target.name.toLowerCase() === native.name.toLowerCase();
+  if (key === 'values/0' || key === 'valueof/1') {
+    const method = key === 'values/0' ? `List<${type}> ${type}.values()` : `${type} ${type}.valueOf(String)`;
+    if (!throughType) ck.report(`Static method cannot be referenced from a non static context: ${method}`, e.loc);
+    return UNKNOWN;
+  }
+  missing(formatStatic(t));
+  return UNKNOWN;
+}
+
+const ENUM_INSTANCE_METHODS: Record<string, string> = { 'name/0': 'String', 'tostring/0': 'String', 'ordinal/0': 'Integer', 'hashcode/0': 'Integer', 'equals/1': 'Boolean' };
 
 function baseHas(ck: Checker, cls: UserClass, name: string): 'has' | 'lacks' | 'unknown' | undefined {
   const base = ck.table.foreignBase(cls);
@@ -176,11 +239,20 @@ function candidates(ck: Checker, cls: UserClass, name: string, withInterfaces: b
   return owners.flatMap((owner) => (owner.methods.get(key) ?? []).map((m) => ({ m, owner })));
 }
 
+const fitting = (ck: Checker, cands: Candidate[], args: StaticType[]): Candidate[] =>
+  cands.filter((c) => c.m.params.length === args.length && c.m.params.every((p, i) => !refusesObject(args[i]!, ck.resolveRef(p.type, c.owner)) && ck.assignable(args[i]!, ck.resolveRef(p.type, c.owner)) !== 'no'));
+
+const refusesObject = (arg: StaticType, param: StaticType): boolean => isNamed(arg, 'Object') && (isPrimitive(param) || isTextOrId(param));
+
+function refuseNonStatic(ck: Checker, cls: UserClass, cands: Candidate[], args: StaticType[], e: A.CallExpr): void {
+  const [only, ...others] = fitting(ck, cands, args);
+  if (!only || others.length || only.owner !== cls || cls.decl.typeKind !== 'class' || isStatic(only.m)) return;
+  ck.report(`Non static method cannot be referenced from a static context: ${signature(only.m, cls.name)}`, e.loc);
+}
+
 function choose(ck: Checker, cands: Candidate[], args: StaticType[], at?: A.CallExpr): StaticType | undefined {
   const owner = (c: Candidate) => c.owner;
-  const fits = cands.filter(
-    (c) => c.m.params.length === args.length && c.m.params.every((p, i) => ck.assignable(args[i]!, ck.resolveRef(p.type, owner(c))) !== 'no'),
-  );
+  const fits = fitting(ck, cands, args);
   if (!fits.length) return undefined;
   if (at && ambiguous(ck, fits, args)) ck.report(`Ambiguous method signature: void ${at.name}(${args.map(formatStatic).join(', ')})`, at.loc);
   const chosen = at && chooseAt(ck, at, fits, args);
@@ -192,16 +264,19 @@ function ambiguous(ck: Checker, fits: Candidate[], args: StaticType[]): boolean 
   if (fits.length < 2) return false;
   const params = (c: Candidate) => c.m.params.map((p) => ck.resolveRef(p.type, c.owner));
   const all = fits.map(params);
-  if (!fits.every((c, k) => all[k]!.every((p, i) => ck.assignable(args[i]!, p) === 'yes'))) return false;
+  if (!fits.every((c, k) => all[k]!.every((p, i) => isTextAndId(args[i]!, p) || ck.assignable(args[i]!, p) === 'yes'))) return false;
   const isObject = (c: Candidate, i: number) => isNamed(all[fits.indexOf(c)]![i]!, 'Object');
   const rank = (x: Candidate, y: Candidate): Rank[] => {
     const xs = all[fits.indexOf(x)]!;
     const ys = all[fits.indexOf(y)]!;
-    return xs.map((t, i) => (isObject(y, i) ? 'yes' : isObject(x, i) ? 'no' : ck.assignable(t, ys[i]!)));
+    return xs.map((t, i) => (isObject(y, i) ? 'yes' : isObject(x, i) || apart(t, ys[i]!) ? 'no' : ck.assignable(t, ys[i]!)));
   };
   if (fits.some((x) => fits.some((y) => x !== y && rank(x, y).includes('maybe')))) return false;
   return mostSpecific(fits, rank, false).length === 0;
 }
+
+const apart = (a: StaticType, b: StaticType): boolean =>
+  a.kind === 'named' && b.kind === 'named' && ((isTextOrId(a) && refusesTextAndId(b)) || (isTextOrId(b) && refusesTextAndId(a)));
 
 function nativeCall(ck: Checker, methods: ReadonlyMap<string, NativeSig[]>, name: string, args: StaticType[], typeArgs: StaticType[], typeParams: readonly string[] = []): StaticType | undefined {
   const bind = (v: string) => typeArgs[typeParams.indexOf(v)];
@@ -209,6 +284,7 @@ function nativeCall(ck: Checker, methods: ReadonlyMap<string, NativeSig[]>, name
   const refusedBy = (p: string, a: StaticType) => a.kind === 'named' && declaredTypeRefused(a, p);
   const fits = sigs.filter((s) => s.params.every((p, i) => !refusedBy(p, args[i]!) && ck.assignable(args[i]!, parseSig(ck, p, bind)) !== 'no'));
   if (!fits.length) return undefined;
-  const returns = fits.map((s) => parseSig(ck, s.returns, bind));
+  const nearest = args.every((a) => a.kind === 'named') ? nearestNative(fits) : undefined;
+  const returns = (nearest ? [nearest] : fits).map((s) => parseSig(ck, s.returns, bind));
   return returns.every((r) => sameStatic(r, returns[0]!)) ? returns[0]! : UNKNOWN;
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments><name>Put</name><label>Put</label><locationX>0</locationX><locationY>0</locationY><assignmentItems><assignToReference>vDone</assignToReference><operator>Assign</operator><value><booleanValue>true</booleanValue></value></assignmentItems></assignments>
+    <interviewLabel>Sb Default Loop</interviewLabel>
+    <label>Sb Default Loop</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start><locationX>0</locationX><locationY>0</locationY><connector><targetReference>Put</targetReference></connector></start>
+    <status>Active</status>
+    <variables><name>aOne</name><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><value><elementReference>bTwo</elementReference></value></variables>
+    <variables><name>bTwo</name><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><value><elementReference>aOne</elementReference></value></variables>
+    <variables><name>vDone</name><dataType>Boolean</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput></variables>
+</Flow>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { SObjectDescribe } from '@napex/apex-model';
 import { orgRuntime } from '@napex/project/org-kit';
+import { automatedProcessRow, userObject } from '../../../test/org-host.ts';
 
 const field = (name: string, type: string) => ({ name, type, nillable: true, createable: true, filterable: true }) as SObjectDescribe['fields'][number];
 const ping: SObjectDescribe = { name: 'Ping__e', fields: ['CreatedDate', 'CreatedById', 'ReplayId', 'EventUuid', 'Note__c'].map((n) => field(n, 'string')) } as SObjectDescribe;
@@ -18,7 +19,7 @@ const subscriber: SObjectDescribe = {
 } as SObjectDescribe;
 
 function runTest(body: string, triggers: string[] = [`trigger Ping_Trg on Ping__e (after insert) {}`]) {
-  const rt = orgRuntime({ objects: [ping, quiet, subscriber] });
+  const rt = orgRuntime({ objects: [ping, quiet, subscriber, userObject], setupData: [automatedProcessRow] });
   triggers.forEach((t, i) => rt.loadTrigger(t, `T${i}.trigger`));
   rt.loadClass(`@IsTest private class T { @IsTest static void m() { ${body} } }`);
   return rt.runTests('T').methods[0]!;
@@ -55,9 +56,13 @@ describe('EventBusSubscriber', () => {
     expect(m.message).toContain('Ping_Trg|Ping__e|ApexTrigger|0|null|Running;');
   });
 
-  it('reports a retried delivery as a gap: EventBus.RetryableException is not built', () => {
-    const retrying = [`trigger Ping_Trg on Ping__e (after insert) { throw new EventBus.RetryableException('again'); }`];
-    expect(runTest(`${PUBLISH} ${ROWS}`, retrying).notImplemented).toMatch(/RetryableException/);
+  it('reports EventBus.TriggerContext as a gap where no event trigger runs in a test, whose answer in the org depends on earlier tests', () => {
+    expect(runTest(`Integer n = EventBus.TriggerContext.currentContext().retries;`).notImplemented).toMatch(/outside a platform event trigger/);
+  });
+
+  it('reports a resume checkpoint as a gap', () => {
+    const resuming = [`trigger Ping_Trg on Ping__e (after insert) { EventBus.TriggerContext.currentContext().setResumeCheckpoint('1'); }`];
+    expect(runTest(PUBLISH, resuming).notImplemented).toMatch(/setResumeCheckpoint/);
   });
 
   it('delivers to every trigger of the event: one that throws does not stop the next', () => {

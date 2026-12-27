@@ -1,0 +1,55 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "createExternalAuthIdentityProviderCredentials",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null ConnectApi.ConnectApiException: Parameter required: fullName [MISSING_ARGUMENT]",
+      "stackTrace": "Class.Tst_ConnectApiCredNulls.done: line 12, column 1\nClass.Tst_ConnectApiCredNulls.createExternalAuthIdentityProviderCredentials: line 89, column 1"
+    },
+    {
+      "name": "deleteCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredNulls.done: line 12, column 1\nClass.Tst_ConnectApiCredNulls.deleteCredential: line 56, column 1"
+    },
+    {
+      "name": "deleteExternalAuthIdentityProvider",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null ConnectApi.ConnectApiException: Parameter required: fullName [MISSING_ARGUMENT]",
+      "stackTrace": "Class.Tst_ConnectApiCredNulls.done: line 12, column 1\nClass.Tst_ConnectApiCredNulls.deleteExternalAuthIdentityProvider: line 78, column 1"
+    },
+    {
+      "name": "deleteNamedCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null ConnectApi.ConnectApiException: Parameter required: developerName [MISSING_ARGUMENT]",
+      "stackTrace": "Class.Tst_ConnectApiCredNulls.done: line 12, column 1\nClass.Tst_ConnectApiCredNulls.deleteNamedCredential: line 34, column 1"
+    },
+    {
+      "name": "getExternalAuthIdentityProvider",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null ConnectApi.ConnectApiException: Parameter required: fullName [MISSING_ARGUMENT]",
+      "stackTrace": "Class.Tst_ConnectApiCredNulls.done: line 12, column 1\nClass.Tst_ConnectApiCredNulls.getExternalAuthIdentityProvider: line 67, column 1"
+    },
+    {
+      "name": "updateCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredNulls.done: line 12, column 1\nClass.Tst_ConnectApiCredNulls.updateCredential: line 45, column 1"
+    },
+    {
+      "name": "updateExternalAuthIdentityProviderCredentials",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null ConnectApi.ConnectApiException: Parameter required: fullName [MISSING_ARGUMENT]",
+      "stackTrace": "Class.Tst_ConnectApiCredNulls.done: line 12, column 1\nClass.Tst_ConnectApiCredNulls.updateExternalAuthIdentityProviderCredentials: line 100, column 1"
+    },
+    {
+      "name": "updateExternalCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: null ConnectApi.ConnectApiException: Parameter required: developerName [MISSING_ARGUMENT]",
+      "stackTrace": "Class.Tst_ConnectApiCredNulls.done: line 12, column 1\nClass.Tst_ConnectApiCredNulls.updateExternalCredential: line 23, column 1"
+    }
+  ]
+}

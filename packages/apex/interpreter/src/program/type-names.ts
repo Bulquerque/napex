@@ -27,3 +27,5 @@ export const PRIMITIVE_CONFORMS: Record<Exclude<Value, null>['t'], string[]> = {
   Boolean: ['boolean'],
   Ref: [],
 };
+
+export const isIdTypeName = (name: string): boolean => /^(system\.)?id$/i.test(name);

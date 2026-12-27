@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_ValueBeforeReserved","problem":{"message":"Illegal assignment from String to Integer","line":3}},
+    {"name":"Sb_ReservedBeforeValue","problem":{"message":"Identifier name is reserved: inner","line":2}},
+    {"name":"Sb_ParamReservedBeforeValue","problem":{"message":"Illegal assignment from String to Integer","line":3}},
+    {"name":"Sb_LocalReservedBeforeValue","problem":{"message":"Illegal assignment from String to Integer","line":5}},
+    {"name":"Sb_InitBlockReserved","problem":{"message":"Identifier name is reserved: inner","line":3}},
+    {"name":"Sb_StaticAfterInstance","problem":{"message":"Illegal assignment from String to Integer","line":2}},
+    {"name":"Sb_InstanceAfterStatic","problem":{"message":"Illegal assignment from String to Integer","line":3}},
+    {"name":"Sb_ConstructorFirst","problem":{"message":"Illegal assignment from String to Integer","line":5}},
+    {"name":"Sb_GetterFirst","problem":{"message":"Illegal assignment from Integer to Boolean","line":4}},
+    {"name":"Sb_StaticBlockFirst","problem":{"message":"Illegal assignment from String to Integer","line":5}},
+    {"name":"Sb_InnerMethodFirst","problem":{"message":"Illegal assignment from Integer to Boolean","line":4}},
+    {"name":"Sb_InnerFieldLast","problem":{"message":"Illegal assignment from String to Integer","line":6}},
+    {"name":"Sb_InnerFieldFirst","problem":{"message":"Illegal assignment from Integer to Boolean","line":3}},
+    {"name":"Sb_MissingMethod","problem":{"message":"Class Sb_MissingMethod.Nested must implement the method: void Sb_MissingMethod.Task.run()","line":6}},
+    {"name":"Sb_BadTypeFirst","problem":{"message":"Illegal assignment from String to Integer","line":3}},
+    {"name":"Sb_UnknownNameInValue","problem":{"message":"Variable does not exist: missing","line":5}},
+    {"name":"Sb_UnknownCallInValue","problem":{"message":"Method does not exist or incorrect signature: void missing() from the type Sb_UnknownCallInValue","line":5}},
+    {"name":"Sb_QueryValueAfterMethod","problem":{"message":"Illegal assignment from List<Account> to String","line":5}}
+  ]
+}

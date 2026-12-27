@@ -6,6 +6,8 @@ import { checkSettings, settingsFrom, type OrgSettings } from './settings.ts';
 
 export interface StoreContents {
   object(name: string): SObjectSchema | undefined;
+  unlisted?(name: string): SObjectSchema | undefined;
+  unlisted?(name: string): SObjectSchema | undefined;
   customMetadata?(type: string): CustomMetadataRecord[] | undefined;
   records?(sobject: string): CustomMetadataRecord[] | undefined;
 }
@@ -46,9 +48,9 @@ export class SchemaStore {
     return this.names.get(name.toLowerCase());
   }
 
-  sobject(name: string): SObjectSchema | undefined {
+  sobject(name: string, opts?: { unlisted?: true }): SObjectSchema | undefined {
     const exact = this.objectName(name);
-    if (!exact) return undefined;
+    if (!exact) return opts?.unlisted ? this.contents.unlisted?.(name) : undefined;
     let o = this.objects.get(exact);
     if (!o) {
       o = this.contents.object(exact);

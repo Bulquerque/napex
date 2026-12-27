@@ -1,0 +1,168 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- empty map"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The following fields are required for the authentication protocol \"AwsSv4\": awsAccessKeyId, awsSecretAccessKey. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- only awsAccessKeyId"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The following fields are required for the authentication protocol \"AwsSv4\": awsSecretAccessKey. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- only awsSecretAccessKey"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The following fields are required for the authentication protocol \"AwsSv4\": awsAccessKeyId. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- an unknown key beside both"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The authentication protocol \"AwsSv4\" doesn't support the following fields: sbExtra. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- only an unknown key"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The authentication protocol \"AwsSv4\" doesn't support the following fields: sbExtra. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- an empty key beside both"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- other letter case"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The authentication protocol \"AwsSv4\" doesn't support the following fields: aWSACCESSKEYID, aWSSECRETACCESSKEY. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- with a session token"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The authentication protocol \"AwsSv4\" doesn't support the following fields: awsSessionToken. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "deleted"
+    }
+  ],
+  "exception": null
+}

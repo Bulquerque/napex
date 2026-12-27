@@ -6,13 +6,20 @@ import { find, query, type Querier } from './index.ts';
 import { fakeOrgHost } from '../../test/org-host.ts';
 
 const describeOf = (name: string, keyPrefix: string, ...fields: string[]) => ({ name, keyPrefix, fields: ['Id', ...fields].map((n: string) => ({ name: n, type: n === 'Id' ? 'id' : 'string' })) }) as unknown as SObjectDescribe;
-const objects = [describeOf('Thing__c', 'a01', 'Name'), describeOf('Event__e', 'e01'), describeOf('EventBusSubscriber', '', 'Name', 'Topic', 'Type'), describeOf('OpenActivity', ''), describeOf('User', '005', 'LocaleSidKey')];
+const objects = [{ ...describeOf('Thing__c', 'a01', 'Name'), searchable: true as const }, describeOf('Event__e', 'e01'), describeOf('EventBusSubscriber', '', 'Name', 'Topic', 'Type'), describeOf('OpenActivity', ''), describeOf('User', '005', 'LocaleSidKey')];
 
 const id = (n: number) => `a0100000000000${n}AAA`;
 
+const processes = describeOf('SlaProcess', '552', 'Name');
+const entitled = { ...describeOf('Case', '500'), entitlementProcesses: [{ name: 'Gold' }] };
+
 function orgOf(...names: string[]) {
+  return orgWith(objects, ...names);
+}
+
+function orgWith(held: SObjectDescribe[], ...names: string[]) {
   const run = createOrgRun(fakeOrgHost({
-    objects,
+    objects: held,
     orgData: () => names.map((name, i) => ({ sobject: 'Thing__c', id: id(i + 1), fields: [{ name: 'Id', value: string(id(i + 1)) }, { name: 'Name', value: string(name) }] })),
     triggerNames: () => ['OnEvent'],
   }));
@@ -43,6 +50,29 @@ describe('a query', () => {
     expect(org.column('SELECT Name FROM Thing__c ORDER BY Name DESC')).toEqual(['Zed', 'beta', 'alpha']);
   });
 
+  it.each([
+    ['a case-sensitive field', { caseSensitive: true }, 'grouping values of Code__c, a case-sensitive field, that differ only in case'],
+    ['a picklist', { type: 'picklist', picklist: [] }, 'grouping unlisted values of Code__c, a picklist, that differ only in case'],
+  ])('stops at spellings no recording groups: %s', (_, field, gap) => {
+    const coded = { name: 'Coded__c', keyPrefix: 'a02', fields: [{ name: 'Id', type: 'id' }, { name: 'Code__c', type: 'string', ...field }] } as unknown as SObjectDescribe;
+    const org = orgWith([coded]);
+    for (const code of ['abc', 'ABC']) org.run.store.records.insert(coded, new Map([['code__c', { name: 'Code__c', value: string(code) }]]));
+    const grouping = parseSoql('SELECT COUNT(Id) n FROM Coded__c GROUP BY Code__c', 'test').query as unknown as Query;
+    expect(() => query(org.run, org.querier, grouping)).toThrow(gap);
+  });
+
+  it.each([
+    ['a case-sensitive field', { caseSensitive: true }, 'MIN'],
+    ['a case-sensitive field', { caseSensitive: true }, 'MAX'],
+    ['a picklist', { type: 'picklist', picklist: [{ value: 'z', label: 'z', active: true }] }, 'MIN'],
+  ])('stops at MIN and MAX of spellings no recording orders: %s %s', (_, field, fn) => {
+    const coded = { name: 'Coded__c', keyPrefix: 'a02', fields: [{ name: 'Id', type: 'id' }, { name: 'Code__c', type: 'string', ...field }] } as unknown as SObjectDescribe;
+    const org = orgWith([coded]);
+    for (const code of ['abc', 'ABC']) org.run.store.records.insert(coded, new Map([['code__c', { name: 'Code__c', value: string(code) }]]));
+    const aggregating = parseSoql(`SELECT ${fn}(Code__c) n FROM Coded__c`, 'test').query as unknown as Query;
+    expect(() => query(org.run, org.querier, aggregating)).toThrow('that differ only in case');
+  });
+
   it('formats for the locale of the user a test runs as', () => {
     const org = orgOf('x');
     const u = org.run.store.records.insert(objects.at(-1)!, new Map([['localesidkey', { name: 'LocaleSidKey', value: string('da_DK') }]]));
@@ -68,6 +98,11 @@ describe('a query', () => {
     expect(org.column('SELECT Name FROM Thing__c ALL ROWS')).toEqual(['gone', 'kept']);
   });
 
+  it('stops at SlaProcess only when source has an entitlement process, which it would miss', () => {
+    expect(orgWith([processes]).column('SELECT Name FROM SlaProcess')).toEqual([]);
+    expect(() => orgWith([processes, entitled]).column('SELECT Name FROM SlaProcess')).toThrow("a query of SlaProcess, the project's entitlement processes");
+  });
+
   it('asks a computed view for its rows, and refuses one that only a parent can list', () => {
     const org = orgOf();
     expect(org.column(`SELECT Name FROM EventBusSubscriber WHERE Type = 'ApexTrigger' AND Topic = 'Event__e'`)).toEqual(['OnEvent']);
@@ -80,13 +115,13 @@ describe('a search', () => {
     const { run, querier } = orgOf();
     run.search.fixedIds = [id(1)];
     const asked: string[] = [];
-    find(run, querier, parseSosl(`FIND 'x' RETURNING Thing__c(Name), Event__e(Id) LIMIT 3`), { inTest: true, ask: (soql) => (asked.push(soql), null) });
+    find(run, querier, parseSosl(`FIND 'x' RETURNING Thing__c(Name), Event__e(Id) LIMIT 3`), { inTest: true, dynamic: false, ask: (soql) => (asked.push(soql), null) });
     expect(asked).toEqual([`SELECT Name FROM Thing__c WHERE Id IN ('${id(1)}') LIMIT 2`, `SELECT Id FROM Event__e WHERE Id IN ('${id(1)}') LIMIT 1`]);
   });
 
   it('is a gap outside a test but for the recorded empty shape', () => {
     const { run, querier } = orgOf();
-    const search = (text: string) => find(run, querier, parseSosl(text), { inTest: false, ask: () => null });
+    const search = (text: string) => find(run, querier, parseSosl(text), { inTest: false, dynamic: false, ask: () => null });
     expect(() => search(`FIND 'xy' IN NAME FIELDS RETURNING Account`)).toThrow('SOSL outside a test');
     expect(search(`FIND 'xy' IN ALL FIELDS RETURNING Account(Name)`)).toEqual([undefined]);
   });

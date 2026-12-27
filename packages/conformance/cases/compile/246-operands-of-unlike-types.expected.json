@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_Op_006","problem":null},
+    {"name":"Sb_Op_007","problem":null},
+    {"name":"Sb_Op_008","problem":null},
+    {"name":"Sb_Op_012","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_Op_013","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_Op_014","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_Op_015","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_Op_016","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_Op_017","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_Op_018","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_Op_019","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_Op_020","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_Op_021","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_Op_022","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_Op_023","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_Op_024","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_Op_025","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_Op_026","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_Op_027","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_Op_028","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_Op_029","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_Op_030","problem":null},
+    {"name":"Sb_Op_032","problem":null}
+  ]
+}

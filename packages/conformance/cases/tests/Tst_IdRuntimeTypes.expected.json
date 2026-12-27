@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "batch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: batch execute Id; batch finish Id; batch row; batch start Id",
+      "stackTrace": "Class.Tst_IdRuntimeTypes.batch: line 85, column 1"
+    },
+    {
+      "name": "install",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: install Id Id",
+      "stackTrace": "Class.Tst_IdRuntimeTypes.install: line 54, column 1"
+    },
+    {
+      "name": "pricebook",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Id",
+      "stackTrace": "Class.Tst_IdRuntimeTypes.pricebook: line 48, column 1"
+    },
+    {
+      "name": "queueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: finalizer Id; queueable Id",
+      "stackTrace": "Class.Tst_IdRuntimeTypes.queueable: line 68, column 1"
+    },
+    {
+      "name": "scheduled",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: ran schedulable Id",
+      "stackTrace": "Class.Tst_IdRuntimeTypes.scheduled: line 76, column 1"
+    },
+    {
+      "name": "sendError",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: INVALID_EMAIL_ADDRESS String",
+      "stackTrace": "Class.Tst_IdRuntimeTypes.sendError: line 97, column 1"
+    },
+    {
+      "name": "uninstall",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: uninstall Id Id",
+      "stackTrace": "Class.Tst_IdRuntimeTypes.uninstall: line 60, column 1"
+    }
+  ]
+}

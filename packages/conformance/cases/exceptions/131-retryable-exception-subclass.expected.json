@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Exc_AgainException"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Exc_AgainException:[]: Script-thrown exception"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Exc_AgainException"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "again"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Exc_AgainException:[]: again"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "caught as the parent Exc_AgainException"
+    }
+  ],
+  "exception": null
+}

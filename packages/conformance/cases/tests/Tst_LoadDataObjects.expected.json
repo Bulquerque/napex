@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "label",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [DeveloperName=Loaded, Flag__c=false, Id=an Id of custom metadata, Label=A Label, Language=en_US, MasterLabel=B Label, Note__c=hi]",
+      "stackTrace": "Class.Tst_LoadDataObjects.label: line 59, column 1"
+    },
+    {
+      "name": "meta",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 [Count__c=3.0, DeveloperName=Loaded, Flag__c=true, Id=an Id of custom metadata, Language=en_US, MasterLabel=Loaded Label, Note__c=hi, Ratio__c=0.50 / DeveloperName=Plain, Flag__c=false, Id=an Id of custom metadata, Language=en_US, MasterLabel=Plain Label]",
+      "stackTrace": "Class.Tst_LoadDataObjects.meta: line 54, column 1"
+    },
+    {
+      "name": "metaAfterRecord",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.SObjectException: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Sb_Setting__mdt, original object: Account|",
+      "stackTrace": "Class.Tst_LoadDataObjects.metaAfterRecord: line 129, column 1"
+    },
+    {
+      "name": "metaBadName",
+      "outcome": "Fail",
+      "message": "Validation Errors While Saving Record(s)",
+      "stackTrace": ""
+    },
+    {
+      "name": "metaEntity",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [DeveloperName=Loaded, Entity__c=Account, Id=an Id of custom metadata, Language=en_US, MasterLabel=One]",
+      "stackTrace": "Class.Tst_LoadDataObjects.metaEntity: line 84, column 1"
+    },
+    {
+      "name": "metaGetAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: (Alpha, Beta, Gamma_Empty, Loaded, Plain) hi 0.5 1.5",
+      "stackTrace": "Class.Tst_LoadDataObjects.metaGetAll: line 110, column 1"
+    },
+    {
+      "name": "metaItemsNamed",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Invalid ID value on line 2: Sb_Open|",
+      "stackTrace": "Class.Tst_LoadDataObjects.metaItemsNamed: line 89, column 1"
+    },
+    {
+      "name": "metaLimits",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 2 0",
+      "stackTrace": "Class.Tst_LoadDataObjects.metaLimits: line 116, column 1"
+    },
+    {
+      "name": "metaLong",
+      "outcome": "Fail",
+      "message": "Validation Errors While Saving Record(s)",
+      "stackTrace": ""
+    },
+    {
+      "name": "metaQualified",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [DeveloperName=Loaded, Flag__c=false, Id=an Id of custom metadata, Language=en_US, MasterLabel=One, QualifiedApiName=Other]",
+      "stackTrace": "Class.Tst_LoadDataObjects.metaQualified: line 79, column 1"
+    },
+    {
+      "name": "metaRelated",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [DeveloperName=ItemOne, Group__c=an Id of custom metadata, Id=an Id of custom metadata, Language=en_US, MasterLabel=Item One, Off__c=false] GroupOne",
+      "stackTrace": "Class.Tst_LoadDataObjects.metaRelated: line 96, column 1"
+    },
+    {
+      "name": "metaStored",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 5 [Count__c=42.0, DeveloperName=Alpha, Flag__c=false, Id=an Id of custom metadata, Label=Alpha label, MasterLabel=Alpha label, Note__c=first, QualifiedApiName=Alpha, Ratio__c=2.25 / Count__c=7.0, DeveloperName=Beta, Flag__c=true, Id=an Id of custom metadata, Label=Beta label, MasterLabel=Beta label, Note__c=second, QualifiedApiName=Beta, Ratio__c=1.50 / DeveloperName=Gamma_Empty, Flag__c=true, Id=an Id of custom metadata, Label=Gamma label, MasterLabel=Gamma label, QualifiedApiName=Gamma_Empty / Count__c=3.0, DeveloperName=Loaded, Flag__c=true, Id=an Id of custom metadata, Label=Loaded Label, MasterLabel=Loaded Label, Note__c=hi, QualifiedApiName=Loaded, Ratio__c=0.50 / DeveloperName=Plain, Flag__c=false, Id=an Id of custom metadata, Label=Plain Label, MasterLabel=Plain Label, QualifiedApiName=Plain]",
+      "stackTrace": "Class.Tst_LoadDataObjects.metaStored: line 102, column 1"
+    },
+    {
+      "name": "metaThenRecord",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: Sb_Setting__mdt: []",
+      "stackTrace": "Class.Tst_LoadDataObjects.metaThenRecord: line 123, column 1"
+    },
+    {
+      "name": "noLabel",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.SObjectException: Required fields are missing: [MasterLabel]|",
+      "stackTrace": "Class.Tst_LoadDataObjects.noLabel: line 64, column 1"
+    },
+    {
+      "name": "settingRead",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: hello 1",
+      "stackTrace": "Class.Tst_LoadDataObjects.settingRead: line 135, column 1"
+    },
+    {
+      "name": "settings",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Count__c=3.0, CreatedById=an Id of User, CreatedDate=now, Id=an Id of Sb_List__c, IsDeleted=false, LastModifiedById=an Id of User, LastModifiedDate=now, Name=keyed, Note__c=hello, SetupOwnerId=an Id of Organization, SystemModstamp=now]",
+      "stackTrace": "Class.Tst_LoadDataObjects.settings: line 49, column 1"
+    }
+  ]
+}

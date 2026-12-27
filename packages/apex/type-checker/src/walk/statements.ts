@@ -2,11 +2,15 @@
 
 import * as A from '@napex/apex-parser';
 import { formatStatic, isNamed, isPrimitive, type StaticType } from '../types/static-type.ts';
+import { platformEnum } from '../types/typing.ts';
+import { refuseLoopVariable, refusedType } from '../types/narrowing.ts';
 import { checkCustomMetadataDml } from '../database/dml.ts';
-import { soqlListAssignment } from '../database/soql.ts';
+import { soqlAssignment } from '../database/soql.ts';
 import { labelStore } from '../references/labels.ts';
 import { bitwiseType, writeable } from './expressions.ts';
+import { compoundAssign } from './operands.ts';
 import { Scope, type Ctx, Checker } from '../checker.ts';
+import { refuseReservedName } from '../classes/reserved-names.ts';
 
 export function block(ck: Checker, b: A.Block, ctx: Ctx, sameScope = false) {
   const inner = sameScope ? ctx : { ...ctx, scope: new Scope(ctx.scope) };
@@ -44,12 +48,16 @@ function stmt(ck: Checker, s: A.Stmt, ctx: Ctx): void {
       return nested(ck, s.body, loop);
     }
     case 'ForEach': {
-      ck.expr(s.iterable, ctx);
+      const iterated = ck.expr(s.iterable, ctx);
       const loop = { ...ctx, scope: new Scope(ctx.scope) };
-      loop.scope.declare(s.name, ck.resolveRef(s.type, ctx.owner));
+      refuseReservedName(ck, s.name, { ...s.loc, line: s.nameLine });
+      const variable = ck.resolveRef(s.type, ctx.owner);
+      refuseLoopVariable(ck, s.iterable, iterated, variable, s.loc);
+      loop.scope.declare(s.name, variable);
       return nested(ck, s.body, loop);
     }
     case 'Return':
+      return returned(ck, s, ctx);
     case 'Throw':
       if (s.value) ck.expr(s.value, ctx);
       return;
@@ -57,6 +65,7 @@ function stmt(ck: Checker, s: A.Stmt, ctx: Ctx): void {
       block(ck, s.body, ctx);
       for (const c of s.catches) {
         const scope = new Scope(ctx.scope);
+        refuseReservedName(ck, c.name, c.loc);
         scope.declare(c.name, ck.resolveRef(c.type, ctx.owner));
         block(ck, c.body, { ...ctx, scope });
       }
@@ -90,25 +99,54 @@ function stmt(ck: Checker, s: A.Stmt, ctx: Ctx): void {
   }
 }
 
+const REFUSED_RETURN_VALUE = {
+  constructor: 'Constructors must not return a value',
+  initializer: 'Return must be called from a method',
+  trigger: 'Trigger bodies must not return a value',
+} as const;
+
+function returned(ck: Checker, s: Extract<A.Stmt, { kind: 'Return' }>, ctx: Ctx) {
+  const type = s.value && ck.expr(s.value, ctx);
+  const to = ctx.returns;
+  if (!to) return;
+  if (!s.value) {
+    if (typeof to === 'object' && to.kind === 'named') ck.report(`Missing return statement required return type: ${formatStatic(to)}`, s.loc);
+  } else if (typeof to === 'string') ck.report(REFUSED_RETURN_VALUE[to], s.loc);
+  else if (to.kind === 'void') ck.report('Void method must not return a value', s.loc);
+  else {
+    const from = refusedType(ck, s.value, type!, to);
+    if (from) ck.report(`Illegal conversion from ${formatStatic(from)} to ${formatStatic(to)}`, s.loc);
+    soqlAssignment(ck, s.value, to, s.loc, 'conversion');
+  }
+}
+
 function locals(ck: Checker, s: A.LocalVarDecl, ctx: Ctx) {
   const type = ck.resolveRef(s.type, ctx.owner);
   for (const d of s.decls) {
-    if (d.init) {
-      assignment(ck, ck.expr(d.init, ctx), type, d.init.loc);
-      soqlListAssignment(ck, d.init, type, d.init.loc);
-    }
+    if (d.init) initialValue(ck, d.init, type, d.loc, ctx);
     if (ctx.scope.has(d.name)) ck.report(`Duplicate ${ctx.scope.topLevel ? 'field' : 'variable'}: ${d.name}`, d.loc);
+    refuseReservedName(ck, d.name, d.loc);
     ctx.scope.declare(d.name, type);
   }
 }
 
+export function initialValue(ck: Checker, value: A.Expr, to: StaticType, loc: A.Loc, ctx: Ctx) {
+  valueAssignment(ck, value, ck.expr(value, ctx), to, loc);
+  soqlAssignment(ck, value, to, loc);
+}
+
 export function condition(ck: Checker, e: A.Expr, ctx: Ctx) {
   const t = ck.expr(e, ctx);
-  if (isPrimitive(t) && t.name !== 'Boolean') ck.report(`Condition expression must be of type Boolean: ${t.name}`, e.loc);
+  if (t.kind === 'named' && ((isPrimitive(t) && t.name !== 'Boolean') || platformEnum(ck, t))) ck.report(`Condition expression must be of type Boolean: ${t.name}`, e.loc);
 }
 
 export function assignment(ck: Checker, from: StaticType, to: StaticType, loc: A.Loc) {
   if (ck.assignable(from, to) === 'no') ck.report(`Illegal assignment from ${formatStatic(from)} to ${formatStatic(to)}`, loc);
+}
+
+function valueAssignment(ck: Checker, value: A.Expr, type: StaticType, to: StaticType, loc: A.Loc) {
+  const from = refusedType(ck, value, type, to);
+  if (from) ck.report(`Illegal assignment from ${formatStatic(from)} to ${formatStatic(to)}`, loc);
 }
 
 function runAs(ck: Checker, s: A.RunAsStmt, ctx: Ctx) {
@@ -120,13 +158,16 @@ function runAs(ck: Checker, s: A.RunAsStmt, ctx: Ctx) {
 }
 
 export function assignExpr(ck: Checker, e: Extract<A.Expr, { kind: 'Assign' }>, ctx: Ctx): StaticType {
+  if (e.op === '=') ck.stored.add(e.target);
   const to = ck.expr(e.target, ctx);
   labelStore(ck, e.target, ctx);
+  const arithmetic = A.arithmeticOfAssign(e.op);
+  if (arithmetic) return compoundAssign(ck, e, arithmetic, to, ctx);
   if (e.target.kind === 'Dot') writeable(ck, ck.types.get(e.target.target), e.target.name, e.target.loc, ctx);
   const from = ck.expr(e.value, ctx);
   if (e.op === '=') {
-    assignment(ck, from, to, e.value.loc);
-    soqlListAssignment(ck, e.value, to, e.value.loc);
+    valueAssignment(ck, e.value, from, to, e.value.loc);
+    soqlAssignment(ck, e.value, to, e.value.loc);
   } else {
     const bit = A.bitwiseOfAssign(e.op);
     if (bit) assignment(ck, bitwiseType(bit, to, from), to, e.value.loc);

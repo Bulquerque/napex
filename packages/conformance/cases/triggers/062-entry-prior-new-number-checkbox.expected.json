@@ -1,0 +1,143 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.blank yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.isnull yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.eq0 null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.ne0 null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.noteq0 null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.gt null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.lt null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.notgt null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.addblank yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.add1 null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.blankv yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.same null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.notsame null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.differs null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.bothnull null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.notbothnull null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.money yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.money0 null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.rate yes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "num.rate0 null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "flag.isfalse null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "flag.istrue null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "flag.bare null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "flag.not null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "flag.differs null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "flag.same null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "flag.textof yes"
+    }
+  ],
+  "exception": null
+}

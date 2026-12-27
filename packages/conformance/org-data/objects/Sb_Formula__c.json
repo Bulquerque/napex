@@ -27,7 +27,8 @@
         "Group",
         "User"
       ],
-      "relationshipName": "Owner"
+      "relationshipName": "Owner",
+      "namePointing": true
     },
     {
       "name": "IsDeleted",

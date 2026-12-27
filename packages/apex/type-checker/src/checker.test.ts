@@ -6,7 +6,7 @@ import { syntheticSchema } from '@napex/apex-model/org-kit';
 
 const list = { name: 'List', statics: new Map(), instance: new Map(), typeParams: ['T'] };
 const map = { name: 'Map', statics: new Map(), instance: new Map(), typeParams: ['K', 'V'] };
-const noNatives: NativeTypes = { findClass: (n) => ({ list, map })[n.toLowerCase()], lineage: (c) => (c ? [c] : []), typeNames: (c) => new Set(c ? [c.name.toLowerCase()] : []) };
+const noNatives: NativeTypes = { namespaceRequired: () => false, findClass: (n) => ({ list, map })[n.toLowerCase()], lineage: (c) => (c ? [c] : []), typeNames: (c) => new Set(c ? [c.name.toLowerCase()] : []) };
 
 function problems(script: string, ...classSources: string[]): string[] {
   return problemsWith(undefined, script, ...classSources);
@@ -64,8 +64,8 @@ describe('checker stays silent where it cannot know', () => {
 
 describe('checker reports what it is sure of', () => {
   it('a problem in an inner class once', () => {
-    const cls = `public class Outer { interface I { Integer n(); } class In implements I { } }`;
-    expect(problems(`System.debug(1);`, cls)).toEqual(['Class Outer.In must implement the method: Integer Outer.I.n()']);
+    const cls = `public class Holder { interface I { Integer n(); } class Nested implements I { } }`;
+    expect(problems(`System.debug(1);`, cls)).toEqual(['Class Holder.Nested must implement the method: Integer Holder.I.n()']);
   });
 
   it('unknown variable, method and field', () => {
@@ -88,8 +88,8 @@ describe('invalid types, with the org\'s type names', () => {
   });
 
   it('not for types of the org, user classes or their inner classes', () => {
-    const cls = `public class Outer { public class In {} In make() { In i = new In(); return i; } }`;
-    expect(problemsWith(org, `Account a; Messaging.SingleEmailMessage m; Outer o; Outer.In i;`, cls)).toEqual([]);
+    const cls = `public class Holder { public class Nested {} Nested make() { Nested i = new Nested(); return i; } }`;
+    expect(problemsWith(org, `Account a; Messaging.SingleEmailMessage m; Holder o; Holder.Nested i;`, cls)).toEqual([]);
   });
 
   it('not without the org\'s type names', () => {
@@ -102,8 +102,8 @@ describe('invalid types, with the org\'s type names', () => {
   });
 
   it('not for a missing inner type of a user class', () => {
-    const cls = `public class Outer {}`;
-    expect(problemsWith(org, `Outer.Nope n;`, cls)).toEqual([]);
+    const cls = `public class Holder {}`;
+    expect(problemsWith(org, `Holder.Nope n;`, cls)).toEqual([]);
   });
 
   it('once per written type', () => {
@@ -171,7 +171,7 @@ describe('Database.Batchable<T> matching (batchable/002-006)', () => {
   const batchable = { name: 'Batchable', namespace: 'Database', statics: new Map(), instance: new Map(), typeParams: ['T'] };
   const sobject = { name: 'SObject', statics: new Map(), instance: new Map(), typeParams: [] };
   const known: Record<string, typeof list> = { list, batchable, 'database.batchable': batchable, sobject };
-  const natives: NativeTypes = { findClass: (n) => known[n.toLowerCase()], lineage: (c) => (c ? [c] : []), typeNames: (c) => new Set(c ? [c.name.toLowerCase()] : []) };
+  const natives: NativeTypes = { namespaceRequired: () => false, findClass: (n) => known[n.toLowerCase()], lineage: (c) => (c ? [c] : []), typeNames: (c) => new Set(c ? [c.name.toLowerCase()] : []) };
   const batchCheck = (script: string) => {
     const cls = `public class Job implements Database.Batchable<SObject> {}`;
     const classes = new Map(allClasses(buildClass(parseClass(cls))));
@@ -265,5 +265,51 @@ describe('a native superclass is searched, an unresolvable one is not', () => {
 
   it('an unresolvable base stays silent', () => {
     expect(check(`public class SbMystery extends Elsewhere.Base { public String d() { return nope(); } }`)).toEqual([]);
+  });
+});
+
+describe('a name that is both a field and a type (case compile/119)', () => {
+  const tint = `public enum Tint { RED }`;
+
+  it('is the type in static code and in a nested class, which see no instance field', () => {
+    expect(problems('', `public class Paint { Tint tint; static Object a() { return Tint.RED; } class Part { Object b() { return Tint.RED; } } }`, tint)).toEqual([]);
+  });
+
+  it('is the field in instance code', () => {
+    expect(problems('', `public class Paint { Tint tint; Object a() { return Tint.RED; } }`, tint)).toEqual(['Static field cannot be referenced from a non static context: RED from the type Tint']);
+  });
+
+  it('is the static field everywhere', () => {
+    const expected = 'Static field cannot be referenced from a non static context: RED from the type Tint';
+    expect(problems('', `public class Paint { static Tint tint; static Object a() { return Tint.RED; } Object b() { return Tint.RED; } }`, tint)).toEqual([expected, expected]);
+  });
+});
+
+describe('members out of reach (case compile/119)', () => {
+  it('an instance field in static code', () => {
+    expect(problems('', `public class Paint { String word; static String a() { return word; } }`)).toEqual(['Variable does not exist: word']);
+  });
+
+  it('a member of an instance field in static code, unless the name may be a type or a namespace', () => {
+    const cls = `public class Paint { String word; static Integer a() { return word.length(); } static Object b() { return word.Size; } }`;
+    const missing = 'Variable does not exist: word';
+    const check = (mayBeType: (name: string) => boolean) => problemsWith(syntheticSchema({ mayBeType }), '', cls);
+    expect(check((name) => name === 'String' || name === 'Integer' || name === 'Object')).toEqual([missing, missing]);
+    expect(check(() => true)).toEqual([]);
+    expect(check((name) => name === 'word.Type.Inner')).toEqual([]);
+  });
+
+  it('but not a label, when the checker has no list of labels', () => {
+    const cls = `public class Paint { String label; static Object a() { return Label.Hi; } static Boolean b() { return Label.Hi.startsWith('H'); } }`;
+    expect(problemsWith(syntheticSchema({ mayBeType: (name) => /^(string|boolean|object)$/i.test(name) }), '', cls)).toEqual([]);
+  });
+
+  it('a field in the initializer of itself or of an earlier field', () => {
+    expect(problems('', `public class Paint { Integer a = b; Integer b = b; Integer c = a; }`)).toEqual(['Illegal forward reference: b', 'Illegal forward reference: b']);
+  });
+
+  it('an instance method through its class name or from static code', () => {
+    const expected = 'Non static method cannot be referenced from a static context: Integer Paint.one()';
+    expect(problems('', `public class Paint { Integer one() { return 1; } Integer a() { return Paint.one(); } static Integer b() { return one(); } }`)).toEqual([expected, expected]);
   });
 });

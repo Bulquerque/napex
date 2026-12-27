@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "create"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Failed First error: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run221c\" might not exist."
+    },
+    {
+      "line": 150,
+      "level": "DEBUG",
+      "message": "create, read"
+    },
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "Failed First error: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run221r\" might not exist."
+    },
+    {
+      "line": 226,
+      "level": "DEBUG",
+      "message": "create, update"
+    },
+    {
+      "line": 207,
+      "level": "DEBUG",
+      "message": "Failed First error: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run221u\" might not exist."
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "create, delete"
+    },
+    {
+      "line": 283,
+      "level": "DEBUG",
+      "message": "Failed First error: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run221d\" might not exist."
+    },
+    {
+      "line": 378,
+      "level": "DEBUG",
+      "message": "create, catch"
+    },
+    {
+      "line": 359,
+      "level": "DEBUG",
+      "message": "Completed null"
+    },
+    {
+      "line": 387,
+      "level": "DEBUG",
+      "message": "clean Sb_Run221c ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run221c\" might not exist."
+    },
+    {
+      "line": 387,
+      "level": "DEBUG",
+      "message": "clean Sb_Run221r ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run221r\" might not exist."
+    },
+    {
+      "line": 387,
+      "level": "DEBUG",
+      "message": "clean Sb_Run221u ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run221u\" might not exist."
+    },
+    {
+      "line": 387,
+      "level": "DEBUG",
+      "message": "clean Sb_Run221d ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run221d\" might not exist."
+    },
+    {
+      "line": 387,
+      "level": "DEBUG",
+      "message": "clean Sb_Run221x ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run221x\" might not exist."
+    }
+  ],
+  "exception": null
+}

@@ -81,7 +81,7 @@ describe('the Master record type', () => {
 
   it('is on every standard object the standard schema says supports record types, not a list of a few', () => {
     const { schema } = openProject(sfdx({ ...objectFile('Thing__c') }));
-    for (const name of ['Case', 'Asset', 'Campaign', 'Contract', 'WorkOrder', 'Individual']) {
+    for (const name of ['Case', 'Asset', 'Campaign', 'Contract', 'WorkOrder', 'Individual', 'AccountBrand']) {
       expect(schema.sobject!(name)!.recordTypes, name).toEqual([expect.objectContaining({ developerName: 'Master', master: true })]);
     }
   });
@@ -91,9 +91,14 @@ describe('the Master record type', () => {
     expect(schema.sobject!('Account')!.recordTypes!.map((t) => t.developerName)).toEqual(['Business_Account', 'PersonAccount', 'Master']);
   });
 
-  it('is not on events, custom metadata types or objects that have no record types', () => {
+  it('leaves a standard object without record types an empty list', () => {
     const { schema } = openProject(sfdx(KINDS));
-    for (const name of ['Fired__e', 'Config__mdt', 'Archive__b', 'User']) expect(schema.sobject!(name)!.recordTypes, name).toBeUndefined();
+    for (const name of ['User', 'Group']) expect(schema.sobject!(name)!.recordTypes, name).toEqual([]);
+  });
+
+  it('says nothing about the record types of events, custom metadata types, big objects and standard objects only source has', () => {
+    const { schema } = openProject(sfdx({ ...KINDS, ...objectFile('NotInStandard') }));
+    for (const name of ['Fired__e', 'Config__mdt', 'Archive__b', 'NotInStandard']) expect(schema.sobject!(name)!.recordTypes, name).toBeUndefined();
   });
 
   it('comes after the record types of source, and is not the default then', () => {

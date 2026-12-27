@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Case } from '../case.ts';
-import { withFirstFreeLock, type LockOptions } from '../local/machine-lock.ts';
+import { withFirstFreeLock, type LockOptions } from '@napex/project';
 import { openScratchOrg, type ScratchOrg } from './scratch-org.ts';
 
 const POOL_FILE = fileURLToPath(new URL('../../org/pool.json', import.meta.url));

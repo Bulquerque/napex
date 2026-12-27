@@ -8,18 +8,24 @@ import {
   decimal,
   defineNativeClasses,
   double,
+  expandable,
   integer,
   long,
   nullArgument,
+  pow10,
   required,
   string,
+  wholeOfDouble,
   type NativeContext,
+  type NativeMethod,
   type SourceLoc,
   type Value,
 } from '@napex/apex-model';
 import { javaText } from '../dates/dates.ts';
 import { roundQuotient, setScale } from './decimal-rounding.ts';
-import { separatorsOf } from './number-locale.ts';
+import { acos, asin, atan, atan2, cbrt, cosh, sinh, tanh } from './java-math/fdlibm.ts';
+import { cos, exp, log, log10, sin, tan } from './java-math/intel-libm.ts';
+import { numberSymbolsOf } from './number-locale.ts';
 
 
 const ROUNDING_MODES = ['UP', 'DOWN', 'CEILING', 'FLOOR', 'HALF_UP', 'HALF_DOWN', 'HALF_EVEN', 'UNNECESSARY'];
@@ -27,8 +33,8 @@ const ROUNDING_MODES = ['UP', 'DOWN', 'CEILING', 'FLOOR', 'HALF_UP', 'HALF_DOWN'
 function divide(a: Decimal, b: Decimal, scale: number, mode: string): Decimal {
   if (b.unscaled === 0n) throw new ApexException('System.MathException', 'Divide by 0');
   const e = scale + b.scale - a.scale;
-  let num = a.unscaled * 10n ** BigInt(Math.max(e, 0));
-  let den = b.unscaled * 10n ** BigInt(Math.max(-e, 0));
+  let num = a.unscaled * pow10(Math.max(e, 0));
+  let den = b.unscaled * pow10(Math.max(-e, 0));
   if (den < 0n) [num, den] = [-num, -den];
   const q = roundQuotient(num, den, mode);
   if (q === undefined) throw new ApexException('System.MathException', 'Scale insufficient to represent division');
@@ -37,11 +43,11 @@ function divide(a: Decimal, b: Decimal, scale: number, mode: string): Decimal {
 
 function plainString(d: Decimal): string {
   if (d.scale > 0) {
-    const digits = (d.unscaled < 0n ? -d.unscaled : d.unscaled).toString().padStart(d.scale + 1, '0');
+    const digits = (d.unscaled < 0n ? -d.unscaled : d.unscaled).toString().padStart(expandable(d.scale) + 1, '0');
     const cut = digits.length - d.scale;
     return `${d.unscaled < 0n ? '-' : ''}${digits.slice(0, cut)}.${digits.slice(cut)}`;
   }
-  return (d.unscaled * 10n ** BigInt(-d.scale)).toString();
+  return (d.unscaled * pow10(-d.scale)).toString();
 }
 
 function toDecimal(v: Value): Decimal {
@@ -59,21 +65,22 @@ function toDecimal(v: Value): Decimal {
 }
 
 const dec = (v: Value) => toDecimal(v);
+const asDouble = (v: Value): number => (v?.t === 'Double' ? v.v : dec(v).toNumber());
+
+function integerInRange(whole: bigint): Value {
+  if (BigInt.asIntN(32, whole) !== whole) throw new ApexException('System.MathException', `Integer overflow: ${whole}`);
+  return integer(Number(whole));
+}
+
 const scaleArg = (v: Value | undefined): number => {
   if (v === null || v === undefined) throw nullArgument();
   return (v as { v: number }).v;
 };
 const modeOf = (v: Value | undefined) => (v?.t === 'Ref' ? String((v.v.native as { name: string }).name) : 'HALF_EVEN');
 
-const DECIMAL_EQUALS = {
-  params: ['Object'],
-  returns: 'Boolean',
-  impl: (_: NativeContext, self: Value, [o]: Value[]) => {
-    if (o === null || o === undefined || (o.t !== 'Decimal' && o.t !== 'Double')) return boolean(false);
-    if (self?.t === 'Double') return boolean(self.v === toDecimal(o).toNumber());
-    const [a, b] = Decimal.align(toDecimal(self), toDecimal(o));
-    return boolean(a === b);
-  },
+const SYSTEM_COMPARED = {
+  equals: { params: ['Object'], returns: 'Boolean', impl: (ctx: NativeContext, self: Value, [o]: Value[]) => boolean(ctx.systemEquals(self, o ?? null)) },
+  hashCode: { params: [], returns: 'Integer', impl: (ctx: NativeContext, self: Value) => integer(ctx.systemHashCode(self)) },
 };
 
 const isNumberValue = (v: Exclude<Value, null>) => ['Integer', 'Long', 'Decimal', 'Double'].includes(v.t);
@@ -109,25 +116,55 @@ function parseInteger(ctx: NativeContext, v: Value, kind: 'integer' | 'long'): V
   return kind === 'integer' ? integer(Number(d)) : long(d);
 }
 
+const KEPT_DIGITS = 33;
+const MIN_SCALE = -(2 ** 31);
+const MAX_SCALE = 2 ** 31 - 1;
+
+const digitCount = (unscaled: bigint): number => (unscaled < 0n ? -unscaled : unscaled).toString().length;
+
+function asciiDigit(digit: string): string {
+  if (digit.length > 1) return digit;
+  let zeroes = digit.charCodeAt(0);
+  while (/\p{Nd}/u.test(String.fromCharCode(zeroes - 1))) zeroes--;
+  return String((digit.charCodeAt(0) - zeroes) % 10);
+}
+
+function keptDigits(d: Decimal): Decimal {
+  const excess = digitCount(d.unscaled) - KEPT_DIGITS;
+  if (excess <= 0) return d;
+  let kept = setScale(d, d.scale - excess, 'HALF_EVEN');
+  if (digitCount(kept.unscaled) > KEPT_DIGITS) kept = new Decimal(kept.unscaled / 10n, kept.scale - 1);
+  if (kept.scale < MIN_SCALE) throw new NotImplementedError('Decimal.valueOf that rounds past the largest exponent');
+  return kept;
+}
+
+function decimalOfText(text: string): Decimal {
+  const invalid = () => new ApexException('System.TypeException', `Invalid decimal: ${text}`);
+  const match = /^([+-]?(?:\d+\.?\d*|\.\d+))(?:[eE]([+-]?\d+))?$/.exec(text.replace(/\p{Nd}/gu, asciiDigit));
+  if (!match) throw invalid();
+  const mantissa = Decimal.parse(match[1]!.replace(/^\+/, ''));
+  const scale = mantissa.scale - Number(match[2] ?? 0);
+  if (scale < MIN_SCALE || scale > MAX_SCALE) throw invalid();
+  return keptDigits(new Decimal(mantissa.unscaled, scale));
+}
+
 function parseDecimal(v: Value): Value {
   if (v === null) throw nullArgument();
-  if (v.t === 'String') {
-    if (/^[+-]?(\d+\.?\d*|\.\d+)[eE][+-]?\d+$/.test(v.v)) throw new NotImplementedError('Decimal.valueOf of a text with an exponent');
-    if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(v.v)) throw new ApexException('System.TypeException', `Invalid decimal: ${v.v}`);
-    return decimal(Decimal.parse(v.v.replace(/^\+/, '')));
-  }
-  return decimal(toDecimal(v));
+  return decimal(v.t === 'String' ? decimalOfText(v.v) : toDecimal(v));
 }
 
 export function formatNumber(v: Value, locale: string, loc?: SourceLoc): Value {
-  const { group, decimal } = separatorsOf(locale, loc);
-  const d = v?.t === 'Double' && Math.abs(v.v) >= 1e15 && Number.isFinite(v.v) ? Decimal.fromInt(BigInt(v.v)) : toDecimal(v);
-  const text = (d.scale > 3 ? setScale(d, 3, 'HALF_EVEN') : d).toString();
+  const symbols = numberSymbolsOf(locale, loc);
+  if (v?.t === 'Double' && !Number.isFinite(v.v)) return string(Number.isNaN(v.v) ? symbols.nan : (v.v < 0 ? symbols.minus : '') + symbols.infinity);
+  const d = v?.t === 'Double' && Math.abs(v.v) >= 1e15 ? Decimal.fromInt(BigInt(v.v)) : toDecimal(v);
+  const negative = v?.t === 'Double' ? v.v < 0 || Object.is(v.v, -0) : d.unscaled < 0n;
+  const text = plainString(d.scale > 3 ? setScale(d, 3, 'HALF_EVEN') : d);
   const [whole = '', fraction = ''] = text.replace('-', '').split('.');
   const trimmed = fraction.replace(/0+$/, '');
-  const grouped = whole.replace(/\B(?=(\d{3})+$)/g, group);
-  const negative = text.startsWith('-') && (/[1-9]/.test(whole) || trimmed !== '');
-  return string(`${negative ? '-' : ''}${grouped}${trimmed ? decimal + trimmed : ''}`);
+  const grouped = whole.replace(symbols.lakh ? /\B(?=(\d\d)*\d{3}$)/g : /\B(?=(\d{3})+$)/g, symbols.group);
+  const written = `${grouped}${trimmed ? symbols.decimal + trimmed : ''}`;
+  const digits = written.replace(/[0-9]/g, (digit) => String.fromCharCode(symbols.zero.charCodeAt(0) + Number(digit)));
+  return string(`${negative ? symbols.minus : ''}${digits}`);
 }
 
 function numberType(v: Value): 'Integer' | 'Long' | 'Decimal' | 'Double' {
@@ -143,6 +180,23 @@ function pick(a: Value, b: Value, max: boolean): Value {
   return (max ? x >= y : x <= y) ? a : b;
 }
 
+function decimalResult(x: number): Value {
+  if (!Number.isFinite(x)) throw new ApexException('System.MathException', `Cannot represent Double '${Number.isNaN(x) ? 'NaN' : 'Infinity'}' as a Decimal`);
+  return decimal(Decimal.fromDouble(x));
+}
+
+const mathFunction = (parameters: number, compute: (...args: number[]) => number): NativeMethod[] =>
+  ([['Double', double], ['Decimal', decimalResult]] as const).map(([type, result]) => ({
+    params: Array<string>(parameters).fill(type),
+    returns: type,
+    impl: (_, args) => result(compute(...args.map(asDouble))),
+  }));
+
+const withinOne = (compute: (x: number) => number) => (x: number): number => {
+  if (Math.abs(x) > 1) throw new ApexException('System.MathException', 'Invalid argument');
+  return compute(x);
+};
+
 export const numbersClasses = defineNativeClasses({
   name: 'apex-values/numbers',
   register(r) {
@@ -157,6 +211,7 @@ export const numbersClasses = defineNativeClasses({
         ],
       },
       instance: {
+        ...SYSTEM_COMPARED,
         intValue: { params: [], returns: 'Integer', impl: (_, self) => self },
       },
     });
@@ -169,6 +224,7 @@ export const numbersClasses = defineNativeClasses({
         ],
       },
       instance: {
+        ...SYSTEM_COMPARED,
         intValue: { params: [], returns: 'Integer', impl: (_, self) => integer(Number(BigInt.asIntN(32, (self as { v: bigint }).v))) },
       },
     });
@@ -182,7 +238,7 @@ export const numbersClasses = defineNativeClasses({
         ],
       },
       instance: {
-        equals: DECIMAL_EQUALS,
+        ...SYSTEM_COMPARED,
         intValue: { params: [], returns: 'Integer', impl: (_, self) => integer(Math.trunc((self as { v: number }).v)) },
         longValue: { params: [], returns: 'Long', impl: (_, self) => long(BigInt(Math.trunc((self as { v: number }).v))) },
       },
@@ -198,7 +254,7 @@ export const numbersClasses = defineNativeClasses({
         ],
       },
       instance: {
-        equals: DECIMAL_EQUALS,
+        ...SYSTEM_COMPARED,
         setScale: [
           { params: ['Integer'], returns: 'Decimal', impl: (_, self, [n]) => decimal(setScale(dec(self), (required(n) as { v: number }).v, 'HALF_EVEN')) },
           { params: ['Integer', 'System.RoundingMode'], returns: 'Decimal', impl: (_, self, [n, m]) => decimal(setScale(dec(self), (required(n) as { v: number }).v, modeOf(m))) },
@@ -207,7 +263,7 @@ export const numbersClasses = defineNativeClasses({
           { params: [], returns: 'Long', impl: (_, self) => long(setScale(dec(self), 0, 'HALF_EVEN').unscaled) },
           { params: ['System.RoundingMode'], returns: 'Long', impl: (_, self, [m]) => long(setScale(dec(self), 0, modeOf(m)).unscaled) },
         ],
-        intValue: { params: [], returns: 'Integer', impl: (_, self) => integer(Number(setScale(dec(self), 0, 'DOWN').unscaled)) },
+        intValue: { params: [], returns: 'Integer', impl: (_, self) => integer(Number(BigInt.asIntN(32, setScale(dec(self), 0, 'DOWN').unscaled))) },
         longValue: { params: [], returns: 'Long', impl: (_, self) => long(setScale(dec(self), 0, 'DOWN').unscaled) },
         doubleValue: { params: [], returns: 'Double', impl: (_, self) => double(dec(self).toNumber()) },
         scale: { params: [], returns: 'Integer', impl: (_, self) => integer(dec(self).scale) },
@@ -246,7 +302,7 @@ export const numbersClasses = defineNativeClasses({
     r.defineClass('Boolean', {
       namespace: 'System',
       instance: {
-        equals: { params: ['Object'], returns: 'Boolean', impl: (_: NativeContext, self: Value, [o]: Value[]) => boolean(o?.t === 'Boolean' && self?.t === 'Boolean' && o.v === self.v) },
+        ...SYSTEM_COMPARED,
       },
       statics: {
         valueOf: [
@@ -276,7 +332,27 @@ export const numbersClasses = defineNativeClasses({
     };
     r.defineClass('Math', {
       namespace: 'System',
+      documentedMethods: [],
+      properties: {
+        E: { type: 'Double', final: true, get: () => double(Math.E) },
+        PI: { type: 'Double', final: true, get: () => double(Math.PI) },
+      },
       statics: {
+        acos: mathFunction(1, withinOne(acos)),
+        asin: mathFunction(1, withinOne(asin)),
+        atan: mathFunction(1, atan),
+        atan2: mathFunction(2, atan2),
+        cbrt: mathFunction(1, cbrt),
+        cos: mathFunction(1, cos),
+        cosh: mathFunction(1, cosh),
+        exp: mathFunction(1, exp),
+        log: mathFunction(1, log),
+        log10: mathFunction(1, log10),
+        signum: mathFunction(1, Math.sign),
+        sin: mathFunction(1, sin),
+        sinh: mathFunction(1, sinh),
+        tan: mathFunction(1, tan),
+        tanh: mathFunction(1, tanh),
         mod: [
           { params: ['Integer', 'Integer'], returns: 'Integer', impl: (_, [a, b]) => mod(a ?? null, b ?? null) },
           { params: ['Long', 'Long'], returns: 'Long', impl: (_, [a, b]) => mod(a ?? null, b ?? null) },
@@ -300,8 +376,8 @@ export const numbersClasses = defineNativeClasses({
           { params: ['Double', 'Double'], returns: 'Double', impl: (_, [a, b]) => pick(a!, b!, false) },
         ],
         round: [
-          { params: ['Decimal'], returns: 'Integer', impl: (_, [a]) => integer(Number(setScale(dec(a!), 0, 'HALF_EVEN').unscaled)) },
-          { params: ['Double'], returns: 'Long', impl: (_, [a]) => long(BigInt(Math.round((a as { v: number }).v))) },
+          { params: ['Double'], returns: 'Integer', impl: (_, [a]) => integerInRange(wholeOfDouble(Math.round(asDouble(a!)), 64)) },
+          { params: ['Decimal'], returns: 'Integer', impl: (_, [a]) => integer(Number(BigInt.asIntN(32, setScale(dec(a!), 0, 'HALF_EVEN').unscaled))) },
         ],
         roundToLong: {
           params: ['Decimal'],
@@ -323,11 +399,11 @@ export const numbersClasses = defineNativeClasses({
           },
         })),
         floor: [
-          { params: ['Double'], returns: 'Double', impl: (_, [a]) => double(Math.floor(dec(a!).toNumber())) },
+          { params: ['Double'], returns: 'Double', impl: (_, [a]) => double(Math.floor(asDouble(a!))) },
           { params: ['Decimal'], returns: 'Decimal', impl: (_, [a]) => decimal(setScale(dec(a!), 0, 'FLOOR')) },
         ],
         ceil: [
-          { params: ['Double'], returns: 'Double', impl: (_, [a]) => double(Math.ceil(dec(a!).toNumber())) },
+          { params: ['Double'], returns: 'Double', impl: (_, [a]) => double(Math.ceil(asDouble(a!))) },
           { params: ['Decimal'], returns: 'Decimal', impl: (_, [a]) => decimal(setScale(dec(a!), 0, 'CEILING')) },
         ],
         pow: { params: ['Double', 'Double'], returns: 'Double', impl: (_, [a, b]) => double(Math.pow(dec(a!).toNumber(), dec(b!).toNumber())) },

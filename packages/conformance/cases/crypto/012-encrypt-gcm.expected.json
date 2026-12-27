@@ -1,0 +1,353 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ok 29 0c"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ok 35 0c"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ok 45 0c"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "secret"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "[]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "names"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'aes256-gcm'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'aes256-gcm'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES256-gcm'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES256-gcm'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'Aes256-Gcm'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'Aes256-Gcm'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES256GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES256GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "iv"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "key"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 32 bytes."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 32 bytes."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 32 bytes."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.SecurityException: mac check in GCM failed"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "damaged cipher text"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.SecurityException: data too short"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.SecurityException: data too short"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.SecurityException: data too short"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.SecurityException: data too short"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.SecurityException: mac check in GCM failed"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.SecurityException: mac check in GCM failed"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.SecurityException: mac check in GCM failed"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "00"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "0b"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "0d"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "10"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "ff"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.SecurityException: mac check in GCM failed"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "null and order"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

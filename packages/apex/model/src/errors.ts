@@ -1,10 +1,7 @@
+import type { SourceLoc } from './gap.ts';
 import type { ApexObject } from './values.ts';
 
-export interface SourceLoc {
-  file: string;
-  line: number;
-  col: number;
-}
+export * from './gap.ts';
 
 export type TriggerChain = 'depth' | { code: string; message: string; fields: string[] };
 
@@ -36,22 +33,14 @@ export class ApexException extends Error {
   externalEntry?: boolean;
 
   noApexFrame?: boolean;
+
+  nullMessage?: boolean;
 }
 
-export type GapKind = 'platform' | 'project-data';
-
-export class NotImplementedError extends Error {
-  readonly feature: string;
-  readonly kind: GapKind;
-  loc?: SourceLoc;
-
-  constructor(feature: string, loc?: SourceLoc, kind: GapKind = 'platform') {
-    super(`not implemented: ${feature}${loc ? ` (${loc.file}:${loc.line}:${loc.col})` : ''}`);
-    this.feature = feature;
-    this.kind = kind;
-    this.loc = loc;
-    this.name = 'NotImplementedError';
-  }
+export function uncatchableException(type: string, message: string): ApexException {
+  const err = new ApexException(type, message);
+  err.uncatchable = true;
+  return err;
 }
 
 export const nullPointer = () => new ApexException('System.NullPointerException', 'Attempt to de-reference a null object');

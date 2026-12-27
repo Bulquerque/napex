@@ -1,0 +1,139 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "alwaysAskingAfterASuccessfulRetry",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer once retries=0; run [once] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre 1 once] seen [run [once] replay [1] retries=1 lastError=once dml=0 queries=0] | 3: rows [Sbre 1 once] seen [peer always retries=0; run [always] replay [2] retries=1 lastError=once dml=0 queries=0] | 4: rows [Sbre 1 once] seen [run [always] replay [2] retries=2 lastError=always 1 dml=0 queries=0] | 5: rows [Sbre 1 once] seen [run [always] replay [2] retries=3 lastError=always 2 dml=0 queries=0] | 6: rows [Sbre 1 once] seen [run [always] replay [2] retries=4 lastError=always 3 dml=0 queries=0] | 7: rows [Sbre 1 once] seen [run [always] replay [2] retries=5 lastError=always 4 dml=0 queries=0] | 8: rows [Sbre 1 once] seen [run [always] replay [2] retries=6 lastError=always 5 dml=0 queries=0] | 9: rows [Sbre 1 once] seen [run [always] replay [2] retries=7 lastError=always 6 dml=0 queries=0] | 10: rows [Sbre 1 once] seen [run [always] replay [2] retries=8 lastError=always 7 dml=0 queries=0] | 11: rows [Sbre 1 once] seen [run [always] replay [2] retries=9 lastError=always 8 dml=0 queries=0] | 12: rows [Sbre 1 once] seen [] | 13: rows [Sbre 1 once] seen [] | Sb_RetryTrg retries=0 lastError=null status=Running | dml=2 dmlRows=2",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.alwaysAskingAfterASuccessfulRetry: line 226, column 1"
+    },
+    {
+      "name": "alwaysRetried",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer always retries=0; run [always] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [] seen [run [always] replay [1] retries=1 lastError=always 0 dml=0 queries=0] | 3: rows [] seen [run [always] replay [1] retries=2 lastError=always 1 dml=0 queries=0] | 4: rows [] seen [run [always] replay [1] retries=3 lastError=always 2 dml=0 queries=0] | 5: rows [] seen [run [always] replay [1] retries=4 lastError=always 3 dml=0 queries=0] | 6: rows [] seen [run [always] replay [1] retries=5 lastError=always 4 dml=0 queries=0] | 7: rows [] seen [run [always] replay [1] retries=6 lastError=always 5 dml=0 queries=0] | 8: rows [] seen [run [always] replay [1] retries=7 lastError=always 6 dml=0 queries=0] | 9: rows [] seen [run [always] replay [1] retries=8 lastError=always 7 dml=0 queries=0] | 10: rows [] seen [run [always] replay [1] retries=9 lastError=always 8 dml=0 queries=0] | 11: rows [] seen [] | 12: rows [] seen [] | Sb_RetryTrg retries=0 lastError=null status=Running | Sb_RetryPeerTrg retries=0 lastError=null status=Running | dml=1 dmlRows=1",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.alwaysRetried: line 64, column 1"
+    },
+    {
+      "name": "asksThenFails",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer thenfail retries=0; run [thenfail] replay [1] retries=0 lastError=null dml=0 queries=0] | Sb_RetryTrg retries=1 lastError=first status=Running | 2: rows [Sbre 1 thenfail] seen [run [thenfail] replay [1] retries=1 lastError=first dml=0 queries=0] | Sb_RetryTrg retries=1 lastError=first status=Running | 3: rows [Sbre 1 thenfail] seen [] | dml=1 dmlRows=1",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.asksThenFails: line 143, column 1"
+    },
+    {
+      "name": "asksWithANullMessage",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer nulled retries=0; run [nulled] replay [1] retries=0 lastError=null dml=0 queries=0] | Sb_RetryTrg retries=1 lastError=null status=Running | 2: rows [Sbre 1 nulled] seen [run [nulled] replay [1] retries=1 lastError=null dml=0 queries=0] | dml=1 dmlRows=1",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.asksWithANullMessage: line 235, column 1"
+    },
+    {
+      "name": "asksWithASubclass",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [Sbre 2 sub] seen [peer sub retries=0; run [sub] replay [1] retries=0 lastError=null dml=0 queries=0] | Sb_RetryTrg retries=0 lastError=null status=Running | 2: rows [Sbre 2 sub] seen [] | dml=1 dmlRows=1",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.asksWithASubclass: line 188, column 1"
+    },
+    {
+      "name": "batchWithOneThatAsks",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer ok retries=0; peer once retries=0; peer other retries=0; run [ok,once,other] replay [1,2,3] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre 1 ok,once,other] seen [run [ok,once,other] replay [1,2,3] retries=1 lastError=once dml=0 queries=0] | dml=3 dmlRows=3",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.batchWithOneThatAsks: line 123, column 1"
+    },
+    {
+      "name": "futureOfARunThatAsks",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer future retries=0; run [future] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre 1 future] seen [run [future] replay [1] retries=1 lastError=future dml=0 queries=0] | stopped: rows [Sbre 1 future,Sbre future 0,Sbre future 1] seen [] | dml=0 dmlRows=0",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.futureOfARunThatAsks: line 246, column 1"
+    },
+    {
+      "name": "joinsABatchThatRunsOut",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: five: rows [] seen [peer always retries=0; run [always] replay [1] retries=0 lastError=null dml=0 queries=0; run [always] replay [1] retries=1 lastError=always 0 dml=0 queries=0; run [always] replay [1] retries=2 lastError=always 1 dml=0 queries=0; run [always] replay [1] retries=3 lastError=always 2 dml=0 queries=0; run [always] replay [1] retries=4 lastError=always 3 dml=0 queries=0] | nine: rows [] seen [peer later retries=0; run [always,later] replay [1,2] retries=5 lastError=always 4 dml=0 queries=0; run [always,later] replay [1,2] retries=6 lastError=always 5 dml=0 queries=0; run [always,later] replay [1,2] retries=7 lastError=always 6 dml=0 queries=0; run [always,later] replay [1,2] retries=8 lastError=always 7 dml=0 queries=0] | 10: rows [] seen [run [always,later] replay [1,2] retries=9 lastError=always 8 dml=0 queries=0] | 11: rows [] seen [] | Sb_RetryTrg retries=0 lastError=null status=Running | dml=2 dmlRows=2",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.joinsABatchThatRunsOut: line 179, column 1"
+    },
+    {
+      "name": "onceAtStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: stopped: rows [] seen [peer once retries=0; run [once] replay [1] retries=0 lastError=null dml=0 queries=0] | Sb_RetryTrg retries=1 lastError=once status=Running | 1: rows [Sbre 1 once] seen [run [once] replay [1] retries=1 lastError=once dml=0 queries=0] | dml=0 dmlRows=0",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.onceAtStopTest: line 97, column 1"
+    },
+    {
+      "name": "publishedAfterAFailedRetry",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer thenfail retries=0; run [thenfail] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre 1 thenfail] seen [run [thenfail] replay [1] retries=1 lastError=first dml=0 queries=0] | 3: rows [Sbre 1 thenfail,Sbre 2 later] seen [peer later retries=0; run [later] replay [2] retries=1 lastError=first dml=0 queries=0] | Sb_RetryTrg retries=1 lastError=first status=Running | dml=2 dmlRows=2",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.publishedAfterAFailedRetry: line 165, column 1"
+    },
+    {
+      "name": "publishedAfterASuccessfulRetry",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer once retries=0; run [once] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre 1 once] seen [run [once] replay [1] retries=1 lastError=once dml=0 queries=0] | 3: rows [Sbre 1 once,Sbre 2 later] seen [peer later retries=0; run [later] replay [2] retries=1 lastError=once dml=0 queries=0] | Sb_RetryTrg retries=1 lastError=once status=Running | dml=2 dmlRows=2",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.publishedAfterASuccessfulRetry: line 154, column 1"
+    },
+    {
+      "name": "publishedAfterRetriesRanOut",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: spent: rows [] seen [peer always retries=0; run [always] replay [1] retries=0 lastError=null dml=0 queries=0; run [always] replay [1] retries=1 lastError=always 0 dml=0 queries=0; run [always] replay [1] retries=2 lastError=always 1 dml=0 queries=0; run [always] replay [1] retries=3 lastError=always 2 dml=0 queries=0; run [always] replay [1] retries=4 lastError=always 3 dml=0 queries=0; run [always] replay [1] retries=5 lastError=always 4 dml=0 queries=0; run [always] replay [1] retries=6 lastError=always 5 dml=0 queries=0; run [always] replay [1] retries=7 lastError=always 6 dml=0 queries=0; run [always] replay [1] retries=8 lastError=always 7 dml=0 queries=0; run [always] replay [1] retries=9 lastError=always 8 dml=0 queries=0] | 1: rows [Sbre 2 later] seen [peer later retries=0; run [later] replay [2] retries=0 lastError=null dml=0 queries=0] | Sb_RetryTrg retries=0 lastError=null status=Running | dml=2 dmlRows=2",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.publishedAfterRetriesRanOut: line 75, column 1"
+    },
+    {
+      "name": "publishedWhileARetryWaits",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer once retries=0; run [once] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre 2 once,later] seen [peer later retries=0; run [once,later] replay [1,2] retries=1 lastError=once dml=0 queries=0] | 3: rows [Sbre 2 once,later] seen [] | Sb_RetryTrg retries=1 lastError=once status=Running | dml=2 dmlRows=2",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.publishedWhileARetryWaits: line 113, column 1"
+    },
+    {
+      "name": "publishesThenAsks",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer publish retries=0; run [publish] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre 2 publish,published] seen [peer published retries=0; run [publish,published] replay [1,2] retries=1 lastError=once dml=0 queries=0] | 3: rows [Sbre 2 publish,published] seen [] | dml=1 dmlRows=1",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.publishesThenAsks: line 132, column 1"
+    },
+    {
+      "name": "queuedByARunThatAsks",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer job retries=0; run [job] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre 1 job] seen [run [job] replay [1] retries=1 lastError=job dml=0 queries=0] | stopped: rows [Sbre 1 job,Sbre job 1] seen [] | jobs 1 | dml=0 dmlRows=0",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.queuedByARunThatAsks: line 215, column 1"
+    },
+    {
+      "name": "retriedAfterTheTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "retriedAtStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: stopped: rows [] seen [peer always retries=0; run [always] replay [1] retries=0 lastError=null dml=0 queries=0] | Sb_RetryTrg retries=1 lastError=always 0 status=Running | 1: rows [] seen [run [always] replay [1] retries=1 lastError=always 0 dml=0 queries=0] | dml=0 dmlRows=0",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.retriedAtStopTest: line 86, column 1"
+    },
+    {
+      "name": "retriedOnce",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer once retries=0; run [once] replay [1] retries=0 lastError=null dml=0 queries=0] | Sb_RetryTrg retries=1 lastError=once status=Running | 2: rows [Sbre 1 once] seen [run [once] replay [1] retries=1 lastError=once dml=0 queries=0] | Sb_RetryTrg retries=1 lastError=once status=Running | 3: rows [Sbre 1 once] seen [] | dml=1 dmlRows=1",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.retriedOnce: line 44, column 1"
+    },
+    {
+      "name": "retriedTwiceWithNoMessage",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer twice retries=0; run [twice] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [] seen [run [twice] replay [1] retries=1 lastError=Script-thrown exception dml=0 queries=0] | Sb_RetryTrg retries=2 lastError=Script-thrown exception status=Running | 3: rows [Sbre 1 twice] seen [run [twice] replay [1] retries=2 lastError=Script-thrown exception dml=0 queries=0] | Sb_RetryTrg retries=2 lastError=Script-thrown exception status=Running | dml=1 dmlRows=1",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.retriedTwiceWithNoMessage: line 55, column 1"
+    },
+    {
+      "name": "thrownByAnAccountTrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException Insert failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Sb_RetryAccountTrg: execution of BeforeInsert\n\ncaused by: eventbus.RetryableException: from an account trigger\n\nTrigger.Sb_RetryAccountTrg: line 4, column 1: [] | false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Sb_RetryAccountTrg: execution of BeforeInsert\n\ncaused by: eventbus.RetryableException: from an account trigger\n\nTrigger.Sb_RetryAccountTrg: line 4, column 1 | dml=2 dmlRows=2",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.thrownByAnAccountTrigger: line 263, column 1"
+    },
+    {
+      "name": "thrownByTheTest",
+      "outcome": "Fail",
+      "message": "eventbus.RetryableException: from a test",
+      "stackTrace": "Class.Tst_SvRetrySubscriber.thrownByTheTest: line 251, column 1"
+    },
+    {
+      "name": "twoSubscribersAsk",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] seen [peer both retries=0; run [both] replay [1] retries=0 lastError=null dml=0 queries=0] | Sb_RetryTrg retries=1 lastError=first of both status=Running | Sb_RetryPeerTrg retries=1 lastError=second of both status=Running | 2: rows [Sbre 2 both] seen [peer both retries=1; run [both] replay [1] retries=1 lastError=first of both dml=0 queries=0] | 3: rows [Sbre 2 both,Sbre 3 later] seen [peer both retries=2; peer later retries=2; run [later] replay [2] retries=1 lastError=first of both dml=0 queries=0] | 4: rows [Sbre 2 both,Sbre 3 later] seen [] | Sb_RetryTrg retries=1 lastError=first of both status=Running | Sb_RetryPeerTrg retries=2 lastError=second of both status=Running | dml=2 dmlRows=2",
+      "stackTrace": "External entry point\nClass.Tst_SvRetrySubscriber.report: line 33, column 1\nClass.Tst_SvRetrySubscriber.twoSubscribersAsk: line 203, column 1"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 Every object is `{ t: 'Ref', v: ApexObject }`. An `ApexObject` carries its runtime type with type arguments, its user-declared fields and an opaque `native` slot owned by a native class. One shape covers user objects, native objects and user classes that extend native ones. The tag is `Ref` so that it is not confused with Apex's `Object`.
 
-`List`, `Set` and `Map` are native classes, not interpreter tags. The interpreter reaches them through protocols (`iterator()`, `get`, `set`), and key equality has one definition. `v instanceof T` is true exactly when `(T) v` succeeds.
+`List`, `Set` and `Map` are native classes, not interpreter tags. The interpreter reaches them through protocols (`iterator()`, `get`, `set`), and key equality has one definition. `v instanceof T` is true when `(T) v` succeeds, save for texts read as Ids (ADR 0078).
 
 ## SObject values carry their describe
 
@@ -28,7 +28,7 @@ Wherever the checker cannot tell, the type is `unknown`, and `unknown` never cau
 
 ## Method names on List, Set, Map, String and records
 
-An instance call on these is judged by its name: built, a Gap when the Apex Reference Guide lists it, else the org's compile error. The names are checked in (`packages/apex/classes/src/system/documented-methods.ts`), so no run depends on the docs index; `scripts/build-method-names.ts` regenerates them. A known name with other arguments is never an error, since the guide lacks some overloads. A record's names are those of `SObject`. `Location` and `Address` list their own names, and their read-only properties, in `packages/apex/values/src/address.ts`.
+An instance or static call on these is judged by its name: built, a Gap when the Apex Reference Guide lists it, else the org's compile error. The names are checked in (`packages/apex/classes/src/system/documented-methods.ts`), so no run depends on the docs index; `scripts/build-method-names.ts` regenerates them. A known name with other arguments is never an error, since the guide lacks some overloads. A record's names are those of `SObject`. `Location` and `Address` list their own names, and their read-only properties, in `packages/apex/values/src/address.ts`, and `Formula` its two static methods.
 
 ## Missing native members are notes, not errors
 

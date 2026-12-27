@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Pricebook2 26 AIInsightValue.SobjectLookupValueId AIRecordInsight.TargetId AssetWarranty.Pricebook2Id AssetWarrantyChangeEvent.Pricebook2Id CollabDocumentMetricRecord.ParentRecordId CollabTemplateMetricRecord.ParentRecordId CollabUserEngmtRecordLink.ParentRecordId Contract.Pricebook2Id ContractChangeEvent.Pricebook2Id FlowExecutionErrorEvent.ContextRecordId FlowRecordRelation.RelatedRecordId Opportunity.Pricebook2Id OpportunityChangeEvent.Pricebook2Id Order.Pricebook2Id OrderChangeEvent.Pricebook2Id Pricebook2History.Pricebook2Id PricebookEntry.Pricebook2Id PricebookEntryChangeEvent.Pricebook2Id RecordAction.RecordId RecordActionHistory.ParentRecordId ServiceContract.Pricebook2Id ServiceContractChangeEvent.Pricebook2Id WarrantyTerm.Pricebook2Id WarrantyTermChangeEvent.Pricebook2Id WorkOrder.Pricebook2Id WorkOrderChangeEvent.Pricebook2Id"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Sb_Hist__c 57 AIInsightValue.SobjectLookupValueId AIRecordInsight.TargetId ActivityRecurrence2.WhatId ActivityRecurrence2Exception.WhatId ApprovalSubmission.RelatedRecordId ApprovalWorkItem.RelatedRecordId AttachedContentDocument.LinkedEntityId Attachment.ParentId CollaborationGroupRecord.RecordId CollaborationGroupRecordChangeEvent.RecordId CombinedAttachment.ParentId ContactRequest.WhatId ContentDistribution.RelatedRecordId ContentDocumentLink.LinkedEntityId ContentDocumentLinkChangeEvent.LinkedEntityId ContentVersion.FirstPublishLocationId ContentVersionChangeEvent.FirstPublishLocationId DuplicateRecordItem.RecordId EmailMessageChangeEvent.RelatedToId EntitySubscription.ParentId EventChangeEvent.WhatId EventRelationChangeEvent.RelationId FeedComment.ParentId FeedItem.ParentId FinanceBalanceSnapshot.LegalEntityId FinanceBalanceSnapshot.ReferenceEntityId FinanceBalanceSnapshotChangeEvent.LegalEntityId FinanceBalanceSnapshotChangeEvent.ReferenceEntityId FinanceTransaction.DestinationEntityId FinanceTransaction.LegalEntityId FinanceTransaction.ParentReferenceEntityId FinanceTransaction.ReferenceEntityId FinanceTransaction.SourceEntityId FinanceTransactionChangeEvent.DestinationEntityId FinanceTransactionChangeEvent.LegalEntityId FinanceTransactionChangeEvent.ParentReferenceEntityId FinanceTransactionChangeEvent.ReferenceEntityId FinanceTransactionChangeEvent.SourceEntityId FlowExecutionErrorEvent.ContextRecordId FlowOrchestrationWorkItem.RelatedRecordId FlowRecordRelation.RelatedRecordId Note.ParentId NoteAndAttachment.ParentId ProcessException.AttachedToId ProcessExceptionChangeEvent.AttachedToId ProcessExceptionEvent.AttachedToId ProcessInstance.TargetObjectId ProcessInstanceChangeEvent.TargetObjectId ProcessInstanceHistory.TargetObjectId RecordAction.RecordId RecordActionHistory.ParentRecordId Sb_Hist__History.ParentId Sb_Hist__Share.ParentId Sb_Hist__c.Self__c TaskChangeEvent.WhatId TopicAssignment.EntityId UserDefinedLabelAssignment.ItemId"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Sb_Child__c 54 AIInsightValue.SobjectLookupValueId AIRecordInsight.TargetId ActivityRecurrence2.WhatId ActivityRecurrence2Exception.WhatId ApprovalSubmission.RelatedRecordId ApprovalWorkItem.RelatedRecordId AttachedContentDocument.LinkedEntityId Attachment.ParentId CollaborationGroupRecord.RecordId CollaborationGroupRecordChangeEvent.RecordId CombinedAttachment.ParentId ContactRequest.WhatId ContentDistribution.RelatedRecordId ContentDocumentLink.LinkedEntityId ContentDocumentLinkChangeEvent.LinkedEntityId ContentVersion.FirstPublishLocationId ContentVersionChangeEvent.FirstPublishLocationId DuplicateRecordItem.RecordId EmailMessageChangeEvent.RelatedToId EntitySubscription.ParentId EventChangeEvent.WhatId EventRelationChangeEvent.RelationId FeedComment.ParentId FeedItem.ParentId FinanceBalanceSnapshot.LegalEntityId FinanceBalanceSnapshot.ReferenceEntityId FinanceBalanceSnapshotChangeEvent.LegalEntityId FinanceBalanceSnapshotChangeEvent.ReferenceEntityId FinanceTransaction.DestinationEntityId FinanceTransaction.LegalEntityId FinanceTransaction.ParentReferenceEntityId FinanceTransaction.ReferenceEntityId FinanceTransaction.SourceEntityId FinanceTransactionChangeEvent.DestinationEntityId FinanceTransactionChangeEvent.LegalEntityId FinanceTransactionChangeEvent.ParentReferenceEntityId FinanceTransactionChangeEvent.ReferenceEntityId FinanceTransactionChangeEvent.SourceEntityId FlowExecutionErrorEvent.ContextRecordId FlowOrchestrationWorkItem.RelatedRecordId FlowRecordRelation.RelatedRecordId Note.ParentId NoteAndAttachment.ParentId ProcessException.AttachedToId ProcessExceptionChangeEvent.AttachedToId ProcessExceptionEvent.AttachedToId ProcessInstance.TargetObjectId ProcessInstanceChangeEvent.TargetObjectId ProcessInstanceHistory.TargetObjectId RecordAction.RecordId RecordActionHistory.ParentRecordId TaskChangeEvent.WhatId TopicAssignment.EntityId UserDefinedLabelAssignment.ItemId"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Account AccountHistory.AccountId ActivityRecurrence2.WhatId ActivityRecurrence2Exception.WhatId CollabDocumentMetricRecord.ParentRecordId CollabTemplateMetricRecord.ParentRecordId CollabUserEngmtRecordLink.ParentRecordId CollaborationGroupRecord.RecordId CollaborationGroupRecordChangeEvent.RecordId Event.AccountId Event.WhatId Task.AccountId Task.WhatId"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "CaseTeamRole 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AccountShare 0"
+    }
+  ],
+  "exception": null
+}

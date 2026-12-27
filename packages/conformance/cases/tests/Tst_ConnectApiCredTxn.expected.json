@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "aCreates",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: external worked | named worked",
+      "stackTrace": "Class.Tst_ConnectApiCredTxn.done: line 12, column 1\nClass.Tst_ConnectApiCredTxn.aCreates: line 137, column 1"
+    },
+    {
+      "name": "bReads",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: external ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstTxnExt\" might not exist. [NOT_FOUND] | named ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_TstTxnNamed\" might not exist. [NOT_FOUND]",
+      "stackTrace": "Class.Tst_ConnectApiCredTxn.done: line 12, column 1\nClass.Tst_ConnectApiCredTxn.bReads: line 154, column 1"
+    },
+    {
+      "name": "providerSecretInRunAs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: provider worked | create secret worked | get secret worked | update secret worked | oauth external worked | auth url ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]",
+      "stackTrace": "Class.Tst_ConnectApiCredTxn.done: line 12, column 1\nClass.Tst_ConnectApiCredTxn.providerSecretInRunAs: line 233, column 1"
+    },
+    {
+      "name": "queuedExternalThenCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: queued create worked | create worked | get worked | update worked | delete worked",
+      "stackTrace": "Class.Tst_ConnectApiCredTxn.done: line 12, column 1\nClass.Tst_ConnectApiCredTxn.queuedExternalThenCredential: line 186, column 1"
+    },
+    {
+      "name": "queuedOauthThenUrl",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: provider worked | create secret worked | queued oauth worked | auth url ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]",
+      "stackTrace": "Class.Tst_ConnectApiCredTxn.done: line 12, column 1\nClass.Tst_ConnectApiCredTxn.queuedOauthThenUrl: line 265, column 1"
+    }
+  ]
+}

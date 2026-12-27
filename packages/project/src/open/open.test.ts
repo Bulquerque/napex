@@ -31,6 +31,16 @@ describe('openProject', () => {
     expect(reachable(project, 'FooTest').map((u) => u.name)).toEqual(['FooTest']);
   });
 
+  it('reads a package directory written with backslashes as one written with slashes', () => {
+    const dir = sfdx({
+      'sfdx-project.json': JSON.stringify({ packageDirectories: [{ path: 'plugins\\Logger' }], sourceApiVersion: '68.0' }),
+      'plugins/Logger/classes/FooTest.cls': '@IsTest class FooTest { @IsTest static void t() {} }',
+    });
+    const project = openProject(dir);
+    expect(project.config.sources).toEqual([{ path: 'plugins/Logger' }]);
+    expect(reachable(project, 'FooTest').map((u) => u.name)).toEqual(['FooTest']);
+  });
+
   it('is a one-line error naming the folder when no sfdx-project.json is up the tree', () => {
     const dir = mkdtempSync(join(tmpdir(), 'napex-none-'));
     expect(() => openProject(dir)).toThrow(`no sfdx-project.json in ${dir} or any folder above it`);

@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "batch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] jobs () cron 0 seen [run [batch] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre batch] jobs () cron 0 seen [run [batch] replay [1] retries=1 lastError=batch dml=0 queries=0] | stopped: rows [Sbre batch] jobs () cron 0 seen []",
+      "stackTrace": "External entry point\nClass.Tst_SvRetryQueued.report: line 34, column 1\nClass.Tst_SvRetryQueued.queuedBy: line 44, column 1\nClass.Tst_SvRetryQueued.batch: line 58, column 1"
+    },
+    {
+      "name": "callback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] jobs () cron 0 seen [run [callback] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre callback,called] jobs () cron 0 seen [callback events=1; run [callback,called] replay [1,2] retries=1 lastError=callback dml=0 queries=0] | 3: rows [Sbre callback,called] jobs () cron 0 seen []",
+      "stackTrace": "External entry point\nClass.Tst_SvRetryQueued.report: line 34, column 1\nClass.Tst_SvRetryQueued.callback: line 53, column 1"
+    },
+    {
+      "name": "delayedBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] jobs () cron 0 seen [run [delayed] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre delayed] jobs () cron 0 seen [run [delayed] replay [1] retries=1 lastError=delayed dml=0 queries=0] | stopped: rows [Sbre delayed] jobs () cron 0 seen []",
+      "stackTrace": "External entry point\nClass.Tst_SvRetryQueued.report: line 34, column 1\nClass.Tst_SvRetryQueued.queuedBy: line 44, column 1\nClass.Tst_SvRetryQueued.delayedBatch: line 68, column 1"
+    },
+    {
+      "name": "replayIdsOfTwoTypes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [Sbre second] jobs () cron 0 seen [other first replay=1; run [second] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre fourth,Sbre second] jobs () cron 0 seen [other third replay=2; run [fourth] replay [2] retries=0 lastError=null dml=0 queries=0]",
+      "stackTrace": "External entry point\nClass.Tst_SvRetryQueued.report: line 34, column 1\nClass.Tst_SvRetryQueued.replayIdsOfTwoTypes: line 79, column 1"
+    },
+    {
+      "name": "scheduled",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: rows [] jobs () cron 0 seen [run [sched] replay [1] retries=0 lastError=null dml=0 queries=0] | 2: rows [Sbre sched] jobs () cron 0 seen [run [sched] replay [1] retries=1 lastError=sched dml=0 queries=0] | stopped: rows [Sbre sched] jobs () cron 0 seen []",
+      "stackTrace": "External entry point\nClass.Tst_SvRetryQueued.report: line 34, column 1\nClass.Tst_SvRetryQueued.queuedBy: line 44, column 1\nClass.Tst_SvRetryQueued.scheduled: line 63, column 1"
+    }
+  ]
+}

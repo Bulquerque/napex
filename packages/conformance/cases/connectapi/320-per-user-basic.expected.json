@@ -1,0 +1,268 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 126,
+      "level": "DEBUG",
+      "message": "-- the principals"
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal NotConfigured sequence=1"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- create principalName=null"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalType parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "-- get principalName=null"
+    },
+    {
+      "line": 132,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalType parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "external=NotConfigured"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal NotConfigured access=0"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "listed=NotConfigured"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- delete principalName=null"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalType parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- create principalName=\"\""
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalType parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "-- get principalName=\"\""
+    },
+    {
+      "line": 139,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalType parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "external=NotConfigured"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal NotConfigured access=0"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "listed=NotConfigured"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- delete principalName=\"\""
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalType parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- create principalName=\"Sb_Each\""
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalType parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 145,
+      "level": "DEBUG",
+      "message": "-- get principalName=\"Sb_Each\""
+    },
+    {
+      "line": 146,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalType parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "external=NotConfigured"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal NotConfigured access=0"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "listed=NotConfigured"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- delete principalName=\"Sb_Each\""
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- create principalName=UserInfo.getUserName()"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 152,
+      "level": "DEBUG",
+      "message": "-- get principalName=UserInfo.getUserName()"
+    },
+    {
+      "line": 153,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "external=NotConfigured"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal NotConfigured access=0"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "listed=NotConfigured"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- delete principalName=UserInfo.getUserName()"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- create principalName=\"Sb_Nope\""
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "-- get principalName=\"Sb_Nope\""
+    },
+    {
+      "line": 160,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "-- status"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "external=NotConfigured"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "Sb_Each PerUserPrincipal NotConfigured access=0"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "listed=NotConfigured"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- delete principalName=\"Sb_Nope\""
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    }
+  ],
+  "exception": null
+}

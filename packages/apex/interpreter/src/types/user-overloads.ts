@@ -11,7 +11,7 @@ import { fitsTypeArgs, mostSpecificOverload, paramTypes, subtypes } from './spec
 import { Program } from '../program/program.ts';
 import { takes } from '../program/accepts.ts';
 
-function takesAll(program: Program, params: readonly A.Param[], args: Value[], owner: UserClass | undefined): boolean {
+export function takesAll(program: Program, params: readonly A.Param[], args: Value[], owner: UserClass | undefined): boolean {
   return params.every((p, i) => {
     const v = args[i]!;
     return takes(program, v?.t === 'Ref' ? (lookupClass(program, p.type.name, owner)?.name ?? p.type.name) : p.type.name, v);

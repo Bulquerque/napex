@@ -1,12 +1,18 @@
 // What a describe says of an object and of a field, which the schema does not state outright (cases describe/*).
 
-import { NotImplementedError, type FieldDescribe, type RecordType, type SObjectDescribe, type SourceLoc } from '@napex/apex-model';
+import { NotImplementedError, type ChildRelationship, type DescribeFacts, type FieldDescribe, type RecordType, type SObjectDescribe, type SourceLoc } from '@napex/apex-model';
 
-const DISPLAY_BY_TYPE: Record<string, string> = { int: 'INTEGER', double: 'DOUBLE', long: 'LONG', string: 'STRING', boolean: 'BOOLEAN', id: 'ID', reference: 'REFERENCE', picklist: 'PICKLIST', multipicklist: 'MULTIPICKLIST', currency: 'CURRENCY', percent: 'PERCENT', date: 'DATE', datetime: 'DATETIME', time: 'TIME', textarea: 'TEXTAREA', phone: 'PHONE', email: 'EMAIL', url: 'URL', base64: 'BASE64', combobox: 'COMBOBOX', address: 'ADDRESS', anytype: 'ANYTYPE', location: 'LOCATION', encryptedstring: 'ENCRYPTEDSTRING' };
+const DISPLAY_BY_TYPE: Record<string, string> = { int: 'INTEGER', double: 'DOUBLE', long: 'LONG', string: 'STRING', boolean: 'BOOLEAN', id: 'ID', reference: 'REFERENCE', picklist: 'PICKLIST', multipicklist: 'MULTIPICKLIST', currency: 'CURRENCY', percent: 'PERCENT', date: 'DATE', datetime: 'DATETIME', time: 'TIME', textarea: 'TEXTAREA', phone: 'PHONE', email: 'EMAIL', url: 'URL', base64: 'BASE64', combobox: 'COMBOBOX', address: 'ADDRESS', anytype: 'ANYTYPE', location: 'LOCATION', encryptedstring: 'ENCRYPTEDSTRING', json: 'JSON' };
 
-const SOAP_BY_TYPE: Record<string, string> = { string: 'STRING', textarea: 'STRING', phone: 'STRING', url: 'STRING', email: 'STRING', picklist: 'STRING', id: 'ID', reference: 'ID', boolean: 'BOOLEAN', datetime: 'DATETIME', date: 'DATE', int: 'INTEGER', double: 'DOUBLE', currency: 'DOUBLE', percent: 'DOUBLE' };
-export const displayTypeName = (f: FieldDescribe): string | undefined => DISPLAY_BY_TYPE[f.type.toLowerCase()];
-export const soapTypeName = (f: FieldDescribe): string | undefined => SOAP_BY_TYPE[f.type.toLowerCase()];
+const SOAP_BY_TYPE: Record<string, string> = { string: 'STRING', textarea: 'STRING', phone: 'STRING', url: 'STRING', email: 'STRING', picklist: 'STRING', id: 'ID', reference: 'ID', boolean: 'BOOLEAN', datetime: 'DATETIME', date: 'DATE', int: 'INTEGER', double: 'DOUBLE', currency: 'DOUBLE', percent: 'DOUBLE', combobox: 'STRING', encryptedstring: 'STRING', multipicklist: 'STRING', base64: 'BASE64BINARY', long: 'LONG', time: 'TIME', json: 'JSON', location: 'LOCATION', address: 'ADDRESS', anytype: 'ANYTYPE' };
+const SOAP_BY_COMPLEX_FIELD: Record<string, string> = { ChangeEventHeader: 'CHANGE_EVENT_HEADER', SourceEvent: 'ANYTYPE', OperationDetails: 'ANYTYPE', Fields: 'STRING_LIST', RecordTypesSupported: 'RECORD_TYPES_SUPPORTED', ReferenceTo: 'RELATIONSHIP_REFERENCE_TO', JunctionIdListNames: 'JUNCTION_ID_LIST_NAMES', FieldsDisplayed: 'SEARCH_LAYOUT_FIELDS_DISPLAYED', ButtonsDisplayed: 'SEARCH_LAYOUT_BUTTONS_DISPLAYED' };
+const isComplex = (f: FieldDescribe) => f.type.toLowerCase() === 'complexvalue';
+function typeName(f: FieldDescribe, byType: Record<string, string>, complex: string | undefined): string | undefined {
+  if (isComplex(f)) return f.hidden ? undefined : complex;
+  return byType[f.type.toLowerCase()];
+}
+export const displayTypeName = (f: FieldDescribe): string | undefined => typeName(f, DISPLAY_BY_TYPE, 'COMPLEXVALUE');
+export const soapTypeName = (f: FieldDescribe): string | undefined => typeName(f, SOAP_BY_TYPE, SOAP_BY_COMPLEX_FIELD[f.name]);
 
 const NOT_FILTERABLE = new Set(['textarea', 'base64', 'encryptedstring']);
 const NOT_SORTABLE = new Set(['textarea', 'address', 'base64', 'encryptedstring', 'multipicklist', 'location', 'complexvalue', 'anytype']);
@@ -18,7 +24,7 @@ const allowedType = (f: FieldDescribe, not: ReadonlySet<string>): boolean => {
 };
 export const filterableType = (f: FieldDescribe): boolean => allowedType(f, NOT_FILTERABLE);
 export const sortableType = (f: FieldDescribe): boolean => allowedType(f, NOT_SORTABLE);
-export const groupableType = (f: FieldDescribe): boolean => allowedType(f, NOT_GROUPABLE);
+export const groupableType = (f: FieldDescribe): boolean => !f.autoNumber && allowedType(f, NOT_GROUPABLE);
 
 export const isCustomField = (f: FieldDescribe): boolean => !!f.custom || /__[a-z]+$/i.test(f.name);
 export const isCalculatedField = (f: FieldDescribe): boolean => !!f.calculated || f.formula !== undefined;
@@ -39,13 +45,33 @@ export const apexRefuses = (d: SObjectDescribe, getter: string): boolean => APEX
 export const isCustomObject = (d: SObjectDescribe): boolean => !!d.custom || /__c$/i.test(d.name);
 export const isMergeable = (d: SObjectDescribe): boolean => MERGEABLE.has(d.name);
 export const isUndeletable = (d: SObjectDescribe): boolean => !!d.deletable && !/Share$/.test(d.name);
-export const isFeedEnabled = (d: SObjectDescribe, has: (name: string) => boolean): boolean => !!d.feedEnabled || (!/__/.test(d.name) && has(`${d.name}Feed`));
+export const isFeedEnabled = (d: SObjectDescribe, has: (name: string) => boolean): boolean => d.feedEnabled ?? (!/__/.test(d.name) && has(`${d.name}Feed`));
 
 export function isSearchable(d: SObjectDescribe, loc: SourceLoc): boolean {
-  if (d.partial && !d.searchable) throw new NotImplementedError(`isSearchable() of ${d.name}, which the schema lacks`, loc, 'project-data');
+  if (d.partial && !d.searchable && !d.describedOnly) throw new NotImplementedError(`isSearchable() of ${d.name}, which the schema lacks`, loc, 'project-data');
   return !!d.searchable;
 }
 
 export const isRecordTypeAvailable = (rt: RecordType): boolean => !!rt.master || (!!rt.active && !rt.unassigned);
 
 export const inDescribeOrder = (types: readonly RecordType[]): RecordType[] => [...types].sort((a, b) => Number(!!a.master) - Number(!!b.master) || Number(a.name > b.name) - Number(a.name < b.name));
+
+const byCodePoint = (a: string, b: string): number => Number(a > b) - Number(a < b);
+
+export const inChildOrder = (children: readonly ChildRelationship[]): ChildRelationship[] => [...children].sort((a, b) => byCodePoint(a.childSObject, b.childSObject) || byCodePoint(a.field, b.field));
+
+const CUSTOM_FLAGS = ['compactLayoutable', 'layoutable', 'queryable', 'replicateable', 'retrieveable', 'triggerable', 'undeletable'];
+const CUSTOM_URLS = [['compactLayouts', '/describe/compactLayouts'], ['rowTemplate', '/{ID}'], ['approvalLayouts', '/describe/approvalLayouts'], ['describe', '/describe'], ['quickActions', '/quickActions'], ['layouts', '/describe/layouts'], ['sobject', '']] as const;
+
+const isPlainCustomObject = (d: SObjectDescribe): boolean => /^(?:(?!__).)+__c$/i.test(d.name) && !d.customSetting && !d.partial && !d.partialChildren && !d.feedEnabled;
+
+export function describeFactsOf(d: SObjectDescribe, loc: SourceLoc): DescribeFacts {
+  if (d.describeFacts) return d.describeFacts;
+  if (!isPlainCustomObject(d)) throw new NotImplementedError(`JSON.serialize of the describe of ${d.name}`, loc);
+  if (d.unrecordedSettings) throw new NotImplementedError(`JSON.serialize of the describe of ${d.name}, an object with reports enabled or in development`, loc);
+  return {
+    flags: [...CUSTOM_FLAGS, ...(d.searchable ? ['searchable', 'searchLayoutable'] : []), ...(d.tabbed ? ['mruEnabled'] : [])],
+    writes: ['create', 'edit', 'delete'],
+    urls: CUSTOM_URLS.map(([key, path]) => [key, `sobjects/${d.name}${path}`]),
+  };
+}

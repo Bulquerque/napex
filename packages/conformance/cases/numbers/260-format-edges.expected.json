@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "∞"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-∞"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "-0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "1.002"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "-1.002"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "12,345,678,901,234,567,890.5"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "1,235,000"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "100,000,000,000,000,000,000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "-2,147,483,648"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "-9,223,372,036,854,775,808"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "NaN"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "-0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "0"
+    }
+  ],
+  "exception": null
+}

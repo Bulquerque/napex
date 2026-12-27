@@ -1,0 +1,61 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "invokedTwice",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set | callback 200 a | callouts in callback 0 | returned null, callouts 0 | callback 200 a | callouts in callback 0 | returned null, callouts 0",
+      "stackTrace": "Class.Tst_ContinuationInvoke.done: line 11, column 1\nClass.Tst_ContinuationInvoke.invokedTwice: line 134, column 1"
+    },
+    {
+      "name": "missingMethod",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set | System.TypeException: No method 'Sb_noSuchMethod()' on provided controller type.",
+      "stackTrace": "Class.Tst_ContinuationInvoke.done: line 11, column 1\nClass.Tst_ContinuationInvoke.missingMethod: line 118, column 1"
+    },
+    {
+      "name": "noRequests",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: callouts in callback 0 | returned null, callouts 0",
+      "stackTrace": "Class.Tst_ContinuationInvoke.done: line 11, column 1\nClass.Tst_ContinuationInvoke.noRequests: line 90, column 1"
+    },
+    {
+      "name": "noResponse",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: callback null | callouts in callback 0 | returned null, callouts 0",
+      "stackTrace": "Class.Tst_ContinuationInvoke.done: line 11, column 1\nClass.Tst_ContinuationInvoke.noResponse: line 77, column 1"
+    },
+    {
+      "name": "nullContinuation",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.NullPointerException: Null continuation",
+      "stackTrace": "Class.Tst_ContinuationInvoke.done: line 11, column 1\nClass.Tst_ContinuationInvoke.nullContinuation: line 102, column 1"
+    },
+    {
+      "name": "nullController",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set | System.NullPointerException: Null controller",
+      "stackTrace": "Class.Tst_ContinuationInvoke.done: line 11, column 1\nClass.Tst_ContinuationInvoke.nullController: line 97, column 1"
+    },
+    {
+      "name": "oneOfTwoResponses",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set | callback 200 a | callback null | callouts in callback 0 | returned null, callouts 0",
+      "stackTrace": "Class.Tst_ContinuationInvoke.done: line 11, column 1\nClass.Tst_ContinuationInvoke.oneOfTwoResponses: line 84, column 1"
+    },
+    {
+      "name": "otherCase",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set | callback 200 a | callouts in callback 0 | returned null, callouts 0",
+      "stackTrace": "Class.Tst_ContinuationInvoke.done: line 11, column 1\nClass.Tst_ContinuationInvoke.otherCase: line 126, column 1"
+    },
+    {
+      "name": "withoutMethod",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set | System.NullPointerException: Continuation.ContinuationMethod is null",
+      "stackTrace": "Class.Tst_ContinuationInvoke.done: line 11, column 1\nClass.Tst_ContinuationInvoke.withoutMethod: line 110, column 1"
+    }
+  ]
+}

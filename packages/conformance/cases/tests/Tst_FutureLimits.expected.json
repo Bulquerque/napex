@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "enqueuesAfterAnEnqueue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: future before queueable 0/1 email 0/10 future 0/50 async 0/51 | future after queueable 1/1 email 0/10 future 0/50 async 1/51 | job queueable 0/1 email 0/10 future 0/50 async 0/51 | future job queueable 0/1 email 0/10 future 0/50 async 0/51 | test queueable 0/50 email 0/10 future 0/50 async 0/200",
+      "stackTrace": "Class.Tst_FutureLimits.show: line 23, column 1\nClass.Tst_FutureLimits.enqueuesAfterAnEnqueue: line 99, column 1"
+    },
+    {
+      "name": "enqueuesTwoInOneFuture",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many queueable jobs added to the queue: 2",
+      "stackTrace": "Class.Tst_FutureLimits.enqueuesTwo: line 67, column 1"
+    },
+    {
+      "name": "enqueuesWithoutStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: started queueable 0/50 email 0/10 future 0/50 async 0/200 | future before queueable 0/1 email 0/10 future 0/50 async 0/51 | future after queueable 1/1 email 0/10 future 0/50 async 1/51 | job queueable 0/1 email 0/10 future 0/50 async 0/51 | future job queueable 0/1 email 0/10 future 0/50 async 0/51 | test queueable 1/50 email 0/10 future 1/50 async 2/200",
+      "stackTrace": "Class.Tst_FutureLimits.show: line 23, column 1\nClass.Tst_FutureLimits.enqueuesWithoutStartTest: line 110, column 1"
+    },
+    {
+      "name": "futuresAndQueueablesInTurn",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: future one | future two | queueable one | queueable two",
+      "stackTrace": "Class.Tst_FutureLimits.show: line 23, column 1\nClass.Tst_FutureLimits.futuresAndQueueablesInTurn: line 156, column 1"
+    },
+    {
+      "name": "readsAfterAnEnqueue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: future queueable 0/1 email 0/10 future 0/50 async 0/51 callouts 0/100 | job queueable 0/1 email 0/10 future 0/50 async 0/51 | test queueable 0/50 email 0/10 future 0/50 async 0/200",
+      "stackTrace": "Class.Tst_FutureLimits.show: line 23, column 1\nClass.Tst_FutureLimits.readsAfterAnEnqueue: line 89, column 1"
+    },
+    {
+      "name": "sendsAfterASend",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: called queueable 0/50 email 2/10 future 2/50 async 2/200 | one before queueable 0/1 email 0/10 future 0/50 async 0/51 | one after queueable 0/1 email 1/10 future 0/50 async 0/51 | two before queueable 0/1 email 0/10 future 0/50 async 0/51 | two after queueable 0/1 email 1/10 future 0/50 async 0/51 | test queueable 0/50 email 1/10 future 0/50 async 0/200",
+      "stackTrace": "Class.Tst_FutureLimits.show: line 23, column 1\nClass.Tst_FutureLimits.sendsAfterASend: line 145, column 1"
+    },
+    {
+      "name": "twoFuturesEnqueueOneEach",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: one before queueable 0/1 email 0/10 future 0/50 async 0/51 | one after queueable 1/1 email 0/10 future 0/50 async 1/51 | two before queueable 0/1 email 0/10 future 0/50 async 0/51 | two after queueable 1/1 email 0/10 future 0/50 async 1/51 | one job queueable 0/1 email 0/10 future 0/50 async 0/51 | two job queueable 0/1 email 0/10 future 0/50 async 0/51",
+      "stackTrace": "Class.Tst_FutureLimits.show: line 23, column 1\nClass.Tst_FutureLimits.twoFuturesEnqueueOneEach: line 119, column 1"
+    }
+  ]
+}

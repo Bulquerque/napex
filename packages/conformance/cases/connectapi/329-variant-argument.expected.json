@@ -1,0 +1,148 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "-- OAuth without a variant"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Specify an authentication protocol or protocol variant that matches the credential's authentication protocol or variant. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "-- OAuth with the Basic variant"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Specify an authentication protocol or protocol variant that matches the credential's authentication protocol or variant. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "-- OAuth with the variant and no protocol"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Specify an authentication protocol or protocol variant that matches the credential's authentication protocol or variant. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "-- OAuth with neither"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "Sb_Val329o Sb_P NamedPrincipal OAuth ClientCredentialsClientSecret"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "status=Configured revision=null fingerprint=null"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "credentials size=2"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "clientId: encrypted=false value=\"sb-dummy-id\" revision=1 id=length 18"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "clientSecret: encrypted=true value=null revision=1 id=length 18"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "-- AwsSv4 with the STS variant"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Specify an authentication protocol or protocol variant that matches the credential's authentication protocol or variant. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "-- Custom with a variant"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: Specify an authentication protocol or protocol variant that matches the credential's authentication protocol or variant. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "deleted"
+    }
+  ],
+  "exception": null
+}

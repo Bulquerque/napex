@@ -1,0 +1,18 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_FromCoalesceObject","problem":{"message":"Logical operator can only be applied to Boolean","line":4}},
+    {"name":"Sb_FromCoalesceNullFirst","problem":null},
+    {"name":"Sb_FromAssignToObject","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_FromAssignToInteger","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_FromTernaryIntegers","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_FromIncrement","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_FromNegated","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_FromSum","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_FromConcatenation","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_FromComparison","problem":null},
+    {"name":"Sb_FromListObject","problem":{"message":"! operator can only be applied to boolean expressions","line":3}},
+    {"name":"Sb_FromMapObject","problem":{"message":"Logical operator can only be applied to Boolean","line":3}},
+    {"name":"Sb_FromUntyped","problem":{"message":"! operator can only be applied to boolean expressions","line":3}}
+  ]
+}

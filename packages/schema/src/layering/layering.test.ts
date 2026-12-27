@@ -22,10 +22,13 @@ const workflowRule = (name: string, trigger: string) => ({ name, trigger });
 const update = (name: string, literal: string) => ({ name, field: 'F__c', operation: 'Literal', literal });
 const task = (name: string, subject: string) => ({ name, subject });
 const flowOf = (name: string, phase: 'before' | 'after') => ({ name, phase, on: ['insert' as const] });
+const entryRule = (name: string, filter: string) => ({ name, entries: [{ filter }] });
+const automation = (name: string, _state: string) => ({ name });
 const alert = (name: string, templateInSource: boolean) => ({ name, templateInSource });
 const sharing = (type: 'owner' | 'criteria', name: string, access: string) => ({ type, name, access, to: { kind: 'group', name: 'g' } });
 const field = (name: string, type: string) => ({ name, label: name, type, fromSource: true as const });
 const recordType = (developerName: string, name: string) => ({ developerName, name });
+const reason = (value: string) => ({ value, label: value, active: true as const });
 const child = (childSObject: string, relationshipName: string, cascadeDelete?: true) => ({ childSObject, field: 'P__c', relationshipName, ...(cascadeDelete && { cascadeDelete }) });
 
 const components = <T>(kept: T, old: T, replacement: T, added: T, out: T[]): [T[], T[], T[], T[], T[]] => everywhere([kept, old], [replacement, added], out);
@@ -44,20 +47,21 @@ const TABLE: { [K in keyof SObjectSchema]-?: Row<K> } = {
     { es: { label: 'Uno', fields: { A__c: 'a', B__c: 'b' } } },
   ],
   publishImmediately: flag,
-  feedEnabled: flag,
+  feedEnabled: [flag[0], flag[1], flag[2], flag[1], flag[4]],
   custom: flag,
   queryable: flag,
   createable: flag,
   updateable: flag,
   deletable: flag,
   searchable: flag,
+  unrecordedSettings: flag,
   customSetting: fact,
   activities: fact,
   history: fact,
   trackedFields: [['A__c'], ['B__c'], ['A__c', 'B__c'], ['A__c', 'B__c'], ['A__c']],
   sharingModel: set('Private', 'ReadWrite'),
   externalSharingModel: set('Private', 'Read'),
-  sharingReasons: [['A__c'], ['B__c'], ['A__c', 'B__c'], ['A__c', 'B__c'], ['A__c']],
+  sharingReasons: [[reason('A__c')], [reason('B__c')], [reason('A__c'), reason('B__c')], [reason('A__c'), reason('B__c')], [reason('A__c')]],
   recordTypes: [
     [recordType('Master', 'Master'), recordType('B', 'old')],
     [recordType('B', 'new'), recordType('A', 'added')],
@@ -88,7 +92,10 @@ const TABLE: { [K in keyof SObjectSchema]-?: Row<K> } = {
   ],
   partial: [true, undefined, undefined, undefined, true],
   partialChildren: [true, undefined, undefined, true, true],
+  tabbed: fact,
+  describeFacts: [{ flags: [], writes: ['create'], urls: [] }, { flags: [], writes: [], urls: [] }, { flags: [], writes: ['create'], urls: [] }, { flags: [], writes: ['create'], urls: [] }, { flags: [], writes: ['create'], urls: [] }],
   missingFromStandard: [true, undefined, undefined, true, true],
+  describedOnly: [true, undefined, undefined, true, true],
   validationRules: components(rule('pkg__Kept', '1'), rule('pkg__B', 'old'), rule('b', 'new'), rule('A', '1'), [rule('A', '1'), rule('b', 'new'), rule('pkg__Kept', '1')]),
   duplicateRules: components(duplicate('Kept', 'Allow'), duplicate('B', 'Allow'), duplicate('B', 'Block'), duplicate('A', 'Allow'), [duplicate('A', 'Allow'), duplicate('B', 'Block'), duplicate('Kept', 'Allow')]),
   matchingRules: components(matching('Kept', 'k'), matching('B', 'old'), matching('B', 'new'), matching('A', 'a'), [matching('A', 'a'), matching('B', 'new'), matching('Kept', 'k')]),
@@ -104,6 +111,13 @@ const TABLE: { [K in keyof SObjectSchema]-?: Row<K> } = {
     [{ output: 'Account', from: 'K__c', to: 'K__c' }, { output: 'Account', from: 'B__c', to: 'New__c' }, { output: 'Contact', from: 'B__c', to: 'B__c' }],
   ),
   recordFlows: components(flowOf('Kept', 'before'), flowOf('B', 'before'), flowOf('B', 'after'), flowOf('A', 'before'), [flowOf('A', 'before'), flowOf('B', 'after'), flowOf('Kept', 'before')]),
+  assignmentRules: components(entryRule('Kept', 'k'), entryRule('B', 'old'), entryRule('B', 'new'), entryRule('A', 'a'), [entryRule('Kept', 'k'), entryRule('B', 'new'), entryRule('A', 'a')]),
+  autoResponseRules: components(entryRule('Kept', 'k'), entryRule('B', 'old'), entryRule('B', 'new'), entryRule('A', 'a'), [entryRule('Kept', 'k'), entryRule('B', 'new'), entryRule('A', 'a')]),
+  escalationRules: components(entryRule('Kept', 'k'), entryRule('B', 'old'), entryRule('B', 'new'), entryRule('A', 'a'), [entryRule('Kept', 'k'), entryRule('B', 'new'), entryRule('A', 'a')]),
+  entitlementProcesses: components(automation('Kept', 'k'), automation('B', 'old'), automation('B', 'new'), automation('A', 'a'), [automation('A', 'a'), automation('B', 'new'), automation('Kept', 'k')]),
+  processes: components(automation('Kept', 'k'), automation('B', 'old'), automation('B', 'new'), automation('A', 'a'), [automation('A', 'a'), automation('B', 'new'), automation('Kept', 'k')]),
+  eventProcesses: components(automation('Kept', 'k'), automation('B', 'old'), automation('B', 'new'), automation('A', 'a'), [automation('A', 'a'), automation('B', 'new'), automation('Kept', 'k')]),
+  eventFlows: components(automation('Kept', 'k'), automation('B', 'old'), automation('B', 'new'), automation('A', 'a'), [automation('A', 'a'), automation('B', 'new'), automation('Kept', 'k')]),
   emailAlerts: components(alert('Kept', true), alert('B', false), alert('B', true), alert('A', true), [alert('A', true), alert('B', true), alert('Kept', true)]),
   sharingRules: components(sharing('criteria', 'B', 'Read'), sharing('owner', 'B', 'Read'), sharing('owner', 'B', 'Edit'), sharing('owner', 'A', 'Read'), [sharing('criteria', 'B', 'Read'), sharing('owner', 'B', 'Edit'), sharing('owner', 'A', 'Read')]),
 };
@@ -203,6 +217,21 @@ describe('what a later folder restates', () => {
     expect(set(folded(filed(flags), added))).toEqual([true, true, true, true, true, true]);
     expect(folded(filed(flags), added).fields.map((f) => f.name)).toContain('LastActivityDate');
     expect(set(folded(added, filed(flags)))).toEqual([true, true, true, true, true, true]);
+  });
+});
+
+describe('a standard field that source retrieves', () => {
+  it('keeps the compound field the standard schema names', () => {
+    const field = { name: 'FirstName', label: 'First Name', type: 'string' };
+    const layered = layerOnStandard({ name: 'Contact', label: 'Contact', fields: [{ ...field, compoundFieldName: 'Name' }] }, { name: 'Contact', label: 'Contact', fields: [field] });
+    expect(layered.fields).toEqual([{ ...field, compoundFieldName: 'Name' }]);
+  });
+
+  it('keeps whether the standard schema says a lookup is name-pointing', () => {
+    const field = { name: 'OwnerId', label: 'Owner ID', type: 'reference' };
+    const layered = (own: object) => layerOnStandard({ name: 'Case', label: 'Case', fields: [{ ...field, ...own }] }, { name: 'Case', label: 'Case', fields: [{ ...field, namePointingUnrecorded: true }] }).fields;
+    expect(layered({ namePointing: true })).toEqual([{ ...field, namePointing: true }]);
+    expect(layered({})).toEqual([field]);
   });
 });
 

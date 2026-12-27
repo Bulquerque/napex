@@ -1,0 +1,363 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "hmacMD5"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "hmacSHA1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "hmacSHA256"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "hmacSHA384"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "hmacSHA512"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "HMACSHA512"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "hmacsha256"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "hmac-SHA256"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "hmacSHA-256"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Algorithm hmacSHA-256 not available"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "hmac-SHA-256"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Algorithm hmac-SHA-256 not available"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "hmacSHA224"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "hmacSHA3-256"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Private Key should be of size less than 4k"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Private Key should be of size less than 4k"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Empty key"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4095"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "32"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4096"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Private Key should be of size less than 4k"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4097"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Private Key should be of size less than 4k"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Algorithm nope not available"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SHA256"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Algorithm SHA256 not available"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "nope"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Algorithm nope not available"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": ""
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Algorithm  not available"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Algorithm nope not available"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

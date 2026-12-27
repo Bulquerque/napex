@@ -32,7 +32,7 @@ The yardsticks are whole suites: Nebula Logger, SOQL Lib and DML Lib should pass
 
 ## Machine values report 0
 
-`Limits.getCpuTime()` and `Limits.getHeapSize()` return `0`. Only the org's hardware counts them, and a measured or estimated number would look like the org's without being it. `0` keeps the promises the org makes: never negative, never above the limit, never decreasing. A test that expects a CPU or heap budget to be exceeded therefore fails. The wall clock is not a machine value.
+`Limits.getCpuTime()` and `Limits.getHeapSize()` return `0`. Only the org's hardware counts them, and a measured or estimated number would look like the org's without being it. `0` keeps the promises the org makes: never negative, never above the limit, never decreasing. A test that expects a CPU or heap budget to be exceeded therefore fails, and one that loops until a value grows would never end: after 100,000 reads in a run it stops with a Gap. The wall clock is not a machine value.
 
 ## The recorder calls the org directly
 

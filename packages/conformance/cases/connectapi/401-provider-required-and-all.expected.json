@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "bare: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp401Bare, id=1IP9O0000004S8z, label=Sb_Idp401Bare, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp401Bare, userInfoUrl=null]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "full: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretPost, createdByNamespace=null, credentials=(), description=made for a test, fullName=Sb_Idp401Full, id=1IP9O0000004S93, label=Sb Idp 401 full, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp401Full, userInfoUrl=https://example.com/userinfo]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "bare same transaction: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp401Bare, id=1IP9O0000004S8z, label=Sb_Idp401Bare, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp401Bare, userInfoUrl=null]"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "bare: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp401Bare, id=1IP9O0000004S8z, label=Sb_Idp401Bare, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp401Bare, userInfoUrl=null]"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "full: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretPost, createdByNamespace=null, credentials=(), description=made for a test, fullName=Sb_Idp401Full, id=1IP9O0000004S93, label=Sb Idp 401 full, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp401Full, userInfoUrl=https://example.com/userinfo]"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "other case: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretPost, createdByNamespace=null, credentials=(), description=made for a test, fullName=Sb_Idp401Full, id=1IP9O0000004S93, label=Sb Idp 401 full, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp401Full, userInfoUrl=https://example.com/userinfo]"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "{\"authenticationFlow\":\"AuthorizationCode\",\"authenticationProtocol\":\"OAuth\",\"authorizeUrl\":\"https://example.com/authorize\",\"callbackUrl\":\"https://<host>/services/extidp/callback\",\"clientAuthentication\":\"ClientSecretPost\",\"credentials\":[],\"description\":\"made for a test\",\"fullName\":\"Sb_Idp401Full\",\"id\":\"1IP9O0000004S93\",\"label\":\"Sb Idp 401 full\",\"parameters\":[],\"tokenUrl\":\"https://example.com/token\",\"url\":\"/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp401Full\",\"userInfoUrl\":\"https://example.com/userinfo\"}"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "bare: deleted"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "full: deleted"
+    }
+  ],
+  "exception": null
+}

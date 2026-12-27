@@ -1,0 +1,248 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase start: [1]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase two: [4]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase on a match: [4]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase past the last: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase end: [7]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase length: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase beyond: [-1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase negative: [0]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase none: [-1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase empty sought: [0]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase empty sought middle: [2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase empty sought length: [3]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase empty sought beyond: [-1]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase empty sought negative: [0]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase empty text: [-1]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase both empty: [0]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase longer sought: [-1]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase null position: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase null position empty sought: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase start: [-1]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase two: [1]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase on a match: [4]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase past the last: [4]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase end: [7]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase length: [7]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase beyond: [7]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase negative: [-1]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase none: [-1]"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase empty sought: [0]"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase empty sought middle: [2]"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase empty sought length: [3]"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase empty sought beyond: [3]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase empty sought negative: [-1]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase empty text: [-1]"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase both empty: [0]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase longer sought: [-1]"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase null position: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase null position empty sought: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase whole several: [1]"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase whole several: [4]"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase whole none: [-1]"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase whole none: [-1]"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase whole empty sought: [0]"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase whole empty sought: [3]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase whole empty text: [-1]"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase whole empty text: [-1]"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase whole both empty: [0]"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase whole both empty: [0]"
+    }
+  ],
+  "exception": null
+}

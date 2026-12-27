@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ok "
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ok 736563726574"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ok 4e6170657820656e63727970747320746869732c2074776f20626c6f636b7320616e642061206269742e"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "damaged IV, cipher text and tag"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "System.SecurityException: mac check in GCM failed"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "System.SecurityException: mac check in GCM failed"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "System.SecurityException: mac check in GCM failed"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "System.SecurityException: mac check in GCM failed"
+    }
+  ],
+  "exception": null
+}

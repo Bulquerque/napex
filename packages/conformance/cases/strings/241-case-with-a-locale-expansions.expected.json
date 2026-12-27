@@ -1,0 +1,408 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "upper en_US sharp s: [83,83]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "upper en_US around sharp s: [73,83,83,73,83,83,73]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "upper en_US capital sharp s: [7838]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "upper en_US ff ligature: [70,70]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "upper en_US st ligature: [83,84]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "upper en_US n apostrophe: [700,78]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "upper en_US greek dialytika: [921,776,769]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "upper en_US greek iota: [7944,921,913,921]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "upper en_US armenian: [1333,1362]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "upper en_US dotted: [73,304,73,73]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "upper en_US sharp s and ligature: [73,83,83,70,70,73]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "lower en_US dotted then dot: [105,775]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "lower en_US dotted then grave: [105,768]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "lower en_US I then dot below and grave: [105,803,768]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "lower en_US I then dot below and dot: [105,803,775]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "lower en_US J then circumflex: [106,770]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "lower en_US greek final: [97,962,32,963,97]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "upper tr sharp s: [223]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "upper tr around sharp s: [304,223,304,223,304]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "upper tr capital sharp s: [7838]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "upper tr ff ligature: [70,70]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "upper tr st ligature: [83,84]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "upper tr n apostrophe: [700,78]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "upper tr greek dialytika: [921,776,769]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "upper tr greek iota: [7944,921,913,921]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "upper tr armenian: [1333,1362]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "upper tr dotted: [304,304,73,73]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "upper tr sharp s and ligature: [304,223,70,70,304]"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "lower tr dotted then dot: [105,775]"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "lower tr dotted then grave: [105,768]"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "lower tr I then dot below and grave: [305,803,768]"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "lower tr I then dot below and dot: [105,803]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "lower tr J then circumflex: [106,770]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "lower tr greek final: [97,962,32,963,97]"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "upper az sharp s: [83,83]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "upper az around sharp s: [73,83,83,73,83,83,73]"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "upper az capital sharp s: [7838]"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "upper az ff ligature: [70,70]"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "upper az st ligature: [83,84]"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "upper az n apostrophe: [700,78]"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "upper az greek dialytika: [921,776,769]"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "upper az greek iota: [7944,921,913,921]"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "upper az armenian: [1333,1362]"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "upper az dotted: [73,304,73,73]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "upper az sharp s and ligature: [73,83,83,70,70,73]"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "lower az dotted then dot: [105,775]"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "lower az dotted then grave: [105,768]"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "lower az I then dot below and grave: [305,803,768]"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "lower az I then dot below and dot: [105,803]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "lower az J then circumflex: [106,770]"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "lower az greek final: [97,962,32,963,97]"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "upper lt sharp s: [83,83]"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "upper lt around sharp s: [73,83,83,73,83,83,73]"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "upper lt capital sharp s: [7838]"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "upper lt ff ligature: [70,70]"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "upper lt st ligature: [83,84]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "upper lt n apostrophe: [700,78]"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "upper lt greek dialytika: [921,776,769]"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "upper lt greek iota: [7944,921,913,921]"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "upper lt armenian: [1333,1362]"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "upper lt dotted: [73,304,73,73]"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "upper lt sharp s and ligature: [73,83,83,70,70,73]"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "lower lt dotted then dot: [105,775]"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "lower lt dotted then grave: [105,768]"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "lower lt I then dot below and grave: [105,775,803,768]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "lower lt I then dot below and dot: [105,775,803,775]"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "lower lt J then circumflex: [106,775,770]"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "lower lt greek final: [97,962,32,963,97]"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "upper plain sharp s: [83,83]"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "upper plain around sharp s: [73,83,83,73,83,83,73]"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "upper plain capital sharp s: [7838]"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "upper plain ff ligature: [70,70]"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "upper plain st ligature: [83,84]"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "upper plain n apostrophe: [700,78]"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "upper plain greek dialytika: [921,776,769]"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "upper plain greek iota: [7944,921,913,921]"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "upper plain armenian: [1333,1362]"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "upper plain dotted: [73,304,73,73]"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "upper plain sharp s and ligature: [73,83,83,70,70,73]"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "lower plain dotted: [105,775,97,962]"
+    }
+  ],
+  "exception": null
+}

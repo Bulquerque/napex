@@ -1,0 +1,183 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "listed wet Plain 3"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "mixed wet Zed 4"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "nulls null null 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "two Damp Plain 2"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "unlisted Aqua beta 3"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "wet"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "beta"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "all Zulu Mike"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "edge Alpha Mike"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "off Aaa Mike"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Zulu"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Alpha"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Alpha"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Aaa"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Mike"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Mike"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Mike"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parent listed wet Plain"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parent mixed wet Zed"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parent nulls null null"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parent two Damp Plain"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parent unlisted Aqua beta"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "MAX(Shade__c) : nulls,listed,two,mixed,unlisted"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "MAX(Shade__c) DESC : nulls,unlisted,mixed,listed,two"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "MAX(Shade__c) NULLS LAST : listed,two,mixed,unlisted,nulls"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "MIN(Shade__c) : nulls,listed,mixed,two,unlisted"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "MIN(Shade__c) DESC NULLS LAST : unlisted,two,listed,mixed,nulls"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "MAX(Shade__c) = null : nulls"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "MAX(Shade__c) != null : listed,mixed,two,unlisted"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "wet,Plain,Aqua,Zed"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "nulls,listed,two,mixed,unlisted"
+    }
+  ],
+  "exception": null
+}

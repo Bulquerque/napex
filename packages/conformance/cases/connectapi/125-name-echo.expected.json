@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ConnectApi.ExternalCredential[buildVersion=68.0, authenticationProtocol=Basic, authenticationProtocolVariant=null, authenticationStatus=NotConfigured, createdByNamespace=null, customHeaders=(), developerName=SB_CREDBASIC, id=<0pt:18>, masterLabel=Sb CredBasic, parameters=(), principals=(ConnectApi.ExternalCredentialPrincipal[buildVersion=68.0, authenticationStatus=NotConfigured, id=<0pu:18>, parameters=(), principalAccess=(), principalName=Sb_BasicUser, principalType=NamedPrincipal, sequenceNumber=1]), relatedNamedCredentials=(ConnectApi.NamedCredential[buildVersion=68.0, calloutOptions=null, calloutStatus=null, calloutUrl=null, createdByNamespace=null, customHeaders=(), description=null, developerName=Sb_NamedBare, externalCredentials=(), id=<0XA:18>, masterLabel=Sb NamedBare, networkConnection=null, parameters=(), type=null, url=/services/data/v68.0/named-credentials/named-credential-setup/Sb_NamedBare]), url=/services/data/v68.0/named-credentials/external-credentials/SB_CREDBASIC]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ConnectApi.NamedCredential[buildVersion=68.0, calloutOptions=ConnectApi.NamedCredentialCalloutOptions[buildVersion=68.0, allowMergeFieldsInBody=false, allowMergeFieldsInHeader=false, generateAuthorizationHeader=true], calloutStatus=Enabled, calloutUrl=https://bare.example.com, createdByNamespace=null, customHeaders=(), description=null, developerName=Sb_NamedBare, externalCredentials=(ConnectApi.ExternalCredential[buildVersion=68.0, authenticationProtocol=null, authenticationProtocolVariant=null, authenticationStatus=null, createdByNamespace=null, customHeaders=(), developerName=Sb_CredBasic, id=<0pt:18>, masterLabel=Sb CredBasic, parameters=(), principals=(), relatedNamedCredentials=(), url=/services/data/v68.0/named-credentials/external-credentials/Sb_CredBasic]), id=<0XA:18>, masterLabel=Sb NamedBare, networkConnection=null, parameters=(), type=SecuredEndpoint, url=/services/data/v68.0/named-credentials/named-credential-setup/Sb_NamedBare]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "false"
+    }
+  ],
+  "exception": null
+}

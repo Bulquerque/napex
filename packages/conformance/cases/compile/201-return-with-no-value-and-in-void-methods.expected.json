@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_Rv_00","problem":{"message":"Missing return statement required return type: String","line":4}},
+    {"name":"Sb_Rv_01","problem":{"message":"Missing return statement required return type: Object","line":3}},
+    {"name":"Sb_Rv_02","problem":{"message":"Missing return statement required return type: Account","line":3}},
+    {"name":"Sb_Rv_03","problem":{"message":"Void method must not return a value","line":3}},
+    {"name":"Sb_Rv_04","problem":{"message":"Void method must not return a value","line":3}},
+    {"name":"Sb_Rv_05","problem":{"message":"Void method must not return a value","line":3}},
+    {"name":"Sb_Rv_06","problem":{"message":"Illegal conversion from void to String","line":4}},
+    {"name":"Sb_Rv_07","problem":{"message":"Illegal conversion from void to Object","line":4}},
+    {"name":"Sb_Rv_08","problem":{"message":"Void method must not return a value","line":4}},
+    {"name":"Sb_Rv_09","problem":{"message":"Illegal conversion from void to String","line":3}},
+    {"name":"Sb_Rv_10","problem":{"message":"Constructors must not return a value","line":3}},
+    {"name":"Sb_Rv_11","problem":{"message":"Constructors must not return a value","line":3}},
+    {"name":"Sb_Rv_12","problem":{"message":"Void method must not return a value","line":4}},
+    {"name":"Sb_Rv_13","problem":{"message":"Void method must not return a value","line":5}}
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "case inline"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Aaa Sb Own Queue 1 false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "me 2 true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Zzz Sb Own Queue 1 false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "case descending"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Zzz Sb Own Queue 1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "me 2"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Aaa Sb Own Queue 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "custom inline"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "Aaa Sb Own Queue 1"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "me 1"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "Zzz Sb Own Queue 1"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "case dynamic"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "(OwnerId, Name, expr0)"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Aaa Sb Own Queue"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "(OwnerId, Name, expr0)"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "me"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "(OwnerId, Name, expr0)"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Zzz Sb Own Queue"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "name true"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "NAME true"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "Owner.Name System.SObjectException: Invalid field Owner.Name for AggregateResult"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "unordered"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "(Aaa Sb Own Queue 1, Zzz Sb Own Queue 1, me 1)"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "where and having"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "(AggregateResult:{Name=Aaa Sb Own Queue, expr0=1})"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "(AggregateResult:{Name=Zzz Sb Own Queue, expr0=1})"
+    }
+  ],
+  "exception": null
+}

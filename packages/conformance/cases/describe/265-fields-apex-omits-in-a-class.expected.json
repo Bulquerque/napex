@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordType.Metadata not listed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordType.FullName not listed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordType.IsDeleted not listed"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "RecordType.Name listed STRING STRING true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ApexClass.SymbolTable not listed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ApexClass.Metadata not listed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Profile.Metadata not listed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Profile.ProfileKey not listed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "StaticResource.Metadata not listed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ApexLog.Body not listed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AsyncApexJob.State not listed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "NamedCredential.Password not listed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "NamedCredential.Metadata not listed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "EntityDefinition.Metadata not listed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "FieldDefinition.FullName not listed"
+    }
+  ],
+  "exception": null
+}

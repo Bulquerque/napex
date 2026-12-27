@@ -14,7 +14,9 @@ import {
   double,
   integer,
   long,
+  nullPointer,
   sobjectOf,
+  sobjectTypeName,
   string,
   timeValue,
   nativeState as stateOf,
@@ -38,11 +40,14 @@ const INSTANCE = { name: 'FormulaEval.FormulaInstance', args: [] };
 
 type Context = { kind: 'sobject'; type: ApexType; describe: SObjectDescribe } | { kind: 'apex'; type: ApexType; apex: ApexContext };
 
+type ContextType = ApexType & { sobject?: true };
+
 interface BuilderState {
-  type?: ApexType;
+  type?: ContextType;
   returnKind?: ReturnKind;
   formula?: string;
   template: boolean;
+  nullAsZero: boolean;
   globals: ApexObject[];
 }
 
@@ -59,8 +64,8 @@ interface InstanceState {
 
 const illegalArgument = (message: string) => new ApexException('System.IllegalArgumentException', message);
 
-function contextOf(ctx: NativeContext, type: ApexType): Context {
-  const global = programOf(ctx).classIsGlobal(type);
+function contextOf(ctx: NativeContext, type: ContextType): Context {
+  const global = type.sobject ? undefined : programOf(ctx).classIsGlobal(type);
   if (global === undefined) {
     const describe = ctx.sobject(type.name);
     if (!describe) throw new NotImplementedError(`FormulaEval over the type ${type.name}, which is neither an SObject nor an Apex class`, ctx.loc);
@@ -72,7 +77,7 @@ function contextOf(ctx: NativeContext, type: ApexType): Context {
 
 const rootOf = (context: Context): Root => (context.kind === 'sobject' ? { describe: context.describe } : { describe: context.apex.describe, unreadable: context.apex.unreadable });
 
-const formulaField = (formula: string): FieldDescribe => ({ name: 'Formula', type: 'string', formula });
+const formulaField = (formula: string, nullAsZero: boolean): FieldDescribe => ({ name: 'Formula', type: 'string', formula, formulaTreatBlanksAs: nullAsZero ? 'BlankAsZero' : 'BlankAsBlank' });
 
 function templateSegments(text: string): (string | { formula: string })[] {
   return text.split(/\{!([^}]*)\}/).map((piece, i) => (i % 2 ? { formula: piece } : piece));
@@ -91,16 +96,18 @@ function buildInstance(ctx: NativeContext, b: BuilderState): InstanceState {
     const usesGlobal = Object.keys(refs.globals).length || refs.customMetadata.length || refs.customLabels.length || refs.customSettings.length || refs.customPermissions.length;
     if (usesGlobal && !b.globals.length) throw new NotImplementedError('FormulaEval: a formula that reads a global the builder did not enable with withGlobalVariables', ctx.loc);
     referenced.push(...refs.objectFields);
-    return { field: formulaField(piece.formula) };
+    return { field: formulaField(piece.formula, b.nullAsZero) };
   });
   return { context, returnKind: b.returnKind, segments, referenced };
 }
 
-function sourceOf(ctx: NativeContext, context: Context, arg: Exclude<Value, null>): FormulaSource | undefined {
+const blankSource = (describe: SObjectDescribe): FormulaSource => ({ describe, stored: () => null, parent: () => undefined });
+
+function sourceOf(ctx: NativeContext, context: Context, arg: Exclude<Value, null>): FormulaSource {
   if (context.kind === 'sobject') {
     const record = arg.t === 'Ref' ? sobjectOf(arg.v) : undefined;
     if (!record) throw new NotImplementedError(`FormulaEval.FormulaInstance.evaluate of a value that is no SObject, for a formula over ${context.type.name}`, ctx.loc);
-    return record.describe.name.toLowerCase() === context.describe.name.toLowerCase() ? sobjectSource(formulaHostOf(ctx), record) : undefined;
+    return record.describe.name.toLowerCase() === context.describe.name.toLowerCase() ? sobjectSource(formulaHostOf(ctx), record) : blankSource(context.describe);
   }
   if (arg.t !== 'Ref' || !ctx.instanceOf(arg, context.type.name)) throw new NotImplementedError(`FormulaEval.FormulaInstance.evaluate of a value that is not a ${context.type.name}`, ctx.loc);
   return apexSource(ctx, context.apex, arg.v);
@@ -159,7 +166,6 @@ function resultValue(ctx: NativeContext, kind: ReturnKind, r: FormulaValue | und
 function evaluateInstance(ctx: NativeContext, inst: InstanceState, arg: Value): Value {
   if (arg === null) throw illegalArgument('evaluate method parameter cannot be null');
   const src = sourceOf(ctx, inst.context, arg);
-  if (!src) return null;
   const parts = inst.segments.filter((s): s is Part => typeof s !== 'string');
   if (inst.segments.length === 1 && parts.length === 1) return instanceResult(ctx, inst.returnKind, rawOf(ctx, src, parts[0]!));
   return string(inst.segments.map((s) => (typeof s === 'string' ? s : mergedText(ctx, rawOf(ctx, src, s).result))).join(''));
@@ -185,9 +191,11 @@ const setting = (params: string[], set: (ctx: NativeContext, b: BuilderState, ar
     return self;
   });
 
-function typeArgument(ctx: NativeContext, v: Value | undefined): ApexType {
-  const type = v?.t === 'Ref' ? denotedType(v.v) : undefined;
-  if (!type) throw new NotImplementedError('FormulaEval.FormulaBuilder.withType(null)', ctx.loc);
+function typeArgument(ctx: NativeContext, v: Value | undefined): ContextType {
+  if (v?.t !== 'Ref') throw illegalArgument('Formula type cannot be null');
+  const sobject = sobjectTypeName(v.v);
+  const type: ContextType | undefined = sobject ? { name: sobject, args: [], sobject: true } : denotedType(v.v);
+  if (!type) throw new NotImplementedError('FormulaEval.FormulaBuilder.withType of a value that is no type', ctx.loc);
   return type;
 }
 
@@ -204,13 +212,17 @@ function formulaArgument(ctx: NativeContext, v: Value | undefined): string {
   return v.v;
 }
 
-const builderMethods: Record<string, NativeInstanceMethod> = {
-  withType: setting(['System.Type'], (ctx, b, [t]) => void (b.type = typeArgument(ctx, t))),
+const builderMethods: Record<string, NativeInstanceMethod | NativeInstanceMethod[]> = {
+  withType: ['System.Type', 'Schema.SObjectType'].map((param) => setting([param], (ctx, b, [t]) => void (b.type = typeArgument(ctx, t)))),
   withReturnType: setting(['FormulaEval.FormulaReturnType'], (ctx, b, [k]) => void (b.returnKind = returnKindArgument(ctx, k))),
   withFormula: setting(['String'], (ctx, b, [f]) => void (b.formula = formulaArgument(ctx, f))),
   parseAsTemplate: setting(['Boolean'], (ctx, b, [on]) => {
     if (on?.t !== 'Boolean') throw new NotImplementedError('FormulaEval.FormulaBuilder.parseAsTemplate(null)', ctx.loc);
     b.template = on.v;
+  }),
+  treatNumericNullAsZero: setting(['Boolean'], (ctx, b, [on]) => {
+    if (on?.t !== 'Boolean') throw nullPointer();
+    b.nullAsZero = on.v;
   }),
   withGlobalVariables: setting(['List<FormulaEval.FormulaGlobal>'], (ctx, b, [list]) => {
     if (list?.t !== 'Ref') throw new NotImplementedError('FormulaEval.FormulaBuilder.withGlobalVariables(null)', ctx.loc);
@@ -229,8 +241,9 @@ export const formulaBuilderClasses = defineNativeClasses({
   register(r) {
     r.defineClass('Formula', {
       namespace: 'System',
+      documentedMethods: ['builder', 'recalculateFormulas'],
       statics: {
-        builder: { params: [], returns: 'FormulaEval.FormulaBuilder', impl: (ctx) => ctx.newObject(BUILDER, { template: false, globals: [] } satisfies BuilderState) },
+        builder: { params: [], returns: 'FormulaEval.FormulaBuilder', impl: (ctx) => ctx.newObject(BUILDER, { template: false, nullAsZero: false, globals: [] } satisfies BuilderState) },
       },
     });
     r.defineClass('FormulaEval.FormulaBuilder', { namespace: 'System', instance: builderMethods });

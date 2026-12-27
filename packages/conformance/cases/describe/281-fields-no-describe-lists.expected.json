@@ -1,0 +1,373 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AIApplication.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AIApplication.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AIApplicationConfig.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AIApplicationConfig.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ApexClass.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ApexClass.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ApexClass.SymbolTable false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ApexPage.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ApexPage.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ApexTrigger.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ApexTrigger.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AuraDefinitionBundle.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AuraDefinitionBundle.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BrandingSet.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BrandingSet.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BriefcaseDefinition.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BriefcaseDefinition.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BusinessProcess.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BusinessProcess.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ContentDocumentSubscription.IsDeleted false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ContentVersionComment.IsDeleted false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ContentVersionRating.IsDeleted false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CustomHelpMenuSection.Fullname false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CustomHelpMenuSection.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Document.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Document.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EmailTemplate.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EmailTemplate.IsDeleted false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EmailTemplate.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EntityDefinition.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EntityDefinition.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EventRelayConfig.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EventRelayConfig.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalDataSource.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalDataSource.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalDataSrcDescriptor.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalDataSrcDescriptor.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FieldDefinition.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FieldDefinition.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "GtwyProvPaymentMethodType.Fullname false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "GtwyProvPaymentMethodType.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "IPAddressRange.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "IPAddressRange.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "LightningExperienceTheme.Fullname false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "LightningExperienceTheme.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "LightningOnboardingConfig.Fullname false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "LightningOnboardingConfig.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "MLPredictionDefinition.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "MLPredictionDefinition.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "MLRecommendationDefinition.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "MLRecommendationDefinition.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "NamedCredential.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "NamedCredential.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "PaymentGatewayProvider.Fullname false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "PaymentGatewayProvider.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Profile.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Profile.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Prompt.Fullname false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Prompt.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "RecordType.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "RecordType.IsDeleted false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "RecordType.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "SchedulingObjective.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "SchedulingObjective.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "SchedulingRule.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "SchedulingRule.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "StaticResource.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "StaticResource.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TransactionSecurityPolicy.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TransactionSecurityPolicy.Metadata false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "WebLink.FullName false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "WebLink.IsDeleted false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "WebLink.Metadata false"
+    }
+  ],
+  "exception": null
+}

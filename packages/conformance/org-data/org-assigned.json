@@ -8,6 +8,8 @@
     "Sb_Event__e": "e00",
     "Sb_Event2__e": "e01",
     "Sb_Imm__e": "e02",
+    "Sb_Flow_Event__e": "e03",
+    "Sb_Flow_Event2__e": "e04",
     "Sb_Flow__c": "a0K",
     "Sb_Flowed__c": "a09",
     "Sb_Formula__c": "a03",

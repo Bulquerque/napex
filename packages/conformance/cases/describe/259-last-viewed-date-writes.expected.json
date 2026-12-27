@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.SObjectException: Field LastViewedDate is not editable"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.SObjectException: Field LastReferencedDate is not editable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "2020-01-01 00:00:00"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "inserted"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "System.SObjectException: Invalid field LastViewedDate for Sb_Untabbed__c"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.SObjectException: Invalid field LastReferencedDate for Sb_Untabbed__c"
+    }
+  ],
+  "exception": null
+}

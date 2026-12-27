@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Account ActivityRecurrence2 828 ActivityRecurrence2 WhatId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Account ActivityRecurrence2Exception 82B ActivityRecurrence2Exception WhatId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Account CollabDocumentMetricRecord 9jf Collaboration Document Metric Record ParentRecordId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Account CollabTemplateMetricRecord 3XT Collaboration Template Metric Record ParentRecordId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Account CollabUserEngmtRecordLink 2pQ Collaboration User Engagement Record ParentRecordId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Contact ActivityRecurrence2 828 ActivityRecurrence2 WhoId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Contact ActivityRecurrence2Exception 82B ActivityRecurrence2Exception WhoId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Contact CollabDocumentMetricRecord 9jf Collaboration Document Metric Record ParentRecordId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Contact CollabTemplateMetricRecord 3XT Collaboration Template Metric Record ParentRecordId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Contact CollabUserEngmtRecordLink 2pQ Collaboration User Engagement Record ParentRecordId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Opportunity ActivityRecurrence2 828 ActivityRecurrence2 WhatId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Opportunity ActivityRecurrence2Exception 82B ActivityRecurrence2Exception WhatId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Opportunity CollabDocumentMetricRecord 9jf Collaboration Document Metric Record ParentRecordId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Opportunity CollabTemplateMetricRecord 3XT Collaboration Template Metric Record ParentRecordId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Opportunity CollabUserEngmtRecordLink 2pQ Collaboration User Engagement Record ParentRecordId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Opportunity FileBasedDataImport 20V File Based Data Import ParentTargetContextRefRecId"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2 listed false ActivityRecurrence2s custom false false access false query true dml falsefalsefalsefalse search false merge false feed false hidden false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception listed false ActivityRecurrence2Exceptions custom false false access false query true dml falsefalsefalsefalse search false merge false feed false hidden false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "CollabDocumentMetricRecord listed false Collaboration Document Metric Records custom false false access false query true dml falsefalsefalsefalse search false merge false feed false hidden false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "CollabTemplateMetricRecord listed false Collaboration Template Metric Records custom false false access false query true dml falsefalsefalsefalse search false merge false feed false hidden false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "CollabUserEngmtRecordLink listed false Collaboration User Engagement Records custom false false access false query true dml falsefalsefalsefalse search false merge false feed false hidden false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "FileBasedDataImport listed false File Based Data Import custom false false access false query true dml falsefalsefalsefalse search true merge false feed false hidden false"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,138 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "indexOfAny middle: [3]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "indexOfAny order of the set: [3]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "indexOfAny first: [0]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfAny none: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOfAny all: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfAny case: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfAny empty set: [-1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "indexOfAny empty text: [-1]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "indexOfAny both empty: [-1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "indexOfAny pair: [2]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "indexOfAny other pair: [-1]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "indexOfAny pair and its twin: [0]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "indexOfAny accent: [4]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut middle: [0]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut order of the set: [0]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut first: [1]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut none: [0]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut all: [-1]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut case: [0]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut empty set: [-1]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut empty text: [-1]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut both empty: [-1]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut pair: [0]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut other pair: [0]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut pair and its twin: [2]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut accent: [0]"
+    }
+  ],
+  "exception": null
+}

@@ -2,37 +2,81 @@
 import { ApexException, NotImplementedError, type SoslSearch, type SourceLoc, type Value } from '@napex/apex-model';
 import { accessView, inMode, type Caller } from '../../access/index.ts';
 import { countSosl, uncountedQuery, type OrgRun } from '../../records/index.ts';
+import { notSupported } from '../soql/errors.ts';
 
 type Returning = SoslSearch['returning'][number];
 
 export interface Searching {
   inTest: boolean;
+  dynamic: boolean;
+  level?: 'system' | 'user';
   ask(soql: string): Value;
 }
 
-export function find(run: OrgRun, caller: Caller, search: SoslSearch, { inTest, ask }: Searching): (Value | undefined)[] {
+const NO_RECORD = '000000000000000AAA';
+
+export function checkSearchText(text: string): void {
+  if (!text.trim()) throw new ApexException('System.QueryException', 'Entities should be explictly specified in SOSL call in Apex');
+}
+
+export function find(run: OrgRun, caller: Caller, search: SoslSearch, { inTest, dynamic, level, ask }: Searching): (Value | undefined)[] {
   const { loc } = caller;
   if (!search.returning.length) throw new NotImplementedError('SOSL without RETURNING', loc);
   const ids = inTest ? run.search.fixedIds : [];
+  checkSearchable(run, search, dynamic, loc);
   checkClauses(search, loc);
   if (!inTest && !isRecordedEmptyShape(search)) throw new NotImplementedError('SOSL outside a test', loc);
-  if (!inTest && search.term !== undefined && search.term.replace(/[*()\s]/g, '').length < 2) {
-    throw new ApexException('System.SearchException', `search term must be longer than one character: ${search.term.trim()}`);
-  }
+  checkTerm(run, search, inTest, loc);
   const answer = () => {
     const access = accessView(run, caller);
-    for (const r of search.returning) {
-      const d = run.host.sobject(r.object);
-      if (d && !access.canObject(d, 'read')) throw new ApexException('System.SecurityException', `Access to entity '${d.name}' denied`);
+    const readable = (object: string) => {
+      const d = run.host.sobject(object);
+      return !d || access.canObject(d, 'read');
+    };
+    const denied = level ? undefined : search.returning.find((r) => !readable(r.object));
+    if (denied) throw new ApexException('System.SecurityException', `Access to entity '${run.host.sobject(denied.object)!.name}' denied`);
+    const limits = limitsOf(run, search, dynamic, loc);
+    const groups = search.returning.map((r, i) => {
+      if (level === 'user' && !readable(r.object)) throw notSupported(r.object.toLowerCase());
+      const found = () => uncountedQuery(run, () => ask(soqlOf(r, ids.length ? ids : [NO_RECORD], limits[i])));
+      if (ids.length) return found();
+      if (level === 'user') found();
+      return undefined;
+    });
+    if (level && search.clauses.some((c) => c.kind === 'mode')) {
+      throw new ApexException('System.SecurityException', 'Cannot use the WITH AccessLevel clause in dynamic queries that also specify an access level.');
     }
-    const limits = limitsOf(search, loc);
-    const groups = search.returning.map((r, i) => (ids.length ? uncountedQuery(run, () => ask(soqlOf(r, ids, limits[i]))) : undefined));
     countSosl(run, loc);
     return groups;
   };
+  if (level) return inMode(run, level, answer);
   const mode = search.clauses.find((c) => c.kind === 'mode')?.mode;
   if (mode === 'user') return inMode(run, 'user', answer);
   return mode === 'system' || accessView(run, caller).defaultsToSystem() ? inMode(run, 'system', answer) : answer();
+}
+
+function checkSearchable(run: OrgRun, search: SoslSearch, dynamic: boolean, loc: SourceLoc): void {
+  for (const r of search.returning) {
+    const d = run.host.sobject(r.object);
+    if (!d || !/__c$/i.test(d.name) || d.searchable) continue;
+    if (!dynamic || d.partial) throw new NotImplementedError(`SOSL of ${d.name}, which does not allow search`, loc);
+    throw new ApexException('System.QueryException', `entity type ${d.name} does not support search`);
+  }
+}
+
+function checkTerm(run: OrgRun, search: SoslSearch, inTest: boolean, loc: SourceLoc): void {
+  const refuse = (type: string, message: string): never => {
+    countSosl(run, loc);
+    throw new ApexException(type, message);
+  };
+  const boundText = (value: Value): string => {
+    if (value === null) return refuse('System.NullPointerException', 'Attempt to de-reference a null object');
+    if (value.t === 'Integer') return refuse('System.TypeException', 'Invalid conversion from runtime type Integer to String');
+    if (value.t !== 'String') throw new NotImplementedError(`a SOSL FIND bind variable of type ${value.t}`, loc);
+    return value.v;
+  };
+  const term = typeof search.term === 'object' ? boundText(search.term.bound) : search.term;
+  if (!inTest && term !== undefined && term.replace(/[*()\s]/g, '').length < 2) refuse('System.SearchException', `search term must be longer than one character: ${term.trim()}`);
 }
 
 function checkClauses(search: SoslSearch, loc: SourceLoc): void {
@@ -80,19 +124,35 @@ function clauseLimit(search: SoslSearch, r: Returning, loc: SourceLoc): number |
   if (!r.limit) return undefined;
   const text = r.limit.trim();
   const bound = /^:\s*(\w+)$/.exec(text);
-  if (bound) return boundLimit(search, bound[1]!, loc);
+  if (bound) {
+    const own = boundLimit(search, bound[1]!, loc);
+    if (own < 0) throw new NotImplementedError('a SOSL RETURNING clause with a negative LIMIT', loc);
+    return own;
+  }
   if (!/^\d+$/.test(text)) throw new NotImplementedError(`SOSL RETURNING clause with LIMIT ${text}`, loc);
   return Number(text);
 }
 
-function limitsOf(search: SoslSearch, loc: SourceLoc): (number | undefined)[] {
+function overallLimit(run: OrgRun, search: SoslSearch, overall: SoslSearch['clauses'][number], dynamic: boolean, loc: SourceLoc): number | undefined {
+  if (overall.kind !== 'limit' && overall.kind !== 'limitBind') return undefined;
+  if (overall.kind === 'limitBind' && dynamic && search.binds?.get(overall.name.toLowerCase()) === null) {
+    countSosl(run, loc);
+    throw new ApexException('System.NullPointerException', 'Attempt to de-reference a null object');
+  }
+  const limit = overall.kind === 'limit' ? overall.n : boundLimit(search, overall.name, loc);
+  if (limit >= 0) return limit;
+  if (!dynamic) throw new NotImplementedError('inline SOSL with a negative LIMIT', loc);
+  return undefined;
+}
+
+function limitsOf(run: OrgRun, search: SoslSearch, dynamic: boolean, loc: SourceLoc): (number | undefined)[] {
   const overall = search.clauses.find((c) => c.kind === 'limit' || c.kind === 'limitBind');
   const own = search.returning.map((r) => clauseLimit(search, r, loc));
-  if (!overall) return own;
-  let rest = overall.kind === 'limit' ? overall.n : boundLimit(search, (overall as { name: string }).name, loc);
+  let rest = overall && overallLimit(run, search, overall, dynamic, loc);
+  if (rest === undefined) return own;
   return own.map((limit, i) => {
-    const share = Math.min(Math.ceil(rest / (own.length - i)), limit ?? Infinity);
-    rest -= share;
+    const share = Math.min(Math.ceil(rest! / (own.length - i)), limit ?? Infinity);
+    rest! -= share;
     return share;
   });
 }

@@ -20,3 +20,20 @@ export function readLabels(sources: readonly SourceFolder[]): Map<string, string
   }
   return out;
 }
+
+export function readTranslatedLabels(sources: readonly SourceFolder[]): Set<string> {
+  const out = new Set<string>();
+  for (const { tree, namespace } of sources) {
+    const prefix = namespace ? `${namespace.toLowerCase()}.` : '';
+    const add = (name: string | undefined): void => void (name && out.add(prefix + name.trim().toLowerCase()));
+    for (const file of tree.files('labels')) {
+      for (const label of childrenNamed(parseXml(file.text()), 'labels')) {
+        if ((childText(label, 'language')?.trim() || 'en_US') !== 'en_US') add(childText(label, 'fullName'));
+      }
+    }
+    for (const file of tree.files('translations')) {
+      for (const label of childrenNamed(parseXml(file.text()), 'customLabels')) add(childText(label, 'name'));
+    }
+  }
+  return out;
+}

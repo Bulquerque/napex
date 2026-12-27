@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "plain",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: direct System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., running test true | trigger System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., running test true | flow System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true)., running test true",
+      "stackTrace": "Class.Tst_ConnectApiCredReached.done: line 12, column 1\nClass.Tst_ConnectApiCredReached.plain: line 23, column 1"
+    },
+    {
+      "name": "see",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: direct ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstUnknown\" might not exist., running test true | trigger ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstUnknown\" might not exist., running test true | flow ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstUnknown\" might not exist., running test true",
+      "stackTrace": "Class.Tst_ConnectApiCredReached.done: line 12, column 1\nClass.Tst_ConnectApiCredReached.see: line 34, column 1"
+    }
+  ]
+}

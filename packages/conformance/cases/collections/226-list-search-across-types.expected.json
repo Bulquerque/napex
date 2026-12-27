@@ -1,0 +1,318 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "integer holds integer"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "long holds long"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "decimal holds decimal"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "double holds double"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "string holds string"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "boolean holds boolean"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "id holds id,idText"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "idText holds id,idText"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "date holds date"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "datetime holds datetime"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "time holds time"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "blob holds blob"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "strings holds strings,objects"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "objects holds strings,objects"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "set holds set"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "map holds map"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "sobject holds sobject"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "token holds token"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "plain holds plain"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on yes"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "yes holds integer,long,decimal,double,string,boolean,id,idText,date,datetime,time,blob,strings,objects,set,map,sobject,token,plain,yes,no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equals on no"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "no holds no"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "2"
+    }
+  ],
+  "exception": null
+}

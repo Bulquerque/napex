@@ -1,9 +1,11 @@
 // The String class: its static and instance methods (cases strings/*).
-import { ApexException, NotImplementedError, boolean, defineNativeClasses, integer, javaHash, nullArgument, string, type NativeContext, type NativeInstanceMethod, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, boolean, defineNativeClasses, integer, isIdText, javaHash, nullArgument, string, validId18, type NativeContext, type NativeInstanceMethod, type Value } from '@napex/apex-model';
 
 import { charsOf, stringOfChars } from './string-chars.ts';
 import { fillFormatPattern } from './string-format.ts';
 import { replaceMatches, translate } from '../regex/regex.ts';
+import { lowerCase, swapCase, upperCase } from './string-case.ts';
+import { indexOfAny, indexOfAnyBut, indexOfDifference, indexOfIgnoreCase, lastIndexOfIgnoreCase, levenshteinDistance } from './string-search.ts';
 import { escapeHtml4, unescapeHtml4, unescapeXml } from './html-entities.ts';
 
 const text = (v: Value): string => (v as { t: 'String'; v: string }).v;
@@ -50,6 +52,16 @@ function nonNull(v: Value | undefined): string {
 function count(ctx: NativeContext, v: Value | undefined, method: string): number {
   if (v?.t !== 'Integer') throw new NotImplementedError(`String.${method} with a null count`, ctx.loc);
   return v.v;
+}
+
+function integerArgument(v: Value | undefined): number {
+  if (v?.t !== 'Integer') throw nullArgument();
+  return v.v;
+}
+
+function center(t: string, size: number, pad: string): string {
+  const gap = size - t.length;
+  return gap <= 0 ? t : t.padStart(t.length + Math.floor(gap / 2), pad || ' ').padEnd(size, pad || ' ');
 }
 
 function regex(ctx: NativeContext, pattern: string, flags = 'g'): RegExp {
@@ -123,13 +135,7 @@ export const stringClasses = defineNativeClasses({
             const items: Value[] = [];
             const it = args ? ctx.call(args, 'iterator', []) : null;
             while (it && (ctx.call(it, 'hasNext', []) as { v: boolean }).v) items.push(ctx.call(it, 'next', []));
-            const objects = items.map((v) => (v?.t === 'Ref' ? ctx.toString(v) : undefined));
-            return string(fillFormatPattern(pattern, (i) => {
-              const v = items[i];
-              if (v === undefined) return undefined;
-              if (v !== null && v.t !== 'String' && v.t !== 'Boolean' && v.t !== 'Ref' && !(v.t === 'Integer' && Math.abs(v.v) < 1000)) throw new NotImplementedError(`String.format of a ${v.t} argument`, ctx.loc);
-              return objects[i] ?? ctx.toString(v);
-            }));
+            return string(fillFormatPattern(pattern, items.map((v) => (v === null ? 'null' : ctx.toString(v))), ctx.loc));
           } },
         join: { params: ['Object', 'String'], returns: 'String', impl: (ctx: NativeContext, [items, sep]: Value[]) => {
             if (items?.t !== 'Ref') throw new NotImplementedError('String.join of a null list', ctx.loc);
@@ -162,19 +168,29 @@ export const stringClasses = defineNativeClasses({
         contains: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(text(self).includes(nonNull(x))) },
         containsIgnoreCase: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(text(self).toLowerCase().includes(nonNull(x).toLowerCase())) },
         equalsIgnoreCase: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(x?.t === 'String' && x.v.toLowerCase() === text(self).toLowerCase()) },
-        equals: { params: ['Object'], returns: 'Boolean', impl: (_, self, [x]) => boolean(x?.t === 'String' && x.v === text(self)) },
+        equals: { params: ['Object'], returns: 'Boolean', impl: (_, self, [x]) => boolean(x?.t === 'String' && (x.id ? validId18(text(self)) === x.v || (x.v === text(self) && isIdText(x.v)) : x.v === text(self))) },
         compareTo: { params: ['String'], returns: 'Integer', impl: (ctx, self, [x]) => {
             const [a, b] = [text(self), nonNull(x)];
             for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return integer(a.charCodeAt(i) - b.charCodeAt(i));
             return integer(a.length - b.length);
           } },
         hashCode: { params: [], returns: 'Integer', impl: (_, self) => integer(javaHash(text(self))) },
-        toUpperCase: { params: [], returns: 'String', impl: (_, self) => string(text(self).toUpperCase()) },
+        toUpperCase: [
+          { params: [], returns: 'String', impl: (_, self) => string(upperCase(text(self))) },
+          { params: ['String'], returns: 'String', impl: (_, self, [locale]) => string(upperCase(text(self), nonNull(locale))) },
+        ],
         indexOf: [
           { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(text(self).indexOf(nonNull(x))) },
           { params: ['String', 'Integer'], returns: 'Integer', impl: (ctx, self, [x, i]) => integer(text(self).indexOf(nonNull(x), count(ctx, i, 'indexOf'))) },
         ],
-        indexOfIgnoreCase: { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(text(self).toLowerCase().indexOf(nonNull(x).toLowerCase())) },
+        indexOfIgnoreCase: [
+          { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(indexOfIgnoreCase(text(self), nonNull(x), 0)) },
+          { params: ['String', 'Integer'], returns: 'Integer', impl: (_, self, [x, i]) => integer(indexOfIgnoreCase(text(self), nonNull(x), integerArgument(i))) },
+        ],
+        lastIndexOfIgnoreCase: [
+          { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(lastIndexOfIgnoreCase(text(self), nonNull(x), text(self).length)) },
+          { params: ['String', 'Integer'], returns: 'Integer', impl: (_, self, [x, i]) => integer(lastIndexOfIgnoreCase(text(self), nonNull(x), integerArgument(i))) },
+        ],
         lastIndexOf: [
           { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(text(self).lastIndexOf(nonNull(x))) },
           { params: ['String', 'Integer'], returns: 'Integer', impl: (_, self, [x, i]) => {
@@ -320,7 +336,28 @@ export const stringClasses = defineNativeClasses({
               return string(Array<string>(Math.max(0, n.v)).fill(text(self)).join(text(sep)));
             } },
         ],
-        toLowerCase: { params: [], returns: 'String', impl: (_, self) => string(text(self).toLowerCase()) },
+        toLowerCase: [
+          { params: [], returns: 'String', impl: (_, self) => string(lowerCase(text(self))) },
+          { params: ['String'], returns: 'String', impl: (_, self, [locale]) => string(lowerCase(text(self), nonNull(locale))) },
+        ],
+        swapCase: { params: [], returns: 'String', impl: (_, self) => string(swapCase(text(self))) },
+        isAsciiPrintable: { params: [], returns: 'Boolean', impl: (_, self) => boolean(/^[ -~]*$/.test(text(self))) },
+        indexOfAny: { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(indexOfAny(text(self), nonNull(x))) },
+        indexOfAnyBut: { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(indexOfAnyBut(text(self), nonNull(x))) },
+        indexOfDifference: { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(indexOfDifference(text(self), nonNull(x))) },
+        getLevenshteinDistance: [
+          { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(levenshteinDistance(text(self), nonNull(x))) },
+          { params: ['String', 'Integer'], returns: 'Integer', impl: (_, self, [x, n]) => {
+              const [other, threshold] = [nonNull(x), integerArgument(n)];
+              if (threshold < 0) throw new ApexException('System.StringException', 'Threshold must not be negative');
+              const distance = levenshteinDistance(text(self), other);
+              return integer(distance > threshold ? -1 : distance);
+            } },
+        ],
+        center: [
+          { params: ['Integer'], returns: 'String', impl: (_, self, [n]) => string(center(text(self), integerArgument(n), ' ')) },
+          { params: ['Integer', 'String'], returns: 'String', impl: (_, self, [n, p]) => string(center(text(self), integerArgument(n), nonNull(p))) },
+        ],
         startsWith: { params: ['String'], returns: 'Boolean', impl: (_, self, [p]) => boolean(text(self).startsWith(nonNull(p))) },
       },
     });

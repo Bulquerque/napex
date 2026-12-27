@@ -1,0 +1,123 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "inside hidden one null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "inside hidden empty null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "inside hidden null null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "inside shown one Sb_TfHolder.Shown"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "inside shown empty Sb_TfHolder.Shown"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "inside shown null Sb_TfHolder.Shown"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Sb_TfHolder.Hidden to System.SelectOption"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "other hidden one null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "other hidden empty null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "other hidden null null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "other shown one Sb_TfHolder.Shown"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "other shown empty Sb_TfHolder.Shown"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "other shown empty new Shown:[]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "other shown empty json Shown:[]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "other shown null Sb_TfHolder.Shown"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "other test hidden one null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "other test hidden empty null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "other test hidden null null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "other test shown one Sb_TfTestHolder.Shown"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "other test shown empty Sb_TfTestHolder.Shown"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "other test shown empty new Shown:[]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "other test shown empty json Shown:[]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "other test shown null Sb_TfTestHolder.Shown"
+    }
+  ],
+  "exception": null
+}

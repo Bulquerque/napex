@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "plainJobs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: direct System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | before start dml 0 rows 0 callouts 0 soql 0 | started dml 0 rows 0 callouts 0 soql 0 | future System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | queueable System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | stopped dml 0 rows 0 callouts 0 soql 0",
+      "stackTrace": "Class.Tst_ConnectApiCredLimits.done: line 12, column 1\nClass.Tst_ConnectApiCredLimits.plainJobs: line 238, column 1"
+    },
+    {
+      "name": "plainRefused",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: before dml 0 rows 0 callouts 0 soql 0 | get System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | after get dml 0 rows 0 callouts 0 soql 0 | create System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | after create dml 0 rows 0 callouts 0 soql 0 | insert worked | query worked",
+      "stackTrace": "Class.Tst_ConnectApiCredLimits.done: line 12, column 1\nClass.Tst_ConnectApiCredLimits.plainRefused: line 144, column 1"
+    },
+    {
+      "name": "seeDmlFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: create ConnectApi.ConnectApiException: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): ExternalCredential, original object: Account [MIXED_DML_OPERATION]",
+      "stackTrace": "Class.Tst_ConnectApiCredLimits.done: line 12, column 1\nClass.Tst_ConnectApiCredLimits.seeDmlFirst: line 220, column 1"
+    },
+    {
+      "name": "seeJobs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: direct ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstUnknown\" might not exist. [NOT_FOUND] | before start dml 0 rows 0 callouts 0 soql 0 | started dml 0 rows 0 callouts 0 soql 0 | future worked | queueable worked | stopped dml 0 rows 0 callouts 0 soql 0",
+      "stackTrace": "Class.Tst_ConnectApiCredLimits.done: line 12, column 1\nClass.Tst_ConnectApiCredLimits.seeJobs: line 256, column 1"
+    },
+    {
+      "name": "seeRefused",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: before dml 0 rows 0 callouts 0 soql 0 | get ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstUnknown\" might not exist. [NOT_FOUND] | after get dml 0 rows 0 callouts 0 soql 0 | create ConnectApi.ConnectApiException: Specify the developerName field in the request payload. [REQUIRED_FIELD_MISSING] | after create dml 0 rows 0 callouts 0 soql 0 | insert worked | query worked",
+      "stackTrace": "Class.Tst_ConnectApiCredLimits.done: line 12, column 1\nClass.Tst_ConnectApiCredLimits.seeRefused: line 176, column 1"
+    },
+    {
+      "name": "seeWorked",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: before dml 0 rows 0 callouts 0 soql 0 | create worked | after create dml 1 rows 1 callouts 0 soql 0 | get worked | after get dml 1 rows 1 callouts 0 soql 0 | insert System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: ExternalCredential: [] | query worked",
+      "stackTrace": "Class.Tst_ConnectApiCredLimits.done: line 12, column 1\nClass.Tst_ConnectApiCredLimits.seeWorked: line 208, column 1"
+    },
+    {
+      "name": "seeWritesAroundStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: create worked | before start dml 1 rows 1 callouts 0 soql 0 | started dml 0 rows 0 callouts 0 soql 0 | create inside worked | inside dml 1 rows 1 callouts 0 soql 0 | stopped dml 1 rows 1 callouts 0 soql 0",
+      "stackTrace": "Class.Tst_ConnectApiCredLimits.done: line 12, column 1\nClass.Tst_ConnectApiCredLimits.seeWritesAroundStartTest: line 279, column 1"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "inherited"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "no cause"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "inherited"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "no cause"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "inherited"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "inner"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "inherited"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "both"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "inner"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "code"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "no cause"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "flag"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "by flag"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "no cause"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "date"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "by date"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "pair"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "pair"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "by pair"
+    }
+  ],
+  "exception": null
+}

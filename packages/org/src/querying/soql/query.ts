@@ -13,12 +13,18 @@ import { arranged, shaped } from './shape.ts';
 import { admit } from './validate.ts';
 
 export function query(run: OrgRun, querier: Querier, q: Query): Answer {
-  if (q.mode === 'system') return inMode(run, 'system', () => query(run, querier, { ...q, mode: undefined }));
-  if (q.userMode) return inMode(run, 'user', () => query(run, querier, { ...q, userMode: undefined }));
-  if (q.securityEnforced) return inMode(run, 'securityEnforced', () => query(run, querier, { ...q, securityEnforced: undefined }));
+  return inQueryMode(run, querier, q, answer);
+}
+
+type Read = (sub: Query) => ApexObject[];
+
+export function inQueryMode<T>(run: OrgRun, querier: Querier, q: Query, answering: (at: Asking, q: Query, read: Read) => T): T {
+  if (q.mode === 'system') return inMode(run, 'system', () => inQueryMode(run, querier, { ...q, mode: undefined }, answering));
+  if (q.userMode) return inMode(run, 'user', () => inQueryMode(run, querier, { ...q, userMode: undefined }, answering));
+  if (q.securityEnforced) return inMode(run, 'securityEnforced', () => inQueryMode(run, querier, { ...q, securityEnforced: undefined }, answering));
   const at = asking(run, querier);
-  const read = (sub: Query) => query(run, querier, sub).rows;
-  return at.access.defaultsToSystem() ? inMode(run, 'system', () => answer(at, q, read)) : answer(at, q, read);
+  const read: Read = (sub) => query(run, querier, sub).rows;
+  return at.access.defaultsToSystem() ? inMode(run, 'system', () => answering(at, q, read)) : answering(at, q, read);
 }
 
 export function countedQuery(run: OrgRun, querier: Querier, q: Query): ApexObject[] {
@@ -27,7 +33,7 @@ export function countedQuery(run: OrgRun, querier: Querier, q: Query): ApexObjec
   return rows;
 }
 
-function answer(at: Asking, written: Query, read: (sub: Query) => ApexObject[]): Answer {
+function answer(at: Asking, written: Query, read: Read): Answer {
   const d = describeOf(at, written.from);
   const unprefixed = unqualified(d, written);
   admit(at, d, unprefixed);

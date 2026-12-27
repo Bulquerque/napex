@@ -2,29 +2,26 @@
 
 import type { Run } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { NotImplementedError, nullPointer, ref, unreadSettings, type ApexException, type ApexObject, type Census, type FeatureParameter, type RenderedEmail, type RunnableTrigger, type ApexType, type FlowRunnerPort, type InvocableAction, type JsonValue, type NativeContext, type OrgSettings, type SObjectDescribe, type SourceLoc, type StackFrame, type TriggerEvent, type TriggerFailure, type Value } from '@napex/apex-model';
+import { NotImplementedError, nullPointer, ref, unreadSettings, type ApexException, type ApexObject, type Census, type FeatureParameter, type RenderedEmail, type RunnableTrigger, type ApexType, type FlowRunnerPort, type InvocableAction, type JsonValue, type NativeContext, type OrgSettings, type Query, type SObjectDescribe, type SObjectLookup, type SourceLoc, type StackFrame, type TriggerEvent, type TriggerFailure, type Value, enumConstant } from '@napex/apex-model';
 import { itemsOf, mapEntriesOf } from '@napex/apex-values';
 import type { ProgramPort } from '@napex/apex-model/host';
 import { allClasses, buildClass, groupMethods, namespaceOf } from '@napex/apex-type-checker';
 import { endsTriggerAsDmlError } from '../run/catchable.ts';
-import { enumConstant } from '../operators/literals.ts';
 import { exceptionObject, testFailure } from '../run/exceptions.ts';
-import { dynamicQuery } from '../database/soql.ts';
+import { dynamicQuery, nameAt, queryOf } from '../database/soql.ts';
 import { searchText } from '../database/sosl.ts';
-import { equals, stringify, hashCode } from '../operators/value-semantics.ts';
-import { declaredTypeOf } from '../types/static-types.ts';
-import type { Calling } from '../program/scope.ts';
+import { equals, equalsMethod, stringify, hashCode, systemEquals, systemHashCode } from '../operators/value-semantics.ts';
 import { lookupClass, madeFromSource, nativeClassOfObject, sobjectType } from '../program/classes.ts';
-import { findTypeByName } from '../types/typing.ts';
+import { findTypeByName, isInstanceOfType } from '../types/typing.ts';
 import { blankUser, newUser } from '../calls/construct.ts';
 import { ready, enumValues } from '../calls/members.ts';
 import { newNative } from '../calls/native-objects.ts';
-import { copy, userFields } from '../calls/objects.ts';
+import { copy, userFields, userMethods } from '../calls/objects.ts';
 import { callMethod } from '../calls/calls.ts';
 import { nested } from '../calls/frames.ts';
 import { createStub } from '../calls/stubs.ts';
 import { newWithoutArguments } from '../calls/new-instance.ts';
-import { assignableType } from '../types/subtyping.ts';
+import { subtype } from '../types/subtyping.ts';
 import { invocableOf } from '../calls/invocable.ts';
 import { adoptValue } from '../run/adopt.ts';
 import { constructionOf } from '../calls/construction.ts';
@@ -35,6 +32,11 @@ function triggerOn(rt: Run, t: A.TriggerDecl, sobject: string): boolean {
   return name.toLowerCase() === sobject.toLowerCase();
 }
 
+function messageOf(rt: Run, err: ApexException, loc: SourceLoc): string | null {
+  const message = callMethod(rt, { t: 'Ref', v: exceptionObject(rt, err) }, 'getMessage', [], loc);
+  return message?.t === 'String' ? message.v : null;
+}
+
 function runTrigger(rt: Run, t: Run['program']['triggers'][number]): TriggerFailure | null {
   const unit = rt.unitOf(new Map(t.unit.classes.flatMap((d) => allClasses(buildClass(d)))), groupMethods(t.unit.methods), t.apiVersion ?? undefined);
   return rt.inUnit(unit, t.loc, (): TriggerFailure | null => {
@@ -43,7 +45,8 @@ function runTrigger(rt: Run, t: Run['program']['triggers'][number]): TriggerFail
       return null;
     } catch (err) {
       if (!endsTriggerAsDmlError(err)) throw err;
-      return { trigger: t.name, ...testFailure(rt, err), ...((err as ApexException).triggerChain && { chain: (err as ApexException).triggerChain }) };
+      const retry = err.type === 'eventbus.RetryableException' ? { retry: { message: messageOf(rt, err, t.loc) } } : {};
+      return { trigger: t.name, ...testFailure(rt, err), ...(err.triggerChain && { chain: err.triggerChain }), ...retry };
     }
   });
 }
@@ -56,13 +59,11 @@ export class CallContext implements NativeContext, ProgramPort {
   readonly loc: SourceLoc;
   private readonly stack: StackFrame[] | undefined;
   private readonly caller: Run['callerFrame'];
-  private readonly calling: Calling | undefined;
-  constructor(rt: Run, loc: SourceLoc, stack: StackFrame[] | undefined, calling: Calling | undefined) {
+  constructor(rt: Run, loc: SourceLoc, stack: StackFrame[] | undefined) {
     this.rt = rt;
     this.loc = loc;
     this.stack = stack;
     this.caller = rt.callerFrame;
-    this.calling = calling;
   }
   get tracing(): boolean {
     return this.rt.tracing;
@@ -76,12 +77,14 @@ export class CallContext implements NativeContext, ProgramPort {
   equals(a: Value, b: Value): boolean {
     return equals(this.rt, a, b);
   }
+  equalsMethod(a: Value, b: Value): boolean | undefined {
+    return equalsMethod(this.rt, a, b);
+  }
+  systemEquals(a: Value, b: Value): boolean {
+    return systemEquals(this.rt, a, b);
+  }
   toString(v: Value): string {
     return stringify(this.rt, v);
-  }
-  declaredType(_args: Value[], i: number): string | undefined {
-    const { calling } = this;
-    return calling && declaredTypeOf(this.rt.program, calling.site.exprs[i]!, calling.owner, calling.site.b, calling.script);
   }
   call(self: Value, method: string, args: Value[]): Value {
     if (self === null) throw nullPointer();
@@ -116,6 +119,9 @@ export class CallContext implements NativeContext, ProgramPort {
   hashCode(v: Value): number {
     return hashCode(this.rt, v);
   }
+  systemHashCode(v: Value): number {
+    return systemHashCode(this.rt, v);
+  }
   newObject(type: ApexType, native: unknown): Value {
     return ref({ type, fields: new Map(), native });
   }
@@ -125,11 +131,14 @@ export class CallContext implements NativeContext, ProgramPort {
   callerNamespace(): string | undefined {
     return namespaceOf(this.rt.currentClass());
   }
-  findType(name: string): ApexType | null {
-    return findTypeByName(this.rt.program, name);
+  namespaceRequired(name: string): boolean {
+    return this.rt.program.natives.namespaceRequired(name);
+  }
+  findType(name: string, opts?: { byName: true }): ApexType | null {
+    return findTypeByName(this.rt.program, name, opts?.byName);
   }
   isAssignable(to: ApexType, from: ApexType): boolean {
-    return assignableType(this.rt.program, to, from, this.loc);
+    return subtype(this.rt.program, from, to, this.loc);
   }
   construct(type: ApexType, args: Value[]): Value {
     const { rt, loc } = this;
@@ -142,7 +151,10 @@ export class CallContext implements NativeContext, ProgramPort {
   runState<T>(key: object, init: () => T, carry?: (state: T, next: NativeContext) => T): T {
     return this.rt.state(key, init, carry);
   }
-  sobject(name: string, opts?: { describing?: true }): SObjectDescribe | undefined {
+  classState<T>(key: object, init: () => T): T {
+    return this.rt.classState(key, init);
+  }
+  sobject(name: string, opts?: SObjectLookup): SObjectDescribe | undefined {
     return sobjectType(this.rt.program, name, opts);
   }
   hasPage(name: string): boolean {
@@ -151,6 +163,12 @@ export class CallContext implements NativeContext, ProgramPort {
   customLabel(name: string): string | undefined {
     if (!this.rt.program.labels) throw new NotImplementedError(`custom label '${name}' (the project has no labels source)`, this.loc, 'project-data');
     return this.rt.program.labels.get(name.toLowerCase());
+  }
+  labelTranslated(key: string): boolean {
+    return this.rt.program.translatedLabels?.has(key) ?? false;
+  }
+  projectNamespace(): string | undefined {
+    return this.rt.program.namespace;
   }
   featureParameters(): ReadonlyMap<string, FeatureParameter> {
     return this.rt.program.featureParameters ?? new Map();
@@ -215,6 +233,9 @@ export class CallContext implements NativeContext, ProgramPort {
   invocable(className: string): InvocableAction | undefined {
     return invocableOf(this.rt, className, this.loc);
   }
+  freshStatics(): void {
+    this.rt.freshStatics();
+  }
   onOwnStack(loc: SourceLoc, run: (ctx: NativeContext) => void): void {
     this.rt.onOwnStack(loc, () => run(this.rt.context(loc)));
   }
@@ -222,10 +243,15 @@ export class CallContext implements NativeContext, ProgramPort {
     return copy(this.rt, v);
   }
   instanceOf(v: Value, type: string): boolean {
-    return v !== null && takes(this.rt.program, type, v);
+    if (v === null) return false;
+    const generic = type.includes('<') ? findTypeByName(this.rt.program, type) : null;
+    return generic ? isInstanceOfType(this.rt.program, v, generic, this.loc) : takes(this.rt.program, type, v);
   }
   query(text: string, binds?: Map<string, Value> | null): Value {
     return dynamicQuery(this.rt, text, this.loc, binds ?? null, this.caller);
+  }
+  parseQuery(text: string, binds?: Map<string, Value> | null): Query {
+    return queryOf(this.rt, text, this.loc, binds ?? null, this.caller);
   }
   renderEmailTemplate(templateId: string | null, whoId: string | null, whatId: string | null): RenderedEmail {
     const render = this.rt.program.natives.emailRenderer;
@@ -233,7 +259,7 @@ export class CallContext implements NativeContext, ProgramPort {
     return render(this, templateId, whoId, whatId);
   }
   sosl(text: string): ReturnType<NativeContext['sosl']> {
-    return searchText(text, this.loc);
+    return searchText(text, this.loc, (name) => nameAt(this.rt, name, this.caller));
   }
   enumName(obj: ApexObject): string | undefined {
     return enumConstant(obj)?.name;
@@ -244,6 +270,14 @@ export class CallContext implements NativeContext, ProgramPort {
     if (cls?.decl.typeKind !== 'enum') return undefined;
     const constant = enumValues(rt, cls).find((c) => enumConstant(c)!.name === name);
     return constant && ref(constant);
+  }
+  enumType(type: string): ReturnType<NativeContext['enumType']> {
+    const { rt } = this;
+    const cls = lookupClass(rt.program, type, undefined);
+    if (cls) return cls.decl.typeKind === 'enum' ? { native: undefined, constants: enumValues(rt, cls).map(ref) } : undefined;
+    const native = rt.program.natives.findClass(type);
+    if (!native?.enumConstants) return undefined;
+    return { native: native.name.includes('.') ? native.name : `${native.namespace}.${native.name}`, constants: native.enumConstants.map(ref) };
   }
   enumValue(type: string, name: string): Value {
     const constant = this.rt.program.natives.findClass(type)?.enumConstants?.find((c) => enumConstant(c)!.name === name);
@@ -264,6 +298,9 @@ export class CallContext implements NativeContext, ProgramPort {
   }
   userFields(obj: ApexObject): ReturnType<NativeContext['userFields']> {
     return userFields(this.rt, obj);
+  }
+  userMethods(obj: ApexObject, name: string): ReturnType<NativeContext['userMethods']> {
+    return userMethods(this.rt, obj, name);
   }
   classIsGlobal(type: ApexType): boolean | undefined {
     const cls = type.args.length ? undefined : lookupClass(this.rt.program, type.name, undefined);

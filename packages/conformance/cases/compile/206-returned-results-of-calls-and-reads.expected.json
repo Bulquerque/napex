@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_Rn_00","problem":{"message":"Illegal conversion from Object to String","line":4}},
+    {"name":"Sb_Rn_01","problem":{"message":"Illegal conversion from Object to String","line":3}},
+    {"name":"Sb_Rn_02","problem":{"message":"Illegal conversion from Object to String","line":3}},
+    {"name":"Sb_Rn_03","problem":{"message":"Illegal conversion from SObject to Account","line":3}},
+    {"name":"Sb_Rn_04","problem":{"message":"Illegal conversion from SObject to Account","line":3}},
+    {"name":"Sb_Rn_05","problem":{"message":"Illegal conversion from Object to Integer","line":3}},
+    {"name":"Sb_Rn_06","problem":{"message":"Illegal conversion from Object to String","line":3}},
+    {"name":"Sb_Rn_07","problem":{"message":"Illegal conversion from SObject to Account","line":3}},
+    {"name":"Sb_Rn_08","problem":{"message":"Illegal conversion from Integer to String","line":3}},
+    {"name":"Sb_Rn_09","problem":{"message":"Illegal conversion from Object to String","line":3}},
+    {"name":"Sb_Rn_10","problem":{"message":"Illegal conversion from Object to String","line":3}},
+    {"name":"Sb_Rn_11","problem":{"message":"Illegal conversion from Integer to String","line":3}},
+    {"name":"Sb_Rn_12","problem":{"message":"Illegal conversion from String to Integer","line":3}},
+    {"name":"Sb_Rn_13","problem":{"message":"Illegal conversion from Integer to String","line":3}},
+    {"name":"Sb_Rn_14","problem":{"message":"Illegal conversion from String to Integer","line":3}},
+    {"name":"Sb_Rn_15","problem":{"message":"Illegal conversion from Datetime to String","line":3}},
+    {"name":"Sb_Rn_16","problem":null},
+    {"name":"Sb_Rn_17","problem":{"message":"Illegal conversion from Double to Integer","line":3}}
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "text true true true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "integer true false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "integer long true true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "long true true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "integer decimal true true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "long decimal true true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "decimal true true false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "double true true true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "integer double true true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "near false true false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "boolean true false false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "integer text false false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "date true false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "datetime true true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "date datetime true true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "time true false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "id true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "id text true true true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "text of ids true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "blob true false"
+    }
+  ],
+  "exception": null
+}

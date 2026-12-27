@@ -46,7 +46,7 @@ describe('runTests', () => {
       return rt.runTests('T').methods.map((m) => m.message ?? m.outcome);
     };
     const a = `public class Helper { public static Integer count = 1; public String name() { return 'a'; } }`;
-    const b = `public class Helper { public static Integer count = 2; public virtual class Inner {} public String name() { return 'b'; } }`;
+    const b = `public class Helper { public static Integer count = 2; public virtual class Nested {} public String name() { return 'b'; } }`;
     for (const _ of [1, 2]) {
       expect(run(a, 'a1')).toEqual(['Pass']);
       expect(run(b, 'b2')).toEqual(['Pass']);

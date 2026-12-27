@@ -5,6 +5,7 @@ import {
   AnonymousUnitContext,
   TriggerUnitContext,
   CompilationUnitContext,
+  type ApexParser,
   PrimaryExpressionContext,
   SoslPrimaryContext,
 } from '@apexdevtools/apex-parser';
@@ -16,6 +17,8 @@ import { mapSoql } from './map/soql.ts';
 import { mapSosl } from './map/sosl.ts';
 import { textBlockOpeningProblem } from './map/text-block.ts';
 import { blankFromAs } from './map/from-as.ts';
+import { parsedAroundReserved, reservedAt, type Token } from './map/reserved-names.ts';
+import { nameCollectionReceivers } from './map/collection-receiver.ts';
 
 export class ApexSyntaxError extends Error {
   readonly errors: { line: number; col: number; message: string; org?: true }[];
@@ -32,6 +35,7 @@ export class ApexSyntaxError extends Error {
 
 class CollectingListener extends ApexErrorListener {
   errors: { line: number; col: number; message: string; org?: true }[] = [];
+  reserved: Token | undefined;
   override syntaxError(recognizer: Parameters<ApexErrorListener['syntaxError']>[0], offending: Parameters<ApexErrorListener['syntaxError']>[1], line: number, column: number, msg: string, e: Parameters<ApexErrorListener['syntaxError']>[5]): void {
     const stream = (recognizer as { _input?: { LT?(k: number): { text: string } | undefined } })._input;
     const before = typeof offending === 'object' ? stream?.LT?.(-1)?.text : undefined;
@@ -40,6 +44,7 @@ class CollectingListener extends ApexErrorListener {
       return;
     }
     const found = typeof offending === 'object' ? (offending as { text?: string } | undefined)?.text : undefined;
+    if (!this.errors.length) this.reserved = reservedAt(recognizer, offending);
     super.syntaxError(recognizer, offending, line, column, this.asWritten ? msg : shortened(msg, found), e);
   }
   readonly source: string;
@@ -65,8 +70,10 @@ function shortened(msg: string, found: string | undefined): string {
 function makeParser(source: string, file: string, { asWritten = false } = {}) {
   const listener = new CollectingListener(source, asWritten);
   const { parser } = ApexParserFactory.createLexerAndParser(blankFromAs(source), listener);
+  nameCollectionReceivers(parser);
   return {
     parser,
+    listener,
     check() {
       if (listener.errors.length) throw new ApexSyntaxError(listener.errors, file);
     },
@@ -78,12 +85,22 @@ export function parseTypeDecl(source: string, file = '<class>'): A.ClassDecl | A
 }
 
 function parseTypeDeclUncached(source: string, file: string): A.ClassDecl | A.Unsupported {
-  const { parser, check } = makeParser(source, file);
-  const unit: CompilationUnitContext = parser.compilationUnit();
-  check();
-  const m = new Mapper(file);
-  const td = unit.typeDeclaration();
-  return mapTypeDecl(m, td, td.modifier_list()) ?? m.unsupported('top-level type', td);
+  return namedUnit(source, file, (parser) => parser.compilationUnit(), (m, unit: CompilationUnitContext) => {
+    const td = unit.typeDeclaration();
+    return mapTypeDecl(m, td, td.modifier_list()) ?? m.unsupported('top-level type', td);
+  });
+}
+
+function namedUnit<U, R>(source: string, file: string, read: (parser: ApexParser) => U, map: (m: Mapper, unit: U) => R): R {
+  const { parsed, words, confirm } = parsedAroundReserved(source, (text) => {
+    const made = makeParser(text, file);
+    return { ...made, unit: read(made.parser) };
+  });
+  const m = new Mapper(file, words);
+  const mapped = map(m, parsed.unit);
+  confirm(m.restored);
+  if (m.refusals.length) throw new ApexSyntaxError(m.refusals.sort((a, b) => a.line - b.line || a.col - b.col), file);
+  return mapped;
 }
 
 export function parseClass(source: string, file = '<class>'): A.ClassDecl {
@@ -122,16 +139,14 @@ export function parseAnonymous(source: string, file = '<anonymous>'): A.Anonymou
 }
 
 function parseAnonymousUncached(source: string, file: string): A.AnonymousUnit {
-  const { parser, check } = makeParser(source, file);
-  const unit: AnonymousUnitContext = parser.anonymousUnit();
-  check();
-  const m = new Mapper(file);
-  const members = unit.anonymousBlock().anonymousBlockMember_list().map((member) => ({
-    statement: member.statement(),
-    decl: member.anonymousMemberDeclaration(),
-    modifiers: member.modifier_list(),
-  }));
-  return mapUnit(m, members, unit);
+  return namedUnit(source, file, (parser) => parser.anonymousUnit(), (m, unit: AnonymousUnitContext) => {
+    const members = unit.anonymousBlock().anonymousBlockMember_list().map((member) => ({
+      statement: member.statement(),
+      decl: member.anonymousMemberDeclaration(),
+      modifiers: member.modifier_list(),
+    }));
+    return mapUnit(m, members, unit);
+  });
 }
 
 export function parseTrigger(source: string, file = '<trigger>'): A.TriggerDecl {
@@ -139,16 +154,14 @@ export function parseTrigger(source: string, file = '<trigger>'): A.TriggerDecl 
 }
 
 function parseTriggerUncached(source: string, file: string): A.TriggerDecl {
-  const { parser, check } = makeParser(source, file);
-  const unit: TriggerUnitContext = parser.triggerUnit();
-  check();
-  const m = new Mapper(file);
-  const [name, sobject] = unit.id_list().map((id) => id.getText());
-  const events = unit.triggerCase_list().map((c) => `${c.BEFORE() ? 'before' : 'after'} ${c.getChild(1)!.getText().toLowerCase()}` as A.TriggerEvent);
-  const members = unit.triggerBlock().triggerBlockMember_list().map((member) => ({
-    statement: member.statement(),
-    decl: member.triggerMemberDeclaration(),
-    modifiers: member.modifier_list(),
-  }));
-  return { kind: 'Trigger', name: name!, sobject: sobject!, events, unit: mapUnit(m, members, unit.triggerBlock()), loc: m.loc(unit) };
+  return namedUnit(source, file, (parser) => parser.triggerUnit(), (m, unit: TriggerUnitContext) => {
+    const [name, sobject] = unit.id_list().map((id) => id.getText());
+    const events = unit.triggerCase_list().map((c) => `${c.BEFORE() ? 'before' : 'after'} ${c.getChild(1)!.getText().toLowerCase()}` as A.TriggerEvent);
+    const members = unit.triggerBlock().triggerBlockMember_list().map((member) => ({
+      statement: member.statement(),
+      decl: member.triggerMemberDeclaration(),
+      modifiers: member.modifier_list(),
+    }));
+    return { kind: 'Trigger', name: name!, sobject: sobject!, events, unit: mapUnit(m, members, unit.triggerBlock()), loc: m.loc(unit) };
+  });
 }

@@ -1,0 +1,223 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ec name 0 ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the developerName field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ec name 1 ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the developerName field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ec name 2 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Name: The External Credential API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ec name 3 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Name: The External Credential API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ec name 4 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Cannot create a new component with the namespace: Sb.  Only components in the same namespace as the organization can be created through the API"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ec name 5 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Name: The External Credential API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ec name 6 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Name: The External Credential API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ec name 7 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Name: The External Credential API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "ec name 8 = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run206xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run206 8\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run206xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ec name 9 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Value too long for field: fullName maximum length is:80"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run206e\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run206e label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run206e\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "nc name 0 ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the developerName field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "nc name 1 ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the developerName field in the request payload."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "nc name 2 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Name: The Named Credential API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "nc name 3 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Name: The Named Credential API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "nc name 4 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Cannot create a new component with the namespace: Sb.  Only components in the same namespace as the organization can be created through the API"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "nc name 5 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Name: The Named Credential API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "nc name 6 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Name: The Named Credential API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "nc name 7 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Name: The Named Credential API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "nc name 8 = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run206xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run206e\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run206e label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run206e\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run206n 8\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run206xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "nc name 9 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Value too long for field: fullName maximum length is:80"
+    },
+    {
+      "line": 139,
+      "level": "DEBUG",
+      "message": "ec label 41 = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run206l\",\"id\":\"0pt+15\",\"masterLabel\":\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run206l\"}"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "ec label 81 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Value too long for field: MasterLabel maximum length is:80"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "ec label empty ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the masterLabel field in the request payload."
+    },
+    {
+      "line": 139,
+      "level": "DEBUG",
+      "message": "principal name with space = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run206q\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run206q label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb bad name\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run206q\"}"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "nc label 81 ! ConnectApi.ConnectApiException [FIELD_INTEGRITY_EXCEPTION] Value too long for field: MasterLabel maximum length is:80"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "url 0 ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the calloutUrl field in the request payload."
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "url 1 ! ConnectApi.ConnectApiException [INVALID_INPUT] Endpoint needs to be in full URL form"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "url 2 ! ConnectApi.ConnectApiException [INVALID_INPUT] The URL must start with \"https://\"."
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "url 3 ! ConnectApi.ConnectApiException [INVALID_INPUT] The URL must start with \"https://\"."
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "url 4 ! ConnectApi.ConnectApiException [INVALID_INPUT] Endpoint needs to be in full URL form"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "url 5 ! ConnectApi.ConnectApiException [INVALID_INPUT] Endpoint needs to be in full URL form"
+    },
+    {
+      "line": 164,
+      "level": "DEBUG",
+      "message": "url 6 = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com/\",\"customHeaders\":[],\"developerName\":\"Sb_Run206u6\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run206e\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run206e label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run206e\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run206u6 label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run206u6\"}"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "unknown external credential ! ConnectApi.ConnectApiException [NOT_FOUND] The Sb_Run206nope External Credential doesn't exist."
+    },
+    {
+      "line": 139,
+      "level": "DEBUG",
+      "message": "second ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run206f\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run206f label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run206f\"}"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "two external credentials ! ConnectApi.ConnectApiException [INVALID_API_INPUT] You must specify exactly one external credential."
+    },
+    {
+      "line": 312,
+      "level": "DEBUG",
+      "message": "clean named deleted"
+    },
+    {
+      "line": 312,
+      "level": "DEBUG",
+      "message": "clean named deleted"
+    },
+    {
+      "line": 304,
+      "level": "DEBUG",
+      "message": "clean Sb_Run206e deleted"
+    },
+    {
+      "line": 304,
+      "level": "DEBUG",
+      "message": "clean Sb_Run206f deleted"
+    },
+    {
+      "line": 304,
+      "level": "DEBUG",
+      "message": "clean Sb_Run206l deleted"
+    },
+    {
+      "line": 304,
+      "level": "DEBUG",
+      "message": "clean Sb_Run206q deleted"
+    },
+    {
+      "line": 304,
+      "level": "DEBUG",
+      "message": "clean Sb_Run206xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx deleted"
+    }
+  ],
+  "exception": null
+}

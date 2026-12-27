@@ -1,0 +1,438 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "provider: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp410, id=1IP9O0000004SSL, label=Sb_Idp410, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp410, userInfoUrl=null]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "with pkce: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize?audience=sb, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp410Pkce, id=1IP9O0000004SSP, label=Sb_Idp410Pkce, parameters=(ConnectApi.ExternalAuthIdentityProviderParameter[buildVersion=68.0, parameterName=PkceEnabled, parameterType=IdentityProviderOptions, parameterValue=true, sequenceNumber=null], ConnectApi.ExternalAuthIdentityProviderParameter[buildVersion=68.0, parameterName=prompt, parameterType=AuthorizeRequestQueryParameter, parameterValue=consent, sequenceNumber=1]), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp410Pkce, userInfoUrl=null]"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "plain: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=(ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientId, credentialValue=sb-dummy-id, encrypted=false], ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientSecret, credentialValue=null, encrypted=true])]"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "plain json: {\"credentials\":[{\"credentialName\":\"clientId\",\"credentialValue\":\"sb-dummy-id\",\"encrypted\":false},{\"credentialName\":\"clientSecret\",\"encrypted\":true}]}"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "pkce: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=(ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientId, credentialValue=sb-dummy-id, encrypted=false], ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientSecret, credentialValue=null, encrypted=true])]"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "pkce json: {\"credentials\":[{\"credentialName\":\"clientId\",\"credentialValue\":\"sb-dummy-id\",\"encrypted\":false},{\"credentialName\":\"clientSecret\",\"encrypted\":true}]}"
+    },
+    {
+      "line": 139,
+      "level": "DEBUG",
+      "message": "plain: created"
+    },
+    {
+      "line": 139,
+      "level": "DEBUG",
+      "message": "scoped: created"
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named: https://example.com/authorize"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named response_type = code"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named client_id = sb-dummy-id"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named state = length 460 other"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named prompt = login"
+    },
+    {
+      "line": 254,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named again: https://example.com/authorize"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named again response_type = code"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named again client_id = sb-dummy-id"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named again redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named again state = length 464 base64url"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named again prompt = login"
+    },
+    {
+      "line": 254,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named again counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 262,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Named differs: state"
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each: https://example.com/authorize"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each response_type = code"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each client_id = sb-dummy-id"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each state = length 462 other"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each prompt = login"
+    },
+    {
+      "line": 254,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each again: https://example.com/authorize"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each again response_type = code"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each again client_id = sb-dummy-id"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each again redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each again state = length 456 base64url"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each again prompt = login"
+    },
+    {
+      "line": 254,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each again counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 262,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Ec Sb_Each differs: state"
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named: https://example.com/authorize"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named audience = sb?response_type=code"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named client_id = sb-dummy-id"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named scope = read+write"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named code_challenge = length 43 base64url"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named code_challenge_method = S256"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named state = length 584 base64url"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named prompt = consent"
+    },
+    {
+      "line": 254,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named again: https://example.com/authorize"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named again audience = sb?response_type=code"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named again client_id = sb-dummy-id"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named again redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named again scope = read+write"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named again code_challenge = length 43 base64url"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named again code_challenge_method = S256"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named again state = length 584 base64url"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named again prompt = consent"
+    },
+    {
+      "line": 254,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named again counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 262,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named differs: code_challenge"
+    },
+    {
+      "line": 262,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Named differs: state"
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each: https://example.com/authorize"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each audience = sb?response_type=code"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each client_id = sb-dummy-id"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each scope = read+write"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each code_challenge = length 43 base64url"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each code_challenge_method = S256"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each state = length 574 other"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each prompt = consent"
+    },
+    {
+      "line": 254,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 249,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each again: https://example.com/authorize"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each again audience = sb?response_type=code"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each again client_id = sb-dummy-id"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each again redirect_uri = https%3A%2F%2F<host>%2Fservices%2Fextidp%2Fcallback"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each again scope = read+write"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each again code_challenge = length 43 base64url"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each again code_challenge_method = S256"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each again state = length 604 other"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each again prompt = consent"
+    },
+    {
+      "line": 254,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each again counted 1 dml, 1 rows, 0 soql, 0 callouts"
+    },
+    {
+      "line": 262,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each differs: code_challenge"
+    },
+    {
+      "line": 262,
+      "level": "DEBUG",
+      "message": "Sb_Idp410Scoped Sb_Each differs: state"
+    },
+    {
+      "line": 267,
+      "level": "DEBUG",
+      "message": "{authenticationUrl, externalCredential, principalName, principalType}"
+    },
+    {
+      "line": 269,
+      "level": "DEBUG",
+      "message": "ConnectApi.OAuthCredentialAuthUrl[buildVersion=68.0, authenticationUrl=https://example.com/authorize"
+    },
+    {
+      "line": 321,
+      "level": "DEBUG",
+      "message": "plain: deleted"
+    },
+    {
+      "line": 321,
+      "level": "DEBUG",
+      "message": "pkce: deleted"
+    }
+  ],
+  "exception": null
+}

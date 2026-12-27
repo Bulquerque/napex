@@ -1,0 +1,202 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "c1 false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "c2 -1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "c5 false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "c6 -1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "c7 false"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "c8 false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "c9 false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "s1 true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "s3 System.StringException: Invalid id: "
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "s4 System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "s5 false"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "s6 false"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "s7 false"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "m1 true"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "m3 System.StringException: Invalid id: "
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "e1 true"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "e2 true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "e3 true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "e4 false"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "e5 false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "e6 false"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "e7 false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "l1 false"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "l2 false"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "l3 false"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "l4 true"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "l5 false"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "l6 false"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "l8 System.StringException: Invalid id: x"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "l9 System.StringException: Invalid id: x"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "l10 System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "l11 false"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "l12 true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "l13 false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "l14 System.StringException: Invalid id: x"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "l15 System.StringException: Invalid id: x"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "l16 System.StringException: Invalid id: x"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "l17 System.StringException: Invalid id: 000000000000000"
+    }
+  ],
+  "exception": {
+    "type": "System.AssertException",
+    "message": "Assertion Failed: Expected: (001000000000001AAA), Actual: (001000000000001)",
+    "line": 58
+  }
+}

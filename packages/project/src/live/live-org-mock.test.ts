@@ -39,7 +39,7 @@ write('force-app/classes/Fetch.cls', `public class Fetch implements Queueable, D
 write(
   'force-app/classes/OtherTest.cls',
   `@IsTest private class OtherTest {
-    private class Inner implements System.HttpCalloutMock { public HttpResponse respond(HttpRequest q) { HttpResponse r = new HttpResponse(); r.setBody('inner'); return r; } }
+    private class Nested implements System.HttpCalloutMock { public HttpResponse respond(HttpRequest q) { HttpResponse r = new HttpResponse(); r.setBody('inner'); return r; } }
     class NeedsArgument implements HttpCalloutMock { NeedsArgument(String s) {} public HttpResponse respond(HttpRequest q) { return null; } }
     abstract class Base implements HttpCalloutMock {}
   }`,
@@ -55,7 +55,7 @@ const call = (method: string): CallOutcome => org.call({ className: 'Rates', met
 
 describe('callouts', () => {
   it('lists the mock classes that can be made without arguments', () => {
-    expect(org.calloutMocks()).toEqual(['OtherTest.Inner', 'RatesMock']);
+    expect(org.calloutMocks()).toEqual(['OtherTest.Nested', 'RatesMock']);
   });
 
   it('are refused without a mock, and the message says how to name one', () => {
@@ -78,7 +78,7 @@ describe('callouts', () => {
   it('are answered in a queued job by the mock of the call that queued it', () => {
     org.setCalloutMock('RatesMock');
     call('later');
-    org.setCalloutMock('OtherTest.Inner');
+    org.setCalloutMock('OtherTest.Nested');
     expect(org.runJobs().map((j) => j.outcome)).toEqual([{ kind: 'result', value: null }]);
     expect(org.records('Account').records.map((r) => r.name)).toEqual(['GET 1']);
   });
@@ -89,7 +89,7 @@ describe('callouts', () => {
   });
 
   it('are answered by an inner class too, and by none when the mock is taken away', () => {
-    org.setCalloutMock('OtherTest.Inner');
+    org.setCalloutMock('OtherTest.Nested');
     expect(call('get')).toEqual({ kind: 'result', value: 'inner' });
     org.setCalloutMock(undefined);
     expect(call('get').kind).toBe('gap');

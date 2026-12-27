@@ -18,6 +18,7 @@ export interface FlowFormula {
   record?: ApexObject;
   elements?: Readonly<Record<string, { object: SObjectDescribe; record?: ApexObject }>>;
   prior?: ApexObject;
+  entry?: boolean;
   formulas?: Readonly<Record<string, string>>;
   what: string;
 }
@@ -28,6 +29,17 @@ export interface RecordFlowRun {
   event: 'insert' | 'update' | 'delete';
   flows: readonly string[];
   rows: readonly RecordFlowRow[];
+}
+
+export interface EventFlowRun {
+  flow: string;
+  events: readonly ApexObject[];
+}
+
+export interface UnbuiltFlowStart {
+  flow: string;
+  object: SObjectDescribe;
+  row: RecordFlowRow;
 }
 
 export interface RecordFlowError {

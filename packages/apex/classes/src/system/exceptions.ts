@@ -1,4 +1,5 @@
 // Exception and the System exception classes; state lives in the `native` slot, shared by user classes that extend Exception.
+import { identityMethods } from '@napex/apex-values';
 import { statusCode } from '../database/database-results.ts';
 import {
   ApexException,
@@ -8,6 +9,7 @@ import {
   integer,
   string,
   type ApexObject,
+  type NativeConstructor,
   type NativeContext,
   type NativeInstanceMethod,
   type StackFrame,
@@ -21,6 +23,7 @@ import type { DmlRow } from '@napex/org/saving';
 interface ExceptionState {
   message: string | null;
   cause: Value;
+  causeSet?: boolean;
   line: number | null;
   stack: StackFrame[];
   raised: boolean;
@@ -68,10 +71,29 @@ const SYSTEM_EXCEPTIONS = [
   'UnexpectedException',
   'XmlException',
 ];
+
+const RAISED_ONLY = ['FatalCursorException', 'SerializationException', 'UnsupportedOperationException'];
+
+export function gapConstructors(name: string): NativeConstructor[] {
+  return [[], ['String'], ['Exception'], ['String', 'Exception']].map((params) => ({
+    params,
+    impl: (ctx) => {
+      throw new NotImplementedError(`constructing a ${name}`, ctx.loc);
+    },
+  }));
+}
+
 function state(self: Value): ExceptionState {
   const s = (self as { t: 'Ref'; v: ApexObject }).v.native as ExceptionState | undefined;
   if (!s) throw new Error(`exception object without state: ${(self as { v: ApexObject }).v.type.name}`);
   return s;
+}
+
+function stackTrace(ctx: NativeContext, self: Value): string {
+  const { stack: frames, noApexFrame, cause } = state(self);
+  if (noApexFrame) throw new NotImplementedError('getStackTraceString() of a cause chain without an Apex frame', ctx.loc);
+  const own = frames.map((f) => (f.system ? '(System Code)' : `${f.name}: line ${f.line}, column 1`)).join('\n');
+  return cause === null ? own : `${own}\nCaused by\n${stackTrace(ctx, cause)}`;
 }
 
 function init(ctx: NativeContext, self: ApexObject, message: string | null, cause: Value) {
@@ -79,6 +101,14 @@ function init(ctx: NativeContext, self: ApexObject, message: string | null, caus
   self.native = s;
 }
 
+const messageOrDefault = (ctx: NativeContext, self: ApexObject, message: Value): string | null => stringIn(message) ?? (ctx.qualifiedTypeName(self).startsWith('System.') ? SCRIPT_THROWN : null);
+
+const EXCEPTION_CONSTRUCTORS: NativeConstructor[] = [
+  { params: [], impl: (ctx, self) => init(ctx, self, SCRIPT_THROWN, null) },
+  { params: ['String'], impl: (ctx, self, [m]) => init(ctx, self, messageOrDefault(ctx, self, m ?? null), null) },
+  { params: ['Exception'], impl: (ctx, self, [c]) => init(ctx, self, SCRIPT_THROWN, c ?? null) },
+  { params: ['String', 'Exception'], impl: (ctx, self, [m, c]) => init(ctx, self, messageOrDefault(ctx, self, m ?? null), c ?? null) },
+];
 
 const method = (params: string[], returns: string, impl: NativeInstanceMethod['impl']): NativeInstanceMethod => ({ params, returns, impl });
 
@@ -88,17 +118,13 @@ export const exceptionsClasses = defineNativeClasses({
     r.defineClass('Exception', {
       namespace: 'System',
       extensible: true,
-      constructors: [
-        { params: [], impl: (ctx, self) => init(ctx, self, SCRIPT_THROWN, null) },
-        { params: ['String'], impl: (ctx, self, [m]) => init(ctx, self, stringIn(m), null) },
-        { params: ['Exception'], impl: (ctx, self, [c]) => init(ctx, self, SCRIPT_THROWN, c ?? null) },
-        { params: ['String', 'Exception'], impl: (ctx, self, [m, c]) => init(ctx, self, stringIn(m), c ?? null) },
-      ],
+      constructors: EXCEPTION_CONSTRUCTORS,
       raised(ctx, self, error) {
-        const s: ExceptionState = { message: error.message, cause: null, line: error.noApexFrame ? -1 : (error.loc?.line ?? null), stack: ctx.callStack(), raised: true, data: error.data, noApexFrame: error.noApexFrame };
+        const s: ExceptionState = { message: error.nullMessage ? null : error.message, cause: null, line: error.noApexFrame ? -1 : (error.loc?.line ?? null), stack: ctx.callStack(), raised: true, data: error.data, noApexFrame: error.noApexFrame };
         self.native = s;
       },
       instance: {
+        ...identityMethods,
         getMessage: method([], 'String', (_, self) => {
           const m = state(self).message;
           return m === null ? null : string(m);
@@ -111,16 +137,18 @@ export const exceptionsClasses = defineNativeClasses({
           return integer(line);
         }),
         getCause: method([], 'Exception', (_, self) => state(self).cause),
-        initCause: method(['Exception'], 'Exception', (ctx, self, [c]) => {
+        initCause: method(['Exception'], 'void', (ctx, self, [c]) => {
           const s = state(self);
-          if (s.cause !== null) throw new NotImplementedError('initCause() on an exception that already has a cause', ctx.loc);
+          if (s.causeSet) throw new ApexException('System.TypeException', 'Cause has already been set');
+          if (s.cause !== null) throw new NotImplementedError('initCause() on an exception constructed with a cause', ctx.loc);
           s.cause = c ?? null;
-          return self;
+          s.causeSet = s.cause !== null;
+          return null;
         }),
         getStackTraceString: method([], 'String', (ctx, self) => {
-          const { stack: frames, noApexFrame } = state(self);
-          if (noApexFrame) return string('External entry point');
-          return string(frames.map((f) => (f.system ? '(System Code)' : `${f.name}: line ${f.line}, column 1`)).join('\n'));
+          const { noApexFrame, cause } = state(self);
+          if (noApexFrame && cause === null) return string('External entry point');
+          return string(stackTrace(ctx, self));
         }),
         toString: method([], 'String', (ctx, self) => {
           const s = state(self);
@@ -131,6 +159,9 @@ export const exceptionsClasses = defineNativeClasses({
       },
     });
     for (const name of SYSTEM_EXCEPTIONS) r.defineClass(name, { namespace: 'System', superclass: 'Exception' });
+    for (const name of RAISED_ONLY) r.defineClass(name, { namespace: 'System', superclass: 'Exception', exactConstructors: true, constructors: gapConstructors(`System.${name}`) });
+
+    r.defineClass('eventbus.RetryableException', { superclass: 'Exception', extensible: true, namespaceRequired: true, exactConstructors: true, constructors: EXCEPTION_CONSTRUCTORS });
 
     r.defineClass('AuraHandledException', {
       namespace: 'System',

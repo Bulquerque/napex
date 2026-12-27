@@ -10,6 +10,11 @@ import {
   sobjectOf,
   string,
   idFromText,
+  toId,
+  idsBesideTexts,
+  readAsIds,
+  asString,
+  temporalOf,
   type ApexObject,
   type ApexType,
   type NativeConstructor,
@@ -141,7 +146,7 @@ function unrecordedWrites(what: string): NotImplementedError {
 }
 
 function readOnlyCollection(): ApexException {
-  return uncatchableFinal('Collection is read-only', null);
+  return Object.assign(uncatchableFinal('Collection is read-only', null), { noApexFrame: true });
 }
 
 function newIterator(ctx: NativeContext, elementType: ApexType, state: IteratorState): Value {
@@ -164,8 +169,8 @@ function iterate(items: Value[], mod: () => number): IteratorState {
   };
 }
 
-const listIterator = (s: ListState) => iterate([...s.items], () => s.mod);
-const storeIterator = (s: SetState) => iterate(s.store.entries().map((e) => e.key), () => (s.keysOf ? (s.ownChanges ?? 0) : s.store.mod));
+const listIterator = (s: ListState) => ({ ...iterate([...s.items], () => s.mod), over: 'List' });
+const storeIterator = (s: SetState) => ({ ...iterate(s.store.entries().map((e) => e.key), () => (s.keysOf ? (s.ownChanges ?? 0) : s.store.mod)), over: 'Set' });
 
 type Methods = Record<string, NativeInstanceMethod | NativeInstanceMethod[]>;
 
@@ -191,7 +196,8 @@ function checkStore(ctx: NativeContext, self: Value, items: Value[], what: () =>
   const t = typeArg(self, 0);
   if (t.args.length) return;
   const own = t.name.toLowerCase();
-  if (items.some((x) => { const got = storedType(x); return got !== undefined && got.toLowerCase() !== own && !ctx.instanceOf(x, t.name); })) {
+  const typeStored = own === 'integer' || own === 'long' ? (x: Value) => (x === null ? undefined : x.t) : storedType;
+  if (items.some((x) => { const got = typeStored(x); return got !== undefined && got.toLowerCase() !== own && !ctx.instanceOf(x, t.name); })) {
     throw new ApexException('System.TypeException', `Collection store exception ${what()} to ${formatTight(self)}`);
   }
 }
@@ -215,6 +221,14 @@ function deepCloneList(ctx: NativeContext, self: Value, flags: Value[]): Value {
   return ctx.newObject(obj.type, { items, mod: 0 } satisfies ListState);
 }
 
+function listedAs(ctx: NativeContext, element: Value, searched: Value): boolean {
+  if (element === null) return searched === null;
+  if (searched === null) return ctx.systemEquals(element, searched);
+  if (element.t !== searched.t) return ctx.equalsMethod(element, searched) ?? false;
+  const [one, other] = [temporalOf(element), temporalOf(searched)];
+  return (!one || !other || one.kind === other.kind) && sameValue(ctx, element, searched);
+}
+
 const listMethods: Methods = {
   ...shared('List'),
   clone: { params: [], returns: 'List<T>', impl: (ctx, self) => cloneCollection(ctx, self) },
@@ -230,7 +244,7 @@ const listMethods: Methods = {
       returns: 'void',
       impl: (ctx, self, [x]) => {
         const s = listState(self);
-        checkStore(ctx, self, [x!], () => `adding ${storedType(x!)}`);
+        checkStore(ctx, self, [x!], () => `adding ${storedType(x!) ?? x!.t}`);
         s.items.push(x!);
         s.mod++;
       },
@@ -241,7 +255,7 @@ const listMethods: Methods = {
       impl: (ctx, self, [i, x]) => {
         const s = listState(self);
         const at = index(i!);
-        checkStore(ctx, self, [x!], () => `adding ${storedType(x!)}`);
+        checkStore(ctx, self, [x!], () => `adding ${storedType(x!) ?? x!.t}`);
         checkBounds(at, s.items.length);
         s.items.splice(at, 0, x!);
         s.mod++;
@@ -269,12 +283,12 @@ const listMethods: Methods = {
       const { items } = listState(self);
       const at = index(i!);
       checkBounds(at, items.length);
-      checkStore(ctx, self, [x!], () => `adding ${storedType(x!)}`);
+      checkStore(ctx, self, [x!], () => `adding ${storedType(x!) ?? x!.t}`);
       items[at] = x!;
     },
   },
-  contains: { params: ['T'], returns: 'Boolean', impl: (ctx, self, [x]) => boolean(listState(self).items.some((e) => sameValue(ctx, x!, e))) },
-  indexOf: { params: ['T'], returns: 'Integer', impl: (ctx, self, [x]) => integer(listState(self).items.findIndex((e) => sameValue(ctx, x!, e))) },
+  contains: { params: ['T'], takesTextAsWritten: true, returns: 'Boolean', impl: (ctx, self, [x]) => boolean(listState(self).items.some((e) => listedAs(ctx, e, x!))) },
+  indexOf: { params: ['T'], takesTextAsWritten: true, returns: 'Integer', impl: (ctx, self, [x]) => integer(listState(self).items.findIndex((e) => listedAs(ctx, e, x!))) },
   remove: {
     params: ['Integer'],
     returns: 'T',
@@ -361,7 +375,7 @@ const setConstructors: NativeConstructor[] = [
 
 function setSource(self: ApexObject, items: Value[]): Value[] {
   if (self.type.args[0]?.name !== 'Id') return items;
-  return items.map((v) => (v?.t === 'String' ? string(idFromText(v.v)) : v));
+  return items.map((v) => (v?.t === 'String' ? (v.id ? toId(v) : string(idFromText(v.v))) : v));
 }
 
 function storeOf(ctx: NativeContext, keys: Value[]): HashStore {
@@ -437,6 +451,7 @@ const setMethods: Methods = {
       if (!isA(other!, 'Set')) return boolean(false);
       const a = setState(self).store;
       const b = setState(other!).store;
+      if (a.size === b.size && idsBesideTexts(self, other) === 'Set') readAsIds(itemsOf(other)!, true);
       return boolean(a.size === b.size && a.entries().every((e) => !!b.find(ctx, e.key)));
     },
   },
@@ -477,7 +492,7 @@ const mapConstructors: NativeConstructor[] = [
         const id = state.fields.get('id')?.value ?? (state.eventId === undefined ? null : string(state.eventId));
         if (id === null) throw new ApexException('System.ListException', `Row with null Id at index: ${i}`);
         if (store.find(ctx, id)) throw new ApexException('System.ListException', `Row with duplicate Id at index: ${i}`);
-        store.put(ctx, id, rec);
+        store.put(ctx, asString(id), rec);
       });
       self.native = { store } satisfies MapState;
     },
@@ -487,7 +502,7 @@ const mapConstructors: NativeConstructor[] = [
 const mapMethods: Methods = {
   ...shared('Map'),
   deepClone: { params: [], returns: 'Map<K,V>', impl: (ctx, self) => ctx.newObject((self as { t: 'Ref'; v: ApexObject }).v.type, { store: deepCloneValues(ctx, mapState(self).store) } satisfies MapState) },
-  put: { params: ['K', 'V'], returns: 'V', impl: (ctx, self, [k, v]) => (k === null && delete mapState(self).nullKeyHidden, writableMap(self).store.put(ctx, k!, v!) ?? null) },
+  put: { params: ['K', 'V'], returns: 'V', impl: (ctx, self, [k, v]) => (k === null && delete mapState(self).nullKeyHidden, writableMap(self).store.put(ctx, asString(k!), v!) ?? null) },
   putAll: [
     {
       params: ['Map<K,V>'],
@@ -522,7 +537,7 @@ const mapMethods: Methods = {
     params: [],
     returns: 'List<V>',
     impl: (ctx, self) =>
-      ctx.newObject({ name: 'List', args: [typeArg(self, 1)] }, { items: (delete mapState(self).nullKeyHidden, mapState(self).store).entries().map((e) => e.value), mod: 0 } satisfies ListState),
+      ctx.newObject({ name: 'List', args: [typeArg(self, 1)] }, { items: (delete mapState(self).nullKeyHidden, mapState(self).store).entries().map((e) => asString(e.value)), mod: 0 } satisfies ListState),
   },
   equals: {
     params: ['Object'],
@@ -531,7 +546,9 @@ const mapMethods: Methods = {
       if (!isA(other!, 'Map')) return boolean(false);
       const a = mapState(self).store;
       const b = mapState(other!).store;
+      const unlike = a.size > 0 && (idsBesideTexts(self, other) ?? idsBesideTexts(other, self)) === 'Map';
       return boolean(
+        !unlike &&
         a.size === b.size &&
           a.entries().every((e) => {
             const found = b.find(ctx, e.key);

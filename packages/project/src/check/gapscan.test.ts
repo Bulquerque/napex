@@ -89,6 +89,21 @@ describe('ranking and scope', () => {
   });
 });
 
+describe('automations that are not built', () => {
+  const META = 'xmlns="http://soap.sforce.com/2006/04/metadata"';
+  const dir = () =>
+    projectFolder({
+      'force-app/main/default/classes/T.cls': '@IsTest class T { @IsTest static void t() { } }',
+      'force-app/main/default/assignmentRules/Case.assignmentRules-meta.xml': `<AssignmentRules ${META}><assignmentRule><fullName>Route</fullName><active>true</active></assignmentRule><assignmentRule><fullName>Old</fullName><active>false</active></assignmentRule></AssignmentRules>`,
+      'force-app/main/default/flows/Notify.flow-meta.xml': `<Flow ${META}><processMetadataValues><name>ObjectType</name><value><stringValue>Account</stringValue></value></processMetadataValues><processType>Workflow</processType><status>Active</status></Flow>`,
+    });
+
+  it('lists the active ones of the project, and none for one test class, whose saves it cannot tell', () => {
+    expect(findGaps({ folder: dir() }).automations).toEqual(['Process Builder process Notify on Account', 'assignment rule Route on Case']);
+    expect(findGaps({ folder: dir(), root: 'T' }).automations).toEqual([]);
+  });
+});
+
 describe('what one test class can reach', () => {
   const AT = 'force-app/main/default';
   const uses = (name: string) => `public class ${name} { public static void go(HttpRequest q) { q.madeUp${name}(); } }`;

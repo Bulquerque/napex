@@ -1,0 +1,178 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "e315209ed0e7c94f74a65c99f6eadc1e"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "73ee240742a2255b5cafa898b8c7b098"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "600d07a3b9b2c4e4082153d6d1707aa6"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": ""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "b00981ab26ad1dd938ce1cdac17a9be6"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "2c9769bc0db3afead1030dcf4da166c9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "de1df0cad008c7c4631ab141b15e87a0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "secret"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "c38f66b3f2c34ae2d9fe685a2542dd8bd02f051672c5893b8a91160781756006"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "9b5884f05b02892f1cdc6d16a859fea7845de89a7ac26f8f66c61bd99fafc54f"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "ce1cf3a4e3b87b139ba3cff10ace35b606d96b2e184bf22b73d31ba4be14d8c9"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "0123456789abcdef"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "b0002a44bc2832c00766022c2c10cd623010fe656768e1e8b3b3f19f6d431b4d313261bfd1864f488d71efc098d869ce"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "c7b88ab113db5b00402d8e9debcf7a3ba7876eb6119e49e1ea88016881c86e86fb12e06bd60557e371c70e0bd112a912"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "1cdfd562dfb33a7bb167d95dbfd79f7c7fa98094a49681d7e8b5acef46074125bb06010373e454e22bf0ffff8825d43f"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Napex encrypts this, two blocks and a bit."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "b00981ab26ad1dd938ce1cdac17a9be6"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2c9769bc0db3afead1030dcf4da166c9"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "de1df0cad008c7c4631ab141b15e87a0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "aes128"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'aes128'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'aes128'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Aes128"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'Aes128'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'Aes128'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "aes128-cbc"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'aes128-cbc'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'aes128-cbc'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AES128-cbc"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES128-cbc'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES128-cbc'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Aes128-Cbc"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'Aes128-Cbc'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'Aes128-Cbc'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    }
+  ],
+  "exception": null
+}

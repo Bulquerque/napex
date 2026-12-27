@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_StContainsInteger","problem":{"message":"Method does not exist or incorrect signature: void contains(Integer) from the type String","line":5}},
+    {"name":"Sb_StContainsObject","problem":{"message":"Method does not exist or incorrect signature: void contains(Object) from the type String","line":4}},
+    {"name":"Sb_StContainsId","problem":null},
+    {"name":"Sb_StContainsNull","problem":null},
+    {"name":"Sb_StIndexOfInteger","problem":{"message":"Method does not exist or incorrect signature: void indexOf(Integer) from the type String","line":4}},
+    {"name":"Sb_StIndexOfFromLong","problem":{"message":"Method does not exist or incorrect signature: void indexOf(String, Long) from the type String","line":4}},
+    {"name":"Sb_StLeftText","problem":{"message":"Method does not exist or incorrect signature: void left(String) from the type String","line":4}},
+    {"name":"Sb_StLeftLong","problem":{"message":"Method does not exist or incorrect signature: void left(Long) from the type String","line":4}},
+    {"name":"Sb_StLeftDecimal","problem":{"message":"Method does not exist or incorrect signature: void left(Decimal) from the type String","line":4}},
+    {"name":"Sb_StLeftObject","problem":{"message":"Method does not exist or incorrect signature: void left(Object) from the type String","line":4}},
+    {"name":"Sb_StLeftNull","problem":null},
+    {"name":"Sb_StSubstringLong","problem":{"message":"Method does not exist or incorrect signature: void substring(Long) from the type String","line":4}},
+    {"name":"Sb_StEqualsIgnoreCaseId","problem":null},
+    {"name":"Sb_StEqualsIgnoreCaseInteger","problem":{"message":"Method does not exist or incorrect signature: void equalsIgnoreCase(Integer) from the type String","line":4}},
+    {"name":"Sb_StEqualsInteger","problem":null},
+    {"name":"Sb_StCompareToId","problem":null},
+    {"name":"Sb_StCompareToInteger","problem":{"message":"Method does not exist or incorrect signature: void compareTo(Integer) from the type String","line":4}},
+    {"name":"Sb_StStartsWithInteger","problem":{"message":"Method does not exist or incorrect signature: void startsWith(Integer) from the type String","line":4}},
+    {"name":"Sb_StSplitObject","problem":{"message":"Method does not exist or incorrect signature: void split(Object) from the type String","line":4}},
+    {"name":"Sb_StReplaceInteger","problem":{"message":"Method does not exist or incorrect signature: void replace(String, Integer) from the type String","line":4}},
+    {"name":"Sb_StRepeatText","problem":{"message":"Method does not exist or incorrect signature: void repeat(String) from the type String","line":4}},
+    {"name":"Sb_StRepeatCount","problem":null},
+    {"name":"Sb_StLeftPadLong","problem":{"message":"Method does not exist or incorrect signature: void leftPad(Long) from the type String","line":4}},
+    {"name":"Sb_StUpperOfId","problem":null},
+    {"name":"Sb_StRemoveStartObject","problem":{"message":"Method does not exist or incorrect signature: void removeStart(Object) from the type String","line":4}},
+    {"name":"Sb_StAbbreviateText","problem":{"message":"Method does not exist or incorrect signature: void abbreviate(String) from the type String","line":4}},
+    {"name":"Sb_StIdReceiverContains","problem":null},
+    {"name":"Sb_StLiteralReceiver","problem":{"message":"Method does not exist or incorrect signature: void contains(Boolean) from the type String","line":4}}
+  ]
+}

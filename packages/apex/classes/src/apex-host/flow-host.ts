@@ -1,13 +1,13 @@
 // The Flow runner's host as a running Apex program fills it: what an interview saves, queries, evaluates and reads through it.
 
-import { nullPointer } from '@napex/apex-model';
+import { ApexException, nullPointer } from '@napex/apex-model';
 import { programOf } from '@napex/apex-model/host';
-import type { ApexObject, FlowFormula, NativeContext, Query, Value} from '@napex/apex-model';
+import type { ApexObject, FlowFormula, LoggedEmail, NativeContext, Query, Value} from '@napex/apex-model';
 import { evaluateFlowFormula, flowClock, userRoleField } from '@napex/org/formulas';
-import { runningTimeZone } from '@napex/org/records';
+import { runningTimeZone, undoPoint } from '@napex/org/records';
 import { formulaHostOf, orgRun, querierOf } from './apex-org-run.ts';
 import { queryMany } from '@napex/org/querying';
-import { save, type Verb } from '@napex/org/saving';
+import { logEmail, save, type Verb } from '@napex/org/saving';
 import { saveHost } from './apex-save-host.ts';
 
 export function entriesOf(ctx: NativeContext, map: Value): [Value, Value][] {
@@ -33,11 +33,21 @@ export const flowHost = (ctx: NativeContext) => ({
   customLabel: (name: string) => programOf(ctx).customLabel(name),
   invocable: (className: string) => programOf(ctx).invocable(className),
   renderEmailTemplate: (templateId: string, whoId: string | null, whatId: string | null) => programOf(ctx).renderEmailTemplate(templateId, whoId, whatId),
+  logEmail: (mail: LoggedEmail) => logEmail(saveHost(ctx), mail),
   listOf: (object: string, rows: ApexObject[]) => orgRun(ctx).host.listOf(object, rows),
   textList: (items: Value[]) => ctx.listOf('String', items),
   entriesOf: (map: Value) => entriesOf(ctx, map),
   textOf: (value: Value) => ctx.toString(value),
   equals: (a: Value, b: Value) => ctx.equals(a, b),
+  undoneIfItFails: <T>(work: () => T): T => {
+    const before = undoPoint(orgRun(ctx));
+    try {
+      return work();
+    } catch (err) {
+      if (err instanceof ApexException) before.refuse();
+      throw err;
+    }
+  },
   warn: (message: string) => ctx.warn(message),
   runningTest: () => ctx.runningTest(),
 });

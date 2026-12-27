@@ -5,7 +5,7 @@ import { type ApexObject, type ApexType, type NativeInstanceMethod, NotImplement
 import type { Calling, Frame } from '../program/scope.ts';
 import { type Exec, type Method, Run, type Body } from '../run/run.ts';
 import { typeRefText, type UserClass } from '@napex/apex-type-checker';
-import { convert } from '../types/convert.ts';
+import { asElement, convert } from '../types/convert.ts';
 import { nativeClassOf } from '../program/classes.ts';
 import { pickNativeOverload } from '../types/overload-types.ts';
 import type { NativeClass } from '../program/registry.ts';
@@ -63,7 +63,7 @@ export function nativeMethod(rt: Run, self: Exclude<Value, null>, name: string, 
 }
 
 export function callNative(rt: Run, m: NativeInstanceMethod, self: Exclude<Value, null>, args: Value[], loc: SourceLoc): Value {
-  const converted = self.t === 'Ref' ? toTypeArgs(rt, self.v, m.params, args) : args;
+  const converted = self.t === 'Ref' ? toTypeArgs(rt, self.v, m, args) : args;
   rt.descend();
   try {
     return m.impl(rt.context(loc), self, converted) ?? null;
@@ -74,16 +74,16 @@ export function callNative(rt: Run, m: NativeInstanceMethod, self: Exclude<Value
 
 export const typeArgSlots = (native: NativeClass | undefined, params: readonly string[]): number[] => params.map((p) => native?.typeParams.indexOf(p) ?? -1);
 
-export function asTypeArgs(rt: Run, given: readonly ApexType[], slots: readonly number[], args: Value[]): Value[] {
+export function asTypeArgs(rt: Run, given: readonly ApexType[], slots: readonly number[], args: Value[], takesTextAsWritten?: boolean): Value[] {
   return args.map((a, i) => {
     const t = given[slots[i]!];
-    return t ? convert(rt.program, a, t.name) : a;
+    return t && !(takesTextAsWritten && a?.t === 'String') ? asElement(a, convert(rt.program, a, t.name)) : a;
   });
 }
 
-function toTypeArgs(rt: Run, obj: ApexObject, params: readonly string[], args: Value[]): Value[] {
+function toTypeArgs(rt: Run, obj: ApexObject, { params, takesTextAsWritten }: NativeInstanceMethod, args: Value[]): Value[] {
   if (!obj.type.args.length || !args.length) return args;
-  return asTypeArgs(rt, obj.type.args, typeArgSlots(rt.program.natives.findClass(obj.type.name), params), args);
+  return asTypeArgs(rt, obj.type.args, typeArgSlots(rt.program.natives.findClass(obj.type.name), params), args, takesTextAsWritten);
 }
 
 export function localsFor(rt: Run, body: Body, args: readonly Value[]): Value[] {

@@ -1,0 +1,41 @@
+// instanceof and casts through Object of iterators and of the collections a map hands out.
+List<String> out = new List<String>();
+Map<String, Object> values = new Map<String, Object>();
+values.put('List<Object>.iterator', new List<Object>().iterator());
+values.put('List<SObject>.iterator', new List<SObject>().iterator());
+values.put('List<Account>.iterator', new List<Account>().iterator());
+values.put('List<Contact>.iterator', new List<Contact>().iterator());
+values.put('List<String>.iterator', new List<String>().iterator());
+values.put('List<Id>.iterator', new List<Id>().iterator());
+values.put('List<Integer>.iterator', new List<Integer>().iterator());
+values.put('List<Long>.iterator', new List<Long>().iterator());
+values.put('List<Decimal>.iterator', new List<Decimal>().iterator());
+values.put('List<Double>.iterator', new List<Double>().iterator());
+values.put('List<Base>.iterator', new List<Sb_TaTypes.Base>().iterator());
+values.put('List<Child>.iterator', new List<Sb_TaTypes.Child>().iterator());
+values.put('List<Face>.iterator', new List<Sb_TaTypes.Face>().iterator());
+values.put('Set<Object>.iterator', new Set<Object>().iterator());
+values.put('Set<SObject>.iterator', new Set<SObject>().iterator());
+values.put('Set<Account>.iterator', new Set<Account>().iterator());
+values.put('Set<Contact>.iterator', new Set<Contact>().iterator());
+values.put('Set<String>.iterator', new Set<String>().iterator());
+values.put('Set<Id>.iterator', new Set<Id>().iterator());
+values.put('Set<Integer>.iterator', new Set<Integer>().iterator());
+values.put('Set<Long>.iterator', new Set<Long>().iterator());
+values.put('Set<Decimal>.iterator', new Set<Decimal>().iterator());
+values.put('Set<Double>.iterator', new Set<Double>().iterator());
+values.put('Set<Base>.iterator', new Set<Sb_TaTypes.Base>().iterator());
+values.put('Set<Child>.iterator', new Set<Sb_TaTypes.Child>().iterator());
+values.put('Set<Face>.iterator', new Set<Sb_TaTypes.Face>().iterator());
+values.put('Map<Id, Account>.keySet', new Map<Id, Account>().keySet());
+values.put('Map<Id, Account>.values', new Map<Id, Account>().values());
+values.put('Map<String, Integer>.values', new Map<String, Integer>().values());
+values.put('Map<Id, Account>.keySet.iterator', new Map<Id, Account>().keySet().iterator());
+values.put('Map<Id, Account>.values.iterator', new Map<Id, Account>().values().iterator());
+values.put('List<SObject> of an Account iterator', new List<SObject>{ new Account(Name = 'a') }.iterator());
+values.put('List<String> of no Id iterator', new List<String>{ 'x' }.iterator());
+for (String label : values.keySet()) {
+  System.debug(label + ' ' + Sb_TaProbe.probe(values.get(label)));
+  System.debug(label + ' ' + Sb_TaProbe.cast(values.get(label)));
+}
+for (String n : Sb_TaProbe.names) System.debug(n);

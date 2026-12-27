@@ -1,0 +1,213 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT Owner.Type, COUNT(Id) n FROM Case GROUP BY Owner.Type ORDER BY Owner.Type"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Type=Queue, n=1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Type=User, n=1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT Owner.Type t, Owner.Name nm, COUNT(Id) n FROM Case GROUP BY Owner.Type, Owner.Name ORDER BY Owner.Type DESC"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "t=User, nm=me, n=1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "t=Queue, nm=Aaa Sb Own Queue, n=1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT Owner.Username, COUNT(Id) n FROM Case GROUP BY Owner.Username ORDER BY Owner.Username NULLS LAST"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Username=Aaa Sb Own Queue, n=1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Username=me, n=1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Id) n FROM Case GROUP BY Owner.Name ORDER BY Owner.Name"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "n=1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "n=1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT MIN(Owner.Name) lo, COUNT(Owner.Name) c, COUNT_DISTINCT(Owner.Name) d FROM Case"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "lo=Aaa Sb Own Queue, c=2, d=2"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT What.Name, COUNT(Id) n FROM Task GROUP BY What.Name ORDER BY What.Name"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Name=null, n=1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Name=Sb Own Account, n=1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT What.Type, COUNT(Id) n FROM Task GROUP BY What.Type ORDER BY What.Type"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Type=null, n=1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Type=Account, n=1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT Owner.Name, COUNT(Id) FROM Case GROUP BY OwnerId"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.QueryException: Field must be grouped or aggregated: Name"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Id) FROM Case GROUP BY OwnerId ORDER BY Owner.Name"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.QueryException: Ordered field must be grouped or aggregated: Name"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Id) FROM Case GROUP BY OwnerId HAVING Owner.Name != null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.QueryException: HAVING expression must be grouped or aggregated"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT Owner.Name, COUNT(Owner.Name) FROM Case GROUP BY Owner.Name"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.QueryException: Grouped field should not be aggregated: Name"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT Subject, Owner.Name, COUNT(Id) FROM Case GROUP BY Subject, Owner.Name ORDER BY Subject"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Subject=mine, Name=me, expr0=1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Subject=queued, Name=Aaa Sb Own Queue, expr0=1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT Owner.Nope, COUNT(Id) FROM Case GROUP BY Owner.Nope"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.QueryException: Invalid field: 'Owner.Nope'"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Id) FROM Case GROUP BY Owner.Nope"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.QueryException: No such column 'Nope' on entity 'Name'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT Nope, COUNT(Id) FROM Case GROUP BY Nope"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.QueryException: Invalid field: 'Nope'"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT Account.Nope, COUNT(Id) FROM Case GROUP BY Account.Nope"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.QueryException: Invalid field: 'Account.Nope'"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SELECT Owner.Nope FROM Case"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.QueryException: No such column 'Nope' on entity 'Name'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    }
+  ],
+  "exception": null
+}

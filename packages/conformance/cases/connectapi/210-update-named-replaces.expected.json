@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run210\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run210 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run210\"}"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "a = {\"calloutOptions\":{\"allowMergeFieldsInBody\":true,\"allowMergeFieldsInHeader\":true,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[{\"headerName\":\"X-One\",\"headerValue\":\"one\",\"id\":\"0pv+15\",\"sequenceNumber\":1},{\"headerName\":\"X-Two\",\"headerValue\":\"two\",\"id\":\"0pv+15\",\"sequenceNumber\":2}],\"description\":\"first\",\"developerName\":\"Sb_Run210a\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run210\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run210 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run210\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run210a label\",\"parameters\":[{\"id\":\"0pv+15\",\"parameterName\":\"Sb_Namespace\",\"parameterType\":\"AllowedManagedPackageNamespaces\",\"parameterValue\":\"sbns\"}],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run210a\"}"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "label and url changed = {\"calloutOptions\":{\"allowMergeFieldsInBody\":true,\"allowMergeFieldsInHeader\":true,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://changed.example.com\",\"customHeaders\":[{\"headerName\":\"X-One\",\"headerValue\":\"one\",\"id\":\"0pv+15\",\"sequenceNumber\":1},{\"headerName\":\"X-Two\",\"headerValue\":\"two\",\"id\":\"0pv+15\",\"sequenceNumber\":2}],\"description\":\"first\",\"developerName\":\"Sb_Run210a\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run210\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run210 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run210\"}],\"id\":\"0XA+15\",\"masterLabel\":\"changed label\",\"parameters\":[{\"id\":\"0pv+15\",\"parameterName\":\"Sb_Namespace\",\"parameterType\":\"AllowedManagedPackageNamespaces\",\"parameterValue\":\"sbns\"}],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run210a\"}"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "credential id same=true"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "header id same=true"
+    },
+    {
+      "line": 137,
+      "level": "DEBUG",
+      "message": "parameter id same=true"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "optional left out = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run210a\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run210\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run210 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run210\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run210a label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run210a\"}"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "b = {\"calloutOptions\":{\"allowMergeFieldsInBody\":true,\"allowMergeFieldsInHeader\":true,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[{\"headerName\":\"X-One\",\"headerValue\":\"one\",\"id\":\"0pv+15\",\"sequenceNumber\":1},{\"headerName\":\"X-Two\",\"headerValue\":\"two\",\"id\":\"0pv+15\",\"sequenceNumber\":2}],\"description\":\"first\",\"developerName\":\"Sb_Run210b\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run210\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run210 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run210\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run210b label\",\"parameters\":[{\"id\":\"0pv+15\",\"parameterName\":\"Sb_Namespace\",\"parameterType\":\"AllowedManagedPackageNamespaces\",\"parameterValue\":\"sbns\"}],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run210b\"}"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "empty values = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run210b\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run210\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run210 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run210\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run210b label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run210b\"}"
+    },
+    {
+      "line": 216,
+      "level": "DEBUG",
+      "message": "Sb_Run210a read = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run210a\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run210\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run210 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run210\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run210a label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run210a\"}"
+    },
+    {
+      "line": 216,
+      "level": "DEBUG",
+      "message": "Sb_Run210b read = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run210b\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run210\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run210 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run210\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run210b label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run210b\"}"
+    },
+    {
+      "line": 151,
+      "level": "DEBUG",
+      "message": "empty input ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the masterLabel field in the request payload."
+    },
+    {
+      "line": 151,
+      "level": "DEBUG",
+      "message": "no masterLabel ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the masterLabel field in the request payload."
+    },
+    {
+      "line": 151,
+      "level": "DEBUG",
+      "message": "no type ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the type field in the request payload."
+    },
+    {
+      "line": 151,
+      "level": "DEBUG",
+      "message": "no calloutUrl ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the calloutUrl field in the request payload."
+    },
+    {
+      "line": 151,
+      "level": "DEBUG",
+      "message": "no calloutOptions ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the calloutOptions field in the request payload."
+    },
+    {
+      "line": 151,
+      "level": "DEBUG",
+      "message": "no externalCredentials ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the externalCredentials field in the request payload."
+    },
+    {
+      "line": 253,
+      "level": "DEBUG",
+      "message": "no developerName = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run210a\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run210\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run210 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run210\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run210a label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run210a\"}"
+    },
+    {
+      "line": 285,
+      "level": "DEBUG",
+      "message": "external empty input ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the masterLabel field in the request payload."
+    },
+    {
+      "line": 285,
+      "level": "DEBUG",
+      "message": "external no masterLabel ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the masterLabel field in the request payload."
+    },
+    {
+      "line": 285,
+      "level": "DEBUG",
+      "message": "external no protocol ! ConnectApi.ConnectApiException [REQUIRED_FIELD_MISSING] Specify the authenticationProtocol field in the request payload."
+    },
+    {
+      "line": 380,
+      "level": "DEBUG",
+      "message": "external no developerName = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run210\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run210 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run210a\",\"externalCredentials\":[],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run210a label\",\"parameters\":[],\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run210a\"},{\"customHeaders\":[],\"developerName\":\"Sb_Run210b\",\"externalCredentials\":[],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run210b label\",\"parameters\":[],\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run210b\"}],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run210\"}"
+    },
+    {
+      "line": 490,
+      "level": "DEBUG",
+      "message": "clean Sb_Run210a deleted"
+    },
+    {
+      "line": 490,
+      "level": "DEBUG",
+      "message": "clean Sb_Run210b deleted"
+    },
+    {
+      "line": 482,
+      "level": "DEBUG",
+      "message": "clean Sb_Run210 deleted"
+    }
+  ],
+  "exception": null
+}

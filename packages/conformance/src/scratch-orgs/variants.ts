@@ -54,6 +54,11 @@ export function variantSettings(name: string, dir = VARIANTS_DIR): Partial<Recor
   return settings as Record<OrgSetting, boolean>;
 }
 
+export function variantNamespace(name: string, dir = VARIANTS_DIR): string | undefined {
+  const file = join(dir, `${name}.scratch-def.json`);
+  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as { napexNamespace?: string }).napexNamespace : undefined;
+}
+
 function expectedSettings(header: CaseHeader, dir = VARIANTS_DIR): Partial<Record<OrgSetting, boolean>> {
   const out = { ...variantSettings(header.variant, dir) };
   for (const s of header.switched) out[s.setting] = s.value;

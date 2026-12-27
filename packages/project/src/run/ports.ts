@@ -6,4 +6,4 @@ import { flowHost, jobHost, jobRunner } from '@napex/apex-classes/apex-host';
 
 const jobs = jobRunner(jobHost);
 
-export const connectedPorts = (flows: ReadonlyMap<string, FlowDefinition> = new Map()): Pick<RuntimeOptions, 'flows' | 'jobs'> => ({ flows: new FlowRunner(flows, flowHost), jobs });
+export const connectedPorts = (flows: ReadonlyMap<string, FlowDefinition> = new Map(), namespaces: readonly string[] = []): Pick<RuntimeOptions, 'flows' | 'jobs'> => ({ flows: new FlowRunner(flows, flowHost, namespaces), jobs });

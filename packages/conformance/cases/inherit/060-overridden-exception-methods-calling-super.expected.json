@@ -1,0 +1,308 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "message[start]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "setMessage next"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "message[set next]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "initCause why"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "getCause"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "why"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "trace[AnonymousBlock: line 2, column 1\nCaused by\nAnonymousBlock: line 6, column 1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "1002"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "text[set next]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "text[set next]: set next"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "text[set next]: set next"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "text[set next]: set next"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb_SuperOverException"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "(text[set next]: set next)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "message[set next]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "trace[AnonymousBlock: line 2, column 1\nCaused by\nAnonymousBlock: line 6, column 1]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "1002"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "text[set next]: set next"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "message[set next]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "given"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Sb_SuperGetterException:[]: given"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb_SuperGetterException:[]: given"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Sb_SuperGetterException:[]: given"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "overridden"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "Sb_SuperGetterException:[]: given"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Sb_SuperGetterException:[]: given"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "kept"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "setMessage dropped"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "kept"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "forced"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "given cause"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "both"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "both cause"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "own"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "own"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "own: a"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "own: a"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "c own: a"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "(own: a)"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "own: null"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "own: null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "own"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "own"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "own"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "own: Script-thrown exception"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "own: Script-thrown exception"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "c own: Script-thrown exception"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "(own: Script-thrown exception)"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "own: null"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "own: null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "own"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "own"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "own"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "own: "
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "own: "
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "c own: "
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "(own: )"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "own: null"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "own: null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "own"
+    }
+  ],
+  "exception": null
+}

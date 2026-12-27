@@ -1,0 +1,343 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "one AuthorizeRequestQueryParameter: 1 parameters"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "one AuthorizeRequestQueryParameter: AuthorizeRequestQueryParameter | Sb_p | sb-value | 1"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "one RefreshRequestBodyParameter: 1 parameters"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "one RefreshRequestBodyParameter: RefreshRequestBodyParameter | Sb_p | sb-value | 1"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "one RefreshRequestHttpHeader: 1 parameters"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "one RefreshRequestHttpHeader: RefreshRequestHttpHeader | Sb_p | sb-value | 1"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "one RefreshRequestQueryParameter: 1 parameters"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "one RefreshRequestQueryParameter: RefreshRequestQueryParameter | Sb_p | sb-value | 1"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "one TokenRequestBodyParameter: 1 parameters"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "one TokenRequestBodyParameter: TokenRequestBodyParameter | Sb_p | sb-value | 1"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "one TokenRequestHttpHeader: 1 parameters"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "one TokenRequestHttpHeader: TokenRequestHttpHeader | Sb_p | sb-value | 1"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "one TokenRequestQueryParameter: 1 parameters"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "one TokenRequestQueryParameter: TokenRequestQueryParameter | Sb_p | sb-value | 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one ManagedByComponent: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one ManagedByFeature: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one SfHttpRequestExtensionName: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [INVALID_API_INPUT]"
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "several: 7 parameters"
+    },
+    {
+      "line": 128,
+      "level": "DEBUG",
+      "message": "several: IdentityProviderOptions | PkceEnabled | true | null"
+    },
+    {
+      "line": 128,
+      "level": "DEBUG",
+      "message": "several: TokenRequestBodyParameter | Sb_b | 2 | 1"
+    },
+    {
+      "line": 128,
+      "level": "DEBUG",
+      "message": "several: TokenRequestHttpHeader | Sb_a | 4 | 1"
+    },
+    {
+      "line": 128,
+      "level": "DEBUG",
+      "message": "several: TokenRequestHttpHeader | Sb_z | 1 | 3"
+    },
+    {
+      "line": 128,
+      "level": "DEBUG",
+      "message": "several: AuthorizeRequestQueryParameter | Sb_c | 5 | 1"
+    },
+    {
+      "line": 128,
+      "level": "DEBUG",
+      "message": "several: AuthorizeRequestQueryParameter | Sb_y | 3 | 2"
+    },
+    {
+      "line": 128,
+      "level": "DEBUG",
+      "message": "several: RefreshRequestBodyParameter | Sb_d | 6 | 9"
+    },
+    {
+      "line": 192,
+      "level": "DEBUG",
+      "message": "same name twice: 2 parameters"
+    },
+    {
+      "line": 193,
+      "level": "DEBUG",
+      "message": "same name twice: TokenRequestHttpHeader | Sb_p | 1 | 1"
+    },
+    {
+      "line": 193,
+      "level": "DEBUG",
+      "message": "same name twice: TokenRequestHttpHeader | Sb_p | 2 | 2"
+    },
+    {
+      "line": 211,
+      "level": "DEBUG",
+      "message": "same sequence twice: ConnectApi.ConnectApiException: The sequence number for the Sb_q External Auth Identity Provider parameter must be unique and greater than 0. [INVALID_FIELD]"
+    },
+    {
+      "line": 276,
+      "level": "DEBUG",
+      "message": "sequence zero: ConnectApi.ConnectApiException: The sequence number for the Sb_p External Auth Identity Provider parameter must be unique and greater than 0. [INVALID_FIELD]"
+    },
+    {
+      "line": 341,
+      "level": "DEBUG",
+      "message": "sequence negative: ConnectApi.ConnectApiException: The sequence number for the Sb_p External Auth Identity Provider parameter must be unique and greater than 0. [INVALID_FIELD]"
+    },
+    {
+      "line": 406,
+      "level": "DEBUG",
+      "message": "no name: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 471,
+      "level": "DEBUG",
+      "message": "no value: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 582,
+      "level": "DEBUG",
+      "message": "long value: 1 parameters"
+    },
+    {
+      "line": 583,
+      "level": "DEBUG",
+      "message": "long value: TokenRequestHttpHeader | Sb_p | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | 1"
+    },
+    {
+      "line": 647,
+      "level": "DEBUG",
+      "message": "option with sequence: 1 parameters"
+    },
+    {
+      "line": 648,
+      "level": "DEBUG",
+      "message": "option with sequence: IdentityProviderOptions | PkceEnabled | true | null"
+    },
+    {
+      "line": 712,
+      "level": "DEBUG",
+      "message": "option other case: 0 parameters"
+    },
+    {
+      "line": 777,
+      "level": "DEBUG",
+      "message": "read Many: 7 parameters"
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "read Many: IdentityProviderOptions | PkceEnabled | true | null"
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "read Many: TokenRequestBodyParameter | Sb_b | 2 | 1"
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "read Many: TokenRequestHttpHeader | Sb_a | 4 | 1"
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "read Many: TokenRequestHttpHeader | Sb_z | 1 | 3"
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "read Many: AuthorizeRequestQueryParameter | Sb_c | 5 | 1"
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "read Many: AuthorizeRequestQueryParameter | Sb_y | 3 | 2"
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "read Many: RefreshRequestBodyParameter | Sb_d | 6 | 9"
+    },
+    {
+      "line": 777,
+      "level": "DEBUG",
+      "message": "read Same: 2 parameters"
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "read Same: TokenRequestHttpHeader | Sb_p | 1 | 1"
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "read Same: TokenRequestHttpHeader | Sb_p | 2 | 2"
+    },
+    {
+      "line": 731,
+      "level": "DEBUG",
+      "message": "read Seq: ConnectApi.ConnectApiException: The Sb_Idp417Seq External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 777,
+      "level": "DEBUG",
+      "message": "read OptSeq: 1 parameters"
+    },
+    {
+      "line": 778,
+      "level": "DEBUG",
+      "message": "read OptSeq: IdentityProviderOptions | PkceEnabled | true | null"
+    },
+    {
+      "line": 777,
+      "level": "DEBUG",
+      "message": "read OptCase: 0 parameters"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted Many"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted Same"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted NoName"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted NoValue"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted Long"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted OptSeq"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted OptCase"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted n1"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted n2"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted n3"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted n4"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted n5"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted n6"
+    },
+    {
+      "line": 844,
+      "level": "DEBUG",
+      "message": "deleted n7"
+    }
+  ],
+  "exception": null
+}

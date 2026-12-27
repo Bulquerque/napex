@@ -1,0 +1,138 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "Sb_RefNamed"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "ConnectApi.Credential[buildVersion=68.0, authenticationProtocol=OAuth, authenticationProtocolVariant=null, authenticationStatus=NotConfigured, credentials={}, externalCredential=Sb_Ref501Oauth, fingerprint=null, principalName=Sb_RefNamed, principalType=NamedPrincipal, revision=null]"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "ConnectApi.Credential[buildVersion=68.0, authenticationProtocol=OAuth, authenticationProtocolVariant=null, authenticationStatus=NotConfigured, credentials={}, externalCredential=Sb_Ref501Oauth, fingerprint=null, principalName=Sb_RefNamed, principalType=NamedPrincipal, revision=null]"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "{\"authenticationProtocol\":\"OAuth\",\"authenticationStatus\":\"NotConfigured\",\"credentials\":{},\"externalCredential\":\"Sb_Ref501Oauth\",\"principalName\":\"Sb_RefNamed\",\"principalType\":\"NamedPrincipal\"}"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.Credential[buildVersion=68.0, authenticationProtocol=OAuth, authenticationProtocolVariant=null, authenticationStatus=NotConfigured, credentials={}, externalCredential=Sb_Ref501Oauth, fingerprint=null, principalName=Sb_RefNamed, principalType=NamedPrincipal, revision=null]"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "Sb_RefPerUser"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "ConnectApi.Credential[buildVersion=68.0, authenticationProtocol=OAuth, authenticationProtocolVariant=null, authenticationStatus=NotConfigured, credentials={}, externalCredential=Sb_Ref501Oauth, fingerprint=null, principalName=Sb_RefPerUser, principalType=PerUserPrincipal, revision=null]"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: There are no existing authentication credentials to update for the principal \"Sb_RefPerUser\". Use the POST method to create them."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: There are no existing authentication credentials to update for the principal \"Sb_RefPerUser\". Use the POST method to create them."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "0 statements, 0 rows, 0 callouts"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: There are no existing authentication credentials to update for the principal \"Sb_RefPerUser\". Use the POST method to create them."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.Credential[buildVersion=68.0, authenticationProtocol=OAuth, authenticationProtocolVariant=null, authenticationStatus=NotConfigured, credentials={}, externalCredential=Sb_Ref501Oauth, fingerprint=null, principalName=Sb_RefPerUser, principalType=PerUserPrincipal, revision=null]"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 145,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 149,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    },
+    {
+      "line": 145,
+      "level": "DEBUG",
+      "message": "NotConfigured"
+    },
+    {
+      "line": 149,
+      "level": "DEBUG",
+      "message": "1 statements, 1 rows, 0 callouts"
+    }
+  ],
+  "exception": null
+}

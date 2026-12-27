@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "finalizerBridges",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 2 links: queueable 1 sees 0, finalizer 1 sees 1 / statics 2 / jobs Queueable Completed 1 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_AsyncChain.report: line 109, column 1\nClass.Tst_AsyncChain.stop: line 119, column 1\nClass.Tst_AsyncChain.finalizerBridges: line 171, column 1"
+    },
+    {
+      "name": "finalizerEnqueues",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 120 links: queueable 1 sees 0, finalizer 1 sees 1, queueable 2 sees 2, finalizer 2 sees 3, queueable 3 sees 4, finalizer 3 sees 5, queueable 58 sees 114, finalizer 58 sees 115, queueable 59 sees 116, finalizer 59 sees 117, queueable 60 sees 118, finalizer 60 sees 119 / statics 120 / jobs Queueable Completed 60 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_AsyncChain.report: line 109, column 1\nClass.Tst_AsyncChain.stop: line 119, column 1\nClass.Tst_AsyncChain.finalizerEnqueues: line 164, column 1"
+    },
+    {
+      "name": "futureFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 2 links: future 1 sees 1, queueable 2 sees 2 / statics 3 / jobs Queueable Completed 1 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_AsyncChain.report: line 109, column 1\nClass.Tst_AsyncChain.stop: line 119, column 1\nClass.Tst_AsyncChain.futureFirst: line 135, column 1"
+    },
+    {
+      "name": "queueableAlone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 2 links: queueable 1 sees 0, System.AsyncException Maximum stack depth has been reached. sees 1 / statics 2 / jobs Queueable Completed 1 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_AsyncChain.report: line 109, column 1\nClass.Tst_AsyncChain.stop: line 119, column 1\nClass.Tst_AsyncChain.queueableAlone: line 150, column 1"
+    },
+    {
+      "name": "queueableAloneWithDepth",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 2 links: queueable 1 sees 0, System.AsyncException Cannot reset Maximum Queueable Stack Depth in a queueable sees 1 / statics 2 / jobs Queueable Completed 1 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_AsyncChain.report: line 109, column 1\nClass.Tst_AsyncChain.stop: line 119, column 1\nClass.Tst_AsyncChain.queueableAloneWithDepth: line 157, column 1"
+    },
+    {
+      "name": "queueableFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 links: queueable 1 sees 1 / statics 2 / jobs Queueable Completed 1 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_AsyncChain.report: line 109, column 1\nClass.Tst_AsyncChain.stop: line 119, column 1\nClass.Tst_AsyncChain.queueableFirst: line 127, column 1"
+    },
+    {
+      "name": "twoFutures",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 4 links: future 1 sees 0, future 1 sees 1, queueable 2 sees 2, queueable 2 sees 3 / statics 4 / jobs Queueable Completed 2 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_AsyncChain.report: line 109, column 1\nClass.Tst_AsyncChain.stop: line 119, column 1\nClass.Tst_AsyncChain.twoFutures: line 143, column 1"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 import type { TriggerOp } from '../../records/index.ts';
 import type { SaveHost } from '../save-host.ts';
-import { NotImplementedError, type ApexObject, type OrgSettings, type SObjectDescribe, type TriggerChain, type Value } from '@napex/apex-model';
+import { NotImplementedError, type ApexObject, type AskedRules, type OrgSettings, type SObjectDescribe, type TriggerChain, type Value } from '@napex/apex-model';
 import type { Mark, HeldStore, StoredRecord, StoredFields, FieldError } from '../../records/index.ts';
 
 export interface DuplicateFound {
@@ -47,9 +47,10 @@ export interface DmlRow extends RowError {
 export interface SaveOptions {
   allowSave?: boolean;
   allowFieldTruncation?: boolean;
+  asksRules?: AskedRules;
 }
 
-type Entry = 'statement' | 'eventBus';
+type Entry = 'statement' | 'eventBus' | 'testData';
 
 interface SaveTerms {
   verb: Verb;

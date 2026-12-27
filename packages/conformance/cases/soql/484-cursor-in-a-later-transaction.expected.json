@@ -1,0 +1,18 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "page: Sblater-1/out, Sblater-2/in, Sblater-3/in next 4 deleted 1 records 5\nfetch: Sblater-1/out, Sblater-2/in records 5"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Completed null"
+    }
+  ],
+  "exception": null
+}

@@ -72,7 +72,10 @@ export function applyObjectMeta(obj: SObjectSchema, meta: XmlNode): void {
   const plural = childText(meta, 'pluralLabel');
   if (plural) obj.labelPlural = plural;
   if (childText(meta, 'publishBehavior') === 'PublishImmediately') obj.publishImmediately = true;
-  if (childText(meta, 'enableFeeds') === 'true') obj.feedEnabled = true;
+  const feeds = childText(meta, 'enableFeeds');
+  if (feeds) obj.feedEnabled = feeds === 'true';
+  if (childText(meta, 'enableSearch') === 'true') obj.searchable = true;
+  if (childText(meta, 'enableReports') === 'true' || childText(meta, 'deploymentStatus') === 'InDevelopment') obj.unrecordedSettings = true;
   const settingsType = childText(meta, 'customSettingsType');
   if (settingsType) {
     obj.customSetting = true;
@@ -104,6 +107,7 @@ export function applyObjectMeta(obj: SObjectSchema, meta: XmlNode): void {
       name.label = childText(nameField, 'label') ?? name.label;
       if (autoNumber) {
         Object.assign(name, compact({ autoNumber: true, defaultedOnCreate: true, displayFormat: childText(nameField, 'displayFormat'), startingNumber: num(nameField, 'startingNumber') }));
+        delete name.nillable;
         delete name.createable;
         delete name.updateable;
       }
@@ -125,6 +129,8 @@ export function picklistValue(v: XmlNode): PicklistEntry {
 function treatBlanksAs(text: string | undefined): FieldSchema['formulaTreatBlanksAs'] {
   return text === 'BlankAsZero' || text === 'BlankAsBlank' ? text : undefined;
 }
+
+const NOT_NAME_POINTING = new Set(['Lookup', 'MasterDetail', 'MetadataRelationship']);
 
 export function fieldFromXml(f: XmlNode, objectName: string, valueSets: Map<string, PicklistEntry[]>, namespace?: string): FieldSchema {
   const name = qualify(namespace, childText(f, 'fullName') ?? '');
@@ -159,7 +165,7 @@ export function fieldFromXml(f: XmlNode, objectName: string, valueSets: Map<stri
     length: type === 'string' || type === 'textarea' || type === 'url' || type === 'email' || type === 'phone' || type === 'picklist' || type === 'encryptedstring' ? (formula && type === 'string' ? 1300 : (length ?? (autoNumber ? 30 : undefined))) : undefined,
     precision: formula && (type === 'double' || type === 'currency' || type === 'percent') ? 18 : summary ? 18 : num(f, 'precision'),
     scale: num(f, 'scale'),
-    nillable: !required && type !== 'boolean' ? true : undefined,
+    nillable: !required && !autoNumber && type !== 'boolean' ? true : undefined,
     createable: writable ? true : undefined,
     updateable: writable && mdType !== 'MasterDetail' ? true : flag(f, 'reparentableMasterDetail') ? true : undefined,
     defaultedOnCreate: type === 'boolean' || autoNumber || childText(f, 'defaultValue') !== undefined || (type === 'picklist' && picklist?.some((p) => p.default)) ? true : undefined,
@@ -185,6 +191,7 @@ export function fieldFromXml(f: XmlNode, objectName: string, valueSets: Map<stri
     htmlFormatted: mdType === 'Html' ? true : undefined,
     referenceTo: referenceTo ? [referenceTo] : mdType === 'Hierarchy' ? [objectName] : undefined,
     relationshipName: referenceTo || mdType === 'Hierarchy' ? (custom ? `${name.slice(0, -3)}__r` : name.replace(/Id$/, '')) : undefined,
+    namePointingUnrecorded: type === 'reference' && !(custom && NOT_NAME_POINTING.has(mdType!)) ? true : undefined,
     cascadeDelete: mdType === 'MasterDetail' || childText(f, 'deleteConstraint') === 'Cascade' ? true : undefined,
     restrictedDelete: childText(f, 'deleteConstraint') === 'Restrict' ? true : undefined,
     defaultValue: type === 'boolean' ? childText(f, 'defaultValue') === 'true' || undefined : undefined,

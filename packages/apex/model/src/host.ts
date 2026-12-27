@@ -18,6 +18,8 @@ export interface ProgramPort {
   readonly census: Census | undefined;
   readonly tracing: boolean;
   customLabel(name: string): string | undefined;
+  labelTranslated(key: string): boolean;
+  projectNamespace(): string | undefined;
   customMetadata(type: string): readonly Readonly<Record<string, string | number | boolean | null>>[];
   cachePartitions(): readonly CachePartition[];
   orgData(): readonly SeedRecord[];
@@ -27,6 +29,7 @@ export interface ProgramPort {
   copy(v: Value): Value;
   adopt(v: Value, types?: Set<string>): Value;
   stackTraceOf(err: ApexException): string;
+  freshStatics(): void;
   onOwnStack(loc: SourceLoc, run: (ctx: NativeContext) => void): void;
 }
 

@@ -1,0 +1,10 @@
+Object before = Limits.getDatabaseTime();
+System.debug('isInteger=' + (before instanceof Integer));
+System.debug('isLong=' + (before instanceof Long));
+System.debug('start=' + Limits.getDatabaseTime());
+List<Account> accounts = new List<Account>();
+for (Integer i = 0; i < 200; i++) accounts.add(new Account(Name = 'Database time ' + i));
+insert accounts;
+System.debug('afterDml=' + Limits.getDatabaseTime());
+List<Account> found = [SELECT Id, Name FROM Account WHERE Name LIKE 'Database time %'];
+System.debug('afterQuery=' + Limits.getDatabaseTime());

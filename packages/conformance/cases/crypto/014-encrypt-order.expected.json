@@ -1,0 +1,418 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AES128-GCM"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES128-GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AES192-GCM"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES192-GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "aes256-gcm"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'aes256-gcm'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AES256-GCM "
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES256-GCM '. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AES256-GCMx"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES256-GCMx'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AES256_GCM"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES256_GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AES256GCM"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES256GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "nope-GCM"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'nope-GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "GCM"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "gcm"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'gcm'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": ""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm ''. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm ''. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "too much data"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'nope'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 32 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 32 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'nope'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 32 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "1048610"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid data. Input data is 1048610 bytes, which exceeds the limit of 1048608 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 32 bytes."
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "GCM header, key and length"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 32 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 12 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 32 bytes."
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "GCM names after the header"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES128-GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES128-GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'aes256-gcm'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'aes256-gcm'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'nope-GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'nope-GCM'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    }
+  ],
+  "exception": null
+}

@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { init, parse } from 'es-module-lexer';
+import { init, parse } from 'es-module-lexer/minimal';
 import { clientDir, packageDir } from '../packages/lightning/preview/src/modules/index.ts';
 
 const OUT = new URL('../website/src/data/supported-lightning.json', import.meta.url);
@@ -24,7 +24,7 @@ function stubsOf(): Map<string, string[]> {
   }
 }
 
-await init;
+await init();
 const published = join(packageDir('lightning-base-components')!, 'src/lightning');
 const SOURCES = { napex: [join(clientDir, 'lightning')], salesforce: [join(clientDir, '../recipes'), published] };
 const fileOf = (name: string) => {

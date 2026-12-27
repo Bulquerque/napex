@@ -458,6 +458,12 @@ export function bitwiseOfAssign(op: AssignOp): BitwiseOp | undefined {
   return isBitwiseOp(plain) ? plain : undefined;
 }
 
+export type ArithmeticOp = '+' | '-' | '*' | '/';
+
+export function arithmeticOfAssign(op: AssignOp): ArithmeticOp | undefined {
+  return op === '+=' ? '+' : op === '-=' ? '-' : op === '*=' ? '*' : op === '/=' ? '/' : undefined;
+}
+
 export interface AssignExpr {
   kind: 'Assign';
   op: AssignOp;

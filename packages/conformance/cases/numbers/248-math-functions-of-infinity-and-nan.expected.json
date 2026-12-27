@@ -1,0 +1,388 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "acos Infinity System.MathException: Invalid argument"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "acos -Infinity System.MathException: Invalid argument"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "acos NaN NaN"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "acos -0.0 1.5707963267948966"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "asin Infinity System.MathException: Invalid argument"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "asin -Infinity System.MathException: Invalid argument"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "asin NaN NaN"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "asin -0.0 -0.0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "atan Infinity 1.5707963267948966"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "atan -Infinity -1.5707963267948966"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "atan NaN NaN"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "atan -0.0 -0.0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cbrt Infinity Infinity"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cbrt -Infinity -Infinity"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cbrt NaN NaN"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cbrt -0.0 -0.0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cos Infinity NaN"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cos -Infinity NaN"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cos NaN NaN"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cos -0.0 1.0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "cosh Infinity Infinity"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "cosh -Infinity Infinity"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "cosh NaN NaN"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "cosh -0.0 1.0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "exp Infinity Infinity"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "exp -Infinity 0.0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "exp NaN NaN"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "exp -0.0 1.0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log Infinity Infinity"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log -Infinity NaN"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log NaN NaN"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log -0.0 -Infinity"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "log10 Infinity Infinity"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "log10 -Infinity NaN"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "log10 NaN NaN"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "log10 -0.0 -Infinity"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "signum Infinity 1.0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "signum -Infinity -1.0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "signum NaN NaN"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "signum -0.0 -0.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sin Infinity NaN"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sin -Infinity NaN"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sin NaN NaN"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sin -0.0 -0.0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "sinh Infinity Infinity"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "sinh -Infinity -Infinity"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "sinh NaN NaN"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "sinh -0.0 -0.0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tan Infinity NaN"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tan -Infinity NaN"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tan NaN NaN"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tan -0.0 -0.0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "tanh Infinity 1.0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "tanh -Infinity -1.0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "tanh NaN NaN"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "tanh -0.0 -0.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 Infinity Infinity 0.7853981633974483"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 Infinity -Infinity 2.356194490192345"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 Infinity NaN NaN"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 Infinity -0.0 1.5707963267948966"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 -Infinity Infinity -0.7853981633974483"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 -Infinity -Infinity -2.356194490192345"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 -Infinity NaN NaN"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 -Infinity -0.0 -1.5707963267948966"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 NaN Infinity NaN"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 NaN -Infinity NaN"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 NaN NaN NaN"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 NaN -0.0 NaN"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 -0.0 Infinity -0.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 -0.0 -Infinity -3.141592653589793"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 -0.0 NaN NaN"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "atan2 -0.0 -0.0 -3.141592653589793"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "atan2 Infinity 1.0 1.5707963267948966 0.0 -0.0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "atan2 -Infinity 1.0 -1.5707963267948966 3.141592653589793 -3.141592653589793"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "atan2 NaN 1.0 NaN NaN NaN"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "atan2 -0.0 1.0 -0.0 1.5707963267948966 -1.5707963267948966"
+    }
+  ],
+  "exception": null
+}

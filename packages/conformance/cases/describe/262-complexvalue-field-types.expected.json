@@ -1,0 +1,308 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "AIApplication.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "AIApplicationConfig.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ApexClass.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ApexClass.SymbolTable no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ApexPage.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ApexTrigger.Metadata no field"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AsyncOperationEvent.SourceEvent type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AsyncOperationEvent.SourceEvent soapType=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AsyncOperationEvent.OperationDetails type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AsyncOperationEvent.OperationDetails soapType=ANYTYPE property=ANYTYPE"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AsyncOperationStatus.Fields type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AsyncOperationStatus.Fields soapType=STRING_LIST property=STRING_LIST"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "AuraDefinitionBundle.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "BrandingSet.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "BriefcaseDefinition.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "BusinessProcess.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CustomHelpMenuSection.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Document.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "EmailTemplate.Metadata no field"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "EntityDefinition.RecordTypesSupported type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "EntityDefinition.RecordTypesSupported soapType=RECORD_TYPES_SUPPORTED property=RECORD_TYPES_SUPPORTED"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "EntityDefinition.Metadata no field"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "EntityParticle.ReferenceTo type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "EntityParticle.ReferenceTo soapType=RELATIONSHIP_REFERENCE_TO property=RELATIONSHIP_REFERENCE_TO"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "EventRelayConfig.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ExternalDataSource.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ExternalDataSrcDescriptor.Metadata no field"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "FieldDefinition.ReferenceTo type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "FieldDefinition.ReferenceTo soapType=RELATIONSHIP_REFERENCE_TO property=RELATIONSHIP_REFERENCE_TO"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "FieldDefinition.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "GtwyProvPaymentMethodType.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "IPAddressRange.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "LightningExperienceTheme.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "LightningOnboardingConfig.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "MLPredictionDefinition.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "MLRecommendationDefinition.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "NamedCredential.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "PaymentGatewayProvider.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Profile.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Prompt.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "RecordType.Metadata no field"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "RelationshipDomain.JunctionIdListNames type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "RelationshipDomain.JunctionIdListNames soapType=JUNCTION_ID_LIST_NAMES property=JUNCTION_ID_LIST_NAMES"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "RelationshipInfo.JunctionIdListNames type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "RelationshipInfo.JunctionIdListNames soapType=JUNCTION_ID_LIST_NAMES property=JUNCTION_ID_LIST_NAMES"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "SchedulingObjective.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "SchedulingRule.Metadata no field"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SearchLayout.FieldsDisplayed type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SearchLayout.FieldsDisplayed soapType=SEARCH_LAYOUT_FIELDS_DISPLAYED property=SEARCH_LAYOUT_FIELDS_DISPLAYED"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SearchLayout.ButtonsDisplayed type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SearchLayout.ButtonsDisplayed soapType=SEARCH_LAYOUT_BUTTONS_DISPLAYED property=SEARCH_LAYOUT_BUTTONS_DISPLAYED"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "StaticResource.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "TransactionSecurityPolicy.Metadata no field"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "WebLink.Metadata no field"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AccountChangeEvent.ChangeEventHeader type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AccountChangeEvent.ChangeEventHeader soapType=CHANGE_EVENT_HEADER property=CHANGE_EVENT_HEADER"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ContactChangeEvent.ChangeEventHeader type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ContactChangeEvent.ChangeEventHeader soapType=CHANGE_EVENT_HEADER property=CHANGE_EVENT_HEADER"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CaseChangeEvent.ChangeEventHeader type=COMPLEXVALUE property=COMPLEXVALUE"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "CaseChangeEvent.ChangeEventHeader soapType=CHANGE_EVENT_HEADER property=CHANGE_EVENT_HEADER"
+    }
+  ],
+  "exception": null
+}

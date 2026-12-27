@@ -6,7 +6,7 @@ import { NotImplementedError, defineNativeClasses, sobjectFieldOf, type NativeCo
 import { recordsOf } from './dml-call.ts';
 import { type Verb, saveChecked, undeleteRows } from '@napex/org/saving';
 import { inMode } from '@napex/org/access';
-import { runAs } from '@napex/org/records';
+import { countDml, runAs } from '@napex/org/records';
 
 const STATEMENT = '$statement';
 
@@ -25,7 +25,10 @@ export const databaseStatementClasses = defineNativeClasses({
   name: 'apex-classes/database-statement',
   register(r) {
     r.defineStatementHooks({
-      runAs: (ctx, userId, body) => runAs(orgRun(ctx), userId, body),
+      runAs: (ctx, userId, body) => {
+        countDml(orgRun(ctx), 0, ctx.loc, true);
+        return runAs(orgRun(ctx), userId, body);
+      },
       inAccessMode: (ctx, mode, body) => inMode(orgRun(ctx), mode === 'user' ? 'user' : 'system', body),
     });
     r.defineClass('Database', {

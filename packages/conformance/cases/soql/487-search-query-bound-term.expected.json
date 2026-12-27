@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[Sq487] ok 1 0 sosl 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[a] System.SearchException: search term must be longer than one character: a sosl 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[] System.SearchException: search term must be longer than one character:  sosl 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[  ] System.SearchException: search term must be longer than one character:  sosl 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[null] System.NullPointerException: Attempt to de-reference a null object sosl 5"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[()] System.SearchException: search term must be longer than one character: () sosl 6"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[clark OR] ok 1 0 sosl 7"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[it's] ok 1 0 sosl 8"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[a\\(b\\)] ok 1 0 sosl 9"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "FIND : term IN ALL FIELDS RETURNING Account(Name) ok 1 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "find :TERM IN ALL FIELDS RETURNING Account(Name) ok 1 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "11"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "literal System.SearchException sosl 12"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.TypeException: Invalid conversion from runtime type Integer to String sosl 13"
+    }
+  ],
+  "exception": null
+}

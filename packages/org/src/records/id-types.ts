@@ -2,6 +2,7 @@
 import { ApexException, NotImplementedError, idSuffix, type SObjectDescribe, type SourceLoc } from '@napex/apex-model';
 
 const RECORDED: Record<string, string | null> = {
+  '000': null,
   '00a': null,
   '00I': 'Partner',
   '01J': 'PicklistMaster',

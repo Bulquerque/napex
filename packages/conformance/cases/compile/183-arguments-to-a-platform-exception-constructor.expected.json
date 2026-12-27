@@ -1,0 +1,24 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_PlatformCauseCast","problem":null},
+    {"name":"Sb_PlatformCauseVariable","problem":null},
+    {"name":"Sb_PlatformCauseSubtype","problem":null},
+    {"name":"Sb_PlatformTextAndCause","problem":null},
+    {"name":"Sb_PlatformCauseOfAnother","problem":null},
+    {"name":"Sb_PlatformNoArguments","problem":null},
+    {"name":"Sb_OwnCauseVariable","problem":null},
+    {"name":"Sb_OwnCauseCast","problem":null},
+    {"name":"Sb_SuperCauseCast","problem":{"message":"Method is not visible: void System.ApexBaseException.<init>(Exception)","line":4}},
+    {"name":"Sb_SuperCauseVariable","problem":{"message":"Method is not visible: void System.ApexBaseException.<init>(Exception)","line":4}},
+    {"name":"Sb_SuperText","problem":{"message":"Method is not visible: void System.ApexBaseException.<init>(String)","line":4}},
+    {"name":"Sb_SuperTextAndCause","problem":{"message":"Method is not visible: void System.ApexBaseException.<init>(String, Exception)","line":4}},
+    {"name":"Sb_ThisCauseCast","problem":null},
+    {"name":"Sb_ThisCauseVariable","problem":null},
+    {"name":"Sb_SuperLiteralNull","problem":{"message":"Ambiguous method signature: void <init>(NULL)","line":4}},
+    {"name":"Sb_SuperNothing","problem":{"message":"Method is not visible: void System.ApexBaseException.<init>()","line":4}},
+    {"name":"Sb_SuperNumber","problem":{"message":"No constructor defined: void <init>(Integer)","line":4}},
+    {"name":"Sb_SuperTwoTexts","problem":{"message":"No constructor defined: void <init>(String, String)","line":4}},
+    {"name":"Sb_SuperTwoNulls","problem":{"message":"Method is not visible: void System.ApexBaseException.<init>(String, Exception)","line":4}}
+  ]
+}

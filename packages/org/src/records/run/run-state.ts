@@ -1,14 +1,17 @@
 // Everything an org holds during a run: one field a kind of state, and what the run needs of whatever runs it.
 
 import type { ApexObject, ApexType, AsyncKind, FeatureParameter, SObjectDescribe, SeedRecord, UserSettings, Value } from '@napex/apex-model';
+import type { HeldSize } from './platform-cache/capacity.ts';
 import type { StoredFields } from '../store/stored-record.ts';
 import type { Mark, RecordStore, Snapshot } from '../store/record-store.ts';
 import type { TriggerContext } from './trigger-context.ts';
 
+export type MetadataRow = Readonly<Record<string, string | number | boolean | null>>;
+
 export interface OrgHost {
   sobject(name: string): SObjectDescribe | undefined;
   sobjectNames(): readonly string[];
-  customMetadata(type: string): readonly Readonly<Record<string, string | number | boolean | null>>[];
+  customMetadata(type: string): readonly MetadataRow[];
   triggerNames(object: string): string[];
   orgData(): readonly SeedRecord[];
   user(): UserSettings;
@@ -49,6 +52,8 @@ export interface OrgState {
   featureValues: Map<FeatureParameter, Value>;
   search: { fixedIds: string[] };
   referencedObjects: Set<string>;
+  loadedIds: Map<string, string>;
+  loadedMetadata: Map<string, readonly MetadataRow[]>;
 }
 
 export type OrgRun = Readonly<OrgState> & {
@@ -60,6 +65,7 @@ export interface JobState {
   queue: { readonly kind: AsyncKind; readonly seq: number }[];
   seq: number;
   running: AsyncKind | null;
+  link: number;
   started: boolean;
   stopped: boolean;
   queueableJobs: number[];
@@ -108,6 +114,7 @@ interface LimitState {
   jobs: Counts[];
   readOnly?: true;
   uncounted?: true;
+  machineReads?: number;
 }
 
 interface CalloutState {
@@ -127,9 +134,17 @@ interface EmailState {
   reserved: number;
 }
 
+export interface Subscriber {
+  retries: number;
+  lastError: string | null;
+  held: ApexObject[];
+}
+
 interface EventState {
   queue: ApexObject[];
-  published: number;
+  published: Map<string, number>;
+  callbacks: (() => void)[];
+  subscribers: Map<string, Subscriber>;
 }
 
 interface SaveState {
@@ -154,5 +169,6 @@ export interface Saving {
 interface CacheState {
   values: Map<string, Map<string, Value>>;
   expiries: Map<string, number>;
+  sizes: Map<string, HeldSize>;
   revived: Map<Value, Value>;
 }

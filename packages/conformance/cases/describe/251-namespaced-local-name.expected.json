@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__c"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__c"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__c"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "btcdev__QueueableJobSetting__mdt"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "btcdev__MaxRetries__c"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "btcdev__MaxRetries__c"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "btcdev__MaxRetries__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeveloperName"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{}"
+    }
+  ],
+  "exception": null
+}

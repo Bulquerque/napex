@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "aFailedActionLosesItsOwnRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: noted before size=1 [throw]; caught size=1 [An Apex error occurred: System.IllegalArgumentException: boom throw\n] | seen 3 dml 2/2",
+      "stackTrace": "External entry point\nClass.Tst_PublishThenCallout.aFailedActionLosesItsOwnRows: line 72, column 1"
+    },
+    {
+      "name": "afterImmediatePublish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: mocked",
+      "stackTrace": "External entry point\nClass.Tst_PublishThenCallout.afterImmediatePublish: line 41, column 1"
+    },
+    {
+      "name": "afterPublish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "External entry point\nClass.Tst_PublishThenCallout.afterPublish: line 34, column 1"
+    },
+    {
+      "name": "afterPublishBeforeStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: mocked",
+      "stackTrace": "External entry point\nClass.Tst_PublishThenCallout.afterPublishBeforeStartTest: line 49, column 1"
+    },
+    {
+      "name": "nothingBefore",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: mocked",
+      "stackTrace": "External entry point\nClass.Tst_PublishThenCallout.nothingBefore: line 27, column 1"
+    },
+    {
+      "name": "runAsCounts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 0 1 1 2 rows 0",
+      "stackTrace": "External entry point\nClass.Tst_PublishThenCallout.runAsCounts: line 63, column 1"
+    }
+  ]
+}

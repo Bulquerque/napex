@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "integer true false true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "integer null false false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "integer object true true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "integer number true true true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "integer text false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "long true false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "long number true true true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "long object true true false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "object true true true true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "decimal true true true true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument 1 cannot be null"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,148 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "used by named = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run212a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run212a label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run212a\"}"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "nc = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run212n\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run212a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run212a label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run212a\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run212n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run212n\"}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "with a value = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run212b\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run212b label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run212b\"}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "in a permission set = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run212c\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run212c label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run212c\"}"
+    },
+    {
+      "line": 124,
+      "level": "DEBUG",
+      "message": "used by named ! ConnectApi.ConnectApiException [CONFLICT] Cannot complete this operation. This external credential is referenced elsewhere in Salesforce. Remove the usage and try again. : Named Credential Parameter "
+    },
+    {
+      "line": 182,
+      "level": "DEBUG",
+      "message": "Sb_Run212a read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run212a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run212a label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run212n\",\"externalCredentials\":[],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run212n label\",\"parameters\":[],\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run212n\"}],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run212a\"}"
+    },
+    {
+      "line": 189,
+      "level": "DEBUG",
+      "message": "Sb_Run212n read = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run212n\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run212a\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run212a label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run212a\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run212n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run212n\"}"
+    },
+    {
+      "line": 358,
+      "level": "DEBUG",
+      "message": "stored a value"
+    },
+    {
+      "line": 426,
+      "level": "DEBUG",
+      "message": "Sb_Run212b read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run212b\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run212b label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run212b\"}"
+    },
+    {
+      "line": 768,
+      "level": "DEBUG",
+      "message": "Sb_Run212c read = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run212c\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run212c label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[{\"developerName\":\"Sb_Run212\",\"id\":\"0PS+15\",\"type\":\"PermissionSet\"}],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run212c\"}"
+    },
+    {
+      "line": 897,
+      "level": "DEBUG",
+      "message": "with a value deleted"
+    },
+    {
+      "line": 897,
+      "level": "DEBUG",
+      "message": "in a permission set deleted"
+    },
+    {
+      "line": 939,
+      "level": "DEBUG",
+      "message": "Sb_Run212b read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run212b\" might not exist."
+    },
+    {
+      "line": 939,
+      "level": "DEBUG",
+      "message": "Sb_Run212c read ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run212c\" might not exist."
+    },
+    {
+      "line": 1048,
+      "level": "DEBUG",
+      "message": "accesses left=0"
+    },
+    {
+      "line": 939,
+      "level": "DEBUG",
+      "message": "second delete ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run212c\" might not exist."
+    },
+    {
+      "line": 939,
+      "level": "DEBUG",
+      "message": "unknown ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run212nope\" might not exist."
+    },
+    {
+      "line": 939,
+      "level": "DEBUG",
+      "message": "null ! ConnectApi.ConnectApiException [MISSING_ARGUMENT] Parameter required: developerName"
+    },
+    {
+      "line": 939,
+      "level": "DEBUG",
+      "message": "empty ! ConnectApi.ConnectApiException [INVALID_API_INPUT] Parameter developerName is required."
+    },
+    {
+      "line": 939,
+      "level": "DEBUG",
+      "message": "unknown named ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run212nope\" might not exist."
+    },
+    {
+      "line": 939,
+      "level": "DEBUG",
+      "message": "null named ! ConnectApi.ConnectApiException [MISSING_ARGUMENT] Parameter required: developerName"
+    },
+    {
+      "line": 939,
+      "level": "DEBUG",
+      "message": "empty named ! ConnectApi.ConnectApiException [INVALID_API_INPUT] Parameter developerName is required."
+    },
+    {
+      "line": 1020,
+      "level": "DEBUG",
+      "message": "other case deleted"
+    },
+    {
+      "line": 939,
+      "level": "DEBUG",
+      "message": "second named delete ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run212n\" might not exist."
+    },
+    {
+      "line": 1178,
+      "level": "DEBUG",
+      "message": "clean Sb_Run212n ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run212n\" might not exist."
+    },
+    {
+      "line": 1251,
+      "level": "DEBUG",
+      "message": "clean Sb_Run212a deleted"
+    },
+    {
+      "line": 1178,
+      "level": "DEBUG",
+      "message": "clean Sb_Run212b ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run212b\" might not exist."
+    },
+    {
+      "line": 1178,
+      "level": "DEBUG",
+      "message": "clean Sb_Run212c ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run212c\" might not exist."
+    }
+  ],
+  "exception": null
+}

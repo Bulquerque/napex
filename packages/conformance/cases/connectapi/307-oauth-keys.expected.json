@@ -1,0 +1,148 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- empty map"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The following fields are required for the authentication protocol \"Oauth ClientCredentialsClientSecret\": clientId, clientSecret. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- only clientId"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The following fields are required for the authentication protocol \"Oauth ClientCredentialsClientSecret\": clientSecret. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- only clientSecret"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The following fields are required for the authentication protocol \"Oauth ClientCredentialsClientSecret\": clientId. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- an unknown key beside both"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The authentication protocol \"Oauth\" doesn't support the following fields: sbExtra. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- only an unknown key"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The authentication protocol \"Oauth\" doesn't support the following fields: sbExtra. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- an empty key beside both"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The authentication protocol \"Oauth\" doesn't support the following fields: . [INVALID_API_INPUT]"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- other letter case"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The authentication protocol \"Oauth\" doesn't support the following fields: CLIENTSECRET, CLIENTID. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- undo"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "deleted"
+    }
+  ],
+  "exception": null
+}

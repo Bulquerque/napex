@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "System.CalloutException The external credential isn't fully configured. Try reconnecting to the external system OR contact your Salesforce admin."
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "System.CalloutException Callout blocked for named credential. Be sure the Enabled for Callouts setting is enabled to allow usage of this credential."
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "1"
+    }
+  ],
+  "exception": null
+}

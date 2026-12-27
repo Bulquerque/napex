@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.Credential cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.CredentialValue cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.CredentialCustomHeader cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.ExternalCredential cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.ExternalCredentialParameter cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.ExternalCredentialPrincipal cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.ExternalCredentialPrincipalAccess cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.ExternalCredentialList cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.NamedCredential cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.NamedCredentialCalloutOptions cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.NamedCredentialParameter cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.OAuthCredentialAuthUrl cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.ExternalAuthIdentityProvider cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.ExternalAuthIdentityProviderCredentials cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.ExternalAuthIdentityProviderCredential cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.ExternalAuthIdentityProviderParameter cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.NamedCredentialParameterManagedByFeatureCapabilities cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.NamedCredentialList cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.ExternalAuthIdentityProviderList cannot be constructed directly outside of a test"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.UnsupportedOperationException: ConnectApi.NetworkConnection cannot be constructed directly outside of a test"
+    }
+  ],
+  "exception": null
+}

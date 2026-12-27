@@ -1,0 +1,24 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_Rc_00","problem":{"message":"Illegal conversion from System.LoggingLevel to String","line":4}},
+    {"name":"Sb_Rc_01","problem":{"message":"Illegal conversion from String to System.LoggingLevel","line":3}},
+    {"name":"Sb_Rc_02","problem":{"message":"Illegal conversion from System.LoggingLevel to Integer","line":3}},
+    {"name":"Sb_Rc_03","problem":{"message":"Illegal conversion from System.LoggingLevel to System.TriggerOperation","line":3}},
+    {"name":"Sb_Rc_04","problem":{"message":"Illegal conversion from Sb_Rc_04.Colour to String","line":3}},
+    {"name":"Sb_Rc_05","problem":{"message":"Illegal conversion from String to Sb_Rc_05.Colour","line":3}},
+    {"name":"Sb_Rc_06","problem":{"message":"Illegal conversion from Sb_Rc_06.Shade to Sb_Rc_06.Colour","line":4}},
+    {"name":"Sb_Rc_07","problem":{"message":"Illegal conversion from Sb_Rc_07.Base to Sb_Rc_07.Sub","line":4}},
+    {"name":"Sb_Rc_08","problem":{"message":"Illegal conversion from Sb_Rc_08.A to Sb_Rc_08.B","line":4}},
+    {"name":"Sb_Rc_09","problem":{"message":"Illegal conversion from Sb_Rc_09.Shape to Sb_Rc_09.Box","line":4}},
+    {"name":"Sb_Rc_10","problem":{"message":"Illegal conversion from Sb_Rc_10.Box to Sb_Rc_10.Shape","line":4}},
+    {"name":"Sb_Rc_11","problem":{"message":"Illegal conversion from Sb_Rc_11.Shape to Sb_Rc_11.Solid","line":4}},
+    {"name":"Sb_Rc_12","problem":{"message":"Illegal conversion from Sb_Rc_12.Box to String","line":3}},
+    {"name":"Sb_Rc_13","problem":{"message":"Illegal conversion from String to Sb_Rc_13.Box","line":3}},
+    {"name":"Sb_Rc_14","problem":{"message":"Illegal conversion from Sb_Rc_14.Box to Account","line":3}},
+    {"name":"Sb_Rc_15","problem":{"message":"Illegal conversion from Integer to Sb_Rc_15","line":2}},
+    {"name":"Sb_Rc_16","problem":{"message":"Illegal conversion from Sb_Rc_16 to String","line":2}},
+    {"name":"Sb_Rc_17","problem":{"message":"Illegal conversion from System.CalloutException to String","line":3}},
+    {"name":"Sb_Rc_18","problem":{"message":"Illegal conversion from String to Exception","line":3}}
+  ]
+}

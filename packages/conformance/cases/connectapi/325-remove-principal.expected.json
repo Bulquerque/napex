@@ -1,0 +1,168 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "-- granted"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "Sb_Val325 ExternalCredentialParameter 0pu"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "Sb_Val325 ExternalCredentialParameter 0pu"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "-- store Sb_Q"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "Sb_Val325 Sb_Q NamedPrincipal Custom null"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "token: encrypted=false value=\"sb-Sb_Q\" revision=1 id=length 18"
+    },
+    {
+      "line": 243,
+      "level": "DEBUG",
+      "message": "keep (Sb_P) ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 218,
+      "level": "DEBUG",
+      "message": "-- after removal, same transaction"
+    },
+    {
+      "line": 220,
+      "level": "DEBUG",
+      "message": "Sb_Val325 ExternalCredentialParameter 0pu"
+    },
+    {
+      "line": 169,
+      "level": "DEBUG",
+      "message": "-- removed principal"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: The principalName parameter value doesn't exist or you may not have permission to access it. [NOT_FOUND]"
+    },
+    {
+      "line": 202,
+      "level": "DEBUG",
+      "message": "-- after removal"
+    },
+    {
+      "line": 205,
+      "level": "DEBUG",
+      "message": "external=Unknown"
+    },
+    {
+      "line": 209,
+      "level": "DEBUG",
+      "message": "Sb_P NamedPrincipal Unknown access=1"
+    },
+    {
+      "line": 211,
+      "level": "DEBUG",
+      "message": "listed=Unknown"
+    },
+    {
+      "line": 341,
+      "level": "DEBUG",
+      "message": "-- next transaction"
+    },
+    {
+      "line": 343,
+      "level": "DEBUG",
+      "message": "Sb_Val325 ExternalCredentialParameter 0pu"
+    },
+    {
+      "line": 364,
+      "level": "DEBUG",
+      "message": "kept (Sb_P, Sb_Q)"
+    },
+    {
+      "line": 292,
+      "level": "DEBUG",
+      "message": "-- added again"
+    },
+    {
+      "line": 262,
+      "level": "DEBUG",
+      "message": "Sb_Val325 Sb_Q NamedPrincipal Custom null"
+    },
+    {
+      "line": 263,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 268,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 273,
+      "level": "DEBUG",
+      "message": "token: encrypted=false value=\"sb-Sb_Q\" revision=1 id=length 18"
+    },
+    {
+      "line": 325,
+      "level": "DEBUG",
+      "message": "-- added again"
+    },
+    {
+      "line": 328,
+      "level": "DEBUG",
+      "message": "external=Unknown"
+    },
+    {
+      "line": 332,
+      "level": "DEBUG",
+      "message": "Sb_P NamedPrincipal Unknown access=1"
+    },
+    {
+      "line": 332,
+      "level": "DEBUG",
+      "message": "Sb_Q NamedPrincipal Unknown access=0"
+    },
+    {
+      "line": 334,
+      "level": "DEBUG",
+      "message": "listed=Unknown"
+    },
+    {
+      "line": 341,
+      "level": "DEBUG",
+      "message": "-- added again"
+    },
+    {
+      "line": 343,
+      "level": "DEBUG",
+      "message": "Sb_Val325 ExternalCredentialParameter 0pu"
+    }
+  ],
+  "exception": null
+}

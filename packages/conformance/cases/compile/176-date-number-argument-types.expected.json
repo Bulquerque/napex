@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_DtAddDaysText","problem":{"message":"Method does not exist or incorrect signature: void addDays(String) from the type Date","line":5}},
+    {"name":"Sb_DtAddDaysLong","problem":{"message":"Method does not exist or incorrect signature: void addDays(Long) from the type Date","line":4}},
+    {"name":"Sb_DtAddDaysDecimal","problem":{"message":"Method does not exist or incorrect signature: void addDays(Decimal) from the type Date","line":4}},
+    {"name":"Sb_DtAddDaysObject","problem":{"message":"Method does not exist or incorrect signature: void addDays(Object) from the type Date","line":4}},
+    {"name":"Sb_DtAddDaysNull","problem":null},
+    {"name":"Sb_DtDaysBetweenDatetime","problem":{"message":"Method does not exist or incorrect signature: void daysBetween(Datetime) from the type Date","line":4}},
+    {"name":"Sb_DtDaysBetweenText","problem":{"message":"Method does not exist or incorrect signature: void daysBetween(String) from the type Date","line":4}},
+    {"name":"Sb_DtSameDayDatetime","problem":{"message":"Method does not exist or incorrect signature: void isSameDay(Datetime) from the type Date","line":4}},
+    {"name":"Sb_DtSameDayDate","problem":null},
+    {"name":"Sb_DtDateEquals","problem":null},
+    {"name":"Sb_DtAddHoursLong","problem":{"message":"Method does not exist or incorrect signature: void addHours(Long) from the type Datetime","line":4}},
+    {"name":"Sb_DtAddSecondsText","problem":{"message":"Method does not exist or incorrect signature: void addSeconds(String) from the type Datetime","line":4}},
+    {"name":"Sb_DtFormatInteger","problem":{"message":"Method does not exist or incorrect signature: void format(Integer) from the type Datetime","line":4}},
+    {"name":"Sb_DtFormatObject","problem":{"message":"Method does not exist or incorrect signature: void format(Object) from the type Datetime","line":4}},
+    {"name":"Sb_DtTimeAddHoursLong","problem":{"message":"Method does not exist or incorrect signature: void addHours(Long) from the type Time","line":4}},
+    {"name":"Sb_DtTimeAddHoursText","problem":{"message":"Method does not exist or incorrect signature: void addHours(String) from the type Time","line":4}},
+    {"name":"Sb_DtScaleText","problem":{"message":"Method does not exist or incorrect signature: void setScale(String) from the type Decimal","line":4}},
+    {"name":"Sb_DtScaleLong","problem":{"message":"Method does not exist or incorrect signature: void setScale(Long) from the type Decimal","line":4}},
+    {"name":"Sb_DtScaleObject","problem":{"message":"Method does not exist or incorrect signature: void setScale(Object) from the type Decimal","line":4}},
+    {"name":"Sb_DtScaleNull","problem":null},
+    {"name":"Sb_DtScaleModeText","problem":{"message":"Method does not exist or incorrect signature: void setScale(Integer, String) from the type Decimal","line":4}},
+    {"name":"Sb_DtRoundText","problem":{"message":"Method does not exist or incorrect signature: void round(String) from the type Decimal","line":4}},
+    {"name":"Sb_DtDivideInteger","problem":null},
+    {"name":"Sb_DtDivideLong","problem":null},
+    {"name":"Sb_DtDivideDouble","problem":null},
+    {"name":"Sb_DtDivideText","problem":{"message":"Method does not exist or incorrect signature: void divide(String, Integer) from the type Decimal","line":4}},
+    {"name":"Sb_DtDivideScaleLong","problem":{"message":"Method does not exist or incorrect signature: void divide(Integer, Long) from the type Decimal","line":4}},
+    {"name":"Sb_DtPowLong","problem":{"message":"Method does not exist or incorrect signature: void pow(Long) from the type Decimal","line":4}}
+  ]
+}

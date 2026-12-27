@@ -1,9 +1,9 @@
-// The compile kind of conformance case (`cases/compile/NNN-name.compile.cls`): classes between `// next class` lines, and for each the compile problem a check-only deploy reports, or none.
+// The compile kind of conformance case (`cases/compile/NNN-name.compile.cls`): classes and triggers between `// next class` lines, and for each the compile problem a check-only deploy reports, or none.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { ApexSyntaxError } from '@napex/apex-interpreter';
 import { compactJson } from './record/compact-json.ts';
-import { runtimeForCase } from './local/case-runtime.ts';
+import { runtimeForCase, type Knowledge } from './local/case-runtime.ts';
 import type { CompileProblem, CompileRecording } from './recordings.ts';
 import { compileProblemsIn } from './scratch-orgs/deploy.ts';
 import { DEFAULT_VARIANT } from './scratch-orgs/variants.ts';
@@ -18,14 +18,15 @@ export interface CompileUnit {
   name: string;
   body: string;
   apiVersion: number | null;
+  trigger?: true;
 }
 
 export function compileUnits(source: string): CompileUnit[] {
   return source.split(NEXT_CLASS).flatMap((body) => {
-    const name = /^(?!\/\/).*?\b(?:class|interface|enum)\s+(\w+)/m.exec(body)?.[1];
+    const [, kind, name] = /^(?!\/\/).*?\b(class|interface|enum|trigger)\s+(\w+)/m.exec(body) ?? [];
     if (!name) return [];
     const version = /^\/\/ apiVersion: ([\d.]+)$/m.exec(body)?.[1];
-    return [{ name, body, apiVersion: version ? Number(version) : null }];
+    return [{ name, body, apiVersion: version ? Number(version) : null, ...(kind === 'trigger' && { trigger: true as const }) }];
   });
 }
 
@@ -35,10 +36,11 @@ export async function recordCompileCase(c: Case, org: ScratchOrg): Promise<Compi
   return { apiVersion: org.apiVersion, classes: units.map(({ name }) => ({ name, problem: problems.get(name) ?? null })) };
 }
 
-function problemOf(c: Case, unit: CompileUnit): CompileProblem | null {
-  const runtime = runtimeForCase(c, CASES_DIR);
+function problemOf(c: Case, unit: CompileUnit, unknown?: Knowledge): CompileProblem | null {
+  const runtime = runtimeForCase(c, CASES_DIR, unknown);
   try {
-    runtime.loadClass(unit.body, c.id, undefined, unit.apiVersion);
+    if (unit.trigger) runtime.loadTrigger(unit.body, c.id, unit.apiVersion);
+    else runtime.loadClass(unit.body, c.id, undefined, unit.apiVersion);
   } catch (err) {
     if (!(err instanceof ApexSyntaxError)) throw err;
     return { message: err.message, line: err.errors[0]!.line };
@@ -46,6 +48,8 @@ function problemOf(c: Case, unit: CompileUnit): CompileProblem | null {
   const problem = runtime.compileProblem();
   return problem && { message: problem.message, line: problem.line };
 }
+
+export const compileProblems = (c: Case, unknown?: Knowledge): CompileRecording['classes'] => compileUnits(readFileSync(c.path, 'utf8')).map((unit) => ({ name: unit.name, problem: problemOf(c, unit, unknown) }));
 
 const shown = (p: CompileProblem | null | undefined): string => (p === undefined ? 'no such class' : p ? `${JSON.stringify(p.message)} (line ${p.line})` : 'compiles');
 
@@ -60,7 +64,7 @@ export const compileKind: CaseKind<CompileRecording, Pick<CompileRecording, 'cla
   read: (path) => ({ expectedPath: expectedBeside(path, SUFFIX), variant: DEFAULT_VARIANT, switched: [] }),
   stub: (slug, { number }) => ({ name: `${number}-${slug}${SUFFIX}`, text: `// ${slug.replace(/-/g, ' ')}: say what the case shows, then one class after each line "// next class".\n` }),
   run(c) {
-    const classes = compileUnits(readFileSync(c.path, 'utf8')).map((unit) => ({ name: unit.name, problem: problemOf(c, unit) }));
+    const classes = compileProblems(c);
     return { shown: { classes }, made: { classes } };
   },
   record: recordCompileCase,

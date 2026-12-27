@@ -1,5 +1,18 @@
 // The runtime value model: every Apex value at runtime is one of these, and Apex `null` is JS `null`.
 
+import { NotImplementedError } from './gap.ts';
+
+const LARGEST_EXPANDED_SCALE = 100_000;
+
+export function expandable(places: number): number {
+  if (places > LARGEST_EXPANDED_SCALE) throw new NotImplementedError(`arithmetic or plain text of a Decimal that spans more than ${LARGEST_EXPANDED_SCALE} places`);
+  return places;
+}
+
+export function pow10(exponent: number): bigint {
+  return 10n ** BigInt(expandable(exponent));
+}
+
 export class Decimal {
   readonly unscaled: bigint;
   readonly scale: number;
@@ -22,7 +35,7 @@ export class Decimal {
 
   static align(a: Decimal, b: Decimal): [bigint, bigint, number] {
     const scale = Math.max(a.scale, b.scale);
-    return [a.unscaled * 10n ** BigInt(scale - a.scale), b.unscaled * 10n ** BigInt(scale - b.scale), scale];
+    return [a.unscaled * pow10(scale - a.scale), b.unscaled * pow10(scale - b.scale), scale];
   }
 
   toString(): string {
@@ -79,17 +92,37 @@ export type Value =
   | { t: 'Long'; v: bigint }
   | { t: 'Decimal'; v: Decimal }
   | { t: 'Double'; v: number }
-  | { t: 'String'; v: string }
+  | { t: 'String'; v: string; id?: true }
   | { t: 'Boolean'; v: boolean }
   | { t: 'Ref'; v: ApexObject };
 
 export type ValueTag = Exclude<Value, null>['t'];
+
+export function wholeOfDouble(d: number, bits: 32 | 64): bigint {
+  if (Number.isNaN(d)) return 0n;
+  const max = 2n ** BigInt(bits - 1);
+  if (!Number.isFinite(d)) return d > 0 ? max - 1n : -max;
+  const whole = BigInt(Math.trunc(d));
+  return whole >= max ? max - 1n : whole < -max ? -max : whole;
+}
 
 export const integer = (v: number): Value => ({ t: 'Integer', v: v | 0 });
 export const long = (v: bigint): Value => ({ t: 'Long', v: BigInt.asIntN(64, v) });
 export const decimal = (v: Decimal): Value => ({ t: 'Decimal', v });
 export const double = (v: number): Value => ({ t: 'Double', v });
 export const string = (v: string): Value => ({ t: 'String', v });
+export const idValue = (v: string): Value => ({ t: 'String', v, id: true });
+export const asString = (v: Value): Value => (v?.t === 'String' && v.id ? string(v.v) : v);
+export const isId = (v: Value): boolean => v?.t === 'String' && v.id === true;
+export const asId = (v: Value, read: (text: string) => string = (text) => text): Value => (v?.t === 'String' && !v.id ? idValue(read(v.v)) : v);
+
+export function idsBesideTexts(a: Value, b: Value): 'List' | 'Set' | 'Map' | undefined {
+  if (a?.t !== 'Ref' || b?.t !== 'Ref') return undefined;
+  const [x, y] = [a.v.type, b.v.type];
+  const base = x.name === 'List' || x.name === 'Set' || x.name === 'Map' ? x.name : undefined;
+  const at = base === 'Map' ? 1 : 0;
+  return base && y.name === base && x.args[at]?.name.toLowerCase() === 'id' && y.args[at]?.name.toLowerCase() === 'string' ? base : undefined;
+}
 
 export const stringIn = (v: Value | undefined): string | null => (v?.t === 'String' ? v.v : null);
 export const stringOrNull = (v: string | null): Value => (v === null ? null : string(v));
@@ -101,6 +134,15 @@ export const ref = (v: ApexObject): Value => ({ t: 'Ref', v });
 export function formatType(t: ApexType): string {
   return t.args.length ? `${t.name}<${t.args.map(formatType).join(', ')}>` : t.name;
 }
+
+export function formatRuntimeType(t: ApexType): string {
+  if (t.args.length && /^(iterable|iterator|comparator)$/i.test(t.name)) return `System.${t.name}`;
+  if (t.args.length && /^(database\.)?batchable$/i.test(t.name)) return 'Database.Batchable';
+  const arg = (a: ApexType): string => (a.name === 'Object' && !a.args.length ? 'ANY' : formatRuntimeType(a));
+  return t.args.length ? `${t.name}<${t.args.map(arg).join(',')}>` : t.name;
+}
+
+export const runtimeTypeName = (v: Exclude<Value, null>): string => (v.t === 'Ref' ? formatRuntimeType(v.v.type) : isId(v) ? 'Id' : v.t);
 
 export function typeNameOf(v: Exclude<Value, null>): string {
   return v.t === 'Ref' ? formatType(v.v.type) : v.t;
@@ -119,8 +161,9 @@ export function formatDouble(d: number): string {
     const s = String(d);
     return s.includes('.') ? s : `${s}.0`;
   }
-  const [mant, exp] = d.toExponential().split('e') as [string, string];
-  return `${mant.includes('.') ? mant : `${mant}.0`}E${exp.replace('+', '')}`;
+  const shortest = d.toExponential();
+  const [mant, exp] = (shortest.includes('.') ? shortest : d.toExponential(1)).split('e') as [string, string];
+  return `${mant}E${exp.replace('+', '')}`;
 }
 
 export function toApexString(value: Value): string {

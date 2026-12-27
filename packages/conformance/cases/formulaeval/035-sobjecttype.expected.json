@@ -1,0 +1,173 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "result Acme-Big"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "referenced {Description, Owner.Username, name}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "other sobject -"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.IllegalArgumentException: evaluate method parameter cannot be null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "result Acme-Big"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "referenced {Description, Owner.Username, name}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "other sobject -"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.IllegalArgumentException: evaluate method parameter cannot be null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "result Acme-Big"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "referenced {Description, Owner.Username, name}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "other sobject -"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.IllegalArgumentException: evaluate method parameter cannot be null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "custom N-N-3/N/6/P"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "custom referenced {Amount__c, Parent__r.Name, label__c, note__c}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "custom N-N-3/N/6/P"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "custom referenced {Amount__c, Parent__r.Name, label__c, note__c}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Bogus: System.FormulaValidationException: Could not access the following field: Bogus. Contact your administrator."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Bogus: System.FormulaValidationException: Could not access the following field: Bogus. Contact your administrator."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Bogus__c: System.FormulaValidationException: Could not access the following field: Bogus__c. Contact your administrator."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Bogus__c: System.FormulaValidationException: Could not access the following field: Bogus__c. Contact your administrator."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Owner.Bogus: System.FormulaValidationException: Could not access the following field: Bogus. Contact your administrator."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Owner.Bogus: System.FormulaValidationException: Could not access the following field: Bogus. Contact your administrator."
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "Parent.Name: built"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "Parent.Name: built"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Name.Bogus: System.FormulaValidationException: Field Name does not exist. Check spelling."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Name.Bogus: System.FormulaValidationException: Field Name does not exist. Check spelling."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "NoSuchObject__r.Name: System.FormulaValidationException: Field NoSuchObject__r does not exist. Check spelling."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "NoSuchObject__r.Name: System.FormulaValidationException: Field NoSuchObject__r does not exist. Check spelling."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "IsDeleted: System.FormulaValidationException: Field IsDeleted does not exist. Check spelling."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "IsDeleted: System.FormulaValidationException: Field IsDeleted does not exist. Check spelling."
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "last wins Acme"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Hello Acme"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "{Name}"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,413 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number} 1234 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number} 1234.5678 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number} text System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number} 7 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number} null System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number} 2024-03-05 00:00:00 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number} 2024-03-05 14:07:09 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number} true System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,integer} 1234 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,integer} 1234.5678 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,integer} text System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,integer} 7 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,integer} null System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,integer} 2024-03-05 00:00:00 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,integer} 2024-03-05 14:07:09 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,integer} true System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,#.##} 1234 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,#.##} 1234.5678 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,#.##} text System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,#.##} 7 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,#.##} null System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,#.##} 2024-03-05 00:00:00 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,#.##} 2024-03-05 14:07:09 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,#.##} true System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,percent} 1234 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,percent} 1234.5678 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,percent} text System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,percent} 7 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,percent} null System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,percent} 2024-03-05 00:00:00 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,percent} 2024-03-05 14:07:09 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,percent} true System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,currency} 1234 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,currency} 1234.5678 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,currency} text System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,currency} 7 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,currency} null System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,currency} 2024-03-05 00:00:00 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,currency} 2024-03-05 14:07:09 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,number,currency} true System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date} 1234 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date} 1234.5678 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date} text System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date} 7 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date} null System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date} 2024-03-05 00:00:00 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date} 2024-03-05 14:07:09 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date} true System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,short} 1234 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,short} 1234.5678 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,short} text System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,short} 7 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,short} null System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,short} 2024-03-05 00:00:00 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,short} 2024-03-05 14:07:09 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,short} true System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,yyyy-MM-dd} 1234 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,yyyy-MM-dd} 1234.5678 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,yyyy-MM-dd} text System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,yyyy-MM-dd} 7 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,yyyy-MM-dd} null System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,yyyy-MM-dd} 2024-03-05 00:00:00 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,yyyy-MM-dd} 2024-03-05 14:07:09 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,date,yyyy-MM-dd} true System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,time} 1234 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,time} 1234.5678 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,time} text System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,time} 7 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,time} null System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,time} 2024-03-05 00:00:00 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,time} 2024-03-05 14:07:09 System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,time} true System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,choice,0#none|1#one|1<many} 1234 System.StringException: '1234' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,choice,0#none|1#one|1<many} 1234.5678 System.StringException: '1234.5678' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,choice,0#none|1#one|1<many} text System.StringException: 'text' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,choice,0#none|1#one|1<many} 7 System.StringException: '7' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,choice,0#none|1#one|1<many} null System.StringException: 'null' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,choice,0#none|1#one|1<many} 2024-03-05 00:00:00 System.StringException: '2024-03-05 00:00:00' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,choice,0#none|1#one|1<many} 2024-03-05 14:07:09 System.StringException: '2024-03-05 14:07:09' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{0,choice,0#none|1#one|1<many} true System.StringException: 'true' is not a Number"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "typed with no argument [{1}]"
+    }
+  ],
+  "exception": null
+}

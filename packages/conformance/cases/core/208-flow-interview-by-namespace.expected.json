@@ -1,0 +1,213 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "null [Sb_Make_Trig] created true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null [Sb_Make_Trig] rows 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "null [Sb_No_Such_Flow] System.TypeException Invalid type: Sb_No_Such_Flow"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "null null System.NullPointerException Argument flowName cannot be null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "null [] System.TypeException Invalid type: "
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[] [Sb_Make_Trig] created true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[] [Sb_Make_Trig] rows 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[] [Sb_No_Such_Flow] System.TypeException Invalid type: Sb_No_Such_Flow"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[] null System.NullPointerException Argument flowName cannot be null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[] [] System.TypeException Invalid type: "
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[btcdev] [Sb_Make_Trig] System.TypeException Invalid type: btcdev.Sb_Make_Trig"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[btcdev] [Sb_No_Such_Flow] System.TypeException Invalid type: btcdev.Sb_No_Such_Flow"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[btcdev] null System.NullPointerException Argument flowName cannot be null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[btcdev] [] System.TypeException Invalid type: btcdev."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[sbnope] [Sb_Make_Trig] System.TypeException Invalid type: sbnope.Sb_Make_Trig"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[sbnope] [Sb_No_Such_Flow] System.TypeException Invalid type: sbnope.Sb_No_Such_Flow"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[sbnope] null System.NullPointerException Argument flowName cannot be null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[sbnope] [] System.TypeException Invalid type: sbnope."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[c] [Sb_Make_Trig] System.TypeException Invalid type: c.Sb_Make_Trig"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[c] [Sb_No_Such_Flow] System.TypeException Invalid type: c.Sb_No_Such_Flow"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[c] null System.NullPointerException Argument flowName cannot be null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[c] [] System.TypeException Invalid type: c."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[ ] [Sb_Make_Trig] created true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[ ] [Sb_Make_Trig] rows 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[ ] [Sb_No_Such_Flow] System.TypeException Invalid type:  .Sb_No_Such_Flow"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[ ] null System.NullPointerException Argument flowName cannot be null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[ ] [] System.TypeException Invalid type:  ."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "lower rows 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "null null inputs System.NullPointerException Argument initialValues cannot be null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": " null inputs System.NullPointerException Argument initialValues cannot be null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "btcdev null inputs System.TypeException Invalid type: btcdev.Sb_Make_Trig"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "sbnope null inputs System.TypeException Invalid type: sbnope.Sb_Make_Trig"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "two args null name System.NullPointerException Argument flowName cannot be null"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "two args null inputs System.NullPointerException Argument initialValues cannot be null"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "blank 1 created true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "blank 2 created true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "blank 3 created true"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "null name null inputs System.NullPointerException Argument flowName cannot be null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "unknown null inputs System.TypeException Invalid type: Sb_No_Such_Flow"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "two args unknown null inputs System.TypeException Invalid type: Sb_No_Such_Flow"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "constructor null inputs System.NullPointerException Argument initialValues cannot be null"
+    }
+  ],
+  "exception": null
+}

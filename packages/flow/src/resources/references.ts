@@ -79,7 +79,7 @@ export function compileWrite(b: Build, element: string, name: string): Write {
   const lower = head.toLowerCase();
   if (lower === '$record' && field && !deep) {
     return (fr, v) => {
-      if (!fr.recordWritable) throw flowGap(fr, element, `assignment to ${name} in a flow that runs for a delete`);
+      if (!fr.recordWritable) throw flowGap(fr, element, `assignment to ${name} in a flow that runs for a delete or a platform event`);
       const s = sobjectOf(fr.record!)!;
       const f = findField(s.describe, field);
       if (!f) throw flowGap(fr, element, `field ${field} of ${head}`);

@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "keysAndOtherShapes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: {\"credentials\":{\"a<b\":{\"value\":\"&lt;\"}}} ## {\n  \"value\" : \"&lt;\"\n} ## [{\"value\":\"&lt;\"},\"<\"] ## {\"<\":{\"value\":\"&lt;\"}}",
+      "stackTrace": "Class.Tst_ConnectApiEscaping.keysAndOtherShapes: line 39, column 1"
+    },
+    {
+      "name": "readAndPrinted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: \" true \"] ## ' true '] ## < true <] ## > true >] ## & true &] ## &amp; true &amp;] ## \\ true \\] ## / true /] ## \n true \n] ## \t true \t] ## é€ true é€] ## https://example.com/a?b=1&c=2 true https://example.com/a?b=1&c=2]",
+      "stackTrace": "Class.Tst_ConnectApiEscaping.readAndPrinted: line 25, column 1"
+    },
+    {
+      "name": "serialized",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: {\"value\":\"&quot;\"} ## {\"value\":\"&#39;\"} ## {\"value\":\"&lt;\"} ## {\"value\":\"&gt;\"} ## {\"value\":\"&amp;\"} ## {\"value\":\"&amp;amp;\"} ## {\"value\":\"&#92;\"} ## {\"value\":\"/\"} ## {\"value\":\"\\n\"} ## {\"value\":\"\\t\"} ## {\"value\":\"é€\"} ## {\"value\":\"https://example.com/a?b=1&amp;c=2\"}",
+      "stackTrace": "Class.Tst_ConnectApiEscaping.serialized: line 14, column 1"
+    }
+  ]
+}

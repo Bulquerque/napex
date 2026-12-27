@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "kept: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp413Kept, id=1IP9O0000004T3R, label=Sb_Idp413Kept, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp413Kept, userInfoUrl=null]"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "create: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp413, id=1IP9O0000004T53, label=Sb_Idp413, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp413, userInfoUrl=null]"
+    },
+    {
+      "line": 128,
+      "level": "DEBUG",
+      "message": "rolled back"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "after rollback: ConnectApi.ConnectApiException: The Sb_Idp413 External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "credentials: ConnectApi.ConnectApiException: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserExternalCredential, original object: ExtlAuthIdentityProvider [MIXED_DML_OPERATION]"
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "delete: deleted"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "delete rolled back: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp413Kept, id=1IP9O0000004T3R, label=Sb_Idp413Kept, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp413Kept, userInfoUrl=null]"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "credentials rolled back: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=()]"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "credentials rolled back json: {\"credentials\":[]}"
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "credentials alone: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=(ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientId, credentialValue=a, encrypted=false], ConnectApi.ExternalAuthIdentityProviderCredential[buildVersion=68.0, credentialName=clientSecret, credentialValue=null, encrypted=true])]"
+    },
+    {
+      "line": 160,
+      "level": "DEBUG",
+      "message": "credentials alone json: {\"credentials\":[{\"credentialName\":\"clientId\",\"credentialValue\":\"a\",\"encrypted\":false},{\"credentialName\":\"clientSecret\",\"encrypted\":true}]}"
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "credentials alone rolled back: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=()]"
+    },
+    {
+      "line": 160,
+      "level": "DEBUG",
+      "message": "credentials alone rolled back json: {\"credentials\":[]}"
+    },
+    {
+      "line": 193,
+      "level": "DEBUG",
+      "message": "next transaction rolled back create: ConnectApi.ConnectApiException: The Sb_Idp413 External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 206,
+      "level": "DEBUG",
+      "message": "next transaction kept: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp413Kept, id=1IP9O0000004T3R, label=Sb_Idp413Kept, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp413Kept, userInfoUrl=null]"
+    },
+    {
+      "line": 242,
+      "level": "DEBUG",
+      "message": "next transaction credentials: ConnectApi.ExternalAuthIdentityProviderCredentials[buildVersion=68.0, credentials=()]"
+    },
+    {
+      "line": 243,
+      "level": "DEBUG",
+      "message": "next transaction credentials json: {\"credentials\":[]}"
+    },
+    {
+      "line": 307,
+      "level": "DEBUG",
+      "message": "kept: deleted"
+    },
+    {
+      "line": 275,
+      "level": "DEBUG",
+      "message": "rolled: ConnectApi.ConnectApiException: The Sb_Idp413 External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    }
+  ],
+  "exception": null
+}

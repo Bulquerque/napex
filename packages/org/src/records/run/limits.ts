@@ -1,6 +1,5 @@
 // Governor limits: the counts Limits.get* report per limit context, and the LimitException that follows a limit (cases limits/*, tests/Tst_Limits).
 import { ApexException, NotImplementedError, sobjectOf, type SourceLoc, type Value } from '@napex/apex-model';
-import { freshCounts } from './org-run.ts';
 import type { Counts, OrgRun } from './run-state.ts';
 
 const current = ({ limits }: OrgRun): Counts => limits.jobs.at(-1) ?? limits.contexts.at(-1)!;
@@ -26,26 +25,6 @@ const LIMIT_CURSOR_ROWS = 50000000;
 const LIMIT_CURSOR_FETCHES = 100;
 const LIMIT_PAGINATION_CURSORS = 50;
 const LIMIT_PAGINATION_CURSOR_ROWS = 100000;
-
-export function startTestLimits({ limits }: OrgRun): void {
-  limits.lastResult = undefined;
-  limits.contexts.push(freshCounts());
-}
-export function stopTestLimits({ limits }: OrgRun): void {
-  limits.lastResult = undefined;
-  if (limits.contexts.length > 1) limits.contexts.pop();
-}
-
-export function inJobLimits<T>({ limits }: OrgRun, run: () => T, sync = false): T {
-  limits.jobs.push({ ...freshCounts(), sync });
-  limits.lastResult = undefined;
-  try {
-    return run();
-  } finally {
-    limits.lastResult = undefined;
-    limits.jobs.pop();
-  }
-}
 
 function exceeded(run: OrgRun, what: string, used: number, limit: number, loc: SourceLoc): never {
   if (used !== limit + 1 || inJob(run)) throw new NotImplementedError(`going over the ${what} limit (${used} of ${limit}) there`, loc);
@@ -106,11 +85,11 @@ export function countCursor(run: OrgRun, rows: number, paginated: boolean, loc: 
   beyond(paginated ? 'pagination cursor rows' : 'Apex cursor rows', c[held], paginated ? LIMIT_PAGINATION_CURSOR_ROWS : LIMIT_CURSOR_ROWS, loc);
 }
 
-export function countCursorFetch(run: OrgRun, rows: Value, loc: SourceLoc): void {
+export function countCursorFetch(run: OrgRun, rows: Value, loc: SourceLoc, atLeast = 0): void {
   const c = current(run);
   c.cursorFetches++;
   beyond('fetch calls on Apex cursors', c.cursorFetches, LIMIT_CURSOR_FETCHES, loc);
-  countQuery(run, rowsOf(run, rows), loc, rows);
+  countQuery(run, Math.max(rowsOf(run, rows), atLeast), loc, rows);
 }
 
 export function countQuery(run: OrgRun, rows: number, loc: SourceLoc, result?: Value): void {
@@ -189,4 +168,12 @@ export const countOf = (run: OrgRun, counter: Counter): number => current(run)[c
 export function maximumOf(run: OrgRun, limit: keyof typeof MAXIMUM): number {
   const maximum = MAXIMUM[limit];
   return typeof maximum === 'number' ? maximum : maximum[inJob(run) ? 1 : 0];
+}
+
+const MACHINE_READS = 100_000;
+
+export function machineValue(org: OrgRun, method: string): number {
+  org.limits.machineReads = (org.limits.machineReads ?? 0) + 1;
+  if (org.limits.machineReads > MACHINE_READS) throw new NotImplementedError(`code that waits for Limits.${method}() to grow`);
+  return 0;
 }

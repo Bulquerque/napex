@@ -11,10 +11,11 @@ export function defineBatchJobs(r: Registry): void {
   r.defineClass('Database', {
     statics: {
       executeBatch: [
-        { params: ['Database.Batchable'], returns: 'Id', impl: (ctx, [job]) => executeBatch(jobHost(ctx), job ?? null, 200) },
+        { params: ['Database.Batchable'], returns: 'Id', answersString: true, impl: (ctx, [job]) => executeBatch(jobHost(ctx), job ?? null, 200) },
         {
           params: ['Database.Batchable', 'Integer'],
           returns: 'Id',
+          answersString: true,
           impl: (ctx, [job, size]) => {
             if (size?.t !== 'Integer') throw new NotImplementedError('Database.executeBatch with a null batch size', ctx.loc);
             return executeBatch(jobHost(ctx), job ?? null, size.v);

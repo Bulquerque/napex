@@ -97,6 +97,12 @@ describe('the org folder', () => {
 });
 
 describe('schemaFromOrg', () => {
+  it('reads only the objects asked for, by any spelling, and names one the org lacks', async () => {
+    const { rest } = fakeOrg([widget, { ...widget, name: 'Gadget__c' }]);
+    expect((await schemaFromOrg('dev', '68.0', rest, { only: ['widget__C'] })).objects.map((o) => o.name)).toEqual(['Widget__c']);
+    await expect(schemaFromOrg('dev', '68.0', rest, { only: ['Missing__c'] })).rejects.toThrow('dev has no object Missing__c');
+  });
+
   function fakeOrg(describes: Describe[], records: Record<string, Record<string, unknown>[]> = {}, particles: Particle[] = describes.flatMap(particlesFor), particlePage = Infinity) {
     const calls: string[] = [];
     const rest: Rest = async (path, body) => {

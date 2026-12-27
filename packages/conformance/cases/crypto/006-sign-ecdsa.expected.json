@@ -1,0 +1,578 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256-PLAIN"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "64"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA384"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA512"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "ES256"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "64"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "ES384"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "96"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ES512"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "132"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256 derSig"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256 rawSig"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid encoding for signature"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256-PLAIN derSig"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "System.SecurityException: error decoding signature bytes."
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256-PLAIN rawSig"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "ES256 derSig"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "ES256 rawSig"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "ecdsa-sha256 derSig"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "ecdsa-sha256 rawSig"
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid encoding for signature"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "es256 derSig"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "es256 rawSig"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256 and ES256 with p384"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "96"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256 and ES256 with p521"
+    },
+    {
+      "line": 92,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "132"
+    },
+    {
+      "line": 94,
+      "level": "DEBUG",
+      "message": "ES512 with p256"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "64"
+    },
+    {
+      "line": 98,
+      "level": "DEBUG",
+      "message": "secp256k1"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Curve not supported: secp256k1 (1.3.132.0.10)"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "empty and junk signatures"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid encoding for signature"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid encoding for signature"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "System.SecurityException: error decoding signature bytes."
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "System.SecurityException: error decoding signature bytes."
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 108,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256 derLonger"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid encoding for signature"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256-PLAIN derLonger"
+    },
+    {
+      "line": 111,
+      "level": "DEBUG",
+      "message": "System.SecurityException: error decoding signature bytes."
+    },
+    {
+      "line": 112,
+      "level": "DEBUG",
+      "message": "ES256 derLonger"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256 derShorter"
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid encoding for signature"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256-PLAIN derShorter"
+    },
+    {
+      "line": 118,
+      "level": "DEBUG",
+      "message": "System.SecurityException: error decoding signature bytes."
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "ES256 derShorter"
+    },
+    {
+      "line": 120,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256 derOneInteger"
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid encoding for signature"
+    },
+    {
+      "line": 124,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256-PLAIN derOneInteger"
+    },
+    {
+      "line": 125,
+      "level": "DEBUG",
+      "message": "System.SecurityException: error decoding signature bytes."
+    },
+    {
+      "line": 126,
+      "level": "DEBUG",
+      "message": "ES256 derOneInteger"
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 129,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256 derZeros"
+    },
+    {
+      "line": 130,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256-PLAIN derZeros"
+    },
+    {
+      "line": 132,
+      "level": "DEBUG",
+      "message": "System.SecurityException: error decoding signature bytes."
+    },
+    {
+      "line": 133,
+      "level": "DEBUG",
+      "message": "ES256 derZeros"
+    },
+    {
+      "line": 134,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256 rawLonger"
+    },
+    {
+      "line": 137,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid encoding for signature"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256-PLAIN rawLonger"
+    },
+    {
+      "line": 139,
+      "level": "DEBUG",
+      "message": "System.SecurityException: error decoding signature bytes."
+    },
+    {
+      "line": 140,
+      "level": "DEBUG",
+      "message": "ES256 rawLonger"
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 143,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256 rawShorter"
+    },
+    {
+      "line": 144,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid encoding for signature"
+    },
+    {
+      "line": 145,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256-PLAIN rawShorter"
+    },
+    {
+      "line": 146,
+      "level": "DEBUG",
+      "message": "System.SecurityException: error decoding signature bytes."
+    },
+    {
+      "line": 147,
+      "level": "DEBUG",
+      "message": "ES256 rawShorter"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 150,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256 rawZeros"
+    },
+    {
+      "line": 151,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Invalid encoding for signature"
+    },
+    {
+      "line": 152,
+      "level": "DEBUG",
+      "message": "ECDSA-SHA256-PLAIN rawZeros"
+    },
+    {
+      "line": 153,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "ES256 rawZeros"
+    },
+    {
+      "line": 155,
+      "level": "DEBUG",
+      "message": "false"
+    }
+  ],
+  "exception": null
+}

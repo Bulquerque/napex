@@ -1,9 +1,8 @@
 // Interpreter: a value another transaction of a live org made, rebuilt with this run's classes: enum constants by name, user objects by the fields their class declares now (docs/explanation/design/preview.md).
 
 import type { Run } from './run.ts';
-import { NotImplementedError, denotedType, findField, formatType, ref, sobjectOf, sobjectTypeName, type ApexObject, type SObjectState, type Value } from '@napex/apex-model';
+import { NotImplementedError, denotedType, findField, formatType, ref, sobjectOf, sobjectTypeName, type ApexObject, type SObjectState, type Value, enumConstant } from '@napex/apex-model';
 import { isStatic, type UserClass } from '@napex/apex-type-checker';
-import { enumConstant } from '../operators/literals.ts';
 import { apexType } from '../types/typing.ts';
 import { asUserObject, lineage, lookupClass, madeFromSource, nativeBase, nativeClassOfObject, sobjectType } from '../program/classes.ts';
 import { enumValues, ready } from '../calls/members.ts';
@@ -59,7 +58,8 @@ function adoptFields(rt: Run, cls: UserClass, from: ApexObject, to: ApexObject, 
     for (const m of members(c.decl)) {
       if (isStatic(m)) continue;
       const key = fieldKey(to, c, m.name);
-      const value = adopt(from.fields.get(key) ?? null);
+      const transient = m.modifiers.some((x) => x.toLowerCase() === 'transient');
+      const value = transient ? null : adopt(from.fields.get(key) ?? null);
       if (value !== null && !takes(rt.program, formatType(apexType(rt.program, m.type, c)), value)) throw new NotImplementedError(`${c.name}.${m.name} held from another transaction, whose type changed`);
       to.fields.set(key, value);
     }

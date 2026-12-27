@@ -16,8 +16,13 @@ const KINDS = {
   page: [{ suffix: '.page' }],
   component: [{ suffix: '.component' }],
   labels: [{ suffix: '.labels-meta.xml' }, { suffix: '.labels' }],
+  translations: [{ suffix: '.translation-meta.xml', folder: 'translations' }, { suffix: '.translation', folder: 'translations' }],
   flow: [{ suffix: '.flow-meta.xml' }, { suffix: '.flow', folder: 'flows' }],
   workflow: [{ suffix: '.workflow-meta.xml', folder: 'workflows' }, { suffix: '.workflow', folder: 'workflows' }],
+  assignmentRules: [{ suffix: '.assignmentRules-meta.xml', folder: 'assignmentRules' }, { suffix: '.assignmentRules', folder: 'assignmentRules' }],
+  autoResponseRules: [{ suffix: '.autoResponseRules-meta.xml', folder: 'autoResponseRules' }, { suffix: '.autoResponseRules', folder: 'autoResponseRules' }],
+  escalationRules: [{ suffix: '.escalationRules-meta.xml', folder: 'escalationRules' }, { suffix: '.escalationRules', folder: 'escalationRules' }],
+  entitlementProcess: [{ suffix: '.entitlementProcess-meta.xml', folder: 'entitlementProcesses' }, { suffix: '.entitlementProcess', folder: 'entitlementProcesses' }],
   sharingRules: [{ suffix: '.sharingRules-meta.xml', folder: 'sharingRules' }, { suffix: '.sharingRules', folder: 'sharingRules' }],
   duplicateRule: [{ suffix: '.duplicateRule-meta.xml', folder: 'duplicateRules' }, { suffix: '.duplicateRule', folder: 'duplicateRules' }],
   matchingRule: [{ suffix: '.matchingRule-meta.xml', folder: 'matchingRules' }, { suffix: '.matchingRule', folder: 'matchingRules' }],
@@ -60,6 +65,7 @@ export interface SourceFile {
   stamp(): string | undefined;
   sibling(fileName: string): SourceFile | undefined;
   siblingNames(): readonly string[];
+  siblingFolders(): readonly string[];
   bytes(): Uint8Array;
 }
 
@@ -138,6 +144,10 @@ class File implements SourceFile {
 
   siblingNames(): readonly string[] {
     return fileNames(this.parent);
+  }
+
+  siblingFolders(): readonly string[] {
+    return subfolders(this.parent).map((f) => f.name);
   }
 
   stamp(): string | undefined {

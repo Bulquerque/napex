@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { withMachineLock } from '@napex/conformance';
+import { withMachineLock } from '@napex/project';
 
 const root = fileURLToPath(new URL('../../../..', import.meta.url));
 const WAITING = 'waiting for another full run on this machine';

@@ -1,22 +1,23 @@
 // Reads a schema from source-format metadata: only what was customized, so it is never complete and its standard objects are partial.
 import type { ChildRelationship, FieldSet } from '@napex/apex-model';
 import { customMetadataUnder } from './custom-metadata.ts';
-import { compact, type SObjectSchema } from '../format.ts';
+import { compact, type PicklistEntry, type SObjectSchema } from '../format.ts';
 import { childFlag as flag, childText, childrenNamed, type XmlNode } from './xml.ts';
 import type { SourceTree } from './source-tree.ts';
 import { withRollupShapes } from '../rollups.ts';
 import { orgSettingsOf, SETTINGS_TYPES, type SettingsFiles } from '../settings.ts';
 import { qualify, qualifyPath } from '../layering/namespace.ts';
 import { emailAlertsUnder } from '../automation/email-alerts.ts';
-import { recordFlowsOf } from '../automation/flows.ts';
+import { eventFlowsOf, eventProcessesOf, processesOf, recordFlowsOf } from '../automation/flows.ts';
 import { flowDefinitionsUnder } from '../automation/flow-definitions.ts';
 import { byNameLaterWins, type SourceRead, type Switchable, type SwitchedOff } from '../layering/layering.ts';
-import { RECORD_TYPE_ID, locationParts } from './source-fields.ts';
+import { RECORD_TYPE_ID, VIEWED_DATES, locationParts } from './source-fields.ts';
 import { addRecordType, applyObjectMeta, fieldFromXml, newObject, without } from './source-objects.ts';
 import { acrossFolders, valueSetsSeenBy, type AcrossFolders } from '../layering/layer-files.ts';
 import { duplicateRulesUnder, validationRulesIn } from '../automation/rules.ts';
 import { leadConvertMappingsUnder } from '../automation/lead-convert-source.ts';
 import { workflowFieldUpdatesUnder, workflowRulesUnder, workflowTasksUnder } from '../automation/workflow-source.ts';
+import { entitlementProcessesUnder, entryRulesUnder } from '../automation/entry-rules.ts';
 import { sharingRulesUnder } from '../automation/sharing-rules.ts';
 import { objectTranslationsUnder } from './translations.ts';
 
@@ -61,6 +62,10 @@ export function schemaFromSource(tree: SourceTree, namespace?: string, across: A
     const objName = qualify(namespace, source.name);
     const obj = objects.get(objName) ?? newObject(objName);
     objects.set(objName, obj);
+    if (across.tabbedObjects.has(objName.toLowerCase())) {
+      obj.tabbed = true;
+      obj.fields = [...obj.fields, ...VIEWED_DATES.filter((v) => !obj.fields.some((f) => f.name === v.name)).map((f) => ({ ...f }))];
+    }
     if (source.retrieved) {
       const xml = source.retrieved.xml();
       applyObjectMeta(obj, xml);
@@ -77,7 +82,7 @@ export function schemaFromSource(tree: SourceTree, namespace?: string, across: A
       for (const f of childrenNamed(xml, 'fields')) addField(obj, f);
       for (const rt of childrenNamed(xml, 'recordTypes')) addRecordType(obj, rt, childText(rt, 'fullName') ?? '');
     }
-    const reasons = source.sharingReasons.map((file) => qualify(namespace, file.name));
+    const reasons = source.sharingReasons.map((file): PicklistEntry => ({ value: qualify(namespace, file.name), label: childText(file.xml(), 'label') ?? file.name, active: true }));
     if (reasons.length) obj.sharingReasons = [...(obj.sharingReasons ?? []), ...reasons];
     for (const file of source.fields) addField(obj, file.xml());
     for (const file of source.recordTypes) {
@@ -109,6 +114,8 @@ export function schemaFromSource(tree: SourceTree, namespace?: string, across: A
   for (const [name, workflowRules] of workflowRulesUnder(tree, namespace, off)) assign(name, { workflowRules });
   for (const [name, workflowFieldUpdates] of workflowFieldUpdatesUnder(tree, namespace)) assign(name, { workflowFieldUpdates });
   for (const [name, workflowTasks] of workflowTasksUnder(tree, namespace)) assign(name, { workflowTasks });
+  for (const [name, rules] of entryRulesUnder(tree, namespace, off)) assign(name, rules);
+  for (const [name, entitlementProcesses] of entitlementProcessesUnder(tree, namespace, off)) assign(name, { entitlementProcesses });
 
   const mappings = leadConvertMappingsUnder(tree);
   if (mappings.length) {
@@ -118,6 +125,9 @@ export function schemaFromSource(tree: SourceTree, namespace?: string, across: A
 
   const flows = flowDefinitionsUnder(tree, namespace);
   for (const [name, recordFlows] of recordFlowsOf(flows, namespace)) assign(name, { recordFlows });
+  for (const [name, processes] of processesOf(flows, namespace)) assign(name, { processes });
+  for (const [name, eventProcesses] of eventProcessesOf(flows, namespace)) assign(name, { eventProcesses });
+  for (const [name, eventFlows] of eventFlowsOf(flows, namespace)) assign(name, { eventFlows });
 
   for (const [name, translations] of objectTranslationsUnder(tree, namespace)) {
     const obj = objects.get(name) ?? newObject(name);

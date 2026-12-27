@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_Rq_00","problem":{"message":"Illegal conversion from SObject to Account","line":4}},
+    {"name":"Sb_Rq_01","problem":{"message":"Illegal conversion from Account to Contact","line":3}},
+    {"name":"Sb_Rq_02","problem":{"message":"Illegal conversion from Account to String","line":3}},
+    {"name":"Sb_Rq_03","problem":{"message":"Illegal conversion from String to Account","line":3}},
+    {"name":"Sb_Rq_04","problem":{"message":"Illegal conversion from List<SObject> to Account","line":3}},
+    {"name":"Sb_Rq_05","problem":null},
+    {"name":"Sb_Rq_06","problem":{"message":"Illegal conversion from List<Account> to List<Contact>","line":3}},
+    {"name":"Sb_Rq_07","problem":{"message":"Illegal conversion from Account to List<Account>","line":3}},
+    {"name":"Sb_Rq_08","problem":{"message":"Illegal conversion from List<Account> to Account","line":3}},
+    {"name":"Sb_Rq_09","problem":{"message":"Illegal conversion from Map<Id,SObject> to Account","line":3}},
+    {"name":"Sb_Rq_10","problem":{"message":"Illegal conversion from List<Account> to Contact","line":3}},
+    {"name":"Sb_Rq_11","problem":{"message":"Illegal conversion from List<Account> to List<Contact>","line":3}},
+    {"name":"Sb_Rq_12","problem":{"message":"Illegal conversion from List<Account> to String","line":3}},
+    {"name":"Sb_Rq_13","problem":{"message":"Illegal conversion from List<Account> to List<String>","line":3}},
+    {"name":"Sb_Rq_14","problem":{"message":"Illegal conversion from List<Account> to Set<Account>","line":3}},
+    {"name":"Sb_Rq_15","problem":{"message":"Illegal conversion from Integer to String","line":3}},
+    {"name":"Sb_Rq_16","problem":{"message":"Illegal conversion from Integer to Account","line":3}},
+    {"name":"Sb_Rq_17","problem":{"message":"Illegal conversion from Integer to List<Account>","line":3}},
+    {"name":"Sb_Rq_18","problem":{"message":"Illegal conversion from List<Account> to List<Id>","line":3}},
+    {"name":"Sb_Rq_19","problem":{"message":"Illegal conversion from List<Account> to Id","line":3}}
+  ]
+}

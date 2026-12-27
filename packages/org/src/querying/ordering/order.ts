@@ -70,7 +70,7 @@ export function picklistKey(d: SObjectDescribe, path: readonly string[], v: Valu
   if (f?.name === 'Field' && d.name.endsWith('History')) throw new NotImplementedError(`ORDER BY ${d.name}.Field`);
   const picklist = f?.type === 'picklist' ? f.picklist : undefined;
   if (!picklist || v?.t !== 'String') return v;
-  const values = picklist.map((p) => p.value);
+  const values = picklist.filter((p) => p.active).map((p) => p.value);
   if (f?.name === 'RowCause' && /Share$/.test(d.name) && values.indexOf('Owner') >= 0 && values.indexOf('Manual') > values.indexOf('Owner')) values.splice(values.indexOf('Owner'), 0, ...values.splice(values.indexOf('Manual'), 1));
   const at = values.indexOf(v.v);
   const unlisted = [...v.v].map((c) => c.codePointAt(0)!.toString(16).padStart(6, '0')).join('');

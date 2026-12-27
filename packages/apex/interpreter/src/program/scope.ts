@@ -60,6 +60,7 @@ export interface Build {
   readonly owned: boolean;
   readonly instance: boolean;
   readonly accessor?: string;
+  readonly method?: A.MethodDecl;
   readonly scriptMethod?: true;
   readonly census: boolean;
   readonly marks?: Marks;

@@ -1,0 +1,243 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "integer 0 [0] [0]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "integer 5 [5] [5]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "integer 999 [999] [999]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "integer 1000 [1000] [1000]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "integer 1234567 [1234567] [1234567]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "integer -5 [-5] [-5]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "integer -1000 [-1000] [-1000]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "integer max [2147483647] [2147483647]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "long 5 [5] [5]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "long 1000 [1000] [1000]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "long big [9007199254740993] [9007199254740993]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "long min [-9223372036854775807] [-9223372036854775807]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal 3.14159 [3.14159] [3.14159]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal 1.50 [1.50] [1.50]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal 0.1000 [0.1000] [0.1000]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal 1000.00 [1000.00] [1000.00]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal 5.0 [5.0] [5.0]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal 0.00 [0.00] [0.00]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal 0.0005 [0.0005] [0.0005]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal 0.0015 [0.0015] [0.0015]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal -0.0005 [-0.0005] [-0.0005]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal -0.0001 [-0.0001] [-0.0001]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal -1234567.8905 [-1234567.8905] [-1234567.8905]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal huge [12345678901234567890.12345] [12345678901234567890.12345]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal scale -2 [1.2346E+6] [1.2346E+6]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal scale -3 small [1E+3] [1E+3]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "decimal stripped [1E+5] [1E+5]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double 1.5 [1.5] [1.5]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double 5 [5.0] [5.0]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double 1000 [1000.0] [1000.0]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double third [33.333333333333336] [33.333333333333336]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double negative [-1234567.8905] [-1234567.8905]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double 1e15 [1.0E15] [1.0E15]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double 1e20 [1.0E20] [1.0E20]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double large [1.2345678901234568E17] [1.2345678901234568E17]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double tiny [1.0E-5] [1.0E-5]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double -0 [-0.0] [-0.0]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double infinity [Infinity] [Infinity]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double -infinity [-Infinity] [-Infinity]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "double nan [NaN] [NaN]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "boolean true [true] [true]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "boolean false [false] [false]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "null [null] [null]"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "mixed [1500 of 2000 (75.00%)]"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "integer list [1000 2000]"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "decimal list [1000.5]"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "twice [4321 4321 {0} '4321']"
+    }
+  ],
+  "exception": null
+}

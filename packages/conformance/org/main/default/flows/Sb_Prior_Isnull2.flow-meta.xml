@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Mark</name>
+        <label>Mark</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Hit__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>yes</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <interviewLabel>Sb_Prior_Isnull2 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Prior Isnull2</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Mark</targetReference>
+        </connector>
+        <filterFormula>OR(
+AND({!$Record.Probe__c} = &quot;isnull.clock&quot;, ISNULL({!$Record__Prior.Clock__c})),
+AND({!$Record.Probe__c} = &quot;isnull.id&quot;, ISNULL({!$Record__Prior.Id})),
+AND({!$Record.Probe__c} = &quot;isnull.name&quot;, ISNULL({!$Record__Prior.Name})),
+AND({!$Record.Probe__c} = &quot;isnull.owner&quot;, ISNULL({!$Record__Prior.OwnerId})),
+AND({!$Record.Probe__c} = &quot;isnull.created&quot;, ISNULL({!$Record__Prior.CreatedDate})),
+AND({!$Record.Probe__c} = &quot;isnull.rtext&quot;, ISNULL({!$Record.Text__c})),
+AND({!$Record.Probe__c} = &quot;isnull.rtextblank&quot;, ISBLANK({!$Record.Text__c})),
+AND({!$Record.Probe__c} = &quot;isnull.rmail&quot;, ISNULL({!$Record.Mail__c})),
+AND({!$Record.Probe__c} = &quot;isnull.rkin&quot;, ISNULL({!$Record.Kin__c}))
+)</filterFormula>
+        <object>Sb_Prior__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

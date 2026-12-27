@@ -1,6 +1,5 @@
 // The wire adapters getObjectInfo and getObjectInfos: an object's labels, fields, record types and relationships, as far as the schema has them.
 import type { FieldSchema, SObjectSchema } from '@napex/schema';
-import type { ChildRelationship } from '@napex/apex-model';
 import type { Json } from './shapes.ts';
 import { compoundParts, customAddressEntries, type Part } from './records/compound.ts';
 import { canRead, canSee, describeOf, isTextName, labelOf,nameFields, objectName, type Args, type Ui } from './context.ts';
@@ -84,11 +83,6 @@ function fieldInfo(ui: Ui, d: SObjectSchema, f: FieldSchema, parts: Map<string, 
   };
 }
 
-function openShare(d: SObjectSchema): ChildRelationship[] {
-  if (!d.custom || d.sharingModel !== 'ReadWrite') return [];
-  return [{ childSObject: `${d.name.slice(0, -'__c'.length)}__Share`, field: 'ParentId', relationshipName: 'Shares' }];
-}
-
 const administers = (ui: Ui): boolean => (ui.access.profile()?.name ?? 'System Administrator') === 'System Administrator';
 
 function dependentFields(fields: FieldSchema[]): Json {
@@ -114,7 +108,7 @@ export function objectInfo(ui: Ui, name: string): Json {
   return {
     ...objectTraits(d),
     apiName: d.name,
-    childRelationships: administers(ui) ? [...(d.childRelationships ?? []), ...openShare(d)].flatMap((r) => {
+    childRelationships: administers(ui) ? (d.childRelationships ?? []).flatMap((r) => {
       const child = r.relationshipName ? ui.ctx.sobject(r.childSObject, { describing: true }) : undefined;
       const name = child?.name ?? (r.childSObject.endsWith('__Share') ? r.childSObject : undefined);
       return name && (!child || canRead(ui, child)) ? [{ childObjectApiName: name, fieldName: r.field, junctionIdListNames: [...(r.junctionIdListNames ?? [])], junctionReferenceTo: [...(r.junctionReferenceTo ?? [])], relationshipName: r.relationshipName! }] : [];

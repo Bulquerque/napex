@@ -1,0 +1,1888 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Name autoNumber=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Name calculated=false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Name cascadeDelete=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Name caseSensitive=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Name compoundFieldName=Name"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Name createable=true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Name custom=false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Name defaultedOnCreate=false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Name defaultValue=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Name defaultValueFormula=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Name externalId=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Name filterable=true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Name groupable=true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Name inlineHelpText=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Name nameField=true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Name nillable=false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Name permissionable=false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Name precision=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Name relationshipOrder=null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Name restrictedPicklist=false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Name scale=0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Name soapType=STRING"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Name sobjectField=Name"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Name sortable=true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Name unique=false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Name updateable=true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Name length=255"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Name relationshipName=null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Name referenceTo=()"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Name picklistValues=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Industry autoNumber=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Industry calculated=false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Industry cascadeDelete=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Industry caseSensitive=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Industry compoundFieldName=null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Industry createable=true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Industry custom=false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Industry defaultedOnCreate=false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Industry defaultValue=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Industry defaultValueFormula=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Industry externalId=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Industry filterable=true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Industry groupable=true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Industry inlineHelpText=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Industry nameField=false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Industry nillable=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Industry permissionable=true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Industry precision=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Industry relationshipOrder=null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Industry restrictedPicklist=false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Industry scale=0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Industry soapType=STRING"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Industry sobjectField=Industry"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Industry sortable=true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Industry unique=false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Industry updateable=true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Industry length=255"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Industry relationshipName=null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Industry referenceTo=()"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Industry picklistValues=32"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AnnualRevenue autoNumber=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AnnualRevenue calculated=false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AnnualRevenue cascadeDelete=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AnnualRevenue caseSensitive=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AnnualRevenue compoundFieldName=null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "AnnualRevenue createable=true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "AnnualRevenue custom=false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "AnnualRevenue defaultedOnCreate=false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "AnnualRevenue defaultValue=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "AnnualRevenue defaultValueFormula=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AnnualRevenue externalId=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AnnualRevenue filterable=true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "AnnualRevenue groupable=false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AnnualRevenue inlineHelpText=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "AnnualRevenue nameField=false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "AnnualRevenue nillable=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "AnnualRevenue permissionable=true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "AnnualRevenue precision=18"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AnnualRevenue relationshipOrder=null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "AnnualRevenue restrictedPicklist=false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AnnualRevenue scale=0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "AnnualRevenue soapType=DOUBLE"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "AnnualRevenue sobjectField=AnnualRevenue"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "AnnualRevenue sortable=true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "AnnualRevenue unique=false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "AnnualRevenue updateable=true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "AnnualRevenue length=0"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "AnnualRevenue relationshipName=null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "AnnualRevenue referenceTo=()"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "AnnualRevenue picklistValues=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AccountId autoNumber=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AccountId calculated=false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AccountId cascadeDelete=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AccountId caseSensitive=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AccountId compoundFieldName=null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "AccountId createable=true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "AccountId custom=false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "AccountId defaultedOnCreate=false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "AccountId defaultValue=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "AccountId defaultValueFormula=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AccountId externalId=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AccountId filterable=true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "AccountId groupable=true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AccountId inlineHelpText=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "AccountId nameField=false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "AccountId nillable=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "AccountId permissionable=true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "AccountId precision=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AccountId relationshipOrder=null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "AccountId restrictedPicklist=false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AccountId scale=0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "AccountId soapType=ID"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "AccountId sobjectField=AccountId"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "AccountId sortable=true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "AccountId unique=false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "AccountId updateable=true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "AccountId length=18"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "AccountId relationshipName=Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "AccountId referenceTo=(Account)"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "AccountId picklistValues=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Id autoNumber=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Id calculated=false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Id cascadeDelete=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Id caseSensitive=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Id compoundFieldName=null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Id createable=false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Id custom=false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Id defaultedOnCreate=true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Id defaultValue=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Id defaultValueFormula=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Id externalId=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Id filterable=true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Id groupable=true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Id inlineHelpText=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Id nameField=false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Id nillable=false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Id permissionable=false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Id precision=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Id relationshipOrder=null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Id restrictedPicklist=false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Id scale=0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Id soapType=ID"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Id sobjectField=Id"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Id sortable=true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Id unique=false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Id updateable=false"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Id length=18"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Id relationshipName=null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Id referenceTo=()"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Id picklistValues=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Plain__c autoNumber=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Plain__c calculated=false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Plain__c cascadeDelete=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Plain__c caseSensitive=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Plain__c compoundFieldName=null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Plain__c createable=false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Plain__c custom=true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Plain__c defaultedOnCreate=true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Plain__c defaultValue=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Plain__c defaultValueFormula=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Plain__c externalId=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Plain__c filterable=true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Plain__c groupable=false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Plain__c inlineHelpText=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Plain__c nameField=false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Plain__c nillable=false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Plain__c permissionable=true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Plain__c precision=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Plain__c relationshipOrder=null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Plain__c restrictedPicklist=false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Plain__c scale=0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Plain__c soapType=STRING"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Plain__c sobjectField=Plain__c"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Plain__c sortable=true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Plain__c unique=false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Plain__c updateable=false"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Plain__c length=30"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Plain__c relationshipName=null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Plain__c referenceTo=()"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Plain__c picklistValues=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Dated__c autoNumber=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Dated__c calculated=false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Dated__c cascadeDelete=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Dated__c caseSensitive=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Dated__c compoundFieldName=null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Dated__c createable=false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Dated__c custom=true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Dated__c defaultedOnCreate=true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Dated__c defaultValue=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Dated__c defaultValueFormula=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Dated__c externalId=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Dated__c filterable=true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Dated__c groupable=false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Dated__c inlineHelpText=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Dated__c nameField=false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Dated__c nillable=false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Dated__c permissionable=true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Dated__c precision=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Dated__c relationshipOrder=null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Dated__c restrictedPicklist=false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Dated__c scale=0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Dated__c soapType=STRING"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Dated__c sobjectField=Dated__c"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Dated__c sortable=true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Dated__c unique=false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Dated__c updateable=false"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Dated__c length=30"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Dated__c relationshipName=null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Dated__c referenceTo=()"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Dated__c picklistValues=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Name autoNumber=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Name calculated=false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Name cascadeDelete=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Name caseSensitive=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Name compoundFieldName=null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Name createable=false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Name custom=false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Name defaultedOnCreate=true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Name defaultValue=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Name defaultValueFormula=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Name externalId=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Name filterable=true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Name groupable=false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Name inlineHelpText=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Name nameField=true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Name nillable=false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Name permissionable=false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Name precision=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Name relationshipOrder=null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Name restrictedPicklist=false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Name scale=0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Name soapType=STRING"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Name sobjectField=Name"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Name sortable=true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Name unique=false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Name updateable=false"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Name length=80"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Name relationshipName=null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Name referenceTo=()"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Name picklistValues=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CaseNumber autoNumber=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CaseNumber calculated=false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CaseNumber cascadeDelete=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "CaseNumber caseSensitive=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CaseNumber compoundFieldName=null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "CaseNumber createable=false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CaseNumber custom=false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "CaseNumber defaultedOnCreate=true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CaseNumber defaultValue=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "CaseNumber defaultValueFormula=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CaseNumber externalId=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CaseNumber filterable=true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "CaseNumber groupable=false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CaseNumber inlineHelpText=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "CaseNumber nameField=true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "CaseNumber nillable=false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "CaseNumber permissionable=false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "CaseNumber precision=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "CaseNumber relationshipOrder=null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "CaseNumber restrictedPicklist=false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "CaseNumber scale=0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "CaseNumber soapType=STRING"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "CaseNumber sobjectField=CaseNumber"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "CaseNumber sortable=true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "CaseNumber unique=false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "CaseNumber updateable=false"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "CaseNumber length=30"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "CaseNumber relationshipName=null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "CaseNumber referenceTo=()"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CaseNumber picklistValues=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Code__c autoNumber=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Code__c calculated=false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Code__c cascadeDelete=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Code__c caseSensitive=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Code__c compoundFieldName=null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Code__c createable=true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Code__c custom=true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Code__c defaultedOnCreate=false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Code__c defaultValue=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Code__c defaultValueFormula=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Code__c externalId=false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Code__c filterable=true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Code__c groupable=true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Code__c inlineHelpText=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Code__c nameField=false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Code__c nillable=false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Code__c permissionable=false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Code__c precision=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Code__c relationshipOrder=null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Code__c restrictedPicklist=false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Code__c scale=0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Code__c soapType=STRING"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Code__c sobjectField=Code__c"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Code__c sortable=true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Code__c unique=false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Code__c updateable=true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Code__c length=10"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Code__c relationshipName=null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Code__c referenceTo=()"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Code__c picklistValues=0"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Agriculture Agriculture true false"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "()"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Account accessible=true"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Account createable=true"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Account custom=false"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "Account customSetting=false"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "Account deletable=true"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Account deprecatedAndHidden=false"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Account feedEnabled=true"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "Account keyPrefix=001"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "Account label=Account"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Account labelPlural=Accounts"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "Account localName=Account"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Account mergeable=true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "Account name=Account"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account queryable=true"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Account searchable=true"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "Account sobjectType=Account"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Account undeletable=true"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "Account updateable=true"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "Master"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "{Master}"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "{Master}"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c accessible=true"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c createable=true"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c custom=true"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c customSetting=false"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c deletable=true"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c deprecatedAndHidden=false"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c feedEnabled=false"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c keyPrefix=a0N"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c label=Sb Rec"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c labelPlural=Sb Recs"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c localName=Sb_Rec__c"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c mergeable=false"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c name=Sb_Rec__c"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c queryable=true"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c searchable=false"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c sobjectType=Sb_Rec__c"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c undeletable=true"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c updateable=true"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "Master"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "{Master}"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "{Master}"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c accessible=true"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c createable=true"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c custom=true"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c customSetting=false"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c deletable=true"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c deprecatedAndHidden=false"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c feedEnabled=false"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c keyPrefix=a04"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c label=Sb Parent"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c labelPlural=Sb Parents"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c localName=Sb_Parent__c"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c mergeable=false"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c name=Sb_Parent__c"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c queryable=true"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c searchable=false"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c sobjectType=Sb_Parent__c"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c undeletable=true"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c updateable=true"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "Sb Alpha"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "{Master, Sb Alpha}"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "{Master, Sb_Alpha}"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

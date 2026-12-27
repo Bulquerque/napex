@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "twoUsers",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: one before size 0 username - status NotConfigured | one create size 2 username sb-one status Configured | one after size 2 username sb-one status Configured | two before size 0 username - status NotConfigured | two create size 2 username sb-two status Configured | two after size 2 username sb-two status Configured | one again size 2 username sb-one status Configured | two delete deleted | two gone size 0 username - status NotConfigured | one kept size 2 username sb-one status Configured",
+      "stackTrace": "Class.Tst_ConnectApiCredUsers.twoUsers: line 106, column 1"
+    }
+  ]
+}

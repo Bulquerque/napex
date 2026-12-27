@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lead System.DmlException: Insert failed. First exception on row 0; first error: EMAIL_NOT_PROCESSED_DUE_TO_PRIOR_ERROR, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: 0 recipients\\n Error ID: x: []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "user System.DmlException: Insert failed. First exception on row 0; first error: EMAIL_NOT_PROCESSED_DUE_TO_PRIOR_ERROR, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: 0 recipients\\n Error ID: x: []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "account System.DmlException: Insert failed. First exception on row 0; first error: EMAIL_NOT_PROCESSED_DUE_TO_PRIOR_ERROR, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: 0 recipients\\n Error ID: x: []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "unknown contact System.DmlException: Insert failed. First exception on row 0; first error: EMAIL_NOT_PROCESSED_DUE_TO_PRIOR_ERROR, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: 0 recipients\\n Error ID: x: []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "unknown user System.DmlException: Insert failed. First exception on row 0; first error: EMAIL_NOT_PROCESSED_DUE_TO_PRIOR_ERROR, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: 0 recipients\\n Error ID: x: []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "not an id System.DmlException: Insert failed. First exception on row 0; first error: EMAIL_NOT_PROCESSED_DUE_TO_PRIOR_ERROR, We can't save this record because the “Sb Email Log Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: 0 recipients\\n Error ID: x: []"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "messages 0"
+    }
+  ],
+  "exception": null
+}

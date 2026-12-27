@@ -1,0 +1,27 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_SetIterator","problem":{"message":"Non static method cannot be referenced from a static context: System.ListIterator Set.iterator()","line":4}},
+    {"name":"Sb_SetContainsNull","problem":{"message":"Non static method cannot be referenced from a static context: Boolean Set.contains(Object)","line":3}},
+    {"name":"Sb_SetAddNull","problem":{"message":"Non static method cannot be referenced from a static context: Boolean Set.add(Object)","line":3}},
+    {"name":"Sb_SetRemoveNull","problem":{"message":"Non static method cannot be referenced from a static context: Boolean Set.remove(Object)","line":3}},
+    {"name":"Sb_SetAddAllNull","problem":{"message":"Ambiguous method signature: void addAll(NULL)","line":3}},
+    {"name":"Sb_SetRemoveAllNull","problem":{"message":"Ambiguous method signature: void removeAll(NULL)","line":3}},
+    {"name":"Sb_SetRetainAllNull","problem":{"message":"Ambiguous method signature: void retainAll(NULL)","line":3}},
+    {"name":"Sb_SetContainsAllNull","problem":{"message":"Ambiguous method signature: void containsAll(NULL)","line":3}},
+    {"name":"Sb_MapGetNull","problem":{"message":"Non static method cannot be referenced from a static context: v Map.get(Object)","line":3}},
+    {"name":"Sb_MapRemoveNull","problem":{"message":"Non static method cannot be referenced from a static context: v Map.remove(Object)","line":3}},
+    {"name":"Sb_MapPutNull","problem":{"message":"Non static method cannot be referenced from a static context: v Map.put(Object, Object)","line":3}},
+    {"name":"Sb_MapPutAllNull","problem":{"message":"Ambiguous method signature: void putAll(NULL)","line":3}},
+    {"name":"Sb_ListAddAllNull","problem":{"message":"Ambiguous method signature: void addAll(NULL)","line":3}},
+    {"name":"Sb_ListIndexOfNull","problem":{"message":"Non static method cannot be referenced from a static context: Integer List.indexOf(Object)","line":3}},
+    {"name":"Sb_ListSetNull","problem":{"message":"Non static method cannot be referenced from a static context: void List.set(Integer, Object)","line":3}},
+    {"name":"Sb_ListAddAtNull","problem":{"message":"Non static method cannot be referenced from a static context: void List.add(Integer, Object)","line":3}},
+    {"name":"Sb_IteratorNext","problem":{"message":"Non static method cannot be referenced from a static context: t System.Iterator.next()","line":3}},
+    {"name":"Sb_ActionSetInvocations","problem":{"message":"Non static method cannot be referenced from a static context: Invocable.Action Invocable.Action.setInvocations(List<Map<String,Object>>)","line":3}},
+    {"name":"Sb_SObjectGetNull","problem":{"message":"Ambiguous method signature: void get(NULL)","line":3}},
+    {"name":"Sb_SObjectPutNull","problem":{"message":"Ambiguous method signature: void put(NULL, NULL)","line":3}},
+    {"name":"Sb_WriteNumberNull","problem":{"message":"Ambiguous method signature: void writeNumber(NULL)","line":3}},
+    {"name":"Sb_ExtractNull","problem":{"message":"Ambiguous method signature: void extract(NULL)","line":3}}
+  ]
+}

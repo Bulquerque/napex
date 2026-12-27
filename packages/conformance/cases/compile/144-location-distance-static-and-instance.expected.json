@@ -1,0 +1,14 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_BtStatic","problem":null},
+    {"name":"Sb_BtInstanceThroughName","problem":{"message":"Non static method cannot be referenced from a static context: Double System.Location.getDistance(System.Location, String)","line":4}},
+    {"name":"Sb_BtInstanceThroughQualified","problem":{"message":"Non static method cannot be referenced from a static context: Double System.Location.getDistance(System.Location, String)","line":4}},
+    {"name":"Sb_BtStaticThroughValue","problem":{"message":"Static method cannot be referenced from a non static context: Double System.Location.getDistance(System.Location, System.Location, String)","line":4}},
+    {"name":"Sb_BtNoArguments","problem":{"message":"Method does not exist or incorrect signature: void getDistance() from the type System.Location","line":4}},
+    {"name":"Sb_BtOneArgument","problem":{"message":"Method does not exist or incorrect signature: void getDistance(System.Location) from the type System.Location","line":4}},
+    {"name":"Sb_BtFourArguments","problem":{"message":"Method does not exist or incorrect signature: void getDistance(System.Location, System.Location, String, Integer) from the type System.Location","line":4}},
+    {"name":"Sb_BtTwoWrongTypes","problem":{"message":"Method does not exist or incorrect signature: void getDistance(String, String) from the type System.Location","line":4}},
+    {"name":"Sb_BtThreeWrongTypes","problem":{"message":"Method does not exist or incorrect signature: void getDistance(Integer, Integer, Integer) from the type System.Location","line":4}}
+  ]
+}

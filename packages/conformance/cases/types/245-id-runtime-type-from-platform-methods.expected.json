@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "user String String String"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "role null String"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "save result Id"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "upsert result Id"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "delete result Id"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "described String String String"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "text methods String String String"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "json object Id String 001000000000001AAA"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "json list Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "json map String Id"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "json scalar Id String String"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "parser Id String"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "new record id Id"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "type Id"
+    }
+  ],
+  "exception": null
+}

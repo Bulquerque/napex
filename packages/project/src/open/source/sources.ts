@@ -5,7 +5,7 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { ApexSyntaxError, parseTrigger, parseTypeDecl, type ClassDecl, type TriggerDecl, type Unsupported } from '@napex/apex-parser';
 import { diskTree, flowDefinitionsUnder, unmanagedTokens, type FlowDefinition, type SourceFile, type SourceFolder } from '@napex/schema';
-import { readLabels } from './labels.ts';
+import { readLabels, readTranslatedLabels } from './labels.ts';
 import { readFeatureParameters } from './feature-parameters.ts';
 import type { FeatureParameter } from '@napex/apex-model';
 import type { VisualforceComponent } from '@napex/apex-classes';
@@ -57,6 +57,7 @@ export interface Project {
   classes: Map<string, SourceClass>;
   triggers: SourceTrigger[];
   labels: ReadonlyMap<string, string>;
+  translatedLabels: ReadonlySet<string>;
   featureParameters: ReadonlyMap<string, FeatureParameter>;
   pages: ReadonlySet<string>;
   components: readonly VisualforceComponent[];
@@ -94,6 +95,7 @@ export function loadSources(config: ProjectConfig, base: string): Project {
     for (const file of tree.files('trigger')) triggers.set(`${namespace ?? ''}.${file.name}`.toLowerCase(), readTrigger(file.name, file.path, unmanagedTokens(file.text()), namespace ?? null, apiVersionOf(file) ?? sourceVersion));
   }
   const labels = readLabels([...sources, ...fakes]);
+  const translatedLabels = readTranslatedLabels([...sources, ...fakes]);
   const flows = new Map<string, FlowDefinition>();
   for (const { tree, namespace } of sources) {
     for (const [name, flow] of flowDefinitionsUnder(tree, namespace)) flows.set(name, flow);
@@ -101,7 +103,7 @@ export function loadSources(config: ProjectConfig, base: string): Project {
   const pages = readPages(sources.map((s) => s.tree));
   const components = readComponents(sources.map((s) => s.tree));
   const featureParameters = readFeatureParameters(sources);
-  return { config, sources, classes, triggers: [...triggers.values()], labels, featureParameters, pages, components, flows, base };
+  return { config, sources, classes, triggers: [...triggers.values()], labels, translatedLabels, featureParameters, pages, components, flows, base };
 }
 
 function sourceApiVersionOf(base: string): number | null {

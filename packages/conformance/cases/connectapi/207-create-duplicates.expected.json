@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "ec = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run207\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run207 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run207\"}"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "nc = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run207n\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run207\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run207 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run207\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run207n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run207n\"}"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "ec again ! ConnectApi.ConnectApiException [DUPLICATE_DEVELOPER_NAME] This Name already exists or has been previously used.  Please choose a different name."
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "ec other case ! ConnectApi.ConnectApiException [DUPLICATE_DEVELOPER_NAME] This Name already exists or has been previously used.  Please choose a different name."
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "ec same label = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[],\"developerName\":\"Sb_Run207b\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run207 label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run207b\"}"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "nc again ! ConnectApi.ConnectApiException [DUPLICATE_DEVELOPER_NAME] This Name already exists or has been previously used.  Please choose a different name."
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "nc other case ! ConnectApi.ConnectApiException [DUPLICATE_DEVELOPER_NAME] This Name already exists or has been previously used.  Please choose a different name."
+    },
+    {
+      "line": 152,
+      "level": "DEBUG",
+      "message": "nc same label = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run207m\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run207\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run207 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run207\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run207n label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run207m\"}"
+    },
+    {
+      "line": 152,
+      "level": "DEBUG",
+      "message": "nc named like the ec = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[],\"developerName\":\"Sb_Run207\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run207\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run207 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run207\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run207 label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run207\"}"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "two principals of a name ! ConnectApi.ConnectApiException [INVALID_FIELD] The ParameterName field must be unique for the following external credential parameter types: NamedPrincipal, PerUserPrincipal, GlobalNamedPrincipal, SystemUserPrincipal, CustomPrincipal."
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "two principals of a name in two cases and types ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): PerUserPrincipal."
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "two headers of a name = {\"authenticationProtocol\":\"Custom\",\"authenticationStatus\":\"Unknown\",\"customHeaders\":[{\"headerName\":\"X-Sb\",\"headerValue\":\"v0\",\"id\":\"0pu+15\",\"sequenceNumber\":1},{\"headerName\":\"X-Sb\",\"headerValue\":\"v1\",\"id\":\"0pu+15\",\"sequenceNumber\":2}],\"developerName\":\"Sb_Run207e\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run207e label\",\"parameters\":[],\"principals\":[{\"authenticationStatus\":\"Unknown\",\"id\":\"0pu+15\",\"parameters\":[],\"principalAccess\":[],\"principalName\":\"Sb_P1\",\"principalType\":\"NamedPrincipal\",\"sequenceNumber\":1}],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run207e\"}"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "two parameters of a name ! ConnectApi.ConnectApiException [INVALID_FIELD] The authentication protocol \"Custom\" doesn't support the following external credential parameter type(s): AuthParameter."
+    },
+    {
+      "line": 152,
+      "level": "DEBUG",
+      "message": "nc two headers of a name = {\"calloutOptions\":{\"allowMergeFieldsInBody\":false,\"allowMergeFieldsInHeader\":false,\"generateAuthorizationHeader\":true},\"calloutStatus\":\"Disabled\",\"calloutUrl\":\"https://api.example.com\",\"customHeaders\":[{\"headerName\":\"X-Sb\",\"headerValue\":\"v0\",\"id\":\"0pv+15\",\"sequenceNumber\":1},{\"headerName\":\"X-Sb\",\"headerValue\":\"v1\",\"id\":\"0pv+15\",\"sequenceNumber\":2}],\"developerName\":\"Sb_Run207p\",\"externalCredentials\":[{\"customHeaders\":[],\"developerName\":\"Sb_Run207\",\"id\":\"0pt+15\",\"masterLabel\":\"Sb_Run207 label\",\"parameters\":[],\"principals\":[],\"relatedNamedCredentials\":[],\"url\":\"/services/data/v68.0/named-credentials/external-credentials/Sb_Run207\"}],\"id\":\"0XA+15\",\"masterLabel\":\"Sb_Run207p label\",\"parameters\":[],\"type\":\"SecuredEndpoint\",\"url\":\"/services/data/v68.0/named-credentials/named-credential-setup/Sb_Run207p\"}"
+    },
+    {
+      "line": 319,
+      "level": "DEBUG",
+      "message": "clean Sb_Run207n deleted"
+    },
+    {
+      "line": 319,
+      "level": "DEBUG",
+      "message": "clean Sb_Run207m deleted"
+    },
+    {
+      "line": 319,
+      "level": "DEBUG",
+      "message": "clean Sb_Run207 deleted"
+    },
+    {
+      "line": 319,
+      "level": "DEBUG",
+      "message": "clean Sb_Run207p deleted"
+    },
+    {
+      "line": 311,
+      "level": "DEBUG",
+      "message": "clean Sb_Run207 deleted"
+    },
+    {
+      "line": 311,
+      "level": "DEBUG",
+      "message": "clean Sb_Run207b deleted"
+    },
+    {
+      "line": 238,
+      "level": "DEBUG",
+      "message": "clean Sb_Run207c ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run207c\" might not exist."
+    },
+    {
+      "line": 238,
+      "level": "DEBUG",
+      "message": "clean Sb_Run207d ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run207d\" might not exist."
+    },
+    {
+      "line": 311,
+      "level": "DEBUG",
+      "message": "clean Sb_Run207e deleted"
+    },
+    {
+      "line": 238,
+      "level": "DEBUG",
+      "message": "clean Sb_Run207f ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run207f\" might not exist."
+    }
+  ],
+  "exception": null
+}

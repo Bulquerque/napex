@@ -1,0 +1,408 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "true NumberOfEmployees = 0.0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "true NumberOfEmployees = 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "true AnnualRevenue + 1 = 1.0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "true AnnualRevenue * NumberOfEmployees = 0.0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "true NumberOfEmployees = 0 = true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "true NumberOfEmployees <> 0 = false"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "true AnnualRevenue < 1 = true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "true AnnualRevenue >= 0 = true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "true NumberOfEmployees = NULL = null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "true NumberOfEmployees = AnnualRevenue = true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "true ISBLANK(NumberOfEmployees) = false"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "true ISNULL(NumberOfEmployees) = false"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "true BLANKVALUE(NumberOfEmployees, 5) = 0.0"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "true NULLVALUE(NumberOfEmployees, 5) = 0.0"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "true TEXT(NumberOfEmployees) = 0"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "true ISBLANK(TEXT(NumberOfEmployees)) = false"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "true \"n=\" & TEXT(AnnualRevenue) = n=0"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "true CASE(NumberOfEmployees, 0, \"zero\", \"other\") = zero"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "true Parent.NumberOfEmployees = 0.0"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "true Parent.NumberOfEmployees + 1 = 1.0"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "true ISBLANK(Parent.NumberOfEmployees) = false"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "true ISBLANK(Site) = true"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "true \"s=\" & Site = s="
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "true LEN(Site) + 1 = 1.0"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "true VALUE(Site) = null"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "true VALUE(Site) = 0 = null"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "false NumberOfEmployees = null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "false NumberOfEmployees = null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "false AnnualRevenue + 1 = null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "false AnnualRevenue * NumberOfEmployees = null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "false NumberOfEmployees = 0 = null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "false NumberOfEmployees <> 0 = null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "false AnnualRevenue < 1 = null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "false AnnualRevenue >= 0 = null"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "false NumberOfEmployees = NULL = null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "false NumberOfEmployees = AnnualRevenue = null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "false ISBLANK(NumberOfEmployees) = true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "false ISNULL(NumberOfEmployees) = true"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "false BLANKVALUE(NumberOfEmployees, 5) = 5.0"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "false NULLVALUE(NumberOfEmployees, 5) = 5.0"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "false TEXT(NumberOfEmployees) = null"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "false ISBLANK(TEXT(NumberOfEmployees)) = true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "false \"n=\" & TEXT(AnnualRevenue) = n="
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "false CASE(NumberOfEmployees, 0, \"zero\", \"other\") = other"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "false Parent.NumberOfEmployees = null"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "false Parent.NumberOfEmployees + 1 = null"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "false ISBLANK(Parent.NumberOfEmployees) = true"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "false ISBLANK(Site) = true"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "false \"s=\" & Site = s="
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "false LEN(Site) + 1 = 1.0"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "false VALUE(Site) = null"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "false VALUE(Site) = 0 = null"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "unset NumberOfEmployees = null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unset NumberOfEmployees = null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "unset AnnualRevenue + 1 = null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "unset AnnualRevenue * NumberOfEmployees = null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "unset NumberOfEmployees = 0 = null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "unset NumberOfEmployees <> 0 = null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "unset AnnualRevenue < 1 = null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "unset AnnualRevenue >= 0 = null"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "unset NumberOfEmployees = NULL = null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "unset NumberOfEmployees = AnnualRevenue = null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "unset ISBLANK(NumberOfEmployees) = true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "unset ISNULL(NumberOfEmployees) = true"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "unset BLANKVALUE(NumberOfEmployees, 5) = 5.0"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "unset NULLVALUE(NumberOfEmployees, 5) = 5.0"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "unset TEXT(NumberOfEmployees) = null"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "unset ISBLANK(TEXT(NumberOfEmployees)) = true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "unset \"n=\" & TEXT(AnnualRevenue) = n="
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "unset CASE(NumberOfEmployees, 0, \"zero\", \"other\") = other"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "unset Parent.NumberOfEmployees = null"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "unset Parent.NumberOfEmployees + 1 = null"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "unset ISBLANK(Parent.NumberOfEmployees) = true"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "unset ISBLANK(Site) = true"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "unset \"s=\" & Site = s="
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "unset LEN(Site) + 1 = 1.0"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "unset VALUE(Site) = null"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "unset VALUE(Site) = 0 = null"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "true Parent.NumberOfEmployees + 1 = 1.0"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "true NumberOfEmployees = 7.0"
+    }
+  ],
+  "exception": null
+}

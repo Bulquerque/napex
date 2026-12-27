@@ -1,0 +1,24 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_CastInteger","problem":{"message":"Incompatible types since an instance of Integer is never an instance of Exception","line":3}},
+    {"name":"Sb_CastText","problem":{"message":"Incompatible types since an instance of String is never an instance of Exception","line":3}},
+    {"name":"Sb_CastLong","problem":{"message":"Incompatible types since an instance of Long is never an instance of Exception","line":3}},
+    {"name":"Sb_CastDecimal","problem":{"message":"Incompatible types since an instance of Decimal is never an instance of Exception","line":3}},
+    {"name":"Sb_CastBoolean","problem":{"message":"Incompatible types since an instance of Boolean is never an instance of Exception","line":3}},
+    {"name":"Sb_CastDate","problem":{"message":"Incompatible types since an instance of Date is never an instance of Exception","line":3}},
+    {"name":"Sb_CastDatetime","problem":{"message":"Incompatible types since an instance of Datetime is never an instance of Exception","line":3}},
+    {"name":"Sb_CastTime","problem":{"message":"Incompatible types since an instance of Time is never an instance of Exception","line":3}},
+    {"name":"Sb_CastBlob","problem":{"message":"Incompatible types since an instance of Blob is never an instance of Exception","line":3}},
+    {"name":"Sb_CastId","problem":{"message":"Incompatible types since an instance of Id is never an instance of Exception","line":3}},
+    {"name":"Sb_CastNull","problem":null},
+    {"name":"Sb_CastAssigned","problem":{"message":"Illegal assignment from Integer to Exception","line":3}},
+    {"name":"Sb_CastTextAssigned","problem":{"message":"Illegal assignment from String to Exception","line":3}},
+    {"name":"Sb_CastBack","problem":{"message":"Incompatible types since an instance of System.MathException is never an instance of Integer","line":3}},
+    {"name":"Sb_CastBackAssigned","problem":{"message":"Illegal assignment from System.MathException to String","line":3}},
+    {"name":"Sb_CastBelow","problem":{"message":"Incompatible types since an instance of String is never an instance of System.MathException","line":3}},
+    {"name":"Sb_CastBelowBack","problem":{"message":"Incompatible types since an instance of System.MathException is never an instance of Integer","line":3}},
+    {"name":"Sb_CastInstance","problem":{"message":"Operation instanceof is always false since an instance of Integer is never an instance of Exception","line":3}},
+    {"name":"Sb_CastObject","problem":null}
+  ]
+}

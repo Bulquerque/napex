@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "No such column 'LastViewedDate' on entity 'Sb_Untabbed__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "No such column 'LastReferencedDate' on entity 'Sb_Untabbed__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    }
+  ],
+  "exception": null
+}

@@ -11,6 +11,7 @@ import { argumentCodes, linked, nullAt } from './compiled.ts';
 import type { Build, CallSite } from '../program/scope.ts';
 import { newUser } from '../calls/construct.ts';
 import { converter } from '../types/convert.ts';
+import { isIdTypeName } from '../program/type-names.ts';
 import { chosenConstructor } from '../program/dispatch.ts';
 import { newNative } from '../calls/native-objects.ts';
 import { ready } from '../calls/members.ts';
@@ -97,24 +98,29 @@ function onNative(program: Program, owner: UserClass | undefined, e: A.NewExpr, 
   };
 }
 
+const elementConverter = (type: A.TypeRef | undefined) => (type && isIdTypeName(type.name) ? converter(type.name) : undefined);
+
 function collectionCreator(b: Build, e: A.NewExpr): ((rt: Run, f: Parameters<Code>[1], obj: Exclude<Value, null>) => void) | undefined {
   const { init } = e;
   if (init?.kind === 'Elements') {
+    const as = elementConverter(e.type.args[0]);
     const add = init.values.map((x) => ({ value: compileExpr(b, x), call: instanceCall('add', 1, x.loc) }));
     return (rt, f, obj) => {
       for (const { value, call } of add) {
         const v = value(rt, f);
         rt.at(e.loc);
-        call(rt, obj, [v]);
+        call(rt, obj, [as ? as(rt.program, v) : v]);
       }
     };
   }
   if (init?.kind === 'Pairs') {
+    const as = elementConverter(e.type.args[1]);
     const put = init.pairs.map((p) => ({ key: compileExpr(b, p.key), value: compileExpr(b, p.value), call: instanceCall('put', 2, p.key.loc) }));
     return (rt, f, obj) => {
       for (const { key, value, call } of put) {
         const pair = [key(rt, f), value(rt, f)];
         rt.at(e.loc);
+        if (as) pair[1] = as(rt.program, pair[1]!);
         call(rt, obj, pair);
       }
     };

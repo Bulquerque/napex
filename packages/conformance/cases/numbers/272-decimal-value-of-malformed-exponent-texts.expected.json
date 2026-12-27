@@ -1,0 +1,318 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E] => System.TypeException: Invalid decimal: 1E"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1e] => System.TypeException: Invalid decimal: 1e"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[E2] => System.TypeException: Invalid decimal: E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[e2] => System.TypeException: Invalid decimal: e2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E2.5] => System.TypeException: Invalid decimal: 1E2.5"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E2.] => System.TypeException: Invalid decimal: 1E2."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E.5] => System.TypeException: Invalid decimal: 1E.5"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E+] => System.TypeException: Invalid decimal: 1E+"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E-] => System.TypeException: Invalid decimal: 1E-"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[ 1E2] => System.TypeException: Invalid decimal:  1E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E2 ] => System.TypeException: Invalid decimal: 1E2 "
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[ 1E2 ] => System.TypeException: Invalid decimal:  1E2 "
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1 E2] => System.TypeException: Invalid decimal: 1 E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E 2] => System.TypeException: Invalid decimal: 1E 2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E\t2] => System.TypeException: Invalid decimal: 1E\t2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E2\n] => System.TypeException: Invalid decimal: 1E2\n"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[\t1E2] => System.TypeException: Invalid decimal: \t1E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E++2] => System.TypeException: Invalid decimal: 1E++2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E+-2] => System.TypeException: Invalid decimal: 1E+-2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1EE2] => System.TypeException: Invalid decimal: 1EE2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E2E2] => System.TypeException: Invalid decimal: 1E2E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[.E2] => System.TypeException: Invalid decimal: .E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[+E2] => System.TypeException: Invalid decimal: +E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[-E2] => System.TypeException: Invalid decimal: -E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[.] => System.TypeException: Invalid decimal: ."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[+] => System.TypeException: Invalid decimal: +"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[-] => System.TypeException: Invalid decimal: -"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[] => System.TypeException: Invalid decimal: "
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[ ] => System.TypeException: Invalid decimal:  "
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1.2.3E1] => System.TypeException: Invalid decimal: 1.2.3E1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[--1E2] => System.TypeException: Invalid decimal: --1E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[+-1E2] => System.TypeException: Invalid decimal: +-1E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E2f] => System.TypeException: Invalid decimal: 1E2f"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E2d] => System.TypeException: Invalid decimal: 1E2d"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E2L] => System.TypeException: Invalid decimal: 1E2L"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[0x1E2] => System.TypeException: Invalid decimal: 0x1E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1,000E2] => System.TypeException: Invalid decimal: 1,000E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1_000E2] => System.TypeException: Invalid decimal: 1_000E2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[NaN] => System.TypeException: Invalid decimal: NaN"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[Infinity] => System.TypeException: Invalid decimal: Infinity"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1P2] => System.TypeException: Invalid decimal: 1P2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[ 1] => System.TypeException: Invalid decimal:  1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1 ] => System.TypeException: Invalid decimal: 1 "
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1d] => System.TypeException: Invalid decimal: 1d"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[١E2] => 1E+2 scale -2 precision 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[1E٢] => 1E+2 scale -2 precision 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[١٢] => 12 scale 0 precision 2"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[１E2] => 1E+2 scale -2 precision 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[१२E१] => 1.2E+2 scale -1 precision 2"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[๑๒] => 12 scale 0 precision 2"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[১২] => 12 scale 0 precision 2"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[१.५] => 1.5 scale 1 precision 2"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[-٠.٥٠] => -0.50 scale 2 precision 2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[𝟏] => System.TypeException: Invalid decimal: 𝟏"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[²] => System.TypeException: Invalid decimal: ²"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E²] => System.TypeException: Invalid decimal: 1E²"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[Ⅻ] => System.TypeException: Invalid decimal: Ⅻ"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[−1] => System.TypeException: Invalid decimal: −1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[１．５] => System.TypeException: Invalid decimal: １．５"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[＋1] => System.TypeException: Invalid decimal: ＋1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[１Ｅ2] => System.TypeException: Invalid decimal: １Ｅ2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1E＋2] => System.TypeException: Invalid decimal: 1E＋2"
+    }
+  ],
+  "exception": null
+}

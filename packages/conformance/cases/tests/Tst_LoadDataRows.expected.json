@@ -1,0 +1,175 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "addToLoaded",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 true",
+      "stackTrace": "Class.Tst_LoadDataRows.addToLoaded: line 202, column 1"
+    },
+    {
+      "name": "cleanStatusByDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: Pending",
+      "stackTrace": "Class.Tst_LoadDataRows.cleanStatusByDml: line 169, column 1"
+    },
+    {
+      "name": "contactCleanStatusByDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: Pending",
+      "stackTrace": "Class.Tst_LoadDataRows.contactCleanStatusByDml: line 175, column 1"
+    },
+    {
+      "name": "contacts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [CleanStatus=Pending, CreatedById=an Id of User, CreatedDate=now, DoNotCall=true, Email=ann@example.com, FirstName=Ann, HasOptedOutOfEmail=false, HasOptedOutOfFax=false, Id=an Id of Contact, IsDeleted=false, IsEmailBounced=false, LastModifiedById=an Id of User, LastModifiedDate=now, LastName=One, OwnerId=an Id of User, SystemModstamp=now]",
+      "stackTrace": "Class.Tst_LoadDataRows.contacts: line 49, column 1"
+    },
+    {
+      "name": "fieldOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Unknown field: Nope__c|",
+      "stackTrace": "Class.Tst_LoadDataRows.fieldOnly: line 121, column 1"
+    },
+    {
+      "name": "fill",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [DeveloperName=Loaded, Id=an Id of custom metadata, Kind__c=Blue, Language=en_US, Many__c=5, MasterLabel=One, Off__c=false, On__c=true, Word__c=plain]",
+      "stackTrace": "Class.Tst_LoadDataRows.fill: line 81, column 1"
+    },
+    {
+      "name": "fillBlank",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [DeveloperName=Loaded, Id=an Id of custom metadata, Kind__c=Blue, Language=en_US, Many__c=5, MasterLabel=One, Off__c=false, On__c=true, Word__c=plain]",
+      "stackTrace": "Class.Tst_LoadDataRows.fillBlank: line 86, column 1"
+    },
+    {
+      "name": "finer",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 4 [Name=a, Score__c=1.6 / Name=b, Score__c=2.5 / Name=c, Score__c=-2.5 / Name=d, Score__c=3.2]",
+      "stackTrace": "Class.Tst_LoadDataRows.finer: line 96, column 1"
+    },
+    {
+      "name": "finerStored",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1.6 2.5 -2.5 3.2 10.239 10.235",
+      "stackTrace": "Class.Tst_LoadDataRows.finerStored: line 111, column 1"
+    },
+    {
+      "name": "formulaOtherCase",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Error in CSV resource 'sb_csv_FORMULA' line 2: Cannot set the value of a calculated field|",
+      "stackTrace": "Class.Tst_LoadDataRows.formulaOtherCase: line 151, column 1"
+    },
+    {
+      "name": "headerOtherCase",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Static Resource has no content: sb_csv_HEADER|",
+      "stackTrace": "Class.Tst_LoadDataRows.headerOtherCase: line 141, column 1"
+    },
+    {
+      "name": "idMissing",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 [Name=One / Name=Two]",
+      "stackTrace": "Class.Tst_LoadDataRows.idMissing: line 131, column 1"
+    },
+    {
+      "name": "labelStored",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [DeveloperName=Loaded, Id=an Id of custom metadata, Label=B Label, MasterLabel=B Label, QualifiedApiName=Loaded]",
+      "stackTrace": "Class.Tst_LoadDataRows.labelStored: line 70, column 1"
+    },
+    {
+      "name": "leadCleanStatusByDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: Pending",
+      "stackTrace": "Class.Tst_LoadDataRows.leadCleanStatusByDml: line 181, column 1"
+    },
+    {
+      "name": "longBad",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Malformed CSV: 'Sb_Csv_LongBad' line 2 has 3 columns, expected 2|",
+      "stackTrace": "Class.Tst_LoadDataRows.longBad: line 126, column 1"
+    },
+    {
+      "name": "longOtherCase",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Malformed CSV: 'sb_csv_LONG' line 2 has 3 columns, expected 2|",
+      "stackTrace": "Class.Tst_LoadDataRows.longOtherCase: line 146, column 1"
+    },
+    {
+      "name": "metaBare",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.SObjectException: Required fields are missing: [DeveloperName, MasterLabel]|",
+      "stackTrace": "Class.Tst_LoadDataRows.metaBare: line 64, column 1"
+    },
+    {
+      "name": "opps",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Amount=1000.50, CloseDate=2026-03-01, CreatedById=an Id of User, CreatedDate=now, ExpectedRevenue=300.15, ForecastCategory=Pipeline, ForecastCategoryName=Pipeline, HasOpenActivity=false, HasOpportunityLineItem=false, HasOverdueTask=false, Id=an Id of Opportunity, IsClosed=false, IsDeleted=false, IsPrivate=false, IsWon=false, LastModifiedById=an Id of User, LastModifiedDate=now, Name=One, OwnerId=an Id of User, Probability=30, Sb_KidTotal__c=0.00, StageName=Prospecting, SystemModstamp=now]",
+      "stackTrace": "Class.Tst_LoadDataRows.opps: line 54, column 1"
+    },
+    {
+      "name": "oppsFiner",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 [Amount=10.239, Name=a / Amount=10.235, Name=b]",
+      "stackTrace": "Class.Tst_LoadDataRows.oppsFiner: line 101, column 1"
+    },
+    {
+      "name": "padded",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: ' abc ' is not valid for the type xsd:double|",
+      "stackTrace": "Class.Tst_LoadDataRows.padded: line 136, column 1"
+    },
+    {
+      "name": "percent",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 [Name=One, Rate__c=30.0 / Name=Two, Rate__c=1.5]",
+      "stackTrace": "Class.Tst_LoadDataRows.percent: line 91, column 1"
+    },
+    {
+      "name": "products",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [CreatedById=an Id of User, CreatedDate=now, Id=an Id of Product2, IsActive=true, IsArchived=false, IsDeleted=false, IsSerialized=false, LastModifiedById=an Id of User, LastModifiedDate=now, Name=One, SystemModstamp=now]",
+      "stackTrace": "Class.Tst_LoadDataRows.products: line 59, column 1"
+    },
+    {
+      "name": "qualifiedStored",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [DeveloperName=Loaded, Id=an Id of custom metadata, Label=One, MasterLabel=One, QualifiedApiName=Loaded]",
+      "stackTrace": "Class.Tst_LoadDataRows.qualifiedStored: line 76, column 1"
+    },
+    {
+      "name": "quoteBlank",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error (line 3): Not expecting more text after end quote|",
+      "stackTrace": "Class.Tst_LoadDataRows.quoteBlank: line 116, column 1"
+    },
+    {
+      "name": "recordTypeByDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: Sb_Alpha",
+      "stackTrace": "Class.Tst_LoadDataRows.recordTypeByDml: line 187, column 1"
+    },
+    {
+      "name": "settingByDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: Organization",
+      "stackTrace": "Class.Tst_LoadDataRows.settingByDml: line 163, column 1"
+    },
+    {
+      "name": "unsetField",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: null null false 0",
+      "stackTrace": "Class.Tst_LoadDataRows.unsetField: line 157, column 1"
+    },
+    {
+      "name": "updateLoaded",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: silver",
+      "stackTrace": "Class.Tst_LoadDataRows.updateLoaded: line 195, column 1"
+    }
+  ]
+}

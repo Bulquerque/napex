@@ -46,12 +46,12 @@ function scheduleNightly({ host }: Fake): string {
   }
 }
 
-const queueableId = string('707000000000001');
+const queueableId = string('707000000000001AAA');
 
 function abort({ ctx }: Fake): void {
   const jobs = { ...widget, name: 'AsyncApexJob', keyPrefix: '707' };
-  orgRun(ctx).store.records.insert(jobs, new Map([['id', { name: 'Id', value: queueableId }]]), { id: '707000000000001', asIs: true });
-  abortJob(orgRun(ctx), '707000000000001');
+  orgRun(ctx).store.records.insert(jobs, new Map([['id', { name: 'Id', value: queueableId }]]), { id: '707000000000001AAA', asIs: true });
+  abortJob(orgRun(ctx), '707000000000001AAA');
 }
 
 function publish({ ctx }: Fake, immediate: boolean): void {

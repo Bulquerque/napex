@@ -29,13 +29,23 @@ export const PRIMITIVES: Record<string, string> = {
   boolean: 'Boolean',
 };
 
-const NUMERIC_RANK = ['Integer', 'Long', 'Decimal', 'Double'];
+export const NUMERIC_RANK = ['Integer', 'Long', 'Decimal', 'Double'];
 
 export function isPrimitive(t: StaticType): t is Extract<StaticType, { kind: 'named' }> {
   return t.kind === 'named' && !t.user && PRIMITIVES[t.name.toLowerCase()] === t.name;
 }
 
-const SEALED_SCALARS = new Set(['string', 'id', 'boolean', 'integer', 'long', 'decimal', 'double', 'date', 'datetime', 'time', 'blob', 'system.address']);
+export const isTextOrId = (t: StaticType): boolean => isNamed(t, 'String') || isNamed(t, 'Id');
+
+export const isTextAndId = (a: StaticType, b: StaticType): boolean => isTextOrId(a) && isTextOrId(b) && !sameStatic(a, b);
+
+export const refusesTextAndId = (to: Named): boolean => !to.user && (!!to.sobject || ['sobject', 'iterable'].includes(bareName(to).toLowerCase()));
+
+const SEALED_SCALARS = new Set(['string', 'id', 'boolean', 'integer', 'long', 'decimal', 'double', 'date', 'datetime', 'time', 'blob', 'system.address', 'sobjectfield', 'sobjecttype']);
+
+export function isScalar(t: StaticType): boolean {
+  return t.kind === 'named' && !t.user && SEALED_SCALARS.has(t.name.toLowerCase());
+}
 
 const SCALAR_CONVERSIONS = new Set([
   'string>id',
@@ -50,7 +60,10 @@ const SCALAR_CONVERSIONS = new Set([
   'date>datetime',
 ]);
 
-const scalarName = (name: string): string => (name.toLowerCase() === 'address' ? 'system.address' : name.toLowerCase());
+const scalarName = (name: string): string => {
+  const key = name.toLowerCase().replace(/^schema\./, '');
+  return key === 'address' ? 'system.address' : key;
+};
 
 export function refusedScalars(from: Extract<StaticType, { kind: 'named' }>, to: Extract<StaticType, { kind: 'named' }>): boolean {
   const a = scalarName(from.name);
@@ -75,11 +88,19 @@ export function formatStatic(t: StaticType): string {
     case 'void':
       return 'void';
     case 'named':
-      return t.args.length ? `${t.name}<${t.args.map(formatStatic).join(',')}>` : t.name;
+      if (!t.user && /^\w+Exception$/.test(t.name)) return `System.${t.name}`;
+      return t.args.length ? `${/^(Iterable|Iterator|Comparator)$/.test(t.name) ? `System.${t.name}` : t.name}<${t.args.map(formatStatic).join(',')}>` : t.name;
   }
 }
 
 export const bareName = (t: Named): string => (t.user ? t.name : t.name.replace(/^\w+\./, ''));
+
+export const isCollectionOrMap = (t: Named): boolean => !t.user && !!t.args.length && ['list', 'set', 'map'].includes(bareName(t).toLowerCase());
+
+export function objectSide(a: StaticType, b: StaticType): StaticType | undefined {
+  if (a.kind !== 'named' || b.kind !== 'named') return undefined;
+  return isNamed(a, 'Object') ? a : isNamed(b, 'Object') ? b : undefined;
+}
 
 export function areNamesakes(a: StaticType, b: StaticType): boolean {
   if (a.kind !== 'named' || b.kind !== 'named' || a.user || b.user || bareName(a).toLowerCase() !== bareName(b).toLowerCase()) return false;

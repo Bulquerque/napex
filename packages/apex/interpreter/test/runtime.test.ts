@@ -133,4 +133,12 @@ System.debug(new C().f(1) + new C().f('x'));`,
     });
     expect(rt.runAnonymous(`System.debug(Answer.get() + Acme.Answer.get());`).debug[0]?.message).toBe('84');
   });
+
+  it.each([
+    [`Decimal.valueOf('1E-999999999').toPlainString();`, 'spans more than 100000 places'],
+    [`Decimal.valueOf('1E-999999999').format();`, 'spans more than 100000 places'],
+    [`Datetime d = Datetime.newInstanceGmt(2024, 1, 1) + Decimal.valueOf('1E999999999');`, 'past the last Datetime'],
+  ])('stops at a Decimal too large to work with: %s', (script, gap) => {
+    expect(runtime().runAnonymous(script).notImplemented).toContain(gap);
+  });
 });

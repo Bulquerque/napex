@@ -32,6 +32,6 @@ napex test --all
 
 ## Can you trust a local result?
 
-Napex is compared with recordings from real scratch orgs, and [Compatibility](../reference/compatibility.md) has the current score and every known difference. A missing feature normally stops the test with `not implemented`. [A few automations](../reference/compatibility.md#not-built-yet) are skipped without a message.
+Napex is compared with recordings from real scratch orgs, and [Compatibility](../reference/compatibility.md) has the current score and every known difference. A [missing feature](../reference/compatibility.md#not-built-yet) stops the test with `not implemented`.
 
 Napex is pre-alpha. Use it for fast feedback, and an org for the final word.

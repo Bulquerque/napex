@@ -1,0 +1,568 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ff around [X]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ff before type System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ff in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ff in choice System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "vt around [X]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "vt before type System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "vt in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "vt in choice System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "nel around [X]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "nel before type System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "nel in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "nel in choice System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "lrm around [X]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lrm before type System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lrm in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lrm in choice System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "rlm around [X]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "rlm before type System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "rlm in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "rlm in choice System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ls around [X]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ls before type System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ls in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ls in choice System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ps around [X]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ps before type System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ps in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ps in choice System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "nbsp around System.StringException: This method is not available in MessageFormat objects that use alphanumeric argument names."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "nbsp before type System.StringException: Bad argument syntax: [at pattern index 1] \"0,<NBSP>number<NBSP>}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "nbsp in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "nbsp in choice System.StringException: Bad choice pattern syntax: [at pattern index 10] \"<NBSP>0#a}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "fs around System.StringException: This method is not available in MessageFormat objects that use alphanumeric argument names."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "fs before type System.StringException: Bad argument syntax: [at pattern index 1] \"0,<FS>number<FS>}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "fs in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "fs in choice System.StringException: Bad choice pattern syntax: [at pattern index 10] \"<FS>0#a}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ogham around System.StringException: This method is not available in MessageFormat objects that use alphanumeric argument names."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ogham before type System.StringException: Bad argument syntax: [at pattern index 1] \"0, number }\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ogham in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ogham in choice System.StringException: Bad choice pattern syntax: [at pattern index 10] \" 0#a}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "emspace around System.StringException: This method is not available in MessageFormat objects that use alphanumeric argument names."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "emspace before type System.StringException: Bad argument syntax: [at pattern index 1] \"0, number }\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "emspace in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "emspace in choice System.StringException: Bad choice pattern syntax: [at pattern index 10] \" 0#a}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ideographic around System.StringException: This method is not available in MessageFormat objects that use alphanumeric argument names."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ideographic before type System.StringException: Bad argument syntax: [at pattern index 1] \"0,　number　}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ideographic in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "ideographic in choice System.StringException: Bad choice pattern syntax: [at pattern index 10] \"　0#a}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "bom around System.StringException: This method is not available in MessageFormat objects that use alphanumeric argument names."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "bom before type System.StringException: Bad argument syntax: [at pattern index 1] \"0,﻿number﻿}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "bom in style System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "bom in choice System.StringException: Bad choice pattern syntax: [at pattern index 10] \"﻿0#a}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number INTEGER System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number Currency System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number PERCENT System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number , System.StringException: Malformed pattern for ICU DecimalFormat: \",\": Trailing grouping separator is invalid at position 1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number ,, System.StringException: Malformed pattern for ICU DecimalFormat: \",,\": Trailing grouping separator is invalid at position 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number #, System.StringException: Malformed pattern for ICU DecimalFormat: \"#,\": Trailing grouping separator is invalid at position 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, System.StringException: Malformed pattern for ICU DecimalFormat: \"0,\": Trailing grouping separator is invalid at position 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number ,0 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number ,# System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number #,,# System.StringException: Malformed pattern for ICU DecimalFormat: \"#,,#\": Grouping width of zero is invalid at position 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number . System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0. System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number .0 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number .# System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number #. System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number ,. System.StringException: Malformed pattern for ICU DecimalFormat: \",.\": Trailing grouping separator is invalid at position 1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0,.0 System.StringException: Malformed pattern for ICU DecimalFormat: \"0,.0\": Trailing grouping separator is invalid at position 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number #0 System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 00.00## System.StringException: Cannot format given Object as a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "date Short System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "time Short System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "date MEDIUM System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "time MEDIUM System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "date Long System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "time Long System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "date FULL System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "time FULL System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "date y System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "time y System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "date MMMMMMMM System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "time MMMMMMMM System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "date - System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "time - System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "date : System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "time : System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "date   System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "time   System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "date dd-MM-yyyy HH:mm System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "time dd-MM-yyyy HH:mm System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "date mmmmmmm System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "time mmmmmmm System.StringException: Cannot format given Object (java.lang.String) as a Date"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 2#a|1#b System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 1#a|1#b System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0#a| System.StringException: Bad choice pattern syntax: [at pattern index 10] \"0#a|}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0# System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0#a||1#b System.StringException: Bad choice pattern syntax: [at pattern index 10] \"0#a||1#b}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice |0#a System.StringException: Bad choice pattern syntax: [at pattern index 10] \"|0#a}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0#a|b System.StringException: Bad choice pattern syntax: [at pattern index 10] \"0#a|b}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0 #a System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice  0#a System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0<a System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 007#a System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 99999999999999999999#a System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0#a#b System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0#a<b System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0#{1} System.StringException: 'X' is not a Number"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0#{00} System.StringException: Bad argument syntax: [at pattern index 13] \"00}}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0#{01,number} System.StringException: Bad argument syntax: [at pattern index 13] \"01,number}}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0#{2147483648} System.StringException: Bad argument syntax: [at pattern index 13] \"2147483648}}\""
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "choice 0#{1,number} System.StringException: 'X' is not a Number"
+    }
+  ],
+  "exception": null
+}

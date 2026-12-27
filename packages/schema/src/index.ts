@@ -1,6 +1,6 @@
 export * from './format.ts';
 export { SchemaStore } from './store.ts';
-export { buildStandardSchema, closestStandardVersion, openStandardSchema, platformApexTypes, standardSetupRecords } from './standard.ts';
+export { buildStandardSchema, closestStandardVersion, apexChildrenFile, describeFactsFile, openStandardSchema, platformApexTypes, standardSetupRecords, STANDARD_DIR } from './standard.ts';
 export { schemaFromSource, sourceObjectNames } from './source/source.ts';
 export { customMetadataUnder } from './source/custom-metadata.ts';
 export { acrossFolders, layerFiles, NAMESPACED, type LayeredFile, type SourceFolder } from './layering/layer-files.ts';
@@ -19,6 +19,7 @@ export { rollupOf } from './rollups.ts';
 export {
   flowDefinitionsUnder,
   parseFlowDefinition,
+  processFact,
   type FlowDefinition,
   type FlowElement,
   type FlowFormula,

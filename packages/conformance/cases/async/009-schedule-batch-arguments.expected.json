@@ -1,0 +1,218 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null job -> System.NullPointerException: Argument 'batchable' cannot be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null name -> System.InvalidParameterValueException: jobName must not be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null minutes -> System.InvalidParameterValueException: minutesFromNow must not be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null size -> System.InvalidParameterValueException: scopeSize must not be null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "minutes 0 -> 08e"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "minutes -1 -> System.InvalidParameterValueException: minutesFromNow must be non-negative"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "minutes 1 -> 08e"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "minutes 600000 -> 08e"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "size 0 -> System.InvalidParameterValueException: scopeSize must be greater than or equal to one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "size -1 -> System.InvalidParameterValueException: scopeSize must be greater than or equal to one"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "size 2000 -> 08e"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "size 2001 -> 08e"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "size 100000 -> 08e"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "minutes 0 and size 0 -> System.InvalidParameterValueException: scopeSize must be greater than or equal to one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null job, minutes 0, size 0 -> System.InvalidParameterValueException: scopeSize must be greater than or equal to one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null name, size 0 -> System.InvalidParameterValueException: scopeSize must be greater than or equal to one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "three, null job -> System.NullPointerException: Argument 'batchable' cannot be null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "three, null name -> System.InvalidParameterValueException: jobName must not be null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "three, null minutes -> System.InvalidParameterValueException: minutesFromNow must not be null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "three, minutes 0 -> 08e"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "-- a name already scheduled"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "same name -> System.AsyncException: The Apex job named \"Sb_Later held\" is already scheduled for execution."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "same name in capitals -> 08e"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "same name, size 0 -> System.InvalidParameterValueException: scopeSize must be greater than or equal to one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "same name, minutes 0 -> System.AsyncException: The Apex job named \"Sb_Later held\" is already scheduled for execution."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "three, same name -> System.AsyncException: The Apex job named \"Sb_Later held\" is already scheduled for execution."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "name free after abort -> 08e"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "-- which refusal comes first"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null job, null name -> System.NullPointerException: Argument 'batchable' cannot be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null job, null minutes -> System.NullPointerException: Argument 'batchable' cannot be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null job, minutes -1 -> System.NullPointerException: Argument 'batchable' cannot be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null job, null size -> System.InvalidParameterValueException: scopeSize must not be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null name, null minutes -> System.InvalidParameterValueException: jobName must not be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null name, minutes -1 -> System.InvalidParameterValueException: jobName must not be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null minutes, size 0 -> System.InvalidParameterValueException: scopeSize must be greater than or equal to one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null minutes, null size -> System.InvalidParameterValueException: scopeSize must not be null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "three, null job, null name -> System.NullPointerException: Argument 'batchable' cannot be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "same name, minutes -1 -> System.InvalidParameterValueException: minutesFromNow must be non-negative"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "same name, null job -> System.NullPointerException: Argument 'batchable' cannot be null"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "-- System.schedule shares the names"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "System.AsyncException: The Apex job named \"Sb_Later order\" is already scheduled for execution."
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "capitals -> 08e"
+    }
+  ],
+  "exception": null
+}

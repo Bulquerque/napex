@@ -1,0 +1,138 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "Sb_Run218q named=1"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "Sb_Run218q label=Sb_Run218q changed"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "Sb_Run218Queue Queueable Completed errors=0 null"
+    },
+    {
+      "line": 130,
+      "level": "DEBUG",
+      "message": "Sb_Run218f named=0"
+    },
+    {
+      "line": 126,
+      "level": "DEBUG",
+      "message": "Sb_Run218Future Future Failed errors=0 First error: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run218f\" might not exist."
+    },
+    {
+      "line": 207,
+      "level": "DEBUG",
+      "message": "Sb_Run218b named=1"
+    },
+    {
+      "line": 210,
+      "level": "DEBUG",
+      "message": "Sb_Run218b label=Sb_Run218b changed"
+    },
+    {
+      "line": 203,
+      "level": "DEBUG",
+      "message": "Sb_Run218Batch BatchApex Completed errors=0 null"
+    },
+    {
+      "line": 238,
+      "level": "DEBUG",
+      "message": "trigger ! System.DmlException [-] Insert failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Sb_Run218Trigger: execution of BeforeInsert\n\ncaused by: ConnectApi.ConnectApiException: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): ExternalCredential, original object: Account\n\n(System Code)\nClass.Sb_Run218Writes.write: line 12, column 1\nTrigger.Sb_Run218Trigger: line 4, column 1: []"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "Sb_Run218t named=0"
+    },
+    {
+      "line": 285,
+      "level": "DEBUG",
+      "message": "Sb_Run218Batch BatchApex Completed errors=0 null"
+    },
+    {
+      "line": 366,
+      "level": "DEBUG",
+      "message": "Sb_Run218e named=1"
+    },
+    {
+      "line": 369,
+      "level": "DEBUG",
+      "message": "Sb_Run218e label=Sb_Run218e changed"
+    },
+    {
+      "line": 362,
+      "level": "DEBUG",
+      "message": "Sb_Run218Queue Queueable Completed errors=0 null"
+    },
+    {
+      "line": 443,
+      "level": "DEBUG",
+      "message": "Sb_Run218q named=0"
+    },
+    {
+      "line": 439,
+      "level": "DEBUG",
+      "message": "Sb_Run218Queue Queueable Completed errors=0 null"
+    },
+    {
+      "line": 512,
+      "level": "DEBUG",
+      "message": "clean Sb_Run218q ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run218q\" might not exist."
+    },
+    {
+      "line": 512,
+      "level": "DEBUG",
+      "message": "clean Sb_Run218f ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run218f\" might not exist."
+    },
+    {
+      "line": 538,
+      "level": "DEBUG",
+      "message": "clean Sb_Run218b deleted"
+    },
+    {
+      "line": 512,
+      "level": "DEBUG",
+      "message": "clean Sb_Run218t ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Run218t\" might not exist."
+    },
+    {
+      "line": 538,
+      "level": "DEBUG",
+      "message": "clean Sb_Run218e deleted"
+    },
+    {
+      "line": 512,
+      "level": "DEBUG",
+      "message": "clean Sb_Run218q ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run218q\" might not exist."
+    },
+    {
+      "line": 512,
+      "level": "DEBUG",
+      "message": "clean Sb_Run218f ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run218f\" might not exist."
+    },
+    {
+      "line": 530,
+      "level": "DEBUG",
+      "message": "clean Sb_Run218b deleted"
+    },
+    {
+      "line": 512,
+      "level": "DEBUG",
+      "message": "clean Sb_Run218t ! ConnectApi.ConnectApiException [NOT_FOUND] We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Run218t\" might not exist."
+    },
+    {
+      "line": 530,
+      "level": "DEBUG",
+      "message": "clean Sb_Run218e deleted"
+    }
+  ],
+  "exception": null
+}

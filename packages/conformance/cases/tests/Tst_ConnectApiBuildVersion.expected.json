@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "olderClasses",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 58.0 ConnectApi.NamedCredential[buildVersion=58.0, calloutOptions=null, calloutUrl=null, customHeaders=null, developerName=null, externalCredentials=null, id=null, masterLabel=null, networkConnection=null, parameters=null, type=null, url=null] {}\n65.0 ConnectApi.NamedCredential[buildVersion=65.0, calloutOptions=null, calloutStatus=null, calloutUrl=null, createdByNamespace=null, customHeaders=null, description=null, developerName=null, externalCredentials=null, id=null, masterLabel=null, networkConnection=null, parameters=null, type=null, url=null] {}",
+      "stackTrace": "Class.Tst_ConnectApiBuildVersion.olderClasses: line 17, column 1"
+    },
+    {
+      "name": "ownVersion",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 68.0\n68.0",
+      "stackTrace": "Class.Tst_ConnectApiBuildVersion.ownVersion: line 9, column 1"
+    }
+  ]
+}

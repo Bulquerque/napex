@@ -1,4 +1,5 @@
 // Callouts: HttpRequest, HttpResponse, Http, HttpCalloutMock and Test.setMock; only a mock answers a callout (cases http/*, tests/Tst_Http).
+import { identityMethods } from '@napex/apex-values';
 import {
   ApexException,
   NotImplementedError,
@@ -11,6 +12,7 @@ import {
   nullArgumentAt,
   string,
   stringOrNull,
+  unsupportedInJson,
   nativeState as stateOf,
   type NativeContext,
   type Value,
@@ -70,6 +72,7 @@ export const httpClasses = defineNativeClasses({
         return { ...s, headers: copyHeaders(s.headers) };
       },
       instance: {
+        ...identityMethods,
         setEndpoint: { params: ['String'], returns: 'void', impl: (_c, self, a) => void (req(self).endpoint = str(a, 0)) },
         getEndpoint: { params: [], returns: 'String', impl: (_c, self) => stringOrNull(req(self).endpoint) },
         setMethod: { params: ['String'], returns: 'void', impl: (_c, self, a) => void (req(self).method = str(a, 0)) },
@@ -112,6 +115,7 @@ export const httpClasses = defineNativeClasses({
     });
 
     r.defineClass('HttpResponse', {
+      json: unsupportedInJson('Apex Type unsupported in JSON: System.HttpResponse'),
       namespace: 'System',
       constructors: [
         {

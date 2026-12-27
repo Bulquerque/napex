@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "abcdefghijklmno ABCDEFGHIJKLMNO equals true true object true true text true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "abcdefghijklmn ABCDEFGHIJKLMN equals true true object true true text true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnop ABCDEFGHIJKLMNOP equals true true object true true text true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "abcdefg hijklmn ABCDEFG HIJKLMN equals true true object true true text true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "abcdefg-hijklmn ABCDEFG-HIJKLMN equals true true object true true text true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "abcdefg_hijklmn ABCDEFG_HIJKLMN equals true true object true true text true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnopqr ABCDEFGHIJKLMNOPQR equals true true object true true text true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "00100000000000a 00100000000000A equals false false object false false text true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "00100000000000aAAA 00100000000000AAAQ equals false false object false false text false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "00100000000000aAAA 00100000000000AAAA equals true true object true true text true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "00100000000000A 00100000000000AAAQ equals true true object true true text false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "00100000000000A 00100000000000aAAQ equals false false object false false text false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "00100000000000A 00100000000000AAAA equals false false object false false text false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "00100000000000a 00100000000000AAAA equals false false object false false text false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "00100000000000A 00100000000000AAAq equals false false object false false text false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "00100000000000A 00100000000000AXYZ equals false false object false false text false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "abcdefghijklmno abcdefghijklmnoAAA equals false false object false false text false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "ABCDEFGHIJKLMNO abcdefghijklmnoAAA equals false false object false false text false"
+    }
+  ],
+  "exception": null
+}

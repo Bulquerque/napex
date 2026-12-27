@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== true true true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.equals true true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "equalsIgnoreCase false true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "toUpperCase STRASSE"
+    }
+  ],
+  "exception": null
+}

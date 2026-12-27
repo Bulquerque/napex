@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Mark</name>
+        <label>Mark</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Hit__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>yes</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <interviewLabel>Sb_Prior_Text1 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Prior Text1</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Mark</targetReference>
+        </connector>
+        <filterFormula>OR(
+AND({!$Record.Probe__c} = &quot;text.blank&quot;, ISBLANK({!$Record__Prior.Text__c})),
+AND({!$Record.Probe__c} = &quot;text.isnull&quot;, ISNULL({!$Record__Prior.Text__c})),
+AND({!$Record.Probe__c} = &quot;text.eqempty&quot;, {!$Record__Prior.Text__c} = &quot;&quot;),
+AND({!$Record.Probe__c} = &quot;text.neempty&quot;, {!$Record__Prior.Text__c} &lt;&gt; &quot;&quot;),
+AND({!$Record.Probe__c} = &quot;text.eqx&quot;, {!$Record__Prior.Text__c} = &quot;x&quot;),
+AND({!$Record.Probe__c} = &quot;text.nex&quot;, {!$Record__Prior.Text__c} &lt;&gt; &quot;x&quot;),
+AND({!$Record.Probe__c} = &quot;text.noteqx&quot;, NOT({!$Record__Prior.Text__c} = &quot;x&quot;)),
+AND({!$Record.Probe__c} = &quot;text.len0&quot;, LEN({!$Record__Prior.Text__c}) = 0),
+AND({!$Record.Probe__c} = &quot;text.concat&quot;, ({!$Record__Prior.Text__c} &amp; &quot;x&quot;) = &quot;x&quot;)
+)</filterFormula>
+        <object>Sb_Prior__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

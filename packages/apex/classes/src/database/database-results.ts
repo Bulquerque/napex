@@ -106,3 +106,9 @@ export function resultJson(ctx: NativeContext, self: ApexObject): JsonValue {
     }
   }
 }
+
+export function copySaveResult(ctx: NativeContext, self: ApexObject): ResultState {
+  const state = self.native as ResultState;
+  if (state.result.errors.some((e) => e.duplicate)) throw new NotImplementedError('a copy of a Database.SaveResult with a duplicate error for an async job', ctx.loc);
+  return state;
+}

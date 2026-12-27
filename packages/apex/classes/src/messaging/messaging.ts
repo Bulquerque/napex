@@ -147,7 +147,7 @@ export const messagingClasses = defineNativeClasses({
         getMessage: { params: [], returns: 'String', impl: (_c: NativeContext, self: Value) => string(errorOf(self).message) },
         getStatusCode: { params: [], returns: 'StatusCode', impl: (ctx: NativeContext, self: Value) => statusCode(ctx, errorOf(self).code) },
         getFields: { params: [], returns: 'List<String>', impl: (ctx: NativeContext, self: Value) => strings(ctx, errorOf(self).fields) },
-        getTargetObjectId: { params: [], returns: 'Id', impl: (_c: NativeContext, self: Value) => stringOrNull(errorOf(self).targetObjectId) },
+        getTargetObjectId: { params: [], returns: 'Id', answersString: true, impl: (_c: NativeContext, self: Value) => stringOrNull(errorOf(self).targetObjectId) },
         toString: {
           params: [],
           returns: 'String',

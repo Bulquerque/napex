@@ -1,0 +1,109 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "credential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: authenticationProtocol=null\nauthenticationProtocolVariant=null\nauthenticationStatus=null\ncredentials=null\nexternalCredential=null\nfingerprint=null\nprincipalName=null\nprincipalType=null\nrevision=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.credential: line 17, column 1"
+    },
+    {
+      "name": "credentialCustomHeader",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: headerName=null\nheaderValue=null\nid=null\nsequenceNumber=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.credentialCustomHeader: line 39, column 1"
+    },
+    {
+      "name": "credentialValue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: encrypted=null\nid=null\nrevision=null\nvalue=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.credentialValue: line 28, column 1"
+    },
+    {
+      "name": "externalAuthIdentityProvider",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: authenticationFlow=null\nauthenticationProtocol=null\nauthorizeUrl=null\ncallbackUrl=null\nclientAuthentication=null\ncreatedByNamespace=null\ncredentials=null\ndescription=null\nfullName=null\nid=null\nlabel=null\nparameters=null\nstandardExternalIdentityProvider=null\ntokenUrl=null\nurl=null\nuserInfoUrl=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.externalAuthIdentityProvider: line 179, column 1"
+    },
+    {
+      "name": "externalAuthIdentityProviderCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: credentialName=null\ncredentialValue=null\nencrypted=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.externalAuthIdentityProviderCredential: line 197, column 1"
+    },
+    {
+      "name": "externalAuthIdentityProviderCredentials",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: credentials=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.externalAuthIdentityProviderCredentials: line 187, column 1"
+    },
+    {
+      "name": "externalAuthIdentityProviderParameter",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: parameterName=null\nparameterType=null\nparameterValue=null\nsequenceNumber=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.externalAuthIdentityProviderParameter: line 208, column 1"
+    },
+    {
+      "name": "externalCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: authenticationProtocol=null\nauthenticationProtocolVariant=null\nauthenticationStatus=null\ncreatedByNamespace=null\ncustomHeaders=null\ndeveloperName=null\nid=null\nmasterLabel=null\nparameters=null\nprincipals=null\nrelatedNamedCredentials=null\nurl=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.externalCredential: line 58, column 1"
+    },
+    {
+      "name": "externalCredentialList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: externalCredentials=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.externalCredentialList: line 102, column 1"
+    },
+    {
+      "name": "externalCredentialParameter",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: id=null\nparameterDescription=null\nparameterName=null\nparameterType=null\nparameterValue=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.externalCredentialParameter: line 70, column 1"
+    },
+    {
+      "name": "externalCredentialPrincipal",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: authenticationStatus=null\nid=null\nparameters=null\nprincipalAccess=null\nprincipalName=null\nprincipalType=null\nsequenceNumber=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.externalCredentialPrincipal: line 84, column 1"
+    },
+    {
+      "name": "externalCredentialPrincipalAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: developerName=null\nid=null\ntype=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.externalCredentialPrincipalAccess: line 94, column 1"
+    },
+    {
+      "name": "namedCredential",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: calloutOptions=null\ncalloutStatus=null\ncalloutUrl=null\ncreatedByNamespace=null\ncustomHeaders=null\ndescription=null\ndeveloperName=null\nexternalCredentials=null\nid=null\nmasterLabel=null\nnetworkConnection=null\nparameters=null\ntype=null\nurl=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.namedCredential: line 123, column 1"
+    },
+    {
+      "name": "namedCredentialCalloutOptions",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: allowMergeFieldsInBody=null\nallowMergeFieldsInHeader=null\ngenerateAuthorizationHeader=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.namedCredentialCalloutOptions: line 133, column 1"
+    },
+    {
+      "name": "namedCredentialParameter",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: id=null\nmanagedByFeatureCapabilities=null\nparameterName=null\nparameterType=null\nparameterValue=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.namedCredentialParameter: line 145, column 1"
+    },
+    {
+      "name": "namedCredentialParameterManagedByFeatureCapabilities",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: globalNamedPrincipalCredential=null\nmanagedFeatureEnabledCallout=null\nreadOnlyNamedCredential=null\nsystemUserNamedCredential=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.namedCredentialParameterManagedByFeatureCapabilities: line 219, column 1"
+    },
+    {
+      "name": "oAuthCredentialAuthUrl",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: authenticationUrl=null\nexternalCredential=null\nprincipalName=null\nprincipalType=null",
+      "stackTrace": "Class.Tst_ConnectApiNewOutputs.oAuthCredentialAuthUrl: line 156, column 1"
+    }
+  ]
+}

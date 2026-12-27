@@ -1,6 +1,6 @@
 // Flow runner: what an interview needs of the program that runs it. The project connects the real one; tests give a fake (fake-flow-host.ts).
 
-import type { ApexObject, Census, FlowFormula, InvocableAction, Query, RenderedEmail, SObjectDescribe, SourceLoc, Value } from '@napex/apex-model';
+import type { ApexObject, Census, FlowFormula, InvocableAction, LoggedEmail, LogRefusal, Query, RenderedEmail, SObjectDescribe, SourceLoc, Value } from '@napex/apex-model';
 
 export type Statement = 'insert' | 'update' | 'delete';
 
@@ -25,12 +25,14 @@ export interface FlowHost extends FlowSaving, FlowQuerying, FlowFormulas {
   sobject(name: string): SObjectDescribe | undefined;
   customLabel(name: string): string | undefined;
   invocable(className: string): InvocableAction | undefined;
+  logEmail(mail: LoggedEmail): LogRefusal | null;
   renderEmailTemplate(templateId: string, whoId: string | null, whatId: string | null): RenderedEmail;
   listOf(object: string, rows: ApexObject[]): Value;
   textList(items: Value[]): Value;
   entriesOf(map: Value): [Value, Value][];
   textOf(value: Value): string;
   equals(a: Value, b: Value): boolean;
+  undoneIfItFails<T>(work: () => T): T;
   warn(message: string): void;
   runningTest(): boolean;
 }

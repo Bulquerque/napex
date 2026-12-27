@@ -83,6 +83,8 @@ function stampAudit(d: SObjectDescribe, fields: StoredFields, { user, now, inser
   }
 }
 
+const SET_ONLY_BY_VIEWING = ['lastvieweddate', 'lastreferenceddate'];
+
 const BLANK_IS_NULL = new Set(['string', 'textarea', 'url', 'phone', 'email', 'picklist', 'multipicklist', 'combobox']);
 
 function blankToNull(d: SObjectDescribe, fields: StoredFields): void {
@@ -98,6 +100,7 @@ export function fillSystemFields(d: SObjectDescribe, fields: StoredFields, by: S
   blankToNull(d, fields);
   padToScale(d, fields);
   stampAudit(d, fields, by);
+  for (const key of SET_ONLY_BY_VIEWING) fields.delete(key);
   if (by.insert) fillDescribeDefaults(d, fields, by.user);
   trimToStored(d, fields);
 }

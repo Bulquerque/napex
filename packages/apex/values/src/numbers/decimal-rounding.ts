@@ -1,6 +1,6 @@
 // Rounding a Decimal as a RoundingMode says (cases numbers/001, 004-006).
 
-import { ApexException, Decimal } from '@napex/apex-model';
+import { ApexException, Decimal, pow10 } from '@napex/apex-model';
 
 export function roundQuotient(num: bigint, den: bigint, mode: string): bigint | undefined {
   const q = num / den;
@@ -38,8 +38,8 @@ export function roundQuotient(num: bigint, den: bigint, mode: string): bigint | 
 }
 
 export function setScale(d: Decimal, scale: number, mode: string): Decimal {
-  if (scale >= d.scale) return new Decimal(d.unscaled * 10n ** BigInt(scale - d.scale), scale);
-  const q = roundQuotient(d.unscaled, 10n ** BigInt(d.scale - scale), mode);
+  if (scale >= d.scale) return new Decimal(d.unscaled * pow10(scale - d.scale), scale);
+  const q = roundQuotient(d.unscaled, pow10(d.scale - scale), mode);
   if (q === undefined) throw new ApexException('System.MathException', 'Rounding necessary');
   return new Decimal(q, scale);
 }

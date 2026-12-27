@@ -1,0 +1,503 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "true whole = 0.0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "true whole + 1 = 1.0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "true whole = 0 = true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "true whole < 1 = true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "true ISBLANK(whole) = false"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "true BLANKVALUE(whole, 5) = 0.0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "true big = 0.0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "true big + 1 = 1.0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "true big = 0 = true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "true big < 1 = true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "true ISBLANK(big) = false"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "true BLANKVALUE(big, 5) = 0.0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "true fraction = 0.0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "true fraction + 1 = 1.0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "true fraction = 0 = true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "true fraction < 1 = true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "true ISBLANK(fraction) = false"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "true BLANKVALUE(fraction, 5) = 0.0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "true amount = 0.0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "true amount + 1 = 1.0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "true amount = 0 = true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "true amount < 1 = true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "true ISBLANK(amount) = false"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "true BLANKVALUE(amount, 5) = 0.0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "true \"n=\" & TEXT(whole) = n=0"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "true ISBLANK(label) = true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "true record.NumberOfEmployees = 0.0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "true record.NumberOfEmployees + 1 = 1.0"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "true record.AnnualRevenue = 0 = true"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "true ISBLANK(record.NumberOfEmployees) = false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "false whole = null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "false whole + 1 = null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "false whole = 0 = null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "false whole < 1 = null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "false ISBLANK(whole) = true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "false BLANKVALUE(whole, 5) = 5.0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "false big = null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "false big + 1 = null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "false big = 0 = null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "false big < 1 = null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "false ISBLANK(big) = true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "false BLANKVALUE(big, 5) = 5.0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "false fraction = null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "false fraction + 1 = null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "false fraction = 0 = null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "false fraction < 1 = null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "false ISBLANK(fraction) = true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "false BLANKVALUE(fraction, 5) = 5.0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "false amount = null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "false amount + 1 = null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "false amount = 0 = null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "false amount < 1 = null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "false ISBLANK(amount) = true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "false BLANKVALUE(amount, 5) = 5.0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "false \"n=\" & TEXT(whole) = n="
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "false ISBLANK(label) = true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "false record.NumberOfEmployees = null"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "false record.NumberOfEmployees + 1 = null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "false record.AnnualRevenue = 0 = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "false ISBLANK(record.NumberOfEmployees) = true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unset whole = null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "unset whole + 1 = null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "unset whole = 0 = null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "unset whole < 1 = null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "unset ISBLANK(whole) = true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "unset BLANKVALUE(whole, 5) = 5.0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unset big = null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "unset big + 1 = null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "unset big = 0 = null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "unset big < 1 = null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "unset ISBLANK(big) = true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "unset BLANKVALUE(big, 5) = 5.0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unset fraction = null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "unset fraction + 1 = null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "unset fraction = 0 = null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "unset fraction < 1 = null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "unset ISBLANK(fraction) = true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "unset BLANKVALUE(fraction, 5) = 5.0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unset amount = null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "unset amount + 1 = null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "unset amount = 0 = null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "unset amount < 1 = null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "unset ISBLANK(amount) = true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "unset BLANKVALUE(amount, 5) = 5.0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "unset \"n=\" & TEXT(whole) = n="
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "unset ISBLANK(label) = true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "unset record.NumberOfEmployees = null"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "unset record.NumberOfEmployees + 1 = null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "unset record.AnnualRevenue = 0 = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "unset ISBLANK(record.NumberOfEmployees) = true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "true record.NumberOfEmployees = 0.0"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "true record.NumberOfEmployees + 1 = 1.0"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "true record.AnnualRevenue = 0 = true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "false record.NumberOfEmployees = null"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "false record.NumberOfEmployees + 1 = null"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "false record.AnnualRevenue = 0 = null"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "unset record.NumberOfEmployees = null"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "unset record.NumberOfEmployees + 1 = null"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "unset record.AnnualRevenue = 0 = null"
+    }
+  ],
+  "exception": null
+}

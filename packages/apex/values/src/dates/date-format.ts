@@ -3,7 +3,13 @@
 import { NotImplementedError, civil, dayNumber, zeroPad as pad, type SourceLoc } from '@napex/apex-model';
 import { fieldsOf, offsetAt, zoneName } from './date-zones.ts';
 
-export function formatPattern(pattern: string, ms: number, tz: string, locale: string | undefined, loc?: SourceLoc): string {
+const ENGLISH_MONTHS = {
+  locales: new Set(['en_US', 'da_DK', 'de_DE', 'fr_FR', 'es', 'ja_JP', 'af_ZA']),
+  languages: new Set(['en_US', 'da', 'de', 'fr', 'es', 'ja']),
+  names: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+};
+
+export function formatPattern(pattern: string, ms: number, tz: string, user: { locale: string; language: string } | undefined, loc?: SourceLoc): string {
   const f = fieldsOf(ms, offsetAt(tz, ms));
   let out = '';
   for (let i = 0; i < pattern.length; ) {
@@ -39,15 +45,23 @@ export function formatPattern(pattern: string, ms: number, tz: string, locale: s
       case 'w':
         out += pad(weekOf(f.days, f.weekday).week, n);
         break;
-      case 'M':
-        if (n > 2) throw unsupported();
-        out += pad(f.month, n);
+      case 'M': {
+        if (n <= 2) {
+          out += pad(f.month, n);
+          break;
+        }
+        if (!user || !ENGLISH_MONTHS.locales.has(user.locale) || !ENGLISH_MONTHS.languages.has(user.language)) {
+          throw new NotImplementedError(`the date pattern letter ${c.repeat(n)} in the locale ${user?.locale} and the language ${user?.language}`, loc);
+        }
+        const name = ENGLISH_MONTHS.names[f.month - 1]!;
+        out += n > 3 ? name : name.slice(0, 3);
         break;
+      }
       case 'd':
         out += pad(f.day, n);
         break;
       case 'E': {
-        if (locale !== 'en_US') throw unsupported();
+        if (user?.locale !== 'en_US') throw unsupported();
         const name = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][f.weekday]!;
         out += n > 3 ? name : name.slice(0, 3);
         break;

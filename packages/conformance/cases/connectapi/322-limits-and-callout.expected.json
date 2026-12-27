@@ -1,0 +1,248 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "dml=0 rows=0 soql=0 queryRows=0 callouts=0"
+    },
+    {
+      "line": 96,
+      "level": "DEBUG",
+      "message": "-- get"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "Sb_Val322 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 133,
+      "level": "DEBUG",
+      "message": "dml=0 rows=0 soql=0 queryRows=0 callouts=0"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "-- create"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "Sb_Val322 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"one\" revision=1 id=length 18"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "dml=1 rows=1 soql=0 queryRows=0 callouts=0"
+    },
+    {
+      "line": 194,
+      "level": "DEBUG",
+      "message": "-- update"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "Sb_Val322 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 149,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"two\" revision=2 id=length 18"
+    },
+    {
+      "line": 214,
+      "level": "DEBUG",
+      "message": "dml=1 rows=1 soql=0 queryRows=0 callouts=0"
+    },
+    {
+      "line": 178,
+      "level": "DEBUG",
+      "message": "-- get"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "Sb_Val322 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 149,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"two\" revision=2 id=length 18"
+    },
+    {
+      "line": 216,
+      "level": "DEBUG",
+      "message": "dml=1 rows=1 soql=0 queryRows=0 callouts=0"
+    },
+    {
+      "line": 202,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 205,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 218,
+      "level": "DEBUG",
+      "message": "dml=2 rows=2 soql=0 queryRows=0 callouts=0"
+    },
+    {
+      "line": 186,
+      "level": "DEBUG",
+      "message": "-- create"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "Sb_Val322 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 149,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"three\" revision=1 id=length 18"
+    },
+    {
+      "line": 221,
+      "level": "DEBUG",
+      "message": "dml=4 rows=4 soql=0 queryRows=0 callouts=0"
+    },
+    {
+      "line": 280,
+      "level": "DEBUG",
+      "message": "-- update"
+    },
+    {
+      "line": 234,
+      "level": "DEBUG",
+      "message": "Sb_Val322 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 235,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 240,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 245,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"four\" revision=2 id=length 18"
+    },
+    {
+      "line": 304,
+      "level": "DEBUG",
+      "message": "callout after update System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out"
+    },
+    {
+      "line": 351,
+      "level": "DEBUG",
+      "message": "-- get"
+    },
+    {
+      "line": 321,
+      "level": "DEBUG",
+      "message": "Sb_Val322 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 322,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 327,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 332,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"four\" revision=2 id=length 18"
+    },
+    {
+      "line": 391,
+      "level": "DEBUG",
+      "message": "callout after get System.CalloutException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_Val322\" might not exist."
+    },
+    {
+      "line": 462,
+      "level": "DEBUG",
+      "message": "-- delete"
+    },
+    {
+      "line": 465,
+      "level": "DEBUG",
+      "message": "deleted"
+    },
+    {
+      "line": 478,
+      "level": "DEBUG",
+      "message": "callout after delete System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out"
+    }
+  ],
+  "exception": null
+}

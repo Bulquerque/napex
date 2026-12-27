@@ -1,0 +1,473 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "names"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm ''. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm ''. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES999'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES999'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES128 '. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES128 '. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES-128'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES-128'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES128-ECB'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES128-ECB'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Not expecting a customer provided IV for encrypt/decrypt with AES/GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES128_CBC'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'AES128_CBC'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "key lengths"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 24 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 32 bytes."
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "iv lengths"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "wrong key and iv"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Given final block not properly padded. Such issues can arise if a bad key is used during decryption."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ok e1cedfcad78fcac1ccddd6dfdbdc8fdb6869732c2074776f20626c6f636b7320616e642061206269742e"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "damaged cipher text"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ok "
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Input length must be multiple of 16 when decrypting with padded cipher"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Input length must be multiple of 16 when decrypting with padded cipher"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Given final block not properly padded. Such issues can arise if a bad key is used during decryption."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Input length must be multiple of 16 when decrypting with padded cipher"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Given final block not properly padded. Such issues can arise if a bad key is used during decryption."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Input length must be multiple of 16 when decrypting with padded cipher"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Given final block not properly padded. Such issues can arise if a bad key is used during decryption."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ok ce1657838fec4123a9435ae292b799ddd869732c2074776f20626c6f636b7320616e642061206269742e"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "null each alone"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "order"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'nope'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'nope'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'nope'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid algorithm 'nope'. Must be one of: AES128, AES192, AES256, AES128-CBC, AES192-CBC, AES256-CBC, or AES256-GCM."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid initialization vector. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid private key. Must be 16 bytes."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

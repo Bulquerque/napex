@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Inner","problem":{"message":"Identifier name is reserved: Inner","line":2}},
+    {"name":"outer","problem":{"message":"Identifier name is reserved: outer","line":1}},
+    {"name":"Exception","problem":{"message":"Exception class must extend another Exception class: Exception","line":1}},
+    {"name":"Sb_UpperField","problem":{"message":"Identifier name is reserved: INNER","line":2}},
+    {"name":"Sb_MixedVariable","problem":{"message":"Identifier name is reserved: OuTeR","line":3}},
+    {"name":"Sb_Interface","problem":{"message":"Identifier name is reserved: inner","line":2}},
+    {"name":"Sb_Enum","problem":{"message":"Identifier name is reserved: outer","line":2}},
+    {"name":"Sb_Constant","problem":{"message":"Identifier name is reserved: inner","line":3}},
+    {"name":"Sb_Property","problem":{"message":"Identifier name is reserved: inner","line":2}},
+    {"name":"Sb_StaticField","problem":{"message":"Identifier name is reserved: inner","line":2}},
+    {"name":"Sb_SecondDeclarator","problem":{"message":"Identifier name is reserved: inner","line":3}},
+    {"name":"Sb_SecondVariable","problem":{"message":"Identifier name is reserved: outer","line":4}},
+    {"name":"Sb_ForVariable","problem":{"message":"Identifier name is reserved: inner","line":3}},
+    {"name":"Sb_ForEachVariable","problem":{"message":"Identifier name is reserved: outer","line":3}},
+    {"name":"Sb_CatchVariable","problem":{"message":"Identifier name is reserved: inner","line":3}},
+    {"name":"Sb_WhenVariable","problem":null},
+    {"name":"Sb_CtorParameter","problem":{"message":"Identifier name is reserved: inner","line":2}},
+    {"name":"Sb_InnerParameter","problem":{"message":"Identifier name is reserved: outer","line":3}},
+    {"name":"Sb_BlockVariable","problem":{"message":"Identifier name is reserved: inner","line":3}},
+    {"name":"Sb_GetterVariable","problem":{"message":"Identifier name is reserved: inner","line":4}},
+    {"name":"Sb_DeadVariable","problem":{"message":"Identifier name is reserved: inner","line":4}},
+    {"name":"Sb_AfterTypeError","problem":{"message":"Illegal assignment from Integer to String","line":3}},
+    {"name":"Sb_BeforeTypeError","problem":{"message":"Identifier name is reserved: inner","line":3}},
+    {"name":"Sb_FieldAfterMethodError","problem":{"message":"Identifier name is reserved: inner","line":5}},
+    {"name":"Sb_TwoNames","problem":{"message":"Identifier name is reserved: inner","line":3}},
+    {"name":"Sb_InterfaceMethodParam","problem":{"message":"Identifier name is reserved: inner","line":3}}
+  ]
+}

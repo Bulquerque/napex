@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments><name>Put</name><label>Put</label><locationX>0</locationX><locationY>0</locationY><assignmentItems><assignToReference>vDone</assignToReference><operator>Assign</operator><value><booleanValue>true</booleanValue></value></assignmentItems></assignments>
+    <interviewLabel>Sb Default Vars</interviewLabel>
+    <label>Sb Default Vars</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start><locationX>0</locationX><locationY>0</locationY><connector><targetReference>Put</targetReference></connector></start>
+    <status>Active</status>
+    <variables><name>vTrue</name><dataType>Boolean</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><value><booleanValue>true</booleanValue></value></variables>
+    <variables><name>vFalse</name><dataType>Boolean</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><value><booleanValue>false</booleanValue></value></variables>
+    <variables><name>vNum0</name><dataType>Number</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><scale>0</scale><value><numberValue>7</numberValue></value></variables>
+    <variables><name>vNum5</name><dataType>Number</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><scale>5</scale><value><numberValue>1.5</numberValue></value></variables>
+    <variables><name>vNumTrail</name><dataType>Number</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><scale>2</scale><value><numberValue>2.500</numberValue></value></variables>
+    <variables><name>vNum2</name><dataType>Number</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><scale>2</scale><value><numberValue>1.5</numberValue></value></variables>
+    <variables><name>vNumNeg</name><dataType>Number</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><scale>3</scale><value><numberValue>-7.125</numberValue></value></variables>
+    <variables><name>vNumWhole</name><dataType>Number</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><scale>0</scale><value><numberValue>3</numberValue></value></variables>
+    <variables><name>vCur</name><dataType>Currency</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><scale>2</scale><value><numberValue>3.45</numberValue></value></variables>
+    <variables><name>vCurWhole</name><dataType>Currency</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><scale>2</scale><value><numberValue>10</numberValue></value></variables>
+    <variables><name>vDate</name><dataType>Date</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><value><dateValue>2024-02-29</dateValue></value></variables>
+    <variables><name>vTime</name><dataType>DateTime</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><value><dateTimeValue>2024-02-29T13:45:30.000Z</dateTimeValue></value></variables>
+    <variables><name>vText</name><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><value><stringValue>plain</stringValue></value></variables>
+    <variables><name>vDone</name><dataType>Boolean</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput></variables>
+</Flow>

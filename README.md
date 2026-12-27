@@ -10,7 +10,7 @@
 <p>
   <a href="https://www.npmjs.com/package/@napex/cli"><img alt="npm" src="https://img.shields.io/npm/v/@napex/cli?style=flat-square&color=14150F"></a>
   <a href="https://github.com/napex-dev/napex/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/napex-dev/napex/ci.yml?branch=main&style=flat-square&label=CI"></a>
-  <a href="https://napex.dev/reference/compatibility"><img alt="Conformance: 1961 of 1983 cases" src="https://img.shields.io/badge/conformance-1961%20%2F%201983-25744A?style=flat-square"></a>
+  <a href="https://napex.dev/reference/compatibility"><img alt="Conformance: 2414 of 2598 cases" src="https://img.shields.io/badge/conformance-2414%20%2F%202598-25744A?style=flat-square"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-77786F?style=flat-square"></a>
 </p>
 
@@ -42,7 +42,7 @@ napex test --all
 - **[Checks](https://napex.dev/reference/cli/check)** for compile errors and missing metadata.
 - **[TDD for agents](https://napex.dev/how-to/tdd-with-an-agent)**: a failing test comes back in 0.3 seconds.
 
-Napex behaves as recordings from a real org say. What it cannot run yet stops with `not implemented`, except [a few automations it skips](https://napex.dev/reference/compatibility#not-built-yet). It is pre-alpha: run your tests in an org before you release.
+Napex behaves as recordings from a real org say. What it [cannot run yet](https://napex.dev/reference/compatibility#not-built-yet) stops with `not implemented`. It is pre-alpha: run your tests in an org before you release.
 
 ## Contributing
 

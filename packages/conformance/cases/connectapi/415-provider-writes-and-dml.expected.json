@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "after record dml: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "before record dml: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp415b, id=1IP9O0000004Sc1, label=Sb_Idp415b, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp415b, userInfoUrl=null]"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "record dml after: System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: ExtlAuthIdentityProvider: []"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "before setup dml: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp415c, id=1IP9O0000004Sdd, label=Sb_Idp415c, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp415c, userInfoUrl=null]"
+    },
+    {
+      "line": 142,
+      "level": "DEBUG",
+      "message": "setup dml after: inserted"
+    },
+    {
+      "line": 165,
+      "level": "DEBUG",
+      "message": "after setup dml: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp415d, id=1IP9O0000004SfF, label=Sb_Idp415d, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp415d, userInfoUrl=null]"
+    },
+    {
+      "line": 152,
+      "level": "DEBUG",
+      "message": "credentials after setup dml: ConnectApi.ConnectApiException: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserExternalCredential, original object: PermissionSet [MIXED_DML_OPERATION]"
+    },
+    {
+      "line": 152,
+      "level": "DEBUG",
+      "message": "delete after setup dml: ConnectApi.ConnectApiException: The Sb_Idp415a External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 165,
+      "level": "DEBUG",
+      "message": "read after setup dml: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp415b, id=1IP9O0000004Sc1, label=Sb_Idp415b, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp415b, userInfoUrl=null]"
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "a: ConnectApi.ConnectApiException: The Sb_Idp415a External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 268,
+      "level": "DEBUG",
+      "message": "b: deleted"
+    },
+    {
+      "line": 268,
+      "level": "DEBUG",
+      "message": "c: deleted"
+    },
+    {
+      "line": 268,
+      "level": "DEBUG",
+      "message": "d: deleted"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "collections",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: nulls5000=10=0.41 booleans5000=10=0.41 decimals1000=10=8.81 integers5000=10=29.3 map1000=5=34.43 set1000=10=4.51 lists1000=10=7.79 maps1000=10=10.04",
+      "stackTrace": "Class.Tst_CacheSizes.show: line 28, column 1\nClass.Tst_CacheSizes.collections: line 94, column 1"
+    },
+    {
+      "name": "lists",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: sameSmall5000=10=0.82 small2000=10=13.32 wideOfNulls1000=10=0.41 row300=10=41.6 account1000=10=7.38",
+      "stackTrace": "Class.Tst_CacheSizes.show: line 28, column 1\nClass.Tst_CacheSizes.lists: line 81, column 1"
+    },
+    {
+      "name": "singles",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: integer=100=0.82 long=100=0.82 decimal=100=3.48 boolean=100=0.61 date=100=0.82 datetime=100=2.66 blob=100=2.87 enum=100=2.87 emptyList=100=4.51 emptyMap=100=5.33 small=100=3.69 wideOfNulls=100=2.46 row=100=12.7 account=100=5.12",
+      "stackTrace": "Class.Tst_CacheSizes.show: line 28, column 1\nClass.Tst_CacheSizes.singles: line 71, column 1"
+    },
+    {
+      "name": "strings",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: one=100=0.61 random40=100=1.64 random5000=100=76.84 random100000=6=90.98 random135000=4=81.76 repeated2000=100=1.02 repeated300000=20=1.23 notLatin=100=1.84 json20000=100=48.77 json60000=20=29.92",
+      "stackTrace": "Class.Tst_CacheSizes.show: line 28, column 1\nClass.Tst_CacheSizes.strings: line 52, column 1"
+    }
+  ]
+}

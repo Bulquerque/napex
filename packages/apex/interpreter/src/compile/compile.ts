@@ -10,7 +10,7 @@ import { block, doWhile, forEach, forStmt, ifStmt, localVar, probedStmt, returnS
 import { callCode } from './compile-calls.ts';
 import { cast, classLiteralType, instanceOf } from '../types/typing.ts';
 import { dmlStmt, runAsStmt, soqlCode, soslCode } from './compile-database.ts';
-import { dotCode, indexCode, nameCode } from './compile-names.ts';
+import { dotCode, indexCode, nameCode, conditionalCode } from './compile-names.ts';
 import { linked } from './compiled.ts';
 import { literal } from '../operators/literals.ts';
 import { newCode } from './compile-new.ts';
@@ -110,7 +110,7 @@ function exprCode(b: Build, e: A.Expr): Code {
       return assignCode(b, e);
     case 'Conditional': {
       const [cond, then, otherwise] = [testCode(b, e.cond, e.loc), compileExpr(b, e.then), compileExpr(b, e.else)];
-      return (rt, f) => (cond(rt, f) ? then(rt, f) : otherwise(rt, f));
+      return conditionalCode(b, (rt, f) => (cond(rt, f) ? then(rt, f) : otherwise(rt, f)), e.then, e.else);
     }
     case 'Cast': {
       const value = compileExpr(b, e.value);

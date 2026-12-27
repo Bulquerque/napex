@@ -25,7 +25,7 @@ import {
 } from '@napex/apex-model';
 import { mdtDefaults, type FormulaHost } from '../../formulas/index.ts';
 import type { Asking } from '../querier.ts';
-import { mdtParent, mdtRecordNamed, mdtTarget, ENTITY_DEFINITION, FIELD_DEFINITION, entityId, entityName, fieldDefinitionValue, isEntityLookup, isFieldLookup } from '../../records/index.ts';
+import { metadataRows, padToScale, mdtParent, mdtRecordNamed, mdtTarget, ENTITY_DEFINITION, FIELD_DEFINITION, entityId, entityName, fieldDefinitionValue, isEntityLookup, isFieldLookup } from '../../records/index.ts';
 import type { OrgRun, StoredRecord } from '../../records/index.ts';
 
 export type Row = Readonly<Record<string, string | number | boolean | null>>;
@@ -106,7 +106,7 @@ function value(type: string, raw: string | number | boolean | null, sobject: str
 export function records(run: OrgRun, typeName: string): { d: SObjectDescribe; rows: readonly Row[] } {
   const d = run.host.sobject(typeName);
   if (!d) throw new NotImplementedError(`custom metadata type ${typeName}, which the schema does not describe`, undefined, 'project-data');
-  const rows = run.host.customMetadata(d.name);
+  const rows = metadataRows(run, d.name);
   const nameless = rows.find((r) => typeof r.DeveloperName !== 'string' || r.DeveloperName === '');
   if (nameless) throw new NotImplementedError(`a custom metadata record of ${d.name} without a DeveloperName (Id ${String(nameless.Id)}) in the schema`, undefined, 'project-data');
   return { d, rows };
@@ -121,6 +121,8 @@ export function meant(d: SObjectDescribe, named: readonly Row[], namespace: stri
 export function customMetadataRows(at: Asking, d: SObjectDescribe): StoredRecord[] {
   return records(at.run, d.name).rows.map((row) => {
     if (typeof row.Id !== 'string' || row.Id === '') throw new NotImplementedError(`a custom metadata record of ${d.name} without an Id in the schema`, at.loc, 'project-data');
-    return { id: row.Id, describe: d, deleted: false, fields: new Map(sobjectOf(record(at.formulas, d, row))!.fields) };
+    const { fields } = sobjectOf(record(at.formulas, d, row))!;
+    padToScale(d, fields);
+    return { id: row.Id, describe: d, deleted: false, fields: new Map(fields) };
   });
 }

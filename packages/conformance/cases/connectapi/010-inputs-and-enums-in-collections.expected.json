@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "{PerUserPrincipal=1, NamedPrincipal=2}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "{PerUserPrincipal, NamedPrincipal}"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.ListException: One or more of the items in this list is not Comparable."
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "System.ListException: One or more of the items in this list is not Comparable."
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "System.ListException: One or more of the items in this list is not Comparable."
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "x"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "false"
+    }
+  ],
+  "exception": null
+}

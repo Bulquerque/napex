@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- empty map"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val331 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=0"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "-- update"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException: There are no existing authentication credentials to update for the principal \"Sb_P\". Use the POST method to create them. [NOT_FOUND]"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "-- create a value after it"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Sb_Val331 Sb_P NamedPrincipal Custom null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown revision=null fingerprint=null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "credentials size=1"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "a: encrypted=false value=\"one\" revision=1 id=length 18"
+    }
+  ],
+  "exception": null
+}

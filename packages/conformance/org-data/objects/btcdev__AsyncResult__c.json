@@ -1,0 +1,871 @@
+{
+  "name": "btcdev__AsyncResult__c",
+  "label": "Async Result",
+  "labelPlural": "Async Results",
+  "keyPrefix": "a01",
+  "custom": true,
+  "queryable": true,
+  "createable": true,
+  "updateable": true,
+  "deletable": true,
+  "fields": [
+    {
+      "name": "Id",
+      "label": "Record ID",
+      "type": "id",
+      "defaultedOnCreate": true,
+      "idLookup": true
+    },
+    {
+      "name": "OwnerId",
+      "label": "Owner ID",
+      "type": "reference",
+      "createable": true,
+      "updateable": true,
+      "defaultedOnCreate": true,
+      "referenceTo": [
+        "Group",
+        "User"
+      ],
+      "relationshipName": "Owner",
+      "namePointing": true
+    },
+    {
+      "name": "IsDeleted",
+      "label": "Deleted",
+      "type": "boolean",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "Name",
+      "label": "Async Result No",
+      "type": "string",
+      "length": 80,
+      "defaultedOnCreate": true,
+      "autoNumber": true,
+      "idLookup": true,
+      "nameField": true
+    },
+    {
+      "name": "CreatedDate",
+      "label": "Created Date",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "CreatedById",
+      "label": "Created By ID",
+      "type": "reference",
+      "defaultedOnCreate": true,
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "CreatedBy"
+    },
+    {
+      "name": "LastModifiedDate",
+      "label": "Last Modified Date",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "LastModifiedById",
+      "label": "Last Modified By ID",
+      "type": "reference",
+      "defaultedOnCreate": true,
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "LastModifiedBy"
+    },
+    {
+      "name": "SystemModstamp",
+      "label": "System Modstamp",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "LastViewedDate",
+      "label": "Last Viewed Date",
+      "type": "datetime",
+      "nillable": true
+    },
+    {
+      "name": "LastReferencedDate",
+      "label": "Last Referenced Date",
+      "type": "datetime",
+      "nillable": true
+    },
+    {
+      "name": "btcdev__ActualOutcome__c",
+      "label": "Actual Outcome",
+      "type": "picklist",
+      "length": 255,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true,
+      "picklist": [
+        {
+          "value": "SUCCESS",
+          "label": "Success",
+          "active": true
+        },
+        {
+          "value": "FAILURE",
+          "label": "Failure",
+          "active": true
+        },
+        {
+          "value": "NOT_RUN",
+          "label": "Not Run",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    },
+    {
+      "name": "btcdev__AddedByCustomJobId__c",
+      "label": "Added By Custom Job Id",
+      "type": "string",
+      "length": 36,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__BatchPhase__c",
+      "label": "Batch Phase",
+      "type": "string",
+      "length": 20,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__BatchScopeTruncated__c",
+      "label": "Batch Scope Truncated",
+      "type": "boolean",
+      "createable": true,
+      "updateable": true,
+      "defaultedOnCreate": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__BatchScope__c",
+      "label": "Batch Scope",
+      "type": "textarea",
+      "length": 131072,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__ChainId__c",
+      "label": "Chain Id",
+      "type": "string",
+      "length": 36,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true,
+      "externalId": true,
+      "idLookup": true
+    },
+    {
+      "name": "btcdev__ChainName__c",
+      "label": "Chain Name",
+      "type": "string",
+      "length": 80,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__ChainSequence__c",
+      "label": "Chain Sequence",
+      "type": "double",
+      "precision": 9,
+      "scale": 0,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__ChunkPage__c",
+      "label": "Chunk Page",
+      "type": "double",
+      "precision": 9,
+      "scale": 0,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__ChunkPages__c",
+      "label": "Chunk Pages",
+      "type": "double",
+      "precision": 9,
+      "scale": 0,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__ChunkRunId__c",
+      "label": "Chunk Run Id",
+      "type": "string",
+      "length": 36,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__ClassName__c",
+      "label": "Class Name",
+      "type": "string",
+      "length": 255,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__CustomJobId__c",
+      "label": "Custom Job Id",
+      "type": "string",
+      "length": 36,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true,
+      "externalId": true,
+      "idLookup": true
+    },
+    {
+      "name": "btcdev__DelayMinutes__c",
+      "label": "Delay Minutes",
+      "type": "double",
+      "precision": 9,
+      "scale": 0,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__Dependencies__c",
+      "label": "Dependencies",
+      "type": "textarea",
+      "length": 32768,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__DependsOnResult__c",
+      "label": "Depends On Result",
+      "type": "reference",
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true,
+      "referenceTo": [
+        "btcdev__AsyncResult__c"
+      ],
+      "relationshipName": "btcdev__DependsOnResult__r"
+    },
+    {
+      "name": "btcdev__ExceptionMessage__c",
+      "label": "Exception Message",
+      "type": "textarea",
+      "length": 32768,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__ExceptionType__c",
+      "label": "Exception Type",
+      "type": "string",
+      "length": 255,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__FinishedAt__c",
+      "label": "Finished At",
+      "type": "datetime",
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__JobName__c",
+      "label": "Job Name",
+      "type": "string",
+      "length": 80,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__JobPayload__c",
+      "label": "Job Payload",
+      "type": "textarea",
+      "length": 131072,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__NextAttemptAt__c",
+      "label": "Next Attempt At",
+      "type": "datetime",
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__ParentCustomJobId__c",
+      "label": "Parent Custom Job Id",
+      "type": "string",
+      "length": 36,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__PayloadSize__c",
+      "label": "Payload Size",
+      "type": "double",
+      "precision": 9,
+      "scale": 0,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__Priority__c",
+      "label": "Priority",
+      "type": "double",
+      "precision": 9,
+      "scale": 0,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__RequeueStatus__c",
+      "label": "Requeue Status",
+      "type": "picklist",
+      "length": 255,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true,
+      "picklist": [
+        {
+          "value": "Stored",
+          "label": "Stored",
+          "active": true
+        },
+        {
+          "value": "TooLarge",
+          "label": "Too Large",
+          "active": true
+        },
+        {
+          "value": "NotSerializable",
+          "label": "Not Serializable",
+          "active": true
+        },
+        {
+          "value": "Requeued",
+          "label": "Requeued",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    },
+    {
+      "name": "btcdev__RequeuedFrom__c",
+      "label": "Requeued From",
+      "type": "reference",
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true,
+      "referenceTo": [
+        "btcdev__AsyncResult__c"
+      ],
+      "relationshipName": "btcdev__RequeuedFrom__r"
+    },
+    {
+      "name": "btcdev__RequiredOutcome__c",
+      "label": "Required Outcome",
+      "type": "picklist",
+      "length": 255,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true,
+      "picklist": [
+        {
+          "value": "SUCCESS",
+          "label": "Success",
+          "active": true
+        },
+        {
+          "value": "FAILURE",
+          "label": "Failure",
+          "active": true
+        },
+        {
+          "value": "COMPLETED",
+          "label": "Completed",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    },
+    {
+      "name": "btcdev__Result__c",
+      "label": "Result",
+      "type": "picklist",
+      "length": 255,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true,
+      "picklist": [
+        {
+          "value": "SUCCESS",
+          "label": "Success",
+          "active": true
+        },
+        {
+          "value": "UNHANDLED_EXCEPTION",
+          "label": "Unhandled Exception",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    },
+    {
+      "name": "btcdev__RetryAttempts__c",
+      "label": "Retry Attempts",
+      "type": "double",
+      "precision": 3,
+      "scale": 0,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__RetryHistory__c",
+      "label": "Retry History",
+      "type": "textarea",
+      "length": 32768,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__SalesforceJobId__c",
+      "label": "Salesforce Job Id",
+      "type": "string",
+      "length": 18,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true,
+      "externalId": true,
+      "idLookup": true
+    },
+    {
+      "name": "btcdev__SkipReason__c",
+      "label": "Skip Reason",
+      "type": "string",
+      "length": 255,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__StartedAt__c",
+      "label": "Started At",
+      "type": "datetime",
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__Status__c",
+      "label": "Status",
+      "type": "picklist",
+      "length": 255,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true,
+      "picklist": [
+        {
+          "value": "ENQUEUED",
+          "label": "Enqueued",
+          "active": true
+        },
+        {
+          "value": "COMPLETED",
+          "label": "Completed",
+          "active": true
+        },
+        {
+          "value": "FAILED",
+          "label": "Failed",
+          "active": true
+        },
+        {
+          "value": "SKIPPED_DEPENDENCY",
+          "label": "Skipped - Dependency",
+          "active": true
+        },
+        {
+          "value": "SKIPPED_CHAIN_STOPPED",
+          "label": "Skipped - Chain Stopped",
+          "active": true
+        },
+        {
+          "value": "SKIPPED_CHUNK_STOPPED",
+          "label": "Skipped - Chunk Run Stopped",
+          "active": true
+        },
+        {
+          "value": "SKIPPED_EXPLICIT",
+          "label": "Skipped - Explicit",
+          "active": true
+        },
+        {
+          "value": "SKIPPED_DISABLED",
+          "label": "Skipped - Disabled",
+          "active": true
+        },
+        {
+          "value": "FRAMEWORK_ERROR",
+          "label": "Framework Error",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    }
+  ],
+  "childRelationships": [
+    {
+      "childSObject": "AIInsightValue",
+      "field": "SobjectLookupValueId",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "AIRecordInsight",
+      "field": "TargetId"
+    },
+    {
+      "childSObject": "ApprovalSubmission",
+      "field": "RelatedRecordId",
+      "relationshipName": "ApprovalSubmissions"
+    },
+    {
+      "childSObject": "ApprovalWorkItem",
+      "field": "RelatedRecordId",
+      "relationshipName": "ApprovalWorkItems"
+    },
+    {
+      "childSObject": "AttachedContentDocument",
+      "field": "LinkedEntityId",
+      "relationshipName": "AttachedContentDocuments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "Attachment",
+      "field": "ParentId",
+      "relationshipName": "Attachments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "CollaborationGroupRecord",
+      "field": "RecordId",
+      "relationshipName": "RecordAssociatedGroups",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "CollaborationGroupRecordChangeEvent",
+      "field": "RecordId"
+    },
+    {
+      "childSObject": "CombinedAttachment",
+      "field": "ParentId",
+      "relationshipName": "CombinedAttachments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ContactRequest",
+      "field": "WhatId",
+      "relationshipName": "ContactRequests"
+    },
+    {
+      "childSObject": "ContentDistribution",
+      "field": "RelatedRecordId",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ContentDocumentLink",
+      "field": "LinkedEntityId",
+      "relationshipName": "ContentDocumentLinks",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ContentDocumentLinkChangeEvent",
+      "field": "LinkedEntityId"
+    },
+    {
+      "childSObject": "ContentVersion",
+      "field": "FirstPublishLocationId"
+    },
+    {
+      "childSObject": "ContentVersionChangeEvent",
+      "field": "FirstPublishLocationId"
+    },
+    {
+      "childSObject": "DuplicateRecordItem",
+      "field": "RecordId",
+      "relationshipName": "DuplicateRecordItems",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "EmailMessageChangeEvent",
+      "field": "RelatedToId"
+    },
+    {
+      "childSObject": "EntitySubscription",
+      "field": "ParentId",
+      "relationshipName": "FeedSubscriptionsForEntity",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "EventChangeEvent",
+      "field": "WhatId"
+    },
+    {
+      "childSObject": "EventRelationChangeEvent",
+      "field": "RelationId"
+    },
+    {
+      "childSObject": "FeedComment",
+      "field": "ParentId"
+    },
+    {
+      "childSObject": "FeedItem",
+      "field": "ParentId",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "FinanceBalanceSnapshot",
+      "field": "LegalEntityId",
+      "relationshipName": "FinanceBalanceSnapshots"
+    },
+    {
+      "childSObject": "FinanceBalanceSnapshot",
+      "field": "ReferenceEntityId",
+      "relationshipName": "FinanceBalanceSnapshots"
+    },
+    {
+      "childSObject": "FinanceBalanceSnapshotChangeEvent",
+      "field": "LegalEntityId"
+    },
+    {
+      "childSObject": "FinanceBalanceSnapshotChangeEvent",
+      "field": "ReferenceEntityId"
+    },
+    {
+      "childSObject": "FinanceTransaction",
+      "field": "DestinationEntityId",
+      "relationshipName": "DestinationFinanceTransactions"
+    },
+    {
+      "childSObject": "FinanceTransaction",
+      "field": "LegalEntityId",
+      "relationshipName": "FinanceTransactions"
+    },
+    {
+      "childSObject": "FinanceTransaction",
+      "field": "ParentReferenceEntityId",
+      "relationshipName": "ParentFinanceTransactions"
+    },
+    {
+      "childSObject": "FinanceTransaction",
+      "field": "ReferenceEntityId",
+      "relationshipName": "FinanceTransactions"
+    },
+    {
+      "childSObject": "FinanceTransaction",
+      "field": "SourceEntityId",
+      "relationshipName": "SourceFinanceTransactions"
+    },
+    {
+      "childSObject": "FinanceTransactionChangeEvent",
+      "field": "DestinationEntityId"
+    },
+    {
+      "childSObject": "FinanceTransactionChangeEvent",
+      "field": "LegalEntityId"
+    },
+    {
+      "childSObject": "FinanceTransactionChangeEvent",
+      "field": "ParentReferenceEntityId"
+    },
+    {
+      "childSObject": "FinanceTransactionChangeEvent",
+      "field": "ReferenceEntityId"
+    },
+    {
+      "childSObject": "FinanceTransactionChangeEvent",
+      "field": "SourceEntityId"
+    },
+    {
+      "childSObject": "FlowExecutionErrorEvent",
+      "field": "ContextRecordId"
+    },
+    {
+      "childSObject": "FlowOrchestrationWorkItem",
+      "field": "RelatedRecordId",
+      "relationshipName": "FlowOrchestrationWorkItems"
+    },
+    {
+      "childSObject": "FlowRecordRelation",
+      "field": "RelatedRecordId"
+    },
+    {
+      "childSObject": "Note",
+      "field": "ParentId",
+      "relationshipName": "Notes",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "NoteAndAttachment",
+      "field": "ParentId",
+      "relationshipName": "NotesAndAttachments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProcessException",
+      "field": "AttachedToId",
+      "relationshipName": "ProcessExceptions",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProcessExceptionChangeEvent",
+      "field": "AttachedToId"
+    },
+    {
+      "childSObject": "ProcessExceptionEvent",
+      "field": "AttachedToId"
+    },
+    {
+      "childSObject": "ProcessInstance",
+      "field": "TargetObjectId",
+      "relationshipName": "ProcessInstances",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProcessInstanceChangeEvent",
+      "field": "TargetObjectId"
+    },
+    {
+      "childSObject": "ProcessInstanceHistory",
+      "field": "TargetObjectId",
+      "relationshipName": "ProcessSteps"
+    },
+    {
+      "childSObject": "RecordAction",
+      "field": "RecordId",
+      "relationshipName": "RecordActions",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "RecordActionHistory",
+      "field": "ParentRecordId",
+      "relationshipName": "RecordActionHistories"
+    },
+    {
+      "childSObject": "TaskChangeEvent",
+      "field": "WhatId"
+    },
+    {
+      "childSObject": "TopicAssignment",
+      "field": "EntityId",
+      "relationshipName": "TopicAssignments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "UserDefinedLabelAssignment",
+      "field": "ItemId",
+      "relationshipName": "UserDefinedLabelAssignments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "btcdev__AsyncResultLink__c",
+      "field": "btcdev__AsyncResult__c",
+      "relationshipName": "btcdev__Links__r",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "btcdev__AsyncResult__Share",
+      "field": "ParentId",
+      "relationshipName": "Shares",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "btcdev__AsyncResult__c",
+      "field": "btcdev__DependsOnResult__c",
+      "relationshipName": "btcdev__DependentResults__r"
+    },
+    {
+      "childSObject": "btcdev__AsyncResult__c",
+      "field": "btcdev__RequeuedFrom__c",
+      "relationshipName": "btcdev__RequeueAttempts__r"
+    }
+  ],
+  "recordTypes": [
+    {
+      "developerName": "Master",
+      "name": "Master",
+      "id": "012000000000000AAA",
+      "active": true,
+      "master": true,
+      "default": true
+    }
+  ]
+}

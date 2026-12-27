@@ -1,0 +1,97 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "calloutWithMock",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent 201 mocked callout:Sb_NamedFull/inside | callouts 1",
+      "stackTrace": "Class.Tst_ContinuationThrown.done: line 11, column 1\nClass.Tst_ContinuationThrown.calloutWithMock: line 103, column 1"
+    },
+    {
+      "name": "calloutWithoutMock",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.TypeException: Methods defined as TestMethod do not support Web service callouts | callouts 0",
+      "stackTrace": "Class.Tst_ContinuationThrown.done: line 11, column 1\nClass.Tst_ContinuationThrown.calloutWithoutMock: line 97, column 1"
+    },
+    {
+      "name": "caughtBuiltIn",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.MathException: Divide by 0 | line 36 | trace Class.Tst_ContinuationThrown.Controller.dividing: line 36, column 1 / (System Code) / Class.Tst_ContinuationThrown.caught: line 70, column 1 / Class.Tst_ContinuationThrown.caughtBuiltIn: line 92, column 1",
+      "stackTrace": "Class.Tst_ContinuationThrown.done: line 11, column 1\nClass.Tst_ContinuationThrown.caught: line 76, column 1\nClass.Tst_ContinuationThrown.caughtBuiltIn: line 92, column 1"
+    },
+    {
+      "name": "caughtCustom",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: Tst_ContinuationThrown.Sb_RefusedException: Sb refusal | line 33 | trace Class.Tst_ContinuationThrown.Controller.thrown: line 33, column 1 / (System Code) / Class.Tst_ContinuationThrown.caught: line 70, column 1 / Class.Tst_ContinuationThrown.caughtCustom: line 88, column 1",
+      "stackTrace": "Class.Tst_ContinuationThrown.done: line 11, column 1\nClass.Tst_ContinuationThrown.caught: line 76, column 1\nClass.Tst_ContinuationThrown.caughtCustom: line 88, column 1"
+    },
+    {
+      "name": "uncaughtBuiltIn",
+      "outcome": "Fail",
+      "message": "System.MathException: Divide by 0",
+      "stackTrace": "Class.Tst_ContinuationThrown.Controller.dividing: line 36, column 1\n(System Code)\nClass.Tst_ContinuationThrown.uncaughtBuiltIn: line 84, column 1"
+    },
+    {
+      "name": "uncaughtCustom",
+      "outcome": "Fail",
+      "message": "Tst_ContinuationThrown.Sb_RefusedException: Sb refusal",
+      "stackTrace": "Class.Tst_ContinuationThrown.Controller.thrown: line 33, column 1\n(System Code)\nClass.Tst_ContinuationThrown.uncaughtCustom: line 80, column 1"
+    },
+    {
+      "name": "uncaughtMissingMethod",
+      "outcome": "Fail",
+      "message": "System.TypeException: No method 'Sb_noSuchMethod()' on provided controller type.",
+      "stackTrace": "(System Code)\nClass.Tst_ContinuationThrown.uncaughtMissingMethod: line 107, column 1"
+    },
+    {
+      "name": "uncaughtNotVisible",
+      "outcome": "Fail",
+      "message": "System.TypeException: Method 'hidden' on provided controller type is not visible.",
+      "stackTrace": "(System Code)\nClass.Tst_ContinuationThrown.uncaughtNotVisible: line 123, column 1"
+    },
+    {
+      "name": "uncaughtNullContinuation",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Null continuation",
+      "stackTrace": "(System Code)\nClass.Tst_ContinuationThrown.uncaughtNullContinuation: line 131, column 1"
+    },
+    {
+      "name": "uncaughtNullController",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Null controller",
+      "stackTrace": "(System Code)\nClass.Tst_ContinuationThrown.uncaughtNullController: line 127, column 1"
+    },
+    {
+      "name": "uncaughtNullLabel",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Null label",
+      "stackTrace": "(System Code)\nClass.Tst_ContinuationThrown.uncaughtNullLabel: line 139, column 1"
+    },
+    {
+      "name": "uncaughtNullMethod",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Continuation.ContinuationMethod is null",
+      "stackTrace": "(System Code)\nClass.Tst_ContinuationThrown.uncaughtNullMethod: line 135, column 1"
+    },
+    {
+      "name": "uncaughtNullRequest",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument cannot be null.",
+      "stackTrace": "(System Code)\nClass.Tst_ContinuationThrown.uncaughtNullRequest: line 119, column 1"
+    },
+    {
+      "name": "uncaughtNullResponse",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Null response",
+      "stackTrace": "(System Code)\nClass.Tst_ContinuationThrown.uncaughtNullResponse: line 115, column 1"
+    },
+    {
+      "name": "uncaughtStub",
+      "outcome": "Fail",
+      "message": "System.TypeException: Expected a user-defined type for controller.",
+      "stackTrace": "(System Code)\nClass.Tst_ContinuationThrown.uncaughtStub: line 111, column 1"
+    }
+  ]
+}

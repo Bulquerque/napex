@@ -1,0 +1,258 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Nope\" might not exist."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ConnectApiException:[errorCode=NOT_FOUND]: We couldn't access the credential(s). You might not have the required permissions, or the named credential \"Sb_Nope\" might not exist."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "NOT_FOUND"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "(System Code)\nAnonymousBlock: line 19, column 1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Specify the developerName field in the request payload."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ConnectApiException:[errorCode=REQUIRED_FIELD_MISSING]: Specify the developerName field in the request payload."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "REQUIRED_FIELD_MISSING"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "(System Code)\nAnonymousBlock: line 24, column 1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "ConnectApi.ConnectApiException"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ConnectApiException:[errorCode=null]: Script-thrown exception"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "(System Code)\nAnonymousBlock: line 30, column 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "sb"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "caught ConnectApiException"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "ConnectApi.NotFoundException"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "NotFoundException:[]: Script-thrown exception"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "(System Code)\nAnonymousBlock: line 30, column 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "sb"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "caught NotFoundException"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "ConnectApi.RateLimitException"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Script-thrown exception"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "RateLimitException:[errorCode=null]: Script-thrown exception"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "(System Code)\nAnonymousBlock: line 30, column 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "sb"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "caught RateLimitException"
+    }
+  ],
+  "exception": null
+}

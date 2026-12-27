@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "plainGranted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: get unknown System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | list System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | create System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | get System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | delete System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredRunAs.done: line 12, column 1\nClass.Tst_ConnectApiCredRunAs.plainGranted: line 222, column 1"
+    },
+    {
+      "name": "plainSelf",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: get unknown System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | list System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | create System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | get System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | delete System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredRunAs.done: line 12, column 1\nClass.Tst_ConnectApiCredRunAs.plainSelf: line 125, column 1"
+    },
+    {
+      "name": "plainStandard",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: get unknown System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | list System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | create System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | get System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true). | delete System.UnsupportedOperationException: ConnectApi methods are not supported in data siloed tests. Please use @IsTest(SeeAllData=true).",
+      "stackTrace": "Class.Tst_ConnectApiCredRunAs.done: line 12, column 1\nClass.Tst_ConnectApiCredRunAs.plainStandard: line 172, column 1"
+    },
+    {
+      "name": "seeGranted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: get unknown ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstUnknown\" might not exist. [NOT_FOUND] | list worked | create worked | get worked | delete worked",
+      "stackTrace": "Class.Tst_ConnectApiCredRunAs.done: line 12, column 1\nClass.Tst_ConnectApiCredRunAs.seeGranted: line 357, column 1"
+    },
+    {
+      "name": "seeSelf",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: get unknown ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstUnknown\" might not exist. [NOT_FOUND] | list worked | create worked | get worked | delete worked",
+      "stackTrace": "Class.Tst_ConnectApiCredRunAs.done: line 12, column 1\nClass.Tst_ConnectApiCredRunAs.seeSelf: line 260, column 1"
+    },
+    {
+      "name": "seeStandard",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: get unknown ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstUnknown\" might not exist. [NOT_FOUND] | list worked | create ConnectApi.ConnectApiException: You don't have the permissions to create, update, or delete an external credential. [INSUFFICIENT_ACCESS] | get ConnectApi.ConnectApiException: We couldn't access the credential(s). You might not have the required permissions, or the external credential \"Sb_TstAsSeeStandard\" might not exist. [NOT_FOUND] | delete ConnectApi.ConnectApiException: You don't have the permissions to create, update, or delete an external credential. [INSUFFICIENT_ACCESS]",
+      "stackTrace": "Class.Tst_ConnectApiCredRunAs.done: line 12, column 1\nClass.Tst_ConnectApiCredRunAs.seeStandard: line 307, column 1"
+    }
+  ]
+}

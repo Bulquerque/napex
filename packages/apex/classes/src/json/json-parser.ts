@@ -12,6 +12,7 @@ import {
   integer,
   long,
   nullPointer,
+  pow10,
   string,
   timeValue,
   type NativeContext,
@@ -79,7 +80,7 @@ function whole(lx: Lexer, ctx: NativeContext, bits: 'int' | 'long'): bigint {
   const approx = Number(t.text);
   if (!Number.isFinite(approx) || approx < Number(min) || approx > Number(max)) throw outOfRange(` ${range}`);
   const d = parseDecimal(t.text);
-  const shifted = d.scale >= 0 ? d.unscaled / 10n ** BigInt(d.scale) : d.unscaled * 10n ** BigInt(-d.scale);
+  const shifted = d.scale >= 0 ? d.unscaled / pow10(d.scale) : d.unscaled * pow10(-d.scale);
   if (shifted < min || shifted > max) throw outOfRange(` ${range}`);
   return shifted;
 }

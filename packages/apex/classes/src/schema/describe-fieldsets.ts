@@ -3,6 +3,7 @@
 import { NotImplementedError, boolean, defineNativeClasses, javaHash, integer, findField, findRelationship, meantByBareName, type ApexObject, type JsonValue, ref, relationshipType, sobjectFieldValue, sobjectTypeValue, string, type FieldDescribe, type NativeContext, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { foldedMap } from '@napex/apex-values';
 import { isDbRequired } from '@napex/org/records';
+import { readAsProperties } from './describe-properties.ts';
 import { displayTypeOf } from './describe-fields.ts';
 
 export const FIELD_SETS = 'Schema.SObjectTypeFieldSets';
@@ -36,6 +37,7 @@ function setsOf(d: SObjectDescribe): readonly SetOf[] {
 }
 
 function setsByName(ctx: NativeContext, d: SObjectDescribe): [string, SetOf][] {
+  if (d.describedOnly) throw new NotImplementedError(`the field sets of ${d.name}, an object the org does not list`, ctx.loc);
   const named = new Map<string, SetOf[]>();
   for (const set of setsOf(d)) named.set(set.name.toLowerCase(), [...(named.get(set.name.toLowerCase()) ?? []), set]);
   return [...named.values()].flatMap((of) => {
@@ -90,7 +92,7 @@ export const describeFieldSetsClasses = defineNativeClasses({
 
     r.defineClass('FieldSet', {
       namespace: 'Schema',
-      instance: {
+      ...readAsProperties('FieldSet', {
         getName: { params: [], returns: 'String', impl: (_, self) => string(native<FieldSetState>(self).set.name) },
         getLabel: { params: [], returns: 'String', impl: (_, self) => string(native<FieldSetState>(self).set.label) },
         getDescription: { params: [], returns: 'String', impl: (_, self) => {
@@ -121,13 +123,13 @@ export const describeFieldSetsClasses = defineNativeClasses({
             }
             return list;
           } },
-      },
+      }),
     });
 
     r.defineClass('FieldSetMember', {
       json: memberJson,
       namespace: 'Schema',
-      instance: {
+      ...readAsProperties('FieldSetMember', {
         equals: { params: ['Object'], returns: 'Boolean', impl: (_, self, [other]) => boolean(other?.t === 'Ref' && other.v.type.name === FIELD_SET_MEMBER && memberKey(native<MemberState>(self)) === memberKey(other.v.native as MemberState)) },
         hashCode: { params: [], returns: 'Integer', impl: (_, self) => integer(javaHash(memberKey(native<MemberState>(self)))) },
         getFieldPath: { params: [], returns: 'String', impl: (_, self) => string(native<MemberState>(self).path) },
@@ -140,7 +142,7 @@ export const describeFieldSetsClasses = defineNativeClasses({
         getDBRequired: { params: [], returns: 'Boolean', impl: (_, self) => boolean(isDbRequired(native<MemberState>(self).field)) },
         getType: { params: [], returns: 'Schema.DisplayType', impl: (ctx, self) => displayTypeOf(ctx, native<MemberState>(self).describe.name, native<MemberState>(self).field) },
         getSObjectField: { params: [], returns: 'Schema.SObjectField', impl: (_, self) => sobjectFieldValue(native<MemberState>(self).describe.name, native<MemberState>(self).field.name) },
-      },
+      }),
     });
   },
 });

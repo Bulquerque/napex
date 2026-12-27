@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>State__c</fullName>
+    <label>State</label>
+    <type>Picklist</type>
+    <valueSet><valueSetDefinition><sorted>false</sorted><value><fullName>WAITING</fullName><default>false</default><label>WAITING</label></value><value><fullName>DONE</fullName><default>false</default><label>DONE</label></value></valueSetDefinition></valueSet>
+</CustomField>

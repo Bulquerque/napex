@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "below low"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Sb_SuperBetweenException"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "below text low"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "below text low"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "below text low: low"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "bad"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Parsing Error: bad"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "bad"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Parsing Error: bad"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Parsing Error: bad"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Parsing Error: bad: bad"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb_SuperParsingException"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Parsing Error: bad"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_SuperAwareException"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Parsing Error: bad"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Parsing Error: bad"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "System.ApexBaseException"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb_SuperRootException"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Sb_SuperStemException:[]: s"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Sb_SuperStemException:[]: s"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "eventbus.RetryableException"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "retry"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Sb_SuperRetryException:[]: retry"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb_SuperNest.BaseException"
+    }
+  ],
+  "exception": null
+}

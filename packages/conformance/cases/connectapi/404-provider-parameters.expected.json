@@ -1,0 +1,213 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "type AuthorizeRequestQueryParameter"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "type IdentityProviderOptions"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "type ManagedByComponent"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "type ManagedByFeature"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "type RefreshRequestBodyParameter"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "type RefreshRequestHttpHeader"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "type RefreshRequestQueryParameter"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "type SfHttpRequestExtensionName"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "type TokenRequestBodyParameter"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "type TokenRequestHttpHeader"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "type TokenRequestQueryParameter"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one AuthorizeRequestQueryParameter: ConnectApi.ConnectApiException: Enter a sequence number for the Sb_p External Auth Identity Provider parameter of type AuthorizeRequestQueryParameter. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "one IdentityProviderOptions: 0 parameters"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one ManagedByComponent: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one ManagedByFeature: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one RefreshRequestBodyParameter: ConnectApi.ConnectApiException: Enter a sequence number for the Sb_p External Auth Identity Provider parameter of type RefreshRequestBodyParameter. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one RefreshRequestHttpHeader: ConnectApi.ConnectApiException: Enter a sequence number for the Sb_p External Auth Identity Provider parameter of type RefreshRequestHttpHeader. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one RefreshRequestQueryParameter: ConnectApi.ConnectApiException: Enter a sequence number for the Sb_p External Auth Identity Provider parameter of type RefreshRequestQueryParameter. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one SfHttpRequestExtensionName: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [INVALID_API_INPUT]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one TokenRequestBodyParameter: ConnectApi.ConnectApiException: Enter a sequence number for the Sb_p External Auth Identity Provider parameter of type TokenRequestBodyParameter. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one TokenRequestHttpHeader: ConnectApi.ConnectApiException: Enter a sequence number for the Sb_p External Auth Identity Provider parameter of type TokenRequestHttpHeader. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one TokenRequestQueryParameter: ConnectApi.ConnectApiException: Enter a sequence number for the Sb_p External Auth Identity Provider parameter of type TokenRequestQueryParameter. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "several: ConnectApi.ConnectApiException: Enter a sequence number for the Sb_b External Auth Identity Provider parameter of type TokenRequestBodyParameter. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "option PkceEnabled: 1 parameters"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "option PkceEnabled: ConnectApi.ExternalAuthIdentityProviderParameter[buildVersion=68.0, parameterName=PkceEnabled, parameterType=IdentityProviderOptions, parameterValue=true, sequenceNumber=null]"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "option UserInfoEnabled: 0 parameters"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "option Scope: 0 parameters"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "option RequireMfa: 0 parameters"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "option UsePkce: 0 parameters"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "option PkceRequired: 0 parameters"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "option false: 1 parameters"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "option false: ConnectApi.ExternalAuthIdentityProviderParameter[buildVersion=68.0, parameterName=PkceEnabled, parameterType=IdentityProviderOptions, parameterValue=false, sequenceNumber=null]"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "option bad value: 1 parameters"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "option bad value: ConnectApi.ExternalAuthIdentityProviderParameter[buildVersion=68.0, parameterName=PkceEnabled, parameterType=IdentityProviderOptions, parameterValue=false, sequenceNumber=null]"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "no type: 0 parameters"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no name: ConnectApi.ConnectApiException: Enter a sequence number for the null External Auth Identity Provider parameter of type TokenRequestHttpHeader. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "no value: ConnectApi.ConnectApiException: Enter a sequence number for the Sb_p External Auth Identity Provider parameter of type TokenRequestHttpHeader. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "same twice: ConnectApi.ConnectApiException: Enter a sequence number for the Sb_p External Auth Identity Provider parameter of type TokenRequestHttpHeader. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null element: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "several: ConnectApi.ConnectApiException: The Sb_Idp404Many External Auth Identity Provider doesn't exist or you don't have access to it. Specify another object and try again. [NOT_FOUND]"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "option: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp404OPkceEnabled, id=1IP9O0000004SIj, label=Sb_Idp404OPkceEnabled, parameters=(ConnectApi.ExternalAuthIdentityProviderParameter[buildVersion=68.0, parameterName=PkceEnabled, parameterType=IdentityProviderOptions, parameterValue=true, sequenceNumber=null]), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp404OPkceEnabled, userInfoUrl=null]"
+    }
+  ],
+  "exception": null
+}

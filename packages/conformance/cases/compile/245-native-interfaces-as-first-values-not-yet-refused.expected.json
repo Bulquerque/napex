@@ -1,0 +1,18 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_Nk_067","problem":{"message":"Initial expression is of incorrect type, expected: System.Iterator<String> but was: System.HttpRequest","line":4}},
+    {"name":"Sb_Nk_076","problem":{"message":"Initial expression is of incorrect type, expected: System.Iterable<String> but was: System.HttpRequest","line":3}},
+    {"name":"Sb_Nk_085","problem":{"message":"Initial expression is of incorrect type, expected: Database.SaveResult but was: System.HttpRequest","line":3}},
+    {"name":"Sb_Nk_086","problem":{"message":"Initial expression is of incorrect type, expected: Database.SaveResult but was: System.Iterator<String>","line":3}},
+    {"name":"Sb_Nk_094","problem":{"message":"Initial expression is of incorrect type, expected: Database.QueryLocator but was: System.HttpRequest","line":3}},
+    {"name":"Sb_Nk_095","problem":{"message":"Initial expression is of incorrect type, expected: Database.QueryLocator but was: System.Iterator<String>","line":3}},
+    {"name":"Sb_Nk_103","problem":{"message":"Initial expression is of incorrect type, expected: System.Iterator<Integer> but was: System.HttpRequest","line":3}},
+    {"name":"Sb_Nk_112","problem":{"message":"Initial expression is of incorrect type, expected: System.Pattern but was: System.HttpRequest","line":3}},
+    {"name":"Sb_Nk_113","problem":{"message":"Initial expression is of incorrect type, expected: System.Pattern but was: System.Iterator<String>","line":3}},
+    {"name":"Sb_Nm_001","problem":{"message":"Initial expression is of incorrect type, expected: System.Iterator<SObject> but was: Database.QueryLocator","line":3}},
+    {"name":"Sb_Nm_006","problem":{"message":"Initial expression is of incorrect type, expected: System.Schedulable but was: System.HttpRequest","line":3}},
+    {"name":"Sb_Nm_007","problem":{"message":"Initial expression is of incorrect type, expected: System.Comparable but was: System.HttpRequest","line":3}},
+    {"name":"Sb_Nm_012","problem":{"message":"Initial expression is of incorrect type, expected: System.Comparator<String> but was: System.HttpRequest","line":3}}
+  ]
+}

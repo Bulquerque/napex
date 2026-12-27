@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "principal prefix 0pu ExternalCredentialParameter"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "first inserted 0J0"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "duplicate System.DmlException: Insert failed. First exception on row 0; first error: DUPLICATE_VALUE, Duplicate SetupEntityAccess. Parent: <0PS>, SetupEntity: <0pu>: [ParentId, SetupEntityId]"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "unknown principal id System.DmlException: Insert failed. First exception on row 0; first error: INVALID_CROSS_REFERENCE_KEY, invalid cross reference id: []"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "no principal System.DmlException: Insert failed. First exception on row 0; first error: INVALID_CROSS_REFERENCE_KEY, Setup Entity ID is invalid: null: []"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "no parent System.DmlException: Insert failed. First exception on row 0; first error: INVALID_CROSS_REFERENCE_KEY, Parent ID is invalid: null: []"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "profile permission set inserted 0J0"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "the external credential id System.DmlException: Insert failed. First exception on row 0; first error: FIELD_INTEGRITY_EXCEPTION, Setup Entity ID: id value of incorrect type: <0pt>: [SetupEntityId]"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "-- rows"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "Sb_Val324 ExternalCredentialParameter 0pu"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "-- after insert"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "status=Unknown principal=Unknown"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "access=(Sb_Val324 PermissionSet, Standard User Profile)"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "listed status=Unknown access=2"
+    },
+    {
+      "line": 112,
+      "level": "DEBUG",
+      "message": "-- after delete"
+    },
+    {
+      "line": 96,
+      "level": "DEBUG",
+      "message": "-- after delete"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "status=Unknown principal=Unknown"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "access=()"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "listed status=Unknown access=0"
+    }
+  ],
+  "exception": null
+}

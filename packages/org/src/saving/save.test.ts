@@ -37,7 +37,7 @@ const flowed: SObjectDescribe = {
   ...guarded,
   name: 'Flowed__c',
   keyPrefix: 'a05',
-  workflowRules: [{ name: 'Wf', trigger: 'onAllChanges', items: equalsWf, actions: [{ type: 'Alert', name: 'Mail' }] }],
+  workflowRules: [{ name: 'Wf', trigger: 'onAllChanges', items: [{ ...equalsWf[0]!, field: 'Flowed__c.Code__c' }], actions: [{ type: 'Alert', name: 'Mail' }] }],
 } as SObjectDescribe;
 
 const withFlows: SObjectDescribe = {

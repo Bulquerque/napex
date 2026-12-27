@@ -1,0 +1,208 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Opportunity System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.Opportunity..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Lead System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.Lead..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Case System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.Case..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "User System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.User..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Task System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.Task..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Group System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.Group..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Profile System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.Profile..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "RecordType System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.RecordType..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "ContentVersion System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.ContentVersion..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "PermissionSet System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.PermissionSet..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Sb_Child__c System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.Sb_Child__c..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "sb_child__c System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.Sb_Child__c..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Sb_Entity__mdt System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.Sb_Entity__mdt..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Sb_Event__e System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.Sb_Event__e..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "AggregateResult System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.AggregateResult..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Sb_TaTop System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lSb_TaTop..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "sb_tatop System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lSb_TaTop..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Sb_TaTopFace System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lSb_TaTopFace..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Sb_TaTopKind System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lSb_TaTopKind..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Sb_TaKinds System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lSb_TaKinds..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Sb_TaKinds.Kind System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lSb_TaKinds.Kind..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Sb_TaKinds.FaultException System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lSb_TaKinds.FaultException..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Boolean System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..ljava.lang.Boolean..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Date System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.force.swag.soap.DateOnlyWrapper..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Datetime System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..ljava.util.Calendar..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Time System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.force.swag.soap.Time..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Blob System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcore.filemanager.BlobValue..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Type System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lSystem.Type..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Schema.SObjectType System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.Schema.SObjectType..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Schema.SObjectField System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.Schema.SObjectField..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Exception System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..ljava.lang.Exception..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "NullPointerException System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.exception.NullPointerException..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Http System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.System.Http..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "HttpRequest System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.System.HttpRequest..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.Version System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.System.Version..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "List<String> System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.fast.List..ljava.lang.String..r..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Set<String> System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.fast.Set..ljava.lang.String..r..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Map<String, String> System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.fast.Map..ljava.lang.String..cjava.lang.String..r..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Iterable<String> System.TypeException: Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lSystem.Iterable..r to String"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "key set Invalid conversion from runtime type com.salesforce.api.fast.SetIterator..lcom.salesforce.api.entity.Opportunity..r to Integer"
+    }
+  ],
+  "exception": null
+}

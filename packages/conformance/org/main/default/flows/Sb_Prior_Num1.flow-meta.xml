@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Mark</name>
+        <label>Mark</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Hit__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>yes</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <interviewLabel>Sb_Prior_Num1 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Prior Num1</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Mark</targetReference>
+        </connector>
+        <filterFormula>OR(
+AND({!$Record.Probe__c} = &quot;num.blank&quot;, ISBLANK({!$Record__Prior.Amount__c})),
+AND({!$Record.Probe__c} = &quot;num.isnull&quot;, ISNULL({!$Record__Prior.Amount__c})),
+AND({!$Record.Probe__c} = &quot;num.eq0&quot;, {!$Record__Prior.Amount__c} = 0),
+AND({!$Record.Probe__c} = &quot;num.ne0&quot;, {!$Record__Prior.Amount__c} &lt;&gt; 0),
+AND({!$Record.Probe__c} = &quot;num.noteq0&quot;, NOT({!$Record__Prior.Amount__c} = 0)),
+AND({!$Record.Probe__c} = &quot;num.gt&quot;, {!$Record__Prior.Amount__c} &gt; -1),
+AND({!$Record.Probe__c} = &quot;num.lt&quot;, {!$Record__Prior.Amount__c} &lt; 1),
+AND({!$Record.Probe__c} = &quot;num.notgt&quot;, NOT({!$Record__Prior.Amount__c} &gt; -1)),
+AND({!$Record.Probe__c} = &quot;num.addblank&quot;, ISBLANK({!$Record__Prior.Amount__c} + 1))
+)</filterFormula>
+        <object>Sb_Prior__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

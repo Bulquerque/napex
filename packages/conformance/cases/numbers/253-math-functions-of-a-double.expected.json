@@ -1,0 +1,658 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "acos 0.0 1.5707963267948966"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "acos 0.5 1.0471975511965979"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "acos -0.5 2.0943951023931957"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "acos 1.0 0.0"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "acos -1.0 3.141592653589793"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "acos 0.123 1.4474840516030247"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asin 0.0 0.0"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asin 0.5 0.5235987755982989"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asin -0.5 -0.5235987755982989"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asin 1.0 1.5707963267948966"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asin -1.0 -1.5707963267948966"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asin 0.123 0.12331227519187199"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan 0.0 0.0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan 0.5 0.4636476090008061"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan -0.5 -0.4636476090008061"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan 1.0 0.7853981633974483"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan -1.0 -0.7853981633974483"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan 2.75 1.2220253232109897"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan 10.0 1.4711276743037347"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan -27.0 -1.5337762109209665"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan 1.0E-6 9.999999999996666E-7"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt 0.0 0.0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt 0.5 0.7937005259840998"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt -0.5 -0.7937005259840998"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt 1.0 1.0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt -1.0 -1.0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt 2.75 1.4010196653276936"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt 10.0 2.154434690031884"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt -27.0 -3.0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt 1.0E-6 0.01"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos 0.0 1.0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos 0.5 0.8775825618903728"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos -0.5 0.8775825618903728"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos 1.0 0.5403023058681398"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos -1.0 0.5403023058681398"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos 2.75 -0.9243023786324636"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos 10.0 -0.8390715290764524"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos -27.0 -0.2921388087338362"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos 1.0E-6 0.9999999999995"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh 0.0 1.0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh 0.5 1.1276259652063807"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh -0.5 1.1276259652063807"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh 1.0 1.543080634815244"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh -1.0 1.543080634815244"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh 2.75 7.853279872697439"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh 10.0 11013.232920103324"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh -27.0 2.6602412030089932E11"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh 1.0E-6 1.0000000000005"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp 0.0 1.0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp 0.5 1.6487212707001282"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp -0.5 0.6065306597126334"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp 1.0 2.718281828459045"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp -1.0 0.36787944117144233"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp 2.75 15.642631884188171"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp 10.0 22026.465794806718"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp -27.0 1.8795288165390832E-12"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp 1.0E-6 1.0000010000005"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "log 0.5 -0.6931471805599453"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "log 1.0 0.0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "log 2.0 0.6931471805599453"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "log 10.0 2.302585092994046"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "log 1000.0 6.907755278982137"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "log 0.001 -6.907755278982137"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "log 12345.678 9.421061321291832"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log10 0.5 -0.3010299956639812"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log10 1.0 0.0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log10 2.0 0.3010299956639812"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log10 10.0 1.0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log10 1000.0 3.0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log10 0.001 -3.0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log10 12345.678 4.091514945509202"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum 0.0 0.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum 0.5 1.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum -0.5 -1.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum 1.0 1.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum -1.0 -1.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum 2.75 1.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum 10.0 1.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum -27.0 -1.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum 1.0E-6 1.0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin 0.0 0.0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin 0.5 0.479425538604203"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin -0.5 -0.479425538604203"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin 1.0 0.8414709848078965"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin -1.0 -0.8414709848078965"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin 2.75 0.38166099205233167"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin 10.0 -0.5440211108893698"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin -27.0 -0.956375928404503"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin 1.0E-6 9.999999999998333E-7"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh 0.0 0.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh 0.5 0.5210953054937474"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh -0.5 -0.5210953054937474"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh 1.0 1.1752011936438014"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh -1.0 -1.1752011936438014"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh 2.75 7.789352011490732"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh 10.0 11013.232874703393"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh -27.0 -2.6602412030089932E11"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh 1.0E-6 1.0000000000001666E-6"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan 0.0 0.0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan 0.5 0.5463024898437905"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan -0.5 -0.5463024898437905"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan 1.0 1.5574077246549023"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan -1.0 -1.5574077246549023"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan 2.75 -0.4129178944849325"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan 10.0 0.6483608274590866"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan -27.0 3.273703800428119"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan 1.0E-6 1.0000000000003333E-6"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh 0.0 0.0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh 0.5 0.46211715726000974"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh -0.5 -0.46211715726000974"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh 1.0 0.7615941559557649"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh -1.0 -0.7615941559557649"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh 2.75 0.9918597245682077"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh 10.0 0.9999999958776927"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh -27.0 -1.0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh 1.0E-6 9.999999999996666E-7"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "acos true true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "asin true true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "atan true true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "cbrt true true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "cos true true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "cosh true true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "exp true true"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "log true true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "log10 true true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "signum true true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "sin true true"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "sinh true true"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "tan true true"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "tanh true true"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "matched false Group"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "unmatched true User"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "updated to match false Group"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "set on the record false Group"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "named by Id false Group"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Lead without a rule true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Account true"
+    }
+  ],
+  "exception": null
+}

@@ -12,6 +12,7 @@ export interface Frame {
   prior: ApexObject | undefined;
   recordWritable: boolean;
   recordIsCopy: boolean;
+  onEvent?: true;
   faultMessage?: string;
   customErrors?: Map<string, RecordFlowError>;
 }
@@ -30,6 +31,7 @@ export interface Fault {
   code: string;
   message: string;
   unhandled: string;
+  hidesCode?: true;
 }
 
 export interface Batch<R> {
@@ -57,6 +59,7 @@ export interface CompiledFlow {
   def: FlowDefinition;
   slots: number;
   start: Element | null;
+  outcomes: readonly number[];
   entry: EntryConditions | null;
   bindings: ReadonlyMap<string, FlowDefinition | undefined>;
 }
@@ -64,6 +67,7 @@ export interface CompiledFlow {
 export interface Build {
   def: FlowDefinition;
   existingSlot(name: string): number | undefined;
+  outcomeSlot(rule: string): number | undefined;
   slotOf(name: string): number;
   slotNamed(name: string): number | undefined;
   outputSlot(element: string, output: string): number;

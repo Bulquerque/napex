@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.memo null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.mail null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.phone null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.site null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.kin null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.money yes"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.rate yes"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.at yes"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.day yes"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.clock yes"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.id null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.name null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.owner null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.created yes"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.rtext null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.rtextblank yes"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.rmail null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "isnull.rkin null"
+    }
+  ],
+  "exception": null
+}

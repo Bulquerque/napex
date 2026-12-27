@@ -1,0 +1,788 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "put field Id:some text"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "put get Id:some text"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "put string String:some text"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "put equals text System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "put equals other System.StringException: Invalid id: other"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "put == self true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "put same eq passes"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "put same ne System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "put text first eq passes"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "put text first ne System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "put text last eq passes"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "put text last ne System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "put other eq System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "put other ne passes"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "put other first eq System.StringException: Invalid id: other"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "put other first ne passes"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "put get eq passes"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "put done"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "put get ne System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 92,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 94,
+      "level": "DEBUG",
+      "message": "constructor field null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "constructor get null"
+    },
+    {
+      "line": 96,
+      "level": "DEBUG",
+      "message": "constructor string null"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "constructor == text false"
+    },
+    {
+      "line": 98,
+      "level": "DEBUG",
+      "message": "constructor == other false"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "constructor == self true"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "constructor same eq passes"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 111,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Same value: null"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 117,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: some text, Actual: null"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "constructor text first ne passes"
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 129,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: null, Actual: some text"
+    },
+    {
+      "line": 133,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "constructor text last ne passes"
+    },
+    {
+      "line": 139,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 141,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: null, Actual: other"
+    },
+    {
+      "line": 145,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 147,
+      "level": "DEBUG",
+      "message": "constructor other ne passes"
+    },
+    {
+      "line": 151,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 153,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: other, Actual: null"
+    },
+    {
+      "line": 157,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "constructor other first ne passes"
+    },
+    {
+      "line": 163,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 165,
+      "level": "EXCEPTION",
+      "message": "System.AssertException: Assertion Failed: Expected: null, Actual: some text"
+    },
+    {
+      "line": 169,
+      "level": "DEBUG",
+      "message": "constructor System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 171,
+      "level": "DEBUG",
+      "message": "constructor get ne passes"
+    },
+    {
+      "line": 183,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 185,
+      "level": "DEBUG",
+      "message": "json id field Id:id-1"
+    },
+    {
+      "line": 186,
+      "level": "DEBUG",
+      "message": "json id get Id:id-1"
+    },
+    {
+      "line": 187,
+      "level": "DEBUG",
+      "message": "json id string String:id-1"
+    },
+    {
+      "line": 188,
+      "level": "DEBUG",
+      "message": "json id equals text System.StringException: Invalid id: id-1"
+    },
+    {
+      "line": 189,
+      "level": "DEBUG",
+      "message": "json id equals other System.StringException: Invalid id: other"
+    },
+    {
+      "line": 190,
+      "level": "DEBUG",
+      "message": "json id == self true"
+    },
+    {
+      "line": 193,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 195,
+      "level": "DEBUG",
+      "message": "json id same eq passes"
+    },
+    {
+      "line": 198,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 200,
+      "level": "DEBUG",
+      "message": "json id same ne System.StringException: Invalid id: id-1"
+    },
+    {
+      "line": 203,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 205,
+      "level": "DEBUG",
+      "message": "json id text first eq passes"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 210,
+      "level": "DEBUG",
+      "message": "json id text first ne System.StringException: Invalid id: id-1"
+    },
+    {
+      "line": 213,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 215,
+      "level": "DEBUG",
+      "message": "json id text last eq passes"
+    },
+    {
+      "line": 218,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 220,
+      "level": "DEBUG",
+      "message": "json id text last ne System.StringException: Invalid id: id-1"
+    },
+    {
+      "line": 223,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 225,
+      "level": "DEBUG",
+      "message": "json id other eq System.StringException: Invalid id: id-1"
+    },
+    {
+      "line": 228,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 230,
+      "level": "DEBUG",
+      "message": "json id other ne passes"
+    },
+    {
+      "line": 233,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 235,
+      "level": "DEBUG",
+      "message": "json id other first eq System.StringException: Invalid id: other"
+    },
+    {
+      "line": 238,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 240,
+      "level": "DEBUG",
+      "message": "json id other first ne passes"
+    },
+    {
+      "line": 243,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 245,
+      "level": "DEBUG",
+      "message": "json id get eq passes"
+    },
+    {
+      "line": 248,
+      "level": "DEBUG",
+      "message": "json id done"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "json id get ne System.StringException: Invalid id: id-1"
+    },
+    {
+      "line": 262,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 264,
+      "level": "DEBUG",
+      "message": "json lookup field Id:some text"
+    },
+    {
+      "line": 265,
+      "level": "DEBUG",
+      "message": "json lookup get Id:some text"
+    },
+    {
+      "line": 266,
+      "level": "DEBUG",
+      "message": "json lookup string String:some text"
+    },
+    {
+      "line": 267,
+      "level": "DEBUG",
+      "message": "json lookup equals text System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 268,
+      "level": "DEBUG",
+      "message": "json lookup equals other System.StringException: Invalid id: other"
+    },
+    {
+      "line": 269,
+      "level": "DEBUG",
+      "message": "json lookup == self true"
+    },
+    {
+      "line": 272,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 274,
+      "level": "DEBUG",
+      "message": "json lookup same eq passes"
+    },
+    {
+      "line": 277,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 279,
+      "level": "DEBUG",
+      "message": "json lookup same ne System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 282,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 284,
+      "level": "DEBUG",
+      "message": "json lookup text first eq passes"
+    },
+    {
+      "line": 287,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 289,
+      "level": "DEBUG",
+      "message": "json lookup text first ne System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 292,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 294,
+      "level": "DEBUG",
+      "message": "json lookup text last eq passes"
+    },
+    {
+      "line": 297,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 299,
+      "level": "DEBUG",
+      "message": "json lookup text last ne System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 304,
+      "level": "DEBUG",
+      "message": "json lookup other eq System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 307,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 309,
+      "level": "DEBUG",
+      "message": "json lookup other ne passes"
+    },
+    {
+      "line": 312,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 314,
+      "level": "DEBUG",
+      "message": "json lookup other first eq System.StringException: Invalid id: other"
+    },
+    {
+      "line": 317,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 319,
+      "level": "DEBUG",
+      "message": "json lookup other first ne passes"
+    },
+    {
+      "line": 322,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 324,
+      "level": "DEBUG",
+      "message": "json lookup get eq passes"
+    },
+    {
+      "line": 327,
+      "level": "DEBUG",
+      "message": "json lookup done"
+    },
+    {
+      "line": 329,
+      "level": "DEBUG",
+      "message": "json lookup get ne System.StringException: Invalid id: some text"
+    },
+    {
+      "line": 341,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 343,
+      "level": "DEBUG",
+      "message": "json metadata field Id:Account1"
+    },
+    {
+      "line": 344,
+      "level": "DEBUG",
+      "message": "json metadata get Id:Account1"
+    },
+    {
+      "line": 345,
+      "level": "DEBUG",
+      "message": "json metadata string String:Account1"
+    },
+    {
+      "line": 346,
+      "level": "DEBUG",
+      "message": "json metadata equals text System.StringException: Invalid id: Account1"
+    },
+    {
+      "line": 347,
+      "level": "DEBUG",
+      "message": "json metadata equals other System.StringException: Invalid id: other"
+    },
+    {
+      "line": 348,
+      "level": "DEBUG",
+      "message": "json metadata == self true"
+    },
+    {
+      "line": 351,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 353,
+      "level": "DEBUG",
+      "message": "json metadata same eq passes"
+    },
+    {
+      "line": 356,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 358,
+      "level": "DEBUG",
+      "message": "json metadata same ne System.StringException: Invalid id: Account1"
+    },
+    {
+      "line": 361,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 363,
+      "level": "DEBUG",
+      "message": "json metadata text first eq passes"
+    },
+    {
+      "line": 366,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 368,
+      "level": "DEBUG",
+      "message": "json metadata text first ne System.StringException: Invalid id: Account1"
+    },
+    {
+      "line": 371,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 373,
+      "level": "DEBUG",
+      "message": "json metadata text last eq passes"
+    },
+    {
+      "line": 376,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 378,
+      "level": "DEBUG",
+      "message": "json metadata text last ne System.StringException: Invalid id: Account1"
+    },
+    {
+      "line": 381,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 383,
+      "level": "DEBUG",
+      "message": "json metadata other eq System.StringException: Invalid id: Account1"
+    },
+    {
+      "line": 386,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 388,
+      "level": "DEBUG",
+      "message": "json metadata other ne passes"
+    },
+    {
+      "line": 391,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 393,
+      "level": "DEBUG",
+      "message": "json metadata other first eq System.StringException: Invalid id: other"
+    },
+    {
+      "line": 396,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 398,
+      "level": "DEBUG",
+      "message": "json metadata other first ne passes"
+    },
+    {
+      "line": 401,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 403,
+      "level": "DEBUG",
+      "message": "json metadata get eq passes"
+    },
+    {
+      "line": 406,
+      "level": "DEBUG",
+      "message": "json metadata done"
+    },
+    {
+      "line": 408,
+      "level": "DEBUG",
+      "message": "json metadata get ne System.StringException: Invalid id: Account1"
+    },
+    {
+      "line": 414,
+      "level": "DEBUG",
+      "message": "two System.StringException: Invalid id: some text"
+    }
+  ],
+  "exception": null
+}

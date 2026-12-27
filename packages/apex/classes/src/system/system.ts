@@ -1,5 +1,5 @@
 // The System class and its neighbours: System.debug and the like, Assert, LoggingLevel, Comparable, AccessLevel.
-import { ApexException, NotImplementedError, defineNativeClasses, denotedType, double, formatType, isShortAndLongId, nullPointer, sameSecond, string,type NativeContext, type NativeMethod, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, defineNativeClasses, denotedType, double, enumConstant, formatType, idFromText, idValue, idsBesideTexts, integer, isId, isIdText, nullPointer, boolean, readAsIds, runtimeTypeName, sameBoxed, string, type ApexObject, type NativeContext, type NativeMethod, type Value } from '@napex/apex-model';
 
 const LOGGING_LEVELS = ['NONE', 'INTERNAL', 'FINEST', 'FINER', 'FINE', 'DEBUG', 'INFO', 'WARN', 'ERROR'];
 const LOGGED_LEVELS = ['DEBUG', 'INFO', 'WARN', 'ERROR'];
@@ -27,22 +27,49 @@ function fail(message: string, externalEntry = false): never {
   throw error;
 }
 
-function assertEqual(ctx: NativeContext, args: Value[]): boolean {
-  const e = args[0]!;
-  const a = actualValue(args);
-  if (e?.t !== 'String' || a?.t !== 'String') return sameSecond(e, a) ?? ctx.equals(e, a);
-  return e.v === a.v || (isShortAndLongId(e.v, a.v) && [0, 1].some((i) => ctx.declaredType(args, i) === 'id'));
+interface Compared {
+  same: boolean;
+  expected: Value;
+  actual: Value;
 }
 
-function actualValue(args: Value[]): Value {
-  const e = args[0]!;
-  const a = args[1]!;
-  return e?.t === 'Double' && a?.t === 'Decimal' ? double(a.v.toNumber()) : a;
+function compare(ctx: NativeContext, args: Value[], throwsOnBadText: boolean): Compared {
+  const expected = args[0]!;
+  const actual = args[1]!;
+  if (expected !== null && actual !== null && (isId(expected) || isId(actual))) return compareId(ctx, expected, actual, throwsOnBadText);
+  if (expected?.t === 'Double' && actual?.t === 'Decimal') return compare(ctx, [expected, double(actual.v.toNumber())], throwsOnBadText);
+  const collections = idsBesideTexts(expected, actual) ?? idsBesideTexts(actual, expected);
+  if (collections === 'Set') throw incompatible(ctx, expected!, actual!);
+  if (throwsOnBadText && idsBesideTexts(expected, actual) === 'List') readAsIds(ctx.items(actual)!);
+  const same = expected?.t === 'String' && actual?.t === 'String' ? expected.v === actual.v : (sameBoxed(expected, actual) ?? ctx.equals(expected, actual));
+  return { same, expected, actual };
 }
 
-function notEqual(ctx: NativeContext, args: Value[], message?: Value): void {
-  if (assertEqual(ctx, args)) fail(`${message === undefined ? '' : `: ${ctx.toString(message)}`}: Same value: ${ctx.toString(actualValue(args))}`);
+function incompatible(ctx: NativeContext, expected: Exclude<Value, null>, actual: Exclude<Value, null>): ApexException {
+  const name = (v: Exclude<Value, null>) => (v.t === 'Ref' && enumConstant(v.v) ? ctx.qualifiedTypeName(v.v) : runtimeTypeName(v));
+  return new ApexException('System.TypeException', `Comparison arguments must be compatible types: ${name(expected)}, ${name(actual)}`);
 }
+
+function compareId(ctx: NativeContext, expected: Exclude<Value, null>, actual: Exclude<Value, null>, throwsOnBadText: boolean): Compared {
+  if (expected.t !== 'String' || actual.t !== 'String') throw incompatible(ctx, expected, actual);
+  if (throwsOnBadText && expected.v === actual.v) return { same: true, expected, actual };
+  if (!throwsOnBadText && expected.v !== actual.v && !(isIdText(expected.v) && isIdText(actual.v))) return { same: false, expected, actual };
+  const [x, y] = [idFromText(expected.v), idFromText(actual.v)];
+  return { same: x === y, expected: idValue(x), actual: idValue(y) };
+}
+
+function assertEquals(ctx: NativeContext, args: Value[], failed: (expected: string, actual: string) => void): void {
+  const { same, expected, actual } = compare(ctx, args, true);
+  if (!same) failed(ctx.toString(expected), ctx.toString(actual));
+}
+
+function assertNotEquals(ctx: NativeContext, args: Value[], failed: (actual: string) => void): void {
+  const { same, actual } = compare(ctx, args, false);
+  if (same) failed(ctx.toString(actual));
+}
+
+const notEqual = (ctx: NativeContext, args: Value[], message?: Value): void =>
+  assertNotEquals(ctx, args, (actual) => fail(`${message === undefined ? '' : `: ${ctx.toString(message)}`}: Same value: ${actual}`));
 
 function typeArg(ctx: NativeContext, t: Value | undefined): string {
   const denoted = t?.t === 'Ref' ? denotedType(t.v) : undefined;
@@ -64,12 +91,8 @@ function assertMethods(): Record<string, NativeMethod[]> {
     { params: [...params, 'String'], returns: 'void', impl: (ctx, args) => void impl(ctx, args, args[params.length] ?? null) },
   ];
   return {
-    areEqual: both(['Object', 'Object'], (ctx, args, m) => {
-      if (!assertEqual(ctx, args)) before(ctx, m, `Expected: ${ctx.toString(args[0]!)}, Actual: ${ctx.toString(actualValue(args))}`);
-    }),
-    areNotEqual: both(['Object', 'Object'], (ctx, args, m) => {
-      if (assertEqual(ctx, args)) before(ctx, m, `Same value: ${ctx.toString(actualValue(args))}`);
-    }),
+    areEqual: both(['Object', 'Object'], (ctx, args, m) => assertEquals(ctx, args, (expected, actual) => before(ctx, m, `Expected: ${expected}, Actual: ${actual}`))),
+    areNotEqual: both(['Object', 'Object'], (ctx, args, m) => assertNotEquals(ctx, args, (actual) => before(ctx, m, `Same value: ${actual}`))),
     isTrue: both(['Boolean'], (ctx, [c], m) => {
       if (!bool(ctx, c)) plain(ctx, m);
     }),
@@ -97,11 +120,22 @@ function assertMethods(): Record<string, NativeMethod[]> {
 
 const custom = (ctx: NativeContext, msg: Value | undefined) => (msg === undefined || msg === null ? '' : `: ${ctx.toString(msg)}`);
 
-function accessLevelString(mode: string): string {
-  const other = mode === 'USER_MODE' ? 'SYSTEM_MODE' : 'USER_MODE';
-  const inner = `AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=${other}, permSetId=null]`;
-  const fields = mode === 'USER_MODE' ? [`SYSTEM_MODE=${inner}`, 'USER_MODE=(already output)'] : ['SYSTEM_MODE=(already output)', `USER_MODE=${inner}`];
-  return `AccessLevel:[${fields.join(', ')}, currentAccessPermissions=${mode}, permSetId=null]`;
+interface AccessLevel {
+  mode: string;
+  copied?: true;
+}
+
+function accessLevelString(mode: string, copied: boolean): string {
+  const shown = (current: string, system: string, user: string) => `AccessLevel:[SYSTEM_MODE=${system}, USER_MODE=${user}, currentAccessPermissions=${current}, permSetId=null]`;
+  const seen = '(already output)';
+  if (copied) return shown(mode, shown('SYSTEM_MODE', seen, shown('USER_MODE', seen, seen)), seen);
+  const other = shown(mode === 'USER_MODE' ? 'SYSTEM_MODE' : 'USER_MODE', seen, seen);
+  return mode === 'USER_MODE' ? shown(mode, other, seen) : shown(mode, seen, other);
+}
+
+function sameLevel(ctx: NativeContext, self: Value, other: Value | undefined): boolean {
+  if (other?.t !== 'Ref') throw new NotImplementedError('AccessLevel.equals(null)', ctx.loc);
+  return (self as { v: ApexObject }).v === other.v;
 }
 
 export const systemClasses = defineNativeClasses({
@@ -124,14 +158,25 @@ export const systemClasses = defineNativeClasses({
         USER_MODE: { type: 'System.AccessLevel', get: (ctx) => level(ctx, 'USER_MODE') },
         SYSTEM_MODE: { type: 'System.AccessLevel', get: (ctx) => level(ctx, 'SYSTEM_MODE') },
       },
+      copy: (_, self) => ({ ...(self.native as AccessLevel), copied: true }),
       instance: {
-        toString: { params: [], returns: 'String', impl: (_: NativeContext, self: Value) => string(accessLevelString((self as { t: 'Ref'; v: { native: { mode: string } } }).v.native.mode)) },
+        equals: { params: ['System.AccessLevel'], returns: 'Boolean', impl: (ctx, self, [other]) => boolean(sameLevel(ctx, self, other)) },
+        toString: {
+          params: [],
+          returns: 'String',
+          impl: (_: NativeContext, self: Value) => {
+            const { mode, copied } = (self as { t: 'Ref'; v: { native: AccessLevel } }).v.native;
+            return string(accessLevelString(mode, copied === true));
+          },
+        },
       },
     });
 
     r.defineClass('System', {
       statics: {
         debug,
+        equals: { params: ['Object', 'Object'], returns: 'Boolean', impl: (ctx, [a, b]) => boolean(ctx.systemEquals(a!, b!)) },
+        hashCode: { params: ['Object'], returns: 'Integer', impl: (ctx, [v]) => integer(ctx.systemHashCode(v!)) },
         assert: [
           { params: ['Boolean'], returns: 'void', impl: (ctx, [c]) => void (bool(ctx, c) ? 0 : fail('')) },
           { params: ['Boolean', 'Object'], returns: 'void', impl: (ctx, [c, m]) => void (bool(ctx, c) ? 0 : fail(custom(ctx, m))) },
@@ -144,13 +189,12 @@ export const systemClasses = defineNativeClasses({
           {
             params: ['Object', 'Object'],
             returns: 'void',
-            impl: (ctx, args) => void (assertEqual(ctx, args) || fail(`: Expected: ${ctx.toString(args[0]!)}, Actual: ${ctx.toString(actualValue(args))}`)),
+            impl: (ctx, args) => assertEquals(ctx, args, (expected, actual) => fail(`: Expected: ${expected}, Actual: ${actual}`)),
           },
           {
             params: ['Object', 'Object', 'Object'],
             returns: 'void',
-            impl: (ctx, args) =>
-              void (assertEqual(ctx, args) || fail(`: ${ctx.toString(args[2]!)}: Expected: ${ctx.toString(args[0]!)}, Actual: ${ctx.toString(actualValue(args))}`)),
+            impl: (ctx, args) => assertEquals(ctx, args, (expected, actual) => fail(`: ${ctx.toString(args[2]!)}: Expected: ${expected}, Actual: ${actual}`)),
           },
         ],
       },

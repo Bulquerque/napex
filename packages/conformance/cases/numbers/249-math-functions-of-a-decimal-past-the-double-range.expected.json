@@ -1,0 +1,308 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "acos large System.MathException: Invalid argument"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "acos negative large System.MathException: Invalid argument"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "acos small 1.5707963267948966"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "acos negative small 1.5707963267948966"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asin large System.MathException: Invalid argument"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asin negative large System.MathException: Invalid argument"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asin small 0.0"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asin negative small 0.0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan large 1.5707963267948966"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan negative large -1.5707963267948966"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan small 0.0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "atan negative small 0.0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt large System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt negative large System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt small 0.0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cbrt negative small 0.0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos large System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos negative large System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos small 1.0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cos negative small 1.0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh large System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh negative large System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh small 1.0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "cosh negative small 1.0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp large System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp negative large 0.0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp small 1.0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "exp negative small 1.0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "log large System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "log negative large System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "log small System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "log negative small System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log10 large System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log10 negative large System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log10 small System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "log10 negative small System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum large 1.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum negative large -1.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum small 0.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "signum negative small 0.0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin large System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin negative large System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin small 0.0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "sin negative small 0.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh large System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh negative large System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh small 0.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sinh negative small 0.0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan large System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan negative large System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan small 0.0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "tan negative small 0.0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh large 1.0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh negative large -1.0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh small 0.0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "tanh negative small 0.0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "atan2 large 1.5707963267948966"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "atan2 negative large -1.5707963267948966"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "atan2 small 0.0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "atan2 negative small 0.0"
+    }
+  ],
+  "exception": null
+}

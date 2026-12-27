@@ -4,7 +4,7 @@
 
 DML saves to the run's **org store**, and SOQL reads it. The rules are platform behaviour, so they live in `org` and not in the runtime. An embedded database was rejected: null order, picklist order, case-insensitive comparison and computed fields would be split between SQL and TypeScript.
 
-An Id is a String at run time: key prefix, `5B0`, a base-62 counter and the case-safe suffix. Counters never go back, so rolled-back records keep Ids that are not reused. Rows from seed data use `5B1`, the running user `5B2`. Recordings mask Ids by first appearance.
+An Id at run time is a String value marked `id`, so it reads as text everywhere and only what names a runtime type, as a failed cast does, and what compares it sees an Id (ADR 0078). Its text is key prefix, `5B0`, a base-62 counter and the case-safe suffix. Counters never go back, so rolled-back records keep Ids that are not reused. Rows from seed data use `5B1`, the running user `5B2`. Recordings mask Ids by first appearance.
 
 ## The store has two layers
 

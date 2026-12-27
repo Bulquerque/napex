@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "0 DEFAULT DEFAULT"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "1 FULL_DESCRIBE FULL_DESCRIBE"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DEFAULT"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "FULL_DESCRIBE"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "FULL_DESCRIBE"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException No enum value found called FULL"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException No enum value found called null"
+    }
+  ],
+  "exception": null
+}

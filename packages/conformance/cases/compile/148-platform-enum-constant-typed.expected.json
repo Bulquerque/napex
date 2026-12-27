@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_EtString","problem":{"message":"Illegal assignment from System.LoggingLevel to String","line":4}},
+    {"name":"Sb_EtInteger","problem":{"message":"Illegal assignment from System.LoggingLevel to Integer","line":3}},
+    {"name":"Sb_EtBoolean","problem":{"message":"Illegal assignment from System.LoggingLevel to Boolean","line":3}},
+    {"name":"Sb_EtOtherEnum","problem":{"message":"Illegal assignment from System.LoggingLevel to Dom.XmlNodeType","line":3}},
+    {"name":"Sb_EtQualifiedString","problem":{"message":"Illegal assignment from System.LoggingLevel to String","line":3}},
+    {"name":"Sb_EtDomString","problem":{"message":"Illegal assignment from Dom.XmlNodeType to String","line":3}},
+    {"name":"Sb_EtArgument","problem":{"message":"Method does not exist or incorrect signature: void take(System.LoggingLevel) from the type Sb_EtArgument","line":4}},
+    {"name":"Sb_EtEqualsString","problem":{"message":"Comparison arguments must be compatible types: System.LoggingLevel, String","line":3}},
+    {"name":"Sb_EtEqualsInteger","problem":{"message":"Comparison arguments must be compatible types: System.LoggingLevel, Integer","line":3}},
+    {"name":"Sb_EtEqualsOtherEnum","problem":{"message":"Comparison arguments must be compatible types: System.LoggingLevel, Dom.XmlNodeType","line":3}},
+    {"name":"Sb_EtLess","problem":{"message":"Inequality operator not allowed for this type: System.LoggingLevel","line":3}},
+    {"name":"Sb_EtIf","problem":{"message":"Condition expression must be of type Boolean: System.LoggingLevel","line":3}},
+    {"name":"Sb_EtVariable","problem":{"message":"Illegal assignment from System.LoggingLevel to String","line":3}},
+    {"name":"Sb_EtVariableEquals","problem":{"message":"Comparison arguments must be compatible types: System.LoggingLevel, String","line":3}}
+  ]
+}

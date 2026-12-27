@@ -18,7 +18,9 @@ const LISTED = { 'dml/001.apex': 'not-implemented: upsert', 'dml/002.apex': 'fai
 
 describe('check:conformance', () => {
   it('passes while every case answers as listed', () => {
-    expect(check(LISTED, [gap, wrong]).status).toBe(0);
+    const r = check(LISTED, [gap, wrong]);
+    expect(r.stdout).toContain('0 cases match, and 2 differ as packages/conformance/known-gaps.json says');
+    expect(r.status).toBe(0);
   });
 
   it.each<[string, object[], string]>([

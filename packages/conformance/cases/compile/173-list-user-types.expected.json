@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_UaListOfBaseHoldsSub","problem":null},
+    {"name":"Sb_UaListOfSubHoldsBase","problem":{"message":"Method does not exist or incorrect signature: void contains(Sb_UaListOfSubHoldsBase.Base) from the type List<Sb_UaListOfSubHoldsBase.Sub>","line":7}},
+    {"name":"Sb_UaListOfSubAddsBase","problem":{"message":"Method does not exist or incorrect signature: void add(Sb_UaListOfSubAddsBase.Base) from the type List<Sb_UaListOfSubAddsBase.Sub>","line":7}},
+    {"name":"Sb_UaListOfBaseHoldsOther","problem":{"message":"Method does not exist or incorrect signature: void contains(Sb_UaListOfBaseHoldsOther.Other) from the type List<Sb_UaListOfBaseHoldsOther.Base>","line":6}},
+    {"name":"Sb_UaListOfFaceHoldsSub","problem":null},
+    {"name":"Sb_UaListOfSubHoldsFace","problem":{"message":"Method does not exist or incorrect signature: void contains(Sb_UaListOfSubHoldsFace.Face) from the type List<Sb_UaListOfSubHoldsFace.Sub>","line":7}},
+    {"name":"Sb_UaListOfOtherHoldsFace","problem":{"message":"Method does not exist or incorrect signature: void contains(Sb_UaListOfOtherHoldsFace.Face) from the type List<Sb_UaListOfOtherHoldsFace.Other>","line":6}},
+    {"name":"Sb_UaListOfOtherHoldsString","problem":{"message":"Method does not exist or incorrect signature: void contains(String) from the type List<Sb_UaListOfOtherHoldsString.Other>","line":5}},
+    {"name":"Sb_UaListOfStringHoldsOther","problem":{"message":"Method does not exist or incorrect signature: void contains(Sb_UaListOfStringHoldsOther.Other) from the type List<String>","line":5}},
+    {"name":"Sb_UaListOfAccountHoldsOther","problem":{"message":"Method does not exist or incorrect signature: void contains(Sb_UaListOfAccountHoldsOther.Other) from the type List<Account>","line":5}},
+    {"name":"Sb_UaListOfFaceHoldsBase","problem":{"message":"Method does not exist or incorrect signature: void contains(Sb_UaListOfFaceHoldsBase.Base) from the type List<Sb_UaListOfFaceHoldsBase.Face>","line":6}},
+    {"name":"Sb_UaListOfSObjectHoldsOther","problem":{"message":"Method does not exist or incorrect signature: void contains(Sb_UaListOfSObjectHoldsOther.Other) from the type List<SObject>","line":5}},
+    {"name":"Sb_UaListOfExceptionHoldsOwn","problem":null},
+    {"name":"Sb_UaSetBaseAllSub","problem":{"message":"Illegal all method call for argument type, List<Sb_UaSetBaseAllSub.Sub>, for collection: Set<Sb_UaSetBaseAllSub.Base>","line":7}},
+    {"name":"Sb_UaSetSubAllBase","problem":{"message":"Method does not exist or incorrect signature: void addAll(List<Sb_UaSetSubAllBase.Base>) from the type Set<Sb_UaSetSubAllBase.Sub>","line":7}},
+    {"name":"Sb_UaSetFaceAllSub","problem":{"message":"Illegal all method call for argument type, List<Sb_UaSetFaceAllSub.Sub>, for collection: Set<Sb_UaSetFaceAllSub.Face>","line":7}},
+    {"name":"Sb_UaListBaseAllSub","problem":null},
+    {"name":"Sb_UaListSubAllBase","problem":{"message":"Method does not exist or incorrect signature: void addAll(List<Sb_UaListSubAllBase.Base>) from the type List<Sb_UaListSubAllBase.Sub>","line":7}}
+  ]
+}

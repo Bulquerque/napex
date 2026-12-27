@@ -1,0 +1,273 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "fullName null: ConnectApi.ConnectApiException: FullName is a required field. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "fullName empty: ConnectApi.ConnectApiException: FullName is a required field. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "fullName long: ConnectApi.ConnectApiException: Value too long for field: DeveloperName maximum length is:80 [FIELD_INTEGRITY_EXCEPTION]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "fullName malformed: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "label null: ConnectApi.ConnectApiException: MasterLabel is a required field. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "label empty: ConnectApi.ConnectApiException: MasterLabel is a required field. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "label long: ConnectApi.ConnectApiException: Value too long for field: MasterLabel maximum length is:80 [FIELD_INTEGRITY_EXCEPTION]"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "label malformed: created, fullName length 11, label length 13"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "authenticationProtocol null: ConnectApi.ConnectApiException: Specify either the AuthenticationProtocol or the StandardExternalIdentityProvider field in the request body. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "authenticationFlow null: ConnectApi.ConnectApiException: Specify either the AuthenticationFlow or the StandardExternalIdentityProvider field in the request body. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "clientAuthentication null: created, fullName length 12, label length 12"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "authorizeUrl null: ConnectApi.ConnectApiException: External Auth Identity Providers that use the OAuth AuthorizationCode ClientSecretBasic authentication protocol require a parameter of type AuthorizeUrl. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "authorizeUrl empty: ConnectApi.ConnectApiException: External Auth Identity Providers that use the OAuth AuthorizationCode ClientSecretBasic authentication protocol require a parameter of type AuthorizeUrl. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "authorizeUrl long: created, fullName length 12, label length 12"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "authorizeUrl malformed: created, fullName length 12, label length 12"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "tokenUrl null: ConnectApi.ConnectApiException: External Auth Identity Providers that use the OAuth AuthorizationCode ClientSecretBasic authentication protocol require a parameter of type TokenUrl. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "tokenUrl empty: ConnectApi.ConnectApiException: External Auth Identity Providers that use the OAuth AuthorizationCode ClientSecretBasic authentication protocol require a parameter of type TokenUrl. [REQUIRED_FIELD_MISSING]"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "tokenUrl long: created, fullName length 12, label length 12"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "tokenUrl malformed: created, fullName length 12, label length 12"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "userInfoUrl null: created, fullName length 12, label length 12"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "userInfoUrl empty: ConnectApi.ConnectApiException: An unexpected error occurred. Try again or contact Salesforce Customer Support and ask for help with error N-N (N). [UNKNOWN_EXCEPTION]"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "userInfoUrl long: created, fullName length 12, label length 12"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "userInfoUrl malformed: created, fullName length 12, label length 12"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "description null: created, fullName length 12, label length 12"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "description empty: created, fullName length 12, label length 12"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "description long: ConnectApi.ConnectApiException: Value too long for field: Description maximum length is:255 [FIELD_INTEGRITY_EXCEPTION]"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "description malformed: created, fullName length 12, label length 12"
+    },
+    {
+      "line": 92,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 611222469-536832 (-880982959) (-880982959)"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "empty input: ConnectApi.ConnectApiException: Specify either the AuthenticationProtocol or the StandardExternalIdentityProvider field in the request body. [INVALID_API_INPUT]"
+    },
+    {
+      "line": 176,
+      "level": "DEBUG",
+      "message": "http url: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp402Http, id=1IP9O0000004SCD, label=Sb_Idp402Http, parameters=(), standardExternalIdentityProvider=null, tokenUrl=http://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp402Http, userInfoUrl=null]"
+    },
+    {
+      "line": 176,
+      "level": "DEBUG",
+      "message": "name with two underscores: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://test.salesforce.com/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb__Idp402, id=1IP9O0000004SCH, label=Sb__Idp402, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb__Idp402, userInfoUrl=null]"
+    },
+    {
+      "line": 176,
+      "level": "DEBUG",
+      "message": "name of 41: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp402aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, id=1IP9O0000004SCL, label=Sb_Idp402aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp402aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, userInfoUrl=null]"
+    },
+    {
+      "line": 176,
+      "level": "DEBUG",
+      "message": "first: ConnectApi.ExternalAuthIdentityProvider[buildVersion=68.0, authenticationFlow=AuthorizationCode, authenticationProtocol=OAuth, authorizeUrl=https://example.com/authorize, callbackUrl=https://<host>/services/extidp/callback, clientAuthentication=ClientSecretBasic, createdByNamespace=null, credentials=(), description=null, fullName=Sb_Idp402Twice, id=1IP9O0000004SCP, label=Sb_Idp402Twice, parameters=(), standardExternalIdentityProvider=null, tokenUrl=https://example.com/token, url=/services/data/v68.0/named-credentials/external-auth-identity-providers/Sb_Idp402Twice, userInfoUrl=null]"
+    },
+    {
+      "line": 163,
+      "level": "DEBUG",
+      "message": "same transaction again: ConnectApi.ConnectApiException: An External Auth Identity Provider with the same name already exists. Enter a unique name and try again. [CONFLICT]"
+    },
+    {
+      "line": 213,
+      "level": "DEBUG",
+      "message": "next transaction again: ConnectApi.ConnectApiException: An External Auth Identity Provider with the same name already exists. Enter a unique name and try again. [CONFLICT]"
+    },
+    {
+      "line": 213,
+      "level": "DEBUG",
+      "message": "other case: ConnectApi.ConnectApiException: An External Auth Identity Provider with the same name already exists. Enter a unique name and try again. [CONFLICT]"
+    },
+    {
+      "line": 290,
+      "level": "DEBUG",
+      "message": "twice: deleted"
+    },
+    {
+      "line": 290,
+      "level": "DEBUG",
+      "message": "http: deleted"
+    },
+    {
+      "line": 290,
+      "level": "DEBUG",
+      "message": "two underscores: deleted"
+    },
+    {
+      "line": 290,
+      "level": "DEBUG",
+      "message": "41: deleted"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n8"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n11"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n14"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n15"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n18"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n19"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n20"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n21"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n22"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n23"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n24"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n25"
+    },
+    {
+      "line": 302,
+      "level": "DEBUG",
+      "message": "deleted n27"
+    }
+  ],
+  "exception": null
+}

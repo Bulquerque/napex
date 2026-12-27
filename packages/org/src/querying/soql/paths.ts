@@ -8,7 +8,7 @@ import { parentRow } from '../views/computed-views.ts';
 import { dateFunctionValue } from './date-function.ts';
 import { notSupported } from './errors.ts';
 import { isIdField } from './ids.ts';
-import { isPolymorphic, polymorphicValue } from './polymorphic.ts';
+import { isPolymorphic, polymorphicField, polymorphicValue } from './polymorphic.ts';
 
 export function describeOf(at: Asking, name: string): SObjectDescribe {
   const d = at.sobject(name);
@@ -23,12 +23,19 @@ export function fieldAt(at: Asking, d: SObjectDescribe, path: readonly string[])
   return lookup && !isPolymorphic(lookup) ? fieldAt(at, describeOf(at, relationshipType(lookup)), rest) : undefined;
 }
 
+export function columnFieldAt(at: Asking, d: SObjectDescribe, path: readonly string[]): FieldDescribe | undefined {
+  const lookup = path.length === 2 ? findRelationship(d, path[0]!) : undefined;
+  return lookup && isPolymorphic(lookup) ? polymorphicField(at, lookup, path[1]!) : fieldAt(at, d, path);
+}
+
 export function isIdPath(at: Asking, d: SObjectDescribe, path: readonly string[]): boolean {
   return path.at(-1)!.toLowerCase() === 'id' || isIdField(fieldAt(at, d, path));
 }
 
 export function orderKeyAt(at: Asking, d: SObjectDescribe, path: readonly string[], v: Value): Value {
-  return isIdPath(at, d, path) ? idOrderKey(v) : picklistKey(d, path, v);
+  if (isIdPath(at, d, path)) return idOrderKey(v);
+  const lookup = path.length > 1 ? findRelationship(d, path[0]!) : undefined;
+  return lookup && !isPolymorphic(lookup) ? orderKeyAt(at, describeOf(at, relationshipType(lookup)), path.slice(1), v) : picklistKey(d, path, v);
 }
 
 export function paths(c: QueryCondition | undefined): string[][] {

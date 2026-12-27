@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "1 one user true id=true (OPERATION_ENQUEUED ())"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "2 System.SecurityException: Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "3 list 2 true id=true (OPERATION_ENQUEUED ()) true id=true (OPERATION_ENQUEUED ())"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "4 empty ()"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "5 System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "6 System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "7 System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "8 System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "9 System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "10 statements=2 rows=3 immediate=0"
+    }
+  ],
+  "exception": null
+}

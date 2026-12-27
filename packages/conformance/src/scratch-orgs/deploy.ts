@@ -90,8 +90,8 @@ function packageOf(sources: ApexSource[]): Package {
   return pkg;
 }
 
-export async function compileProblemsIn(org: ScratchOrg, classes: { name: string; body: string; apiVersion: number | null }[]): Promise<Map<string, { message: string; line: number }>> {
-  const sources = classes.map(({ name, body, apiVersion }): ApexSource => ({ type: 'ApexClass', name, body, apiVersion: apiVersion ?? Number(org.apiVersion) }));
+export async function compileProblemsIn(org: ScratchOrg, classes: { name: string; body: string; apiVersion: number | null; trigger?: true }[]): Promise<Map<string, { message: string; line: number }>> {
+  const sources = classes.map(({ name, body, apiVersion, trigger }): ApexSource => ({ type: trigger ? 'ApexTrigger' : 'ApexClass', name, body, apiVersion: apiVersion ?? Number(org.apiVersion) }));
   const status = await deployStatus(org, packageOf(sources), true);
   const out = new Map<string, { message: string; line: number }>();
   for (const f of xmlElements(status, 'componentFailures')) {

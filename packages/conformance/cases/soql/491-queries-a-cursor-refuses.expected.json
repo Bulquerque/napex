@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "by id System.QueryException Query contains aggregate expressions, these are not permitted in cursor queries"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "by id paged System.QueryException Query contains aggregate expressions, these are not permitted in cursor queries"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "by name System.QueryException Query contains aggregate expressions, these are not permitted in cursor queries"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "by name paged System.QueryException Query contains aggregate expressions, these are not permitted in cursor queries"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "counted System.QueryException Query contains aggregate expressions, these are not permitted in cursor queries"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "counted paged System.QueryException Query contains aggregate expressions, these are not permitted in cursor queries"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "max System.QueryException Query contains aggregate expressions, these are not permitted in cursor queries"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "max paged System.QueryException Query contains aggregate expressions, these are not permitted in cursor queries"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "count System.QueryException use countQuery() for [select count()...] queries"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "count paged System.QueryException use countQuery() for [select count()...] queries"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "children System.QueryException Query contains aggregate relationships, these are not permitted in cursor queries"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "children paged System.QueryException Query contains aggregate relationships, these are not permitted in cursor queries"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "children of none System.QueryException Query contains aggregate relationships, these are not permitted in cursor queries"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "children of none paged System.QueryException Query contains aggregate relationships, these are not permitted in cursor queries"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "with binds System.QueryException Query contains aggregate expressions, these are not permitted in cursor queries"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "0 0 0"
+    }
+  ],
+  "exception": null
+}

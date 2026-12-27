@@ -34,7 +34,6 @@ export const typeError = (message: string) => {
 export function createStub(rt: Run, type: ApexType | null, provider: Value): Value {
   if (type === null) throw new ApexException('System.NullPointerException', 'Attempt to de-reference a null object');
   if (!rt.test) throw typeError('Test.createStub() can only be called from test methods');
-  rt.markStubbing();
   if (provider === null) throw new ApexException('System.NullPointerException', 'stubProvider cannot be null');
   const cls = type.args.length ? undefined : lookupClass(rt.program, type.name, undefined);
   if (!cls) {
@@ -51,7 +50,3 @@ export function createStub(rt: Run, type: ApexType | null, provider: Value): Val
 }
 
 export const stubbed = (m: A.MethodDecl): boolean => !isStatic(m);
-
-export function stubTrace(rt: Run, err: ApexException, trace: string): string {
-  return (rt.stubbing || err.externalEntry) && !err.systemCode && trace ? `External entry point\n${trace}` : trace;
-}

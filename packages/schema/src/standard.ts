@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import type { ChildRelationship } from '@napex/apex-model';
+import type { ChildRelationship, DescribeFacts } from '@napex/apex-model';
 import { compact, type ApexTypeNames, type FieldSchema, type ReadSchema, type SchemaIndex, type SObjectSchema } from './format.ts';
 import { SchemaStore } from './store.ts';
 import { withPlatformRollups } from './rollups.ts';
@@ -22,6 +22,10 @@ export interface StandardManifest {
 
 interface Artifact {
   objects: SObjectSchema[];
+}
+
+interface Opened extends Artifact {
+  unlisted: ReadonlyMap<string, SObjectSchema>;
 }
 
 export function standardSchemaFiles(apiVersion: string, variant: string): { artifact: string; manifest: string } {
@@ -65,6 +69,27 @@ export function buildStandardSchema(read: ReadSchema, variant: string, dir = STA
   return { manifest };
 }
 
+export const describeFactsFile = (apiVersion: string, variant: string) => join(variant, `describe-facts-v${apiVersion}.json.gz`);
+
+function withDescribeFacts(objects: SObjectSchema[], file: string): SObjectSchema[] {
+  if (!existsSync(file)) return objects;
+  const facts = JSON.parse(gunzipSync(readFileSync(file)).toString('utf8')) as Record<string, DescribeFacts>;
+  return objects.map((o) => (facts[o.name] ? { ...o, describeFacts: facts[o.name]! } : o));
+}
+
+export const apexChildrenFile = (apiVersion: string, variant: string) => join(variant, `apex-children-v${apiVersion}.json.gz`);
+
+interface ApexOnly {
+  children: Record<string, ChildRelationship[]>;
+  objects: SObjectSchema[];
+}
+
+function apexOnly(file: string): ApexOnly {
+  return existsSync(file) ? (JSON.parse(gunzipSync(readFileSync(file)).toString('utf8')) as ApexOnly) : { children: {}, objects: [] };
+}
+
+const withApexChildren = (objects: SObjectSchema[], { children }: ApexOnly): SObjectSchema[] => objects.map((o) => (children[o.name] ? { ...o, childRelationships: [...(o.childRelationships ?? []), ...children[o.name]!] } : o));
+
 const platformTypesFile = (apiVersion: string) => `platform-types-v${apiVersion}.json.gz`;
 
 export function platformApexTypes(apiVersion: string, dir = STANDARD_DIR): ApexTypeNames['platform'] | undefined {
@@ -95,7 +120,7 @@ export function standardSetupRecords(dir = STANDARD_DIR): Record<string, Record<
   return JSON.parse(readFileSync(join(dir, 'default', 'setup-records.json'), 'utf8'));
 }
 
-const FEATURE_VARIANTS = ['platform-cache', 'private-defaults'];
+const FEATURE_VARIANTS = ['namespaced', 'platform-cache', 'private-defaults'];
 const schemaVariantOf = (variant: string): string => (FEATURE_VARIANTS.includes(variant) ? 'default' : variant);
 
 type Junction = Pick<ChildRelationship, 'childSObject' | 'field' | 'junctionIdListNames' | 'junctionReferenceTo'> & { object: string };
@@ -122,13 +147,14 @@ function withOverlay(objects: SObjectSchema[], dir: string, apiVersion: string):
   return [...withJunctions(kept, overlay.junctions ?? []), ...overlay.objects];
 }
 
-const opened = new Map<string, Artifact>();
+const opened = new Map<string, Opened>();
 
-function artifactOf(artifact: string, dir: string, apiVersion: string): Artifact {
+function artifactOf(artifact: string, facts: string, children: string, dir: string, apiVersion: string): Opened {
   const known = dir === STANDARD_DIR ? opened.get(artifact) : undefined;
   if (known) return known;
   const { objects } = JSON.parse(gunzipSync(readFileSync(join(dir, artifact))).toString('utf8')) as Artifact;
-  const read = { objects: withPlatformRollups(withOverlay(objects, dir, apiVersion)) };
+  const apex = apexOnly(join(dir, children));
+  const read = { objects: withDescribeFacts(withPlatformRollups(withApexChildren(withOverlay(objects, dir, apiVersion), apex)), join(dir, facts)), unlisted: new Map(apex.objects.map((o) => [o.name.toLowerCase(), o])) };
   if (dir === STANDARD_DIR) opened.set(artifact, read);
   return read;
 }
@@ -139,7 +165,7 @@ export function openStandardSchema(apiVersion: string, variant = 'default', dir 
     const have = versionsOf(schemaVariantOf(variant), dir);
     throw new Error(`no standard schema for API version ${apiVersion} of the ${variant} variant (it has ${have.length ? have.join(', ') : 'none'})`);
   }
-  const artifact = artifactOf(files.artifact, dir, apiVersion);
+  const artifact = artifactOf(files.artifact, describeFactsFile(apiVersion, schemaVariantOf(variant)), apexChildrenFile(apiVersion, schemaVariantOf(variant)), dir, apiVersion);
   const manifest = JSON.parse(readFileSync(join(dir, files.manifest), 'utf8')) as StandardManifest;
   const index: SchemaIndex = {
     from: { standard: variant, apiVersion },
@@ -150,5 +176,5 @@ export function openStandardSchema(apiVersion: string, variant = 'default', dir 
     ...(Object.keys(manifest.settings).length ? { settings: manifest.settings as OrgSettings } : {}),
   };
   const byName = new Map(artifact.objects.map((o) => [o.name, o]));
-  return new SchemaStore(index, { object: (name) => byName.get(name) });
+  return new SchemaStore(index, { object: (name) => byName.get(name), unlisted: (name) => artifact.unlisted.get(name.toLowerCase()) });
 }

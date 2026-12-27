@@ -1,10 +1,12 @@
 // Schema describes: SObjectType, SObjectField, DescribeSObjectResult and record type infos; field describes are in describe-fields.ts (cases describe/*).
 import { accessView, type ObjectOp } from '@napex/org/access';
-import { ApexException, NotImplementedError, boolean, defineNativeClasses, integer, javaHash, ref, sobjectFieldOf, sobjectTypeName, sobjectTypeValue, string, type SObjectFieldState, type NativeContext, type SObjectDescribe, type Value, unsupportedInJson } from '@napex/apex-model';
+import { ApexException, NotImplementedError, boolean, defineNativeClasses, integer, javaHash, ref, sobjectFieldOf, sobjectTypeName, sobjectTypeValue, string, type SObjectFieldState, type NativeContext, type SObjectDescribe, type SObjectLookup, type Value, unsupportedInJson, sharingReason, enumConstant, nullArgumentAt, type ApexObject } from '@napex/apex-model';
 import { foldedMap } from '@napex/apex-values';
 import { referencedOnly, apexRefuses, inDescribeOrder, isCustomObject, isFeedEnabled, isMergeable, isRecordTypeAvailable, isSearchable, isUndeletable } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
+import { readAsProperties } from './describe-properties.ts';
 import { identityMethods } from './describe-identity.ts';
+import { describeJson } from './describe-json.ts';
 import { newOfType } from './new-sobject.ts';
 import { objectLabel } from './describe-translations.ts';
 import { childRelationshipsValue } from './describe-children.ts';
@@ -16,35 +18,51 @@ type RecordType = NonNullable<SObjectDescribe['recordTypes']>[number];
 const DESCRIBE = 'Schema.DescribeSObjectResult';
 const RECORD_TYPE_INFO = 'Schema.RecordTypeInfo';
 
+const UNANSWERED = {
+  associateEntityType: 'String',
+  associateParentEntity: 'String',
+  dataTranslationEnabled: 'Boolean',
+  defaultImplementation: 'String',
+  hasSubtypes: 'Boolean',
+  implementedBy: 'String',
+  implementsInterfaces: 'String',
+  isInterface: 'Boolean',
+  isSubtype: 'Boolean',
+  mruEnabled: 'Boolean',
+  sobjectDescribeOption: 'Schema.SObjectDescribeOptions',
+};
+
 function describeOf(self: Value): SObjectDescribe {
   return (self as { t: 'Ref'; v: { native: SObjectDescribe } }).v.native;
 }
 
-const DESCRIBE_MEMBERS = new Set(['name', 'label', 'labelplural', 'keyprefix', 'localname']);
-
-const RECORD_TYPE_PROPERTIES = new Map<string, [getter: string, type: string]>([
-  ['name', ['getName', 'String']],
-  ['developername', ['getDeveloperName', 'String']],
-  ['recordtypeid', ['getRecordTypeId', 'Id']],
-  ['active', ['isActive', 'Boolean']],
-  ['available', ['isAvailable', 'Boolean']],
-  ['master', ['isMaster', 'Boolean']],
-  ['defaultrecordtypemapping', ['isDefaultRecordTypeMapping', 'Boolean']],
-]);
+function listed(ctx: NativeContext, d: SObjectDescribe, method: string): SObjectDescribe {
+  if (d.describedOnly) throw new NotImplementedError(`${method}() of the describe of ${d.name}, an object the org does not list`, ctx.loc);
+  return d;
+}
 
 function recordTypeOf(self: Value): RecordType {
   return (self as { t: 'Ref'; v: { native: RecordType } }).v.native;
 }
 
+const DESCRIBE_OPTIONS = new WeakMap<ApexObject, string | null>();
+
 function describeValue(ctx: NativeContext, self: Value): Value {
   const name = self?.t === 'Ref' ? sobjectTypeName(self.v) : undefined;
-  return describeNamed(ctx, name, false);
+  return describeNamed(ctx, name, false, { describing: true, unlisted: true });
 }
 
-function describeNamed(ctx: NativeContext, name: string | undefined, staticForm: boolean): Value {
+function withOption(value: Value, option: Value | undefined): Value {
+  if (option === undefined) return value;
+  const name = option?.t === 'Ref' ? enumConstant(option.v)?.name : undefined;
+  DESCRIBE_OPTIONS.set((value as { v: ApexObject }).v, name === undefined ? null : name === 'FULL' ? 'FULL' : 'DEFERRED');
+  return value;
+}
+
+function describeNamed(ctx: NativeContext, name: string | undefined, staticForm: boolean, lookup: SObjectLookup = { describing: true }): Value {
   let d: SObjectDescribe | undefined;
   try {
-    d = name ? ctx.sobject(name, { describing: true }) : undefined;
+    d = name ? ctx.sobject(name, lookup) : undefined;
   } catch (err) {
     if (!(err instanceof Error) || !/has no objects\//.test(err.message)) throw err;
     throw new NotImplementedError(`the describe of ${name}, whose file the schema lacks`, ctx.loc, 'project-data');
@@ -77,7 +95,7 @@ function globalDescribe(ctx: NativeContext): Value {
   return made;
 }
 
-function describeSObjects(ctx: NativeContext, names: Value): Value {
+function describeSObjects(ctx: NativeContext, names: Value, option?: Value): Value {
   if (names?.t !== 'Ref') throw new ApexException('System.NullPointerException', 'Argument 1 cannot be null');
   const described: Value[] = [];
   for (const item of ctx.items(names) ?? []) {
@@ -86,7 +104,7 @@ function describeSObjects(ctx: NativeContext, names: Value): Value {
     if (!known && (!name || /__\w+$/.test(name))) {
       throw new ApexException('System.InvalidParameterValueException', `Invalid sobject provided. The Schema.describeSObject() methods does not support the ${name ?? 'null'} sobject as a parameter. The sobject provided does not exist.`);
     }
-    described.push(describeNamed(ctx, known ?? name, false));
+    described.push(withOption(describeNamed(ctx, known ?? name, false), option));
   }
   return ctx.listOf(DESCRIBE, described);
 }
@@ -123,13 +141,14 @@ export const describeClasses = defineNativeClasses({
   name: 'apex-classes/describe',
   register(r) {
     r.defineClass('SObjectDescribeOptions', { namespace: 'Schema', enumValues: ['DEFAULT', 'FULL', 'DEFERRED'] });
+    r.defineClass('FieldDescribeOptions', { namespace: 'Schema', enumValues: ['DEFAULT', 'FULL_DESCRIBE'], nullNamesNoConstant: true });
 
     r.defineClass('Schema', {
       namespace: 'System',
       statics: {
         describeSObjects: [
           { params: ['List<String>'], returns: `List<${DESCRIBE}>`, impl: (ctx, [names]) => describeSObjects(ctx, names!) },
-          { params: ['List<String>', 'Schema.SObjectDescribeOptions'], returns: `List<${DESCRIBE}>`, impl: (ctx, [names]) => describeSObjects(ctx, names!) },
+          { params: ['List<String>', 'Schema.SObjectDescribeOptions'], returns: `List<${DESCRIBE}>`, impl: (ctx, [names, option]) => describeSObjects(ctx, names!, option ?? null) },
         ],
         getGlobalDescribe: {
           params: [],
@@ -156,7 +175,7 @@ export const describeClasses = defineNativeClasses({
         ],
         getDescribe: [
           { params: [], returns: DESCRIBE, impl: (ctx, self) => describeValue(ctx, self) },
-          { params: ['Schema.SObjectDescribeOptions'], returns: DESCRIBE, impl: (ctx, self) => describeValue(ctx, self) },
+          { params: ['Schema.SObjectDescribeOptions'], returns: DESCRIBE, impl: (ctx, self, [option]) => withOption(describeValue(ctx, self), option ?? null) },
         ],
       },
     });
@@ -166,10 +185,9 @@ export const describeClasses = defineNativeClasses({
       namespace: 'Schema',
       memberLookup: (ctx, self, name) => {
         const t = self.native as SObjectFieldState;
-        if (t.field.toLowerCase() !== 'rowcause') return undefined;
-        const values = ctx.sobject(t.sobject)?.fields.find((f) => f.name === 'RowCause')?.picklist ?? [];
-        const found = values.find((p) => p.value.toLowerCase() === name.toLowerCase()) ?? values.find((p) => p.value.toLowerCase().endsWith(`__${name.toLowerCase()}`));
-        return found ? { type: 'String', value: string(found.value) } : undefined;
+        const share = t.field.toLowerCase() === 'rowcause' ? ctx.sobject(t.sobject) : undefined;
+        const reason = share && sharingReason(share, name);
+        return reason ? { type: 'String', value: string(reason) } : undefined;
       },
       instance: {
         toString: { params: [], returns: 'String', impl: (_: NativeContext, self: Value) => string(tokenOf(self).field) },
@@ -179,19 +197,29 @@ export const describeClasses = defineNativeClasses({
             return boolean(!!o && o.sobject.toLowerCase() === t.sobject.toLowerCase() && o.field.toLowerCase() === t.field.toLowerCase());
           } },
         hashCode: { params: [], returns: 'Integer', impl: (_, self) => integer(javaHash(`${tokenOf(self).sobject}.${tokenOf(self).field}`.toLowerCase())) },
-        getDescribe: { params: [], returns: FIELD_DESCRIBE, impl: (ctx, self) => fieldDescribeValue(ctx, tokenOf(self).sobject, tokenOf(self).field) },
+        getDescribe: [
+          { params: [], returns: FIELD_DESCRIBE, impl: (ctx, self) => fieldDescribeValue(ctx, tokenOf(self).sobject, tokenOf(self).field) },
+          { params: ['Schema.FieldDescribeOptions'], returns: FIELD_DESCRIBE, impl: (ctx, self, [option]) => {
+              if (!option) throw nullArgumentAt(1);
+              return fieldDescribeValue(ctx, tokenOf(self).sobject, tokenOf(self).field, enumConstant((option as { v: ApexObject }).v)?.name === 'FULL_DESCRIBE');
+            } },
+        ],
       },
     });
 
     r.defineClass('DescribeSObjectResult', {
       namespace: 'Schema',
+      json: (ctx, self) => {
+        const option = DESCRIBE_OPTIONS.get(self);
+        if (option === null) throw new NotImplementedError('JSON.serialize of a describe asked with a null option', ctx.loc);
+        return describeJson(ctx, self.native as SObjectDescribe, option ?? 'DEFERRED');
+      },
       fields: { fields: FIELDS, fieldSets: FIELD_SETS },
-      memberLookup: (ctx, self, name) => (DESCRIBE_MEMBERS.has(name.toLowerCase()) ? { type: 'String', value: ctx.call(ref(self), `get${name}`, []) } : undefined),
-      instance: {
+      ...readAsProperties('DescribeSObjectResult', {
         ...identityMethods((self) => describeOf(self).name.toLowerCase()),
         getKeyPrefix: { params: [], returns: 'String', impl: (_: NativeContext, self: Value) => (describeOf(self).keyPrefix ? string(describeOf(self).keyPrefix!) : null) },
         getName: { params: [], returns: 'String', impl: (_, self) => string(describeOf(self).name) },
-        getLocalName: { params: [], returns: 'String', impl: (ctx, self) => localNameOf(ctx, 'object', describeOf(self).name) },
+        getLocalName: { params: [], returns: 'String', impl: (ctx, self) => localNameOf(ctx, listed(ctx, describeOf(self), 'getLocalName').name) },
         getLabel: { params: [], returns: 'String', impl: (ctx, self) => {
             const l = objectLabel(ctx, describeOf(self), false);
             if (l === undefined) throw new NotImplementedError(`the label of ${describeOf(self).name}, which the schema lacks`, ctx.loc, 'project-data');
@@ -206,7 +234,7 @@ export const describeClasses = defineNativeClasses({
         isCustomSetting: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!describeOf(self).customSetting) },
         isFeedEnabled: { params: [], returns: 'Boolean', impl: (ctx, self) => boolean(isFeedEnabled(describeOf(self), (name) => ctx.sobject(name) !== undefined)) },
         isDeprecatedAndHidden: { params: [], returns: 'Boolean', impl: () => boolean(false) },
-        isAccessible: { params: [], returns: 'Boolean', impl: (ctx, self) => boolean(accessView(orgRun(ctx), ctx).canObject(describeOf(self), 'read')) },
+        isAccessible: { params: [], returns: 'Boolean', impl: (ctx, self) => boolean(!describeOf(self).describedOnly && accessView(orgRun(ctx), ctx).canObject(describeOf(self), 'read')) },
         isQueryable: objectFlag('isQueryable', (d) => d.queryable),
         isCreateable: objectFlag('isCreateable', (d) => d.createable, 'create'),
         isUpdateable: objectFlag('isUpdateable', (d) => d.updateable, 'edit'),
@@ -214,7 +242,7 @@ export const describeClasses = defineNativeClasses({
         isSearchable: { params: [], returns: 'Boolean', impl: (ctx, self) => boolean(isSearchable(describeOf(self), ctx.loc)) },
         isMergeable: { params: [], returns: 'Boolean', impl: (_, self) => boolean(isMergeable(describeOf(self))) },
         isUndeletable: { params: [], returns: 'Boolean', impl: (_, self) => boolean(isUndeletable(describeOf(self))) },
-        getSObjectType: { params: [], returns: 'Schema.SObjectType', impl: (_, self) => sobjectTypeValue(describeOf(self).name) },
+        getSObjectType: { params: [], returns: 'Schema.SObjectType', impl: (ctx, self) => sobjectTypeValue(listed(ctx, describeOf(self), 'getSObjectType').name) },
         getChildRelationships: { params: [], returns: 'List<Schema.ChildRelationship>', impl: (ctx, self) => childRelationshipsValue(ctx, describeOf(self)) },
         getRecordTypeInfosByDeveloperName: { params: [], returns: `Map<String,${RECORD_TYPE_INFO}>`, impl: (ctx, self) => recordTypeMap(ctx, describeOf(self), (rt) => rt.developerName) },
         getRecordTypeInfosByName: { params: [], returns: `Map<String,${RECORD_TYPE_INFO}>`, impl: (ctx, self) => recordTypeMap(ctx, describeOf(self), (rt) => rt.name) },
@@ -226,16 +254,12 @@ export const describeClasses = defineNativeClasses({
           },
         },
         getRecordTypeInfosById: { params: [], returns: `Map<Id,${RECORD_TYPE_INFO}>`, impl: (ctx, self) => recordTypeMap(ctx, describeOf(self), (rt) => rt.id) },
-      },
+      }, UNANSWERED),
     });
 
     r.defineClass('RecordTypeInfo', {
       namespace: 'Schema',
-      memberLookup: (ctx, self, name) => {
-        const property = RECORD_TYPE_PROPERTIES.get(name.toLowerCase());
-        return property ? { type: property[1], value: ctx.call(ref(self), property[0], []) } : undefined;
-      },
-      instance: {
+      ...readAsProperties('RecordTypeInfo', {
         getDeveloperName: { params: [], returns: 'String', impl: (_, self) => string(recordTypeOf(self).developerName) },
         getName: { params: [], returns: 'String', impl: (_, self) => string(recordTypeOf(self).name) },
         getRecordTypeId: { params: [], returns: 'Id', impl: (ctx, self) => {
@@ -247,7 +271,7 @@ export const describeClasses = defineNativeClasses({
         isActive: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!recordTypeOf(self).active) },
         isAvailable: { params: [], returns: 'Boolean', impl: (_, self) => boolean(isRecordTypeAvailable(recordTypeOf(self))) },
         isDefaultRecordTypeMapping: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!recordTypeOf(self).default) },
-      },
+      }),
     });
   },
 });

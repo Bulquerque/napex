@@ -34,6 +34,12 @@ export function atLeastAsSpecific(a: StaticType, b: StaticType, subtype: Subtype
 
 const CONVERTS = new Set(['decimal>double', 'double>decimal', 'id>string', 'string>id', 'date>datetime']);
 
+export function takenAsWritten(arg: StaticType, param: StaticType, subtype: Subtype): Rank {
+  if (arg.kind === 'null') return 'yes';
+  if (arg.kind === 'unknown' || param.kind === 'unknown') return 'maybe';
+  return CONVERTS.has(`${ruleName(arg)}>${ruleName(param)}`) ? 'yes' : atLeastAsSpecific(arg, param, subtype);
+}
+
 function mayConvert(arg: Named, param: Named, subtype: Subtype): boolean {
   const from = ruleName(arg);
   if (from === 'object') return ruleName(param) === 'object';
@@ -43,7 +49,8 @@ function mayConvert(arg: Named, param: Named, subtype: Subtype): boolean {
 function narrowsList(arg: Named, param: Named): boolean {
   const [from] = arg.args;
   const [to] = param.args;
-  return ruleName(arg) === 'list' && ruleName(param) === 'list' && !!from && !!to && ruleName(from) === 'sobject' && to.kind === 'named' && !!to.sobject;
+  if (ruleName(arg) !== 'list' || ruleName(param) !== 'list' || !from || !to) return false;
+  return (ruleName(from) === 'sobject' && to.kind === 'named' && !!to.sobject) || (ruleName(from) === 'string' && ruleName(to) === 'id');
 }
 
 export function mostSpecific<T>(fits: readonly T[], rank: (x: T, y: T) => Rank[], strict: boolean): T[] {
@@ -68,6 +75,17 @@ export function chooseOverload<O>(fits: readonly O[], params: (o: O) => readonly
   const converts = (o: O) => of(o).every((p, i) => given[i] === null || mayConvert(given[i]!, p, subtype));
   const nearer = (o: O) => of(o).every((p, i) => atLeastAsSpecific(p, of(win)[i]!, subtype) !== 'no');
   return fits.some((o) => !strict.includes(o) && converts(o) && nearer(o)) ? undefined : win;
+}
+
+const NATIVE_NUMBER_RANK = ['integer', 'long', 'double', 'decimal'];
+
+export const isNumberParam = (param: string): boolean => NATIVE_NUMBER_RANK.includes(paramName(param));
+
+export function nearestNative<O extends { readonly params: readonly string[] }>(fits: readonly O[]): O | undefined {
+  const below = (a: string, b: string): Rank =>
+    paramName(a) === paramName(b) || (isNumberParam(a) && isNumberParam(b) && NATIVE_NUMBER_RANK.indexOf(paramName(a)) < NATIVE_NUMBER_RANK.indexOf(paramName(b))) ? 'yes' : 'no';
+  const [nearest, ...others] = mostSpecific(fits, (x, y) => x.params.map((p, i) => below(p, y.params[i]!)), true);
+  return others.length ? undefined : nearest;
 }
 
 const paramName = (param: string): string => param.toLowerCase().replace(/<.*$/, '').replace(/^\w+\./, '');

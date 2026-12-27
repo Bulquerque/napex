@@ -1,0 +1,358 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CredentialInput.authenticationProtocol=AwsSv4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CredentialInput.authenticationProtocolVariant=AwsSv4_STS"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CredentialInput.credentials={}"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CredentialInput.externalCredential=sb-externalCredential"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CredentialInput.principalName=sb-principalName"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CredentialInput.principalType=AwsStsPrincipal"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CredentialValueInput.encrypted=true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "CredentialValueInput.revision=7"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "CredentialValueInput.value=sb-value"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "CredentialCustomHeaderInput.headerName=sb-headerName"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "CredentialCustomHeaderInput.headerValue=sb-headerValue"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "CredentialCustomHeaderInput.id=sb-id"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "CredentialCustomHeaderInput.sequenceNumber=7"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "ExternalCredentialInput.authenticationProtocol=AwsSv4"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "ExternalCredentialInput.authenticationProtocolVariant=AwsSv4_STS"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "ExternalCredentialInput.customHeaders=()"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "ExternalCredentialInput.developerName=sb-developerName"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "ExternalCredentialInput.masterLabel=sb-masterLabel"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "ExternalCredentialInput.parameters=()"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "ExternalCredentialInput.principals=()"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "ExternalCredentialParameterInput.id=sb-id"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "ExternalCredentialParameterInput.parameterDescription=sb-parameterDescription"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ExternalCredentialParameterInput.parameterName=sb-parameterName"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "ExternalCredentialParameterInput.parameterType=AdditionalRefreshStatusCode"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "ExternalCredentialParameterInput.parameterValue=sb-parameterValue"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "ExternalCredentialPrincipalInput.id=sb-id"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "ExternalCredentialPrincipalInput.parameters=()"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "ExternalCredentialPrincipalInput.principalName=sb-principalName"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "ExternalCredentialPrincipalInput.principalType=AwsStsPrincipal"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "ExternalCredentialPrincipalInput.sequenceNumber=7"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput.calloutOptions=ConnectApi.NamedCredentialCalloutOptionsInput[allowMergeFieldsInBody=null, allowMergeFieldsInHeader=null, generateAuthorizationHeader=null]"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput.calloutUrl=sb-calloutUrl"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput.customHeaders=()"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput.description=sb-description"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput.developerName=sb-developerName"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput.externalCredentials=()"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput.masterLabel=sb-masterLabel"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput.networkConnection=ConnectApi.NetworkConnectionInput[developerName=null, namespace=null]"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput.parameters=()"
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "NamedCredentialInput.type=ExternalKnowledge"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "NamedCredentialCalloutOptionsInput.allowMergeFieldsInBody=true"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "NamedCredentialCalloutOptionsInput.allowMergeFieldsInHeader=true"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "NamedCredentialCalloutOptionsInput.generateAuthorizationHeader=true"
+    },
+    {
+      "line": 98,
+      "level": "DEBUG",
+      "message": "NamedCredentialParameterInput.id=sb-id"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "NamedCredentialParameterInput.parameterDescription=sb-parameterDescription"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "NamedCredentialParameterInput.parameterName=sb-parameterName"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "NamedCredentialParameterInput.parameterType=AllowedManagedPackageNamespaces"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "NamedCredentialParameterInput.parameterValue=sb-parameterValue"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "OAuthCredentialAuthUrlInput.externalCredential=sb-externalCredential"
+    },
+    {
+      "line": 111,
+      "level": "DEBUG",
+      "message": "OAuthCredentialAuthUrlInput.principalName=sb-principalName"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "OAuthCredentialAuthUrlInput.principalType=AwsStsPrincipal"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "OAuthCredentialAuthUrlInput.returnUrl=sb-returnUrl"
+    },
+    {
+      "line": 118,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput.authenticationFlow=AuthorizationCode"
+    },
+    {
+      "line": 120,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput.authenticationProtocol=OAuth"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput.authorizeUrl=sb-authorizeUrl"
+    },
+    {
+      "line": 124,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput.clientAuthentication=ClientSecretBasic"
+    },
+    {
+      "line": 126,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput.description=sb-description"
+    },
+    {
+      "line": 128,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput.fullName=sb-fullName"
+    },
+    {
+      "line": 130,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput.label=sb-label"
+    },
+    {
+      "line": 132,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput.parameters=()"
+    },
+    {
+      "line": 134,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput.standardExternalIdentityProvider=sb-standardExternalIdentityProvider"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput.tokenUrl=sb-tokenUrl"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderInput.userInfoUrl=sb-userInfoUrl"
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderCredentialsInput.credentials=()"
+    },
+    {
+      "line": 144,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderCredentialInput.credentialName=sb-credentialName"
+    },
+    {
+      "line": 146,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderCredentialInput.credentialValue=sb-credentialValue"
+    },
+    {
+      "line": 149,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderParameterInput.parameterName=sb-parameterName"
+    },
+    {
+      "line": 151,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderParameterInput.parameterType=AuthorizeRequestQueryParameter"
+    },
+    {
+      "line": 153,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderParameterInput.parameterValue=sb-parameterValue"
+    },
+    {
+      "line": 155,
+      "level": "DEBUG",
+      "message": "ExternalAuthIdentityProviderParameterInput.sequenceNumber=7"
+    }
+  ],
+  "exception": null
+}

@@ -1,10 +1,14 @@
 // The org run's host for a test: no records, no triggers, the default user, and only what the test states.
 
-import { ref, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { ref, string, type ApexObject, type SeedRecord, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { itemsOf } from '@napex/apex-values';
 import type { OrgHost } from '../src/records/index.ts';
 
 const collection = (name: 'List' | 'Map', native: object): Value => ref({ type: { name, args: [] }, fields: new Map(), native } as ApexObject);
+
+const AUTOMATED_PROCESS = '005000000000002AAA';
+export const userObject = { name: 'User', keyPrefix: '005', fields: [{ name: 'Id', type: 'id' }, { name: 'UserType', type: 'picklist', nillable: true }] } as unknown as SObjectDescribe;
+export const automatedProcessRow: SeedRecord = { sobject: 'User', id: AUTOMATED_PROCESS, fields: [{ name: 'Id', value: string(AUTOMATED_PROCESS) }, { name: 'UserType', value: string('AutomatedProcess') }] };
 
 export function fakeOrgHost({ objects = [], ...stated }: Partial<OrgHost> & { objects?: readonly SObjectDescribe[] } = {}): OrgHost {
   const byName = new Map(objects.map((d) => [d.name.toLowerCase(), d]));

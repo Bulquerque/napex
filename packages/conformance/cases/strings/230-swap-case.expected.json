@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "empty: []"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "mixed: [104,69,76,76,79,32,119,79,82,76,68,32,49,50,51,33]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "word starts: [84,72,69,32,81,85,73,67,75,9,66,82,79,87,78,10,70,79,88]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "accents: [201,233,209,241]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "sharp s: [223,223]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "dotted i: [105,73,73,105]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "title case: [454,454,452]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "greek: [963,931,931,959,948,959,963]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "greek iota: [8124,8115,921]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "cyrillic: [1046,1078]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ligature: [64257,329,496,1415]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "micro and long s: [924,83,376]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "letterlike: [107,229,969]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "circled and roman: [9398,9424,8544,8560]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ordinals: [170,186,688]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "pairs: [55297,56320,55297,56360,55357,56832]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "georgian: [7312,4304]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "cherokee: [43888,5024]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "text: [hELLO wORLD]"
+    }
+  ],
+  "exception": null
+}

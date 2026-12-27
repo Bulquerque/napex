@@ -42,7 +42,7 @@ import {
   parseLocaleDatetime,
   type Fields,
 } from '@napex/apex-values';
-import { runningLocale, runningTimeZone, todayOf, weekStart } from '@napex/org/records';
+import { runningLanguage, runningLocale, runningTimeZone, todayOf, weekStart } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
 
 const int = (v: Value | undefined): number => {
@@ -68,7 +68,7 @@ const userFields = (ctx: NativeContext, ms: number) => fieldsOf(ms, offsetAt(run
 const gmtFields = (ms: number) => fieldsOf(ms, 0);
 
 const formatted = (ctx: NativeContext, pattern: string, ms: number, zone = runningTimeZone(orgRun(ctx), ctx.loc)) =>
-  formatPattern(pattern, ms, zone, pattern.includes('E') ? runningLocale(orgRun(ctx), ctx.loc) : undefined, ctx.loc);
+  formatPattern(pattern, ms, zone, /E|MMM/.test(pattern) ? { locale: runningLocale(orgRun(ctx), ctx.loc), language: runningLanguage(orgRun(ctx), ctx.loc) } : undefined, ctx.loc);
 const localised = (ctx: NativeContext, kind: 'date' | 'datetime' | 'long', ms: number, zone = runningTimeZone(orgRun(ctx), ctx.loc)) =>
   formatted(ctx, localePattern(kind, runningLocale(orgRun(ctx), ctx.loc), ctx.loc), ms, zone);
 

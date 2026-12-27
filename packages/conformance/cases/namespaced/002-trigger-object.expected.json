@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "prefixed trigger: a bare"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "bare trigger: a bare"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "prefixed trigger: b prefixed"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "bare trigger: b prefixed"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "token Account Name"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "custom field Sb_Child__c Parent__c"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "system field Sb_Child__c CreatedById"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "custom field of a standard object Account Industry"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "fields map Contact AccountId"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "task Task WhoId"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "event Event WhoId"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "custom metadata Sb_Setting__mdt DeveloperName"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "custom setting Sb_Hier__c SetupOwnerId"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "platform event Sb_Event__e ReplayId"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "share AccountShare UserOrGroupId"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Account"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Account"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Contact"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

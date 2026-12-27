@@ -1,0 +1,271 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "accents",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=Æble, Tier__c=日本]",
+      "stackTrace": "Class.Tst_LoadData.accents: line 194, column 1"
+    },
+    {
+      "name": "accounts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [AnnualRevenue=1000.5, BillingCity=Oslo, CleanStatus=Pending, CreatedById=an Id of User, CreatedDate=now, Id=an Id of Account, IsDeleted=false, LastModifiedById=an Id of User, LastModifiedDate=now, Name=Acme, NumberOfEmployees=10, OwnerId=an Id of User, SystemModstamp=now, Website=http://acme.example.com]",
+      "stackTrace": "Class.Tst_LoadData.accounts: line 54, column 1"
+    },
+    {
+      "name": "badThenLong",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: 'abc' is not valid for the type xsd:double|",
+      "stackTrace": "Class.Tst_LoadData.badThenLong: line 139, column 1"
+    },
+    {
+      "name": "badThenOpen",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error: 'abc' is not valid for the type xsd:double|",
+      "stackTrace": "Class.Tst_LoadData.badThenOpen: line 144, column 1"
+    },
+    {
+      "name": "blank",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 3 [Name=One, Score__c=1.0 / Name=an Id of Sb_Parent__c / Name=Two, Score__c=2.0]",
+      "stackTrace": "Class.Tst_LoadData.blank: line 74, column 1"
+    },
+    {
+      "name": "blankFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=One, Score__c=1.0]",
+      "stackTrace": "Class.Tst_LoadData.blankFirst: line 79, column 1"
+    },
+    {
+      "name": "blankLong",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Malformed CSV: 'Sb_Csv_BlankLong' line 2 has 3 columns, expected 2|",
+      "stackTrace": "Class.Tst_LoadData.blankLong: line 134, column 1"
+    },
+    {
+      "name": "bom",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Unknown field: ﻿Name|",
+      "stackTrace": "Class.Tst_LoadData.bom: line 154, column 1"
+    },
+    {
+      "name": "case",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=lower, Score__c=4.0]",
+      "stackTrace": "Class.Tst_LoadData.case: line 59, column 1"
+    },
+    {
+      "name": "commas",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 [Name=One, Score__c=1.0 / Name=an Id of Sb_Parent__c]",
+      "stackTrace": "Class.Tst_LoadData.commas: line 84, column 1"
+    },
+    {
+      "name": "crlf",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 [Name=One, Score__c=1.0 / Name=Two, Score__c=2.0]",
+      "stackTrace": "Class.Tst_LoadData.crlf: line 64, column 1"
+    },
+    {
+      "name": "empty",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Unknown field:  |",
+      "stackTrace": "Class.Tst_LoadData.empty: line 99, column 1"
+    },
+    {
+      "name": "emptyResource",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.NullPointerException: Static Resource not found: |",
+      "stackTrace": "Class.Tst_LoadData.emptyResource: line 240, column 1"
+    },
+    {
+      "name": "excel",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=AsExcel]",
+      "stackTrace": "Class.Tst_LoadData.excel: line 209, column 1"
+    },
+    {
+      "name": "fieldThenOpen",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Unknown field: Nope__c|",
+      "stackTrace": "Class.Tst_LoadData.fieldThenOpen: line 149, column 1"
+    },
+    {
+      "name": "header",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Static Resource has no content: Sb_Csv_Header|",
+      "stackTrace": "Class.Tst_LoadData.header: line 94, column 1"
+    },
+    {
+      "name": "json",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.TypeException: Content type not allowed for Test.loadData(): application/json|",
+      "stackTrace": "Class.Tst_LoadData.json: line 199, column 1"
+    },
+    {
+      "name": "limitedUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 3 [Name=First, Opened__c=2026-01-31, Score__c=12.0 / Name=Second, Opened__c=2025-12-01, Score__c=-3.0 / Name=Third, Opened__c=today]",
+      "stackTrace": "Class.Tst_LoadData.limitedUser: line 271, column 1"
+    },
+    {
+      "name": "limitsUsed",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 206 0 0 206",
+      "stackTrace": "Class.Tst_LoadData.limitsUsed: line 263, column 1"
+    },
+    {
+      "name": "listType",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: true true null",
+      "stackTrace": "Class.Tst_LoadData.listType: line 256, column 1"
+    },
+    {
+      "name": "long",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Malformed CSV: 'Sb_Csv_Long' line 2 has 3 columns, expected 2|",
+      "stackTrace": "Class.Tst_LoadData.long: line 104, column 1"
+    },
+    {
+      "name": "longAfterBreak",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Malformed CSV: 'Sb_Csv_LongAfterBreak' line 3 has 3 columns, expected 2|",
+      "stackTrace": "Class.Tst_LoadData.longAfterBreak: line 129, column 1"
+    },
+    {
+      "name": "longBlank",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Malformed CSV: 'Sb_Csv_LongBlank' line 2 has 3 columns, expected 2|",
+      "stackTrace": "Class.Tst_LoadData.longBlank: line 109, column 1"
+    },
+    {
+      "name": "missingResource",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.NullPointerException: Static Resource not found: Sb_Csv_Missing|",
+      "stackTrace": "Class.Tst_LoadData.missingResource: line 230, column 1"
+    },
+    {
+      "name": "noEnd",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=One, Score__c=1.0]",
+      "stackTrace": "Class.Tst_LoadData.noEnd: line 69, column 1"
+    },
+    {
+      "name": "nullBoth",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.NullPointerException: sObject type token cannot be null|",
+      "stackTrace": "Class.Tst_LoadData.nullBoth: line 250, column 1"
+    },
+    {
+      "name": "nullResource",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.NullPointerException: staticResourceName cannot be null|",
+      "stackTrace": "Class.Tst_LoadData.nullResource: line 235, column 1"
+    },
+    {
+      "name": "nullType",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.NullPointerException: sObject type token cannot be null|",
+      "stackTrace": "Class.Tst_LoadData.nullType: line 245, column 1"
+    },
+    {
+      "name": "octet",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=AsOctet]",
+      "stackTrace": "Class.Tst_LoadData.octet: line 204, column 1"
+    },
+    {
+      "name": "otherCaseName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=Only]",
+      "stackTrace": "Class.Tst_LoadData.otherCaseName: line 225, column 1"
+    },
+    {
+      "name": "quoteBreak",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error (line 4): Not expecting more text after end quote|",
+      "stackTrace": "Class.Tst_LoadData.quoteBreak: line 184, column 1"
+    },
+    {
+      "name": "quoteKept",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=kept, Tier__c=standard]",
+      "stackTrace": "Class.Tst_LoadData.quoteKept: line 164, column 1"
+    },
+    {
+      "name": "quoteLate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error (line 2): Found unescaped quote. A value with quote should be within a quote|",
+      "stackTrace": "Class.Tst_LoadData.quoteLate: line 169, column 1"
+    },
+    {
+      "name": "quoteMid",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error (line 2): Found unescaped quote. A value with quote should be within a quote|",
+      "stackTrace": "Class.Tst_LoadData.quoteMid: line 179, column 1"
+    },
+    {
+      "name": "quotes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 [Name=a, b, Tier__c=say \"hi\" / Name=line\nbreak, Tier__c=x]",
+      "stackTrace": "Class.Tst_LoadData.quotes: line 159, column 1"
+    },
+    {
+      "name": "quoteSpace",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error (line 2): Not expecting more text after end quote|",
+      "stackTrace": "Class.Tst_LoadData.quoteSpace: line 174, column 1"
+    },
+    {
+      "name": "quoteTail",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error (line 2): Not expecting more text after end quote|",
+      "stackTrace": "Class.Tst_LoadData.quoteTail: line 189, column 1"
+    },
+    {
+      "name": "short",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=One]",
+      "stackTrace": "Class.Tst_LoadData.short: line 114, column 1"
+    },
+    {
+      "name": "spaces",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=padded, Score__c=7.0]",
+      "stackTrace": "Class.Tst_LoadData.spaces: line 89, column 1"
+    },
+    {
+      "name": "storedRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 3 [Active__c=true, Id=an Id of Sb_Parent__c, Level__c=5, Name=First, Opened__c=2026-01-31, Score__c=12, State__c=Open, Tier__c=gold / Active__c=false, Id=an Id of Sb_Parent__c, Level__c=5, Name=Second, Opened__c=2025-12-01, Score__c=-3, State__c=Held, Tier__c=standard / Active__c=false, Id=an Id of Sb_Parent__c, Level__c=5, Name=Third, Opened__c=today, State__c=Open, Tier__c=standard]",
+      "stackTrace": "Class.Tst_LoadData.storedRows: line 220, column 1"
+    },
+    {
+      "name": "text",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=AsText]",
+      "stackTrace": "Class.Tst_LoadData.text: line 214, column 1"
+    },
+    {
+      "name": "twice",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 [Name=One, Score__c=2.0]",
+      "stackTrace": "Class.Tst_LoadData.twice: line 119, column 1"
+    },
+    {
+      "name": "types",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 3 [Active__c=true, BigCount__c=0, Children__c=0, CreatedById=an Id of User, CreatedDate=now, Id=an Id of Sb_Parent__c, IsDeleted=false, LastModifiedById=an Id of User, LastModifiedDate=now, Level__c=5, Name=First, OpenCount__c=0, OpenTotal__c=0.00, Opened__c=2026-01-31, OwnerId=an Id of User, Score__c=12.0, Shape__c=none/0, State__c=Open, SystemModstamp=now, Tier__c=gold, TotalPlus__c=1.00, Total__c=0.00 / Active__c=false, BigCount__c=0, Children__c=0, CreatedById=an Id of User, CreatedDate=now, Id=an Id of Sb_Parent__c, IsDeleted=false, LastModifiedById=an Id of User, LastModifiedDate=now, Level__c=5, Name=Second, OpenCount__c=0, OpenTotal__c=0.00, Opened__c=2025-12-01, OwnerId=an Id of User, Score__c=-3.0, Shape__c=none/0, State__c=Held, SystemModstamp=now, Tier__c=standard, TotalPlus__c=1.00, Total__c=0.00 / Active__c=false, BigCount__c=0, Children__c=0, CreatedById=an Id of User, CreatedDate=now, Id=an Id of Sb_Parent__c, IsDeleted=false, LastModifiedById=an Id of User, LastModifiedDate=now, Level__c=5, Name=Third, OpenCount__c=0, OpenTotal__c=0.00, Opened__c=today, OwnerId=an Id of User, Shape__c=none/0, State__c=Open, SystemModstamp=now, Tier__c=standard, TotalPlus__c=1.00, Total__c=0.00]",
+      "stackTrace": "Class.Tst_LoadData.types: line 49, column 1"
+    },
+    {
+      "name": "unclosed",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: CSV Parse error (line 3): EOF reached before closing an opened quote|",
+      "stackTrace": "Class.Tst_LoadData.unclosed: line 124, column 1"
+    }
+  ]
+}

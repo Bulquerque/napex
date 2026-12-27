@@ -1,0 +1,30 @@
+export interface SourceLoc {
+  file: string;
+  line: number;
+  col: number;
+}
+
+export type GapKind = 'platform' | 'project-data';
+
+export class NotImplementedError extends Error {
+  readonly feature: string;
+  readonly kind: GapKind;
+  loc?: SourceLoc;
+
+  constructor(feature: string, loc?: SourceLoc, kind: GapKind = 'platform') {
+    super(`not implemented: ${feature}${loc ? ` (${loc.file}:${loc.line}:${loc.col})` : ''}`);
+    this.feature = feature;
+    this.kind = kind;
+    this.loc = loc;
+    this.name = 'NotImplementedError';
+  }
+}
+
+export class NotSerializableError extends NotImplementedError {
+  readonly typeName: string;
+
+  constructor(typeName: string, loc?: SourceLoc) {
+    super(`a copy of a ${typeName} for an async job`, loc);
+    this.typeName = typeName;
+  }
+}

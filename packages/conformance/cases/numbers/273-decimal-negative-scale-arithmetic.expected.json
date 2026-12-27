@@ -1,0 +1,273 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "101 | scale 0 precision 3 plain 101"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2E+2 | scale -2 precision 1 plain 200"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0E+2 | scale -2 precision 1 plain 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0 | scale 0 precision 1 plain 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1.6E+3 | scale -2 precision 2 plain 1600"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1E+4 | scale -4 precision 1 plain 10000"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1.5E+5 | scale -4 precision 2 plain 150000"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1.5E+2 | scale -1 precision 2 plain 150"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0E+2 | scale -2 precision 1 plain 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "-1E+2 | scale -2 precision 1 plain -100"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "33.3333333333333333333333333333333 | scale 31 precision 33 plain 33.3333333333333333333333333333333"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 | scale 0 precision 1 plain 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "15 | scale 0 precision 2 plain 15"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2E+2 | scale -2 precision 1 plain 200"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0.01 | scale 2 precision 1 plain 0.01"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0E+3 | scale -3 precision 1 plain 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "33.33 | scale 2 precision 4 plain 33.33"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0.0667 | scale 4 precision 3 plain 0.0667"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "15 | scale 0 precision 2 plain 15"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "100 | scale 0 precision 3 plain 100"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "100.00 | scale 2 precision 5 plain 100.00"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1.0E+2 | scale -1 precision 2 plain 100"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0E+3 | scale -3 precision 1 plain 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1E+3 | scale -3 precision 1 plain 1000"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1E+2 | scale -2 precision 1 plain 100"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1E+2 | scale -2 precision 1 plain 100"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0 | scale 0 precision 1 plain 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1E+2 | scale -2 precision 1 plain 100"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2.25E+6 | scale -4 precision 3 plain 2250000"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 | scale 0 precision 1 plain 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 | scale 0 precision 1 plain 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1E+2 | scale -2 precision 1 plain 100"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1E+2 | scale -2 precision 1 plain 100"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1E+2 | scale -2 precision 1 plain 100"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "100 | scale 0 precision 3 plain 100"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1E+2 | scale -2 precision 1 plain 100"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1500 | scale 0 precision 4 plain 1500"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1500 | scale 0 precision 4 plain 1500"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "100.50 | scale 2 precision 5 plain 100.50"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "100.01 | scale 2 precision 5 plain 100.01"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "== true true true != false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "equals true true true hash true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hashCode 1079574528 1083666432 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "order true true true false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "set false false null"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "objects true true 1E+2"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "(0E+5, 1E+2, 1.5E+3)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "round 100 1500 100 100 100.0 100 100"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "casts 100 100.0 100 100.0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "text 1E+2 1.5E+3 -2 1E+2 [1.5E+3,0E+5]"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "join 1E+2;1.5E+3"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "field 1.5E+3 Account:{AnnualRevenue=1.5E+3}"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "assertEquals passes"
+    }
+  ],
+  "exception": null
+}

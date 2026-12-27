@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "emptyOutput",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: {}\n{}\n{}",
+      "stackTrace": "Class.Tst_ConnectApiSerializeOutputs.emptyOutput: line 29, column 1"
+    },
+    {
+      "name": "filledOutput",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: {\"credentials\":{\"a\":{},\"b\":{\"encrypted\":true,\"value\":\"sb-dummy\"}},\"externalCredential\":\"Sb_Ec\",\"principalType\":\"NamedPrincipal\",\"revision\":3}\n{\"credentials\":{\"a\":{},\"b\":{\"encrypted\":true,\"value\":\"sb-dummy\"}},\"externalCredential\":\"Sb_Ec\",\"principalType\":\"NamedPrincipal\",\"revision\":3}\n{\"credentials\":{\"a\":{},\"b\":{\"encrypted\":true,\"value\":\"sb-dummy\"}},\"externalCredential\":\"Sb_Ec\",\"principalType\":\"NamedPrincipal\",\"revision\":3}",
+      "stackTrace": "Class.Tst_ConnectApiSerializeOutputs.filledOutput: line 38, column 1"
+    },
+    {
+      "name": "nestedOutput",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: {\"developerName\":\"Sb &quot;Ec&quot;\",\"parameters\":[{}],\"principals\":[]}\n{\"developerName\":\"Sb &quot;Ec&quot;\",\"parameters\":[{}],\"principals\":[]}\n[{}]\n{\"k\":{}}",
+      "stackTrace": "Class.Tst_ConnectApiSerializeOutputs.nestedOutput: line 48, column 1"
+    },
+    {
+      "name": "prettyOutput",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: {\n  \"credentials\" : {\n    \"a\" : { },\n    \"b\" : {\n      \"encrypted\" : true,\n      \"value\" : \"sb-dummy\"\n    }\n  },\n  \"externalCredential\" : \"Sb_Ec\",\n  \"principalType\" : \"NamedPrincipal\",\n  \"revision\" : 3\n}",
+      "stackTrace": "Class.Tst_ConnectApiSerializeOutputs.prettyOutput: line 55, column 1"
+    },
+    {
+      "name": "untypedOutput",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: {developerName=Sb &quot;Ec&quot;, parameters=({}), principals=()}",
+      "stackTrace": "Class.Tst_ConnectApiSerializeOutputs.untypedOutput: line 62, column 1"
+    }
+  ]
+}

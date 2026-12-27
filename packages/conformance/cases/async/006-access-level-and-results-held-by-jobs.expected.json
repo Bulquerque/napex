@@ -1,0 +1,203 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "user AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "system AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "nothing null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "user==USER_MODE true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "user===USER_MODE true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "user.equals(USER_MODE) true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "system==SYSTEM_MODE true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "user==system false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "held user true true true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "user count 0"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ok true true ()"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ok string Database.SaveResult[getErrors=();getId=<id>;isSuccess=true;]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ok json {\"id\":\"<id>\",\"success\":true,\"errors\":[]}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "failed false null 1"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "failed string Database.SaveResult[getErrors=(Database.Error[getFields=(Name);getMessage=Required fields are missing: [Name];getStatusCode=REQUIRED_FIELD_MISSING;]);getId=null;isSuccess=false;]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "failed json {\"success\":false,\"errors\":[{\"statusCode\":\"REQUIRED_FIELD_MISSING\",\"message\":\"Required fields are missing: [Name]\",\"fields\":[\"Name\"]}]}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "failed error REQUIRED_FIELD_MISSING Required fields are missing: [Name] (Name)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "parsed false null {\"success\":false,\"errors\":[{\"statusCode\":\"ALREADY_IN_PROCESS\",\"message\":\"made up\",\"fields\":[\"Name\"]}]}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "none null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "held 5 true true null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "named 4 true true null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ok==ok true failed==failed true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "nested 2 true false 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Copy batch execute 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "later null false false\nchosen null false false\nuser AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null]\nsystem AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=SYSTEM_MODE, permSetId=null]\nnothing null\nuser==USER_MODE false\nuser===USER_MODE false\nuser.equals(USER_MODE) false\nsystem==SYSTEM_MODE false\nuser==system false\nheld user true true true\nuser count 0\nok true true ()\nok string Database.SaveResult[getErrors=();getId=<id>;isSuccess=true;]\nok json {\"id\":\"<id>\",\"success\":true,\"errors\":[]}\nfailed false null 1\nfailed string Database.SaveResult[getErrors=(Database.Error[getFields=(Name);getMessage=Required fields are missing: [Name];getStatusCode=REQUIRED_FIELD_MISSING;]);getId=null;isSuccess=false;]\nfailed json {\"success\":false,\"errors\":[{\"statusCode\":\"REQUIRED_FIELD_MISSING\",\"message\":\"Required fields are missing: [Name]\",\"fields\":[\"Name\"]}]}\nfailed error REQUIRED_FIELD_MISSING Required fields are missing: [Name] (Name)\nparsed false null {\"success\":false,\"errors\":[{\"statusCode\":\"ALREADY_IN_PROCESS\",\"message\":\"made up\",\"fields\":[\"Name\"]}]}\nnone null\nheld 5 true true null\nnamed 4 true true null\nok==ok true failed==failed true\nnested 2 true false 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Copy batch execute 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "later null false false\nchosen null false false\nuser AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null]\nsystem AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=SYSTEM_MODE, permSetId=null]\nnothing null\nuser==USER_MODE false\nuser===USER_MODE false\nuser.equals(USER_MODE) false\nsystem==SYSTEM_MODE false\nuser==system false\nheld user true true true\nuser count 0\nok true true ()\nok string Database.SaveResult[getErrors=();getId=<id>;isSuccess=true;]\nok json {\"id\":\"<id>\",\"success\":true,\"errors\":[]}\nfailed false null 1\nfailed string Database.SaveResult[getErrors=(Database.Error[getFields=(Name);getMessage=Required fields are missing: [Name];getStatusCode=REQUIRED_FIELD_MISSING;]);getId=null;isSuccess=false;]\nfailed json {\"success\":false,\"errors\":[{\"statusCode\":\"REQUIRED_FIELD_MISSING\",\"message\":\"Required fields are missing: [Name]\",\"fields\":[\"Name\"]}]}\nfailed error REQUIRED_FIELD_MISSING Required fields are missing: [Name] (Name)\nparsed false null {\"success\":false,\"errors\":[{\"statusCode\":\"ALREADY_IN_PROCESS\",\"message\":\"made up\",\"fields\":[\"Name\"]}]}\nnone null\nheld 5 true true null\nnamed 4 true true null\nok==ok true failed==failed true\nnested 2 true false 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Copy batch finish"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "later null false false\nchosen null false false\nuser AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null]\nsystem AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=SYSTEM_MODE, permSetId=null]\nnothing null\nuser==USER_MODE false\nuser===USER_MODE false\nuser.equals(USER_MODE) false\nsystem==SYSTEM_MODE false\nuser==system false\nheld user true true true\nuser count 0\nok true true ()\nok string Database.SaveResult[getErrors=();getId=<id>;isSuccess=true;]\nok json {\"id\":\"<id>\",\"success\":true,\"errors\":[]}\nfailed false null 1\nfailed string Database.SaveResult[getErrors=(Database.Error[getFields=(Name);getMessage=Required fields are missing: [Name];getStatusCode=REQUIRED_FIELD_MISSING;]);getId=null;isSuccess=false;]\nfailed json {\"success\":false,\"errors\":[{\"statusCode\":\"REQUIRED_FIELD_MISSING\",\"message\":\"Required fields are missing: [Name]\",\"fields\":[\"Name\"]}]}\nfailed error REQUIRED_FIELD_MISSING Required fields are missing: [Name] (Name)\nparsed false null {\"success\":false,\"errors\":[{\"statusCode\":\"ALREADY_IN_PROCESS\",\"message\":\"made up\",\"fields\":[\"Name\"]}]}\nnone null\nheld 5 true true null\nnamed 4 true true null\nok==ok true failed==failed true\nnested 2 true false 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Copy queueable"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "user AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null]\nsystem AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=SYSTEM_MODE, permSetId=null]\nnothing null\nuser==USER_MODE false\nuser===USER_MODE false\nuser.equals(USER_MODE) false\nsystem==SYSTEM_MODE false\nuser==system false\nheld user true true true\nuser count 0\nok true true ()\nok string Database.SaveResult[getErrors=();getId=<id>;isSuccess=true;]\nok json {\"id\":\"<id>\",\"success\":true,\"errors\":[]}\nfailed false null 1\nfailed string Database.SaveResult[getErrors=(Database.Error[getFields=(Name);getMessage=Required fields are missing: [Name];getStatusCode=REQUIRED_FIELD_MISSING;]);getId=null;isSuccess=false;]\nfailed json {\"success\":false,\"errors\":[{\"statusCode\":\"REQUIRED_FIELD_MISSING\",\"message\":\"Required fields are missing: [Name]\",\"fields\":[\"Name\"]}]}\nfailed error REQUIRED_FIELD_MISSING Required fields are missing: [Name] (Name)\nparsed false null {\"success\":false,\"errors\":[{\"statusCode\":\"ALREADY_IN_PROCESS\",\"message\":\"made up\",\"fields\":[\"Name\"]}]}\nnone null\nheld 5 true true null\nnamed 4 true true null\nok==ok true failed==failed true\nnested 2 true false 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Copy queueable system"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "system count 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Copy stateful execute 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "later false false true\nchosen AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=SYSTEM_MODE, permSetId=null] false true\nuser AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null]\nsystem AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=SYSTEM_MODE, permSetId=null]\nnothing null\nuser==USER_MODE false\nuser===USER_MODE false\nuser.equals(USER_MODE) false\nsystem==SYSTEM_MODE false\nuser==system false\nheld user true true true\nuser count 0\nok true true ()\nok string Database.SaveResult[getErrors=();getId=<id>;isSuccess=true;]\nok json {\"id\":\"<id>\",\"success\":true,\"errors\":[]}\nfailed false null 1\nfailed string Database.SaveResult[getErrors=(Database.Error[getFields=(Name);getMessage=Required fields are missing: [Name];getStatusCode=REQUIRED_FIELD_MISSING;]);getId=null;isSuccess=false;]\nfailed json {\"success\":false,\"errors\":[{\"statusCode\":\"REQUIRED_FIELD_MISSING\",\"message\":\"Required fields are missing: [Name]\",\"fields\":[\"Name\"]}]}\nfailed error REQUIRED_FIELD_MISSING Required fields are missing: [Name] (Name)\nparsed false null {\"success\":false,\"errors\":[{\"statusCode\":\"ALREADY_IN_PROCESS\",\"message\":\"made up\",\"fields\":[\"Name\"]}]}\nnone null\nheld 5 true true null\nnamed 4 true true null\nok==ok true failed==failed true\nnested 2 true false 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Copy stateful execute 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "later true true false\nchosen AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null] true false\nuser AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null]\nsystem AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=SYSTEM_MODE, permSetId=null]\nnothing null\nuser==USER_MODE false\nuser===USER_MODE false\nuser.equals(USER_MODE) false\nsystem==SYSTEM_MODE false\nuser==system false\nheld user true true true\nuser count 0\nok true true ()\nok string Database.SaveResult[getErrors=();getId=<id>;isSuccess=true;]\nok json {\"id\":\"<id>\",\"success\":true,\"errors\":[]}\nfailed false null 1\nfailed string Database.SaveResult[getErrors=(Database.Error[getFields=(Name);getMessage=Required fields are missing: [Name];getStatusCode=REQUIRED_FIELD_MISSING;]);getId=null;isSuccess=false;]\nfailed json {\"success\":false,\"errors\":[{\"statusCode\":\"REQUIRED_FIELD_MISSING\",\"message\":\"Required fields are missing: [Name]\",\"fields\":[\"Name\"]}]}\nfailed error REQUIRED_FIELD_MISSING Required fields are missing: [Name] (Name)\nparsed false null {\"success\":false,\"errors\":[{\"statusCode\":\"ALREADY_IN_PROCESS\",\"message\":\"made up\",\"fields\":[\"Name\"]}]}\nnone null\nheld 5 true true null\nnamed 4 true true null\nok==ok true failed==failed true\nnested 2 true false 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Copy stateful finish"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "later true true false\nchosen AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null] true false\nuser AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null]\nsystem AccessLevel:[SYSTEM_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=AccessLevel:[SYSTEM_MODE=(already output), USER_MODE=(already output), currentAccessPermissions=USER_MODE, permSetId=null], currentAccessPermissions=SYSTEM_MODE, permSetId=null], USER_MODE=(already output), currentAccessPermissions=SYSTEM_MODE, permSetId=null]\nnothing null\nuser==USER_MODE false\nuser===USER_MODE false\nuser.equals(USER_MODE) false\nsystem==SYSTEM_MODE false\nuser==system false\nheld user true true true\nuser count 0\nok true true ()\nok string Database.SaveResult[getErrors=();getId=<id>;isSuccess=true;]\nok json {\"id\":\"<id>\",\"success\":true,\"errors\":[]}\nfailed false null 1\nfailed string Database.SaveResult[getErrors=(Database.Error[getFields=(Name);getMessage=Required fields are missing: [Name];getStatusCode=REQUIRED_FIELD_MISSING;]);getId=null;isSuccess=false;]\nfailed json {\"success\":false,\"errors\":[{\"statusCode\":\"REQUIRED_FIELD_MISSING\",\"message\":\"Required fields are missing: [Name]\",\"fields\":[\"Name\"]}]}\nfailed error REQUIRED_FIELD_MISSING Required fields are missing: [Name] (Name)\nparsed false null {\"success\":false,\"errors\":[{\"statusCode\":\"ALREADY_IN_PROCESS\",\"message\":\"made up\",\"fields\":[\"Name\"]}]}\nnone null\nheld 5 true true null\nnamed 4 true true null\nok==ok true failed==failed true\nnested 2 true false 0"
+    }
+  ],
+  "exception": null
+}
