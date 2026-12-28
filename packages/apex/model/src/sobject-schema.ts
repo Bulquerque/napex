@@ -71,6 +71,26 @@ export interface ObjectTranslation {
   fields?: Record<string, string>;
 }
 
+const LABELLED_KINDS = ['c', 'customSetting', 'e', 'history', 'mdt', 'share'] as const;
+
+export type LabelledKind = (typeof LABELLED_KINDS)[number];
+
+export interface StandardLabels {
+  objects: Record<string, ObjectTranslation>;
+  customKinds: Partial<Record<LabelledKind, ObjectTranslation>>;
+}
+
+export function labelledKind(name: string, customSetting: boolean): LabelledKind | undefined {
+  if (customSetting) return 'customSetting';
+  const suffix = name.slice(name.lastIndexOf('__') + 2).toLowerCase();
+  return LABELLED_KINDS.find((kind) => kind === suffix);
+}
+
+export const labelledParent = (name: string): string | undefined => {
+  const parent = /^(.+)__(?:share|history)$/i.exec(name)?.[1];
+  return parent && `${parent}__c`;
+};
+
 export interface RecordType {
   developerName: string;
   name: string;
@@ -320,6 +340,7 @@ export interface OrgSchema {
   orgDomain(): string | undefined;
   orgSettings(): OrgSettings;
   cachePartitions(): readonly CachePartition[];
+  standardLabels(language: string): StandardLabels | undefined;
   hidesFields?: true;
 }
 
