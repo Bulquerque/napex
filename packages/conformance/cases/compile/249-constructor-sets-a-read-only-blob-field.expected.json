@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_AssignLogFile","problem":null},
+    {"name":"Sb_CtorLogFile","problem":null},
+    {"name":"Sb_AssignLogDate","problem":null},
+    {"name":"Sb_CtorLogDate","problem":null},
+    {"name":"Sb_AssignEventType","problem":null},
+    {"name":"Sb_CtorEventType","problem":null},
+    {"name":"Sb_AssignRaw","problem":{"message":"Field is not writeable: EmailCapture.RawMessage","line":4}},
+    {"name":"Sb_CtorRaw","problem":{"message":"Field is not writeable: EmailCapture.RawMessage","line":3}},
+    {"name":"Sb_AssignCreated","problem":{"message":"Field is not writeable: Account.CreatedDate","line":4}},
+    {"name":"Sb_CtorCreated","problem":{"message":"Field is not writeable: Account.CreatedDate","line":3}},
+    {"name":"Sb_AssignLogFileOld","problem":null},
+    {"name":"Sb_AssignLength","problem":null},
+    {"name":"Sb_AssignContentType","problem":null},
+    {"name":"Sb_AssignVersion","problem":null},
+    {"name":"Sb_AssignSequence","problem":{"message":"Field is not writeable: EventLogFile.Sequence","line":4}},
+    {"name":"Sb_AssignNames","problem":{"message":"Field is not writeable: EventLogFile.LogFileFieldNames","line":4}},
+    {"name":"Sb_AssignDeleted","problem":{"message":"Field is not writeable: EventLogFile.IsDeleted","line":4}},
+    {"name":"Sb_AssignCreatedAt","problem":{"message":"Field is not writeable: EventLogFile.CreatedDate","line":4}}
+  ]
+}

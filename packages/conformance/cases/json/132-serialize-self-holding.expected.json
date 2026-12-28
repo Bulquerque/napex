@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "self: System.JSONException: Cycle detected. Multiple references to Node:[name=n, self=(already output)]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "two objects: System.JSONException: Cycle detected. Multiple references to ...=null, items=null, name=a, other=Pair:[entries=null, items=null, name=b, other=(already output)]]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "through list: System.JSONException: Cycle detected. Multiple references to Pair:[entries=null, items=(1, (already output)), name=null, other=null]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "through map: System.JSONException: Cycle detected. Multiple references to Pair:[entries={d=(already output)}, items=null, name=null, other=null]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "list itself: System.JSONException: Cycle detected. Multiple references to ((already output))"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "map itself: System.JSONException: Cycle detected. Multiple references to {m=(already output)}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "nested: System.JSONException: Cycle detected. Multiple references to Node:[name=n, self=(already output)]"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "suppress: Cycle detected. Multiple references to Node:[name=n, self=(already output)]"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "pretty: Cycle detected. Multiple references to Node:[name=n, self=(already output)]"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "pretty suppress: Cycle detected. Multiple references to ...=null, items=null, name=a, other=Pair:[entries=null, items=null, name=b, other=(already output)]]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "after: \"still works\""
+    }
+  ],
+  "exception": null
+}

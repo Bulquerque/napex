@@ -1,0 +1,248 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "acos"
+    },
+    {
+      "line": 5,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "asin"
+    },
+    {
+      "line": 10,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "atan"
+    },
+    {
+      "line": 15,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "cbrt"
+    },
+    {
+      "line": 20,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "cos"
+    },
+    {
+      "line": 25,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "cosh"
+    },
+    {
+      "line": 30,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "exp"
+    },
+    {
+      "line": 35,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "log"
+    },
+    {
+      "line": 40,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "log10"
+    },
+    {
+      "line": 45,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "signum"
+    },
+    {
+      "line": 50,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "sin"
+    },
+    {
+      "line": 55,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "sinh"
+    },
+    {
+      "line": 60,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "tan"
+    },
+    {
+      "line": 65,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "tanh"
+    },
+    {
+      "line": 70,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "floor"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "ceil"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "round"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "roundToLong"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 94,
+      "level": "DEBUG",
+      "message": "rint"
+    },
+    {
+      "line": 95,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "abs"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "sqrt"
+    },
+    {
+      "line": 105,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "atan2"
+    },
+    {
+      "line": 110,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 114,
+      "level": "DEBUG",
+      "message": "max"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "min"
+    },
+    {
+      "line": 120,
+      "level": "DEBUG",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    }
+  ],
+  "exception": null
+}

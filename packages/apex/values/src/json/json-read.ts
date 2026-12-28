@@ -4,7 +4,7 @@ import { ApexException, type NativeContext, type Value } from '@napex/apex-model
 
 import { failAtEnd, failChar, failInString, failOpen as failEnd, failPlus, failValue, jsonError, numberEnd, startsWord, unrecorded, wordEnd } from './json-errors.ts';
 import { isDigit, SIMPLE_ESCAPES } from './json-chars.ts';
-import { NULL, type Node } from './json-node.ts';
+import { type Node } from './json-node.ts';
 
 
 export function at(text: string, pos: number): string {
@@ -35,7 +35,7 @@ export function parse(ctx: NativeContext, text: Value, forType = false): Node {
   const value = (): Node => {
     const lead = (leading = sep);
     const node = valueAt();
-    if (lead && node.k !== 'null') node.lead = { ...lead, src };
+    if (lead) node.lead = { ...lead, src };
     return node;
   };
   const valueAt = (): Node => {
@@ -118,7 +118,7 @@ export function parse(ctx: NativeContext, text: Value, forType = false): Node {
       const word = src.slice(i, wordEnd(rd, i));
       i += word.length;
       wordEnded = i;
-      return word === 'true' ? { k: 'bool', v: true } : word === 'false' ? { k: 'bool', v: false } : NULL;
+      return word === 'true' ? { k: 'bool', v: true } : word === 'false' ? { k: 'bool', v: false } : { k: 'null' };
     }
     return failValue(rd, i);
   };

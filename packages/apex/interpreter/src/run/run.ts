@@ -107,6 +107,7 @@ export class Run {
   private script: CodeFrame | undefined;
   private caller: CodeFrame | undefined;
   private unit: Unit;
+  private inTrigger = false;
   private readonly staticStore = new Map<UserClass, Map<string, Value>>();
   private readonly enumStore = new Map<UserClass, ApexObject[]>();
   private readonly readied = new Set<UserClass>();
@@ -246,6 +247,13 @@ export class Run {
     return owner ? owner.apiVersion : this.unit.apiVersion;
   }
 
+  everyCallerBefore(version: number): boolean {
+    const older = (owner: UserClass | undefined) => ((owner ? owner.apiVersion : this.unit.apiVersion) ?? Infinity) < version;
+    const all = older(this.currentClass()) && this.frames.every((frame) => frame.system || older(frame.owner));
+    if (all && this.inTrigger) throw new NotImplementedError(`code before API version ${version} in a trigger, where the versions of its callers count`, this.location);
+    return all;
+  }
+
   anonymous(unit: Unit, run: () => void): void {
     this.unit = unit;
     this.frames.push({ name: 'AnonymousBlock', callSite: this.location, owner: undefined });
@@ -258,13 +266,15 @@ export class Run {
 
   inUnit<T>(unit: Unit, loc: SourceLoc, run: () => T): T {
     const [frames, outer, script, here] = [this.frames.splice(0), this.unit, this.script, this.location];
+    const inTrigger = this.inTrigger;
     this.unit = unit;
     this.location = loc;
+    this.inTrigger = true;
     try {
       return run();
     } finally {
       this.frames.push(...frames);
-      [this.unit, this.script, this.location] = [outer, script, here];
+      [this.unit, this.script, this.location, this.inTrigger] = [outer, script, here, inTrigger];
     }
   }
 
@@ -360,7 +370,7 @@ export class Run {
   }
 
   debug(line: number, level: string, message: string): void {
-    this.log.push({ line, level, message });
+    this.log.push({ line, level, message: message.replace(/\p{Surrogate}/gu, '?') });
   }
 
   keepingLog(run: () => void): void {

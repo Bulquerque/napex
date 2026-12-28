@@ -2,7 +2,7 @@
 
 import type { Run, Code } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { NotImplementedError, checkedId, fieldApexType, findField, findRelationship, formatType, isWriteable, newSObject, ref, setField, setParent, sobjectOf, toApexString, type SObjectDescribe, type SObjectState, type Value } from '@napex/apex-model';
+import { NotImplementedError, checkedId, fieldApexType, findField, findRelationship, formatType, isReadOnlyYetSettable, isWriteable, newSObject, ref, setField, setParent, sobjectOf, toApexString, type SObjectDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import type { UserClass } from '@napex/apex-type-checker';
 import { compileExpr } from './compile.ts';
 import { instanceCall } from './call-sites.ts';
@@ -62,7 +62,7 @@ function onSObject(describe: SObjectDescribe, e: A.NewExpr, named: Named): Code 
     const field = findField(describe, name);
     const lookup = field ? undefined : findRelationship(describe, name);
     if (lookup) return (rt, s, f) => setParent(s, lookup, value!(rt, f));
-    const writeable = field && isWriteable(field, describe);
+    const writeable = field && (isWriteable(field, describe) || isReadOnlyYetSettable(field, describe));
     const conv = field && converter(fieldApexType(field));
     return (rt, s, f) => {
       if (!field || !(writeable || (field.type === 'complexvalue' && rt.test))) throw new NotImplementedError(`field '${name}' on ${describe.name}, which the schema does not list as writeable`, arg.loc, 'project-data');

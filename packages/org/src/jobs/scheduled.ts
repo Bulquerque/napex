@@ -26,7 +26,7 @@ export function schedule(host: JobHost, name: string, cron: string, job: Value):
   run.jobs.scheduledNames.push(name);
   countAsyncCall(run, false, host.loc);
   if (!run.host.runningLive()) enqueueScheduled(host, job, id, name, run.jobs.droppedNames.has(name), row);
-  return id;
+  return string(shortId((id as { v: string }).v));
 }
 
 function invalid(message: string): ApexException {

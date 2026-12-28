@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <label>Sb Date Var</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+    <start><locationX>0</locationX><locationY>0</locationY><connector><targetReference>Which</targetReference></connector></start>
+    <assignments>
+        <name>A_Assign</name><label>A_Assign</label><locationX>0</locationX><locationY>0</locationY>
+        <assignmentItems><assignToReference>vDay</assignToReference><operator>Assign</operator><value><elementReference>vAt</elementReference></value></assignmentItems>
+        <connector><targetReference>A_Text</targetReference></connector>
+    </assignments>
+    <assignments>
+        <name>A_Now</name><label>A_Now</label><locationX>0</locationX><locationY>0</locationY>
+        <assignmentItems><assignToReference>vDay</assignToReference><operator>Assign</operator><value><elementReference>$Flow.CurrentDateTime</elementReference></value></assignmentItems>
+        <connector><targetReference>A_Text</targetReference></connector>
+    </assignments>
+    <assignments>
+        <name>A_Text</name><label>A_Text</label><locationX>0</locationX><locationY>0</locationY>
+        <assignmentItems><assignToReference>vOut</assignToReference><operator>Assign</operator><value><elementReference>T_Day</elementReference></value></assignmentItems>
+        
+    </assignments>
+    <assignments>
+        <name>A_Field</name><label>A_Field</label><locationX>0</locationX><locationY>0</locationY>
+        <assignmentItems><assignToReference>vOut</assignToReference><operator>Assign</operator><value><elementReference>T_Field</elementReference></value></assignmentItems>
+        
+    </assignments>
+    <assignments>
+        <name>A_Formula</name><label>A_Formula</label><locationX>0</locationX><locationY>0</locationY>
+        <assignmentItems><assignToReference>vOut</assignToReference><operator>Assign</operator><value><elementReference>T_Formula</elementReference></value></assignmentItems>
+        
+    </assignments>
+    <decisions>
+        <name>Which</name><label>Which</label><locationX>0</locationX><locationY>0</locationY><defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules><name>R_assign</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vMode</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>assign</stringValue></rightValue></conditions><connector><targetReference>A_Assign</targetReference></connector><label>assign</label></rules>
+        <rules><name>R_now</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vMode</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>now</stringValue></rightValue></conditions><connector><targetReference>A_Now</targetReference></connector><label>now</label></rules>
+        <rules><name>R_input</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vMode</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>input</stringValue></rightValue></conditions><connector><targetReference>A_Text</targetReference></connector><label>input</label></rules>
+        <rules><name>R_field</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vMode</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>field</stringValue></rightValue></conditions><connector><targetReference>Get_Row</targetReference></connector><label>field</label></rules>
+        <rules><name>R_formula</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vMode</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>formula</stringValue></rightValue></conditions><connector><targetReference>A_Formula</targetReference></connector><label>formula</label></rules>
+    </decisions>
+    <formulas><name>F_Day</name><dataType>Date</dataType><expression>DATE(2024, 11, 30)</expression></formulas>
+    <recordLookups><name>Get_Row</name><label>Get_Row</label><locationX>0</locationX><locationY>0</locationY><assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound><connector><targetReference>A_Field</targetReference></connector><filterLogic>and</filterLogic><filters><field>Name</field><operator>EqualTo</operator><value><stringValue>tmpl</stringValue></value></filters><getFirstRecordOnly>true</getFirstRecordOnly><object>Sb_FlowDate__c</object><storeOutputAutomatically>true</storeOutputAutomatically></recordLookups>
+    <textTemplates><name>T_Field</name><isViewedAsPlainText>true</isViewedAsPlainText><text>day {!Get_Row.Day__c}</text></textTemplates>
+    <textTemplates><name>T_Formula</name><isViewedAsPlainText>true</isViewedAsPlainText><text>day {!F_Day}</text></textTemplates>
+    <textTemplates><name>T_Day</name><isViewedAsPlainText>true</isViewedAsPlainText><text>day {!vDay}</text></textTemplates>
+    <variables><name>vMode</name><dataType>String</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>false</isOutput></variables>
+    <variables><name>vAt</name><dataType>DateTime</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>false</isOutput></variables>
+    <variables><name>vDay</name><dataType>Date</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>true</isOutput></variables>
+    <variables><name>vOut</name><dataType>String</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>true</isOutput></variables>
+</Flow>

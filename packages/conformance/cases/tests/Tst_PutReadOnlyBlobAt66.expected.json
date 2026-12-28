@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "shows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: LogFile was null now Blob[3];ok",
+      "stackTrace": "Class.Tst_PutReadOnlyBlobAt66.shows: line 9, column 1"
+    }
+  ]
+}

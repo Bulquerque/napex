@@ -32,6 +32,7 @@ function fakeScratchOrg({ debug = 'shown', prefix = 'a03', userFails = false }: 
     EmailAdministration: '<enableEnhancedEmailEnabled>true</enableEnhancedEmailEnabled>',
     Product: '<enableQuantitySchedule>false</enableQuantitySchedule><enableRevenueSchedule>false</enableRevenueSchedule>',
     LeadConfig: '<shouldLeadConvertRequireValidation>true</shouldLeadConvertRequireValidation>',
+    Name: '<enableMiddleName>false</enableMiddleName><enableNameSuffix>false</enableNameSuffix>',
   };
   const soap = (body: string): string => {
     const type = /<readMetadata><type>(\w+)Settings/.exec(body)?.[1];

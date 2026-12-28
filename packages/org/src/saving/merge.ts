@@ -1,7 +1,7 @@
 // Merge (case dml/304): Database.merge and the `merge` statement fold up to two duplicates into a master record: the master takes the values the caller set, the duplicates' children move to it, and the duplicates go to the recycle bin with MasterRecordId set.
 
 import type { SaveHost } from './save-host.ts';
-import { storedFieldValue } from '../formulas/index.ts';
+import { refuseUnrecordedName, storedFieldValue } from '../formulas/index.ts';
 import { historyEvent, historyName } from './order-of-execution/field-history.ts';
 import { ApexException, NotImplementedError, findField, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { accessView } from '../access/index.ts';
@@ -46,6 +46,7 @@ function mergedNames(host: SaveHost, d: SObjectDescribe, duplicates: readonly st
   if (d.name === 'Lead' && duplicates.length > 1) return unrecorded('the field history of a merge of more than one duplicate lead');
   const names = duplicates.map((dup) => {
     const row = host.run.store.records.get(dup)!;
+    refuseUnrecordedName(host.formulas, row, name, 'the field history of a merge, which holds');
     const text = [storedFieldValue(host.formulas, row, name), ...(d.name === 'Lead' ? [row.fields.get('company')?.value ?? null] : [])];
     return text.flatMap((v) => (v?.t === 'String' ? v.v : [])).join(', ');
   });

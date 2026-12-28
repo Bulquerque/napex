@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "allowedBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: allowed batch start 0/100 | allowed batch execute 0/100 | allowed batch finish 0/100",
+      "stackTrace": "Class.Tst_JobCalloutLimits.show: line 9, column 1\nClass.Tst_JobCalloutLimits.allowedBatch: line 140, column 1"
+    },
+    {
+      "name": "calloutBeforeAndInAFinalizer",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: sent | queueable after 1/100 | finalizer 0/100 | sent | finalizer after 1/100",
+      "stackTrace": "Class.Tst_JobCalloutLimits.show: line 9, column 1\nClass.Tst_JobCalloutLimits.calloutBeforeAndInAFinalizer: line 178, column 1"
+    },
+    {
+      "name": "calloutOfAFinalizer",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: queueable 0/0 | finalizer 0/100 | sent | finalizer after 1/100",
+      "stackTrace": "Class.Tst_JobCalloutLimits.show: line 9, column 1\nClass.Tst_JobCalloutLimits.calloutOfAFinalizer: line 169, column 1"
+    },
+    {
+      "name": "calloutOfAFinalizerAfterAFailedInsert",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: finalizer 0/100 | System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out | finalizer after 0/100 | System.MathException",
+      "stackTrace": "Class.Tst_JobCalloutLimits.show: line 9, column 1\nClass.Tst_JobCalloutLimits.calloutOfAFinalizerAfterAFailedInsert: line 200, column 1"
+    },
+    {
+      "name": "calloutOfAFinalizerAfterDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: finalizer 0/100 | System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out | finalizer after 0/100",
+      "stackTrace": "Class.Tst_JobCalloutLimits.show: line 9, column 1\nClass.Tst_JobCalloutLimits.calloutOfAFinalizerAfterDml: line 187, column 1"
+    },
+    {
+      "name": "eventTriggers",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: event 0/100 | event of a queueable 0/100",
+      "stackTrace": "Class.Tst_JobCalloutLimits.show: line 9, column 1\nClass.Tst_JobCalloutLimits.eventTriggers: line 160, column 1"
+    },
+    {
+      "name": "futures",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: future 0/100 | allowed future 0/100",
+      "stackTrace": "Class.Tst_JobCalloutLimits.show: line 9, column 1\nClass.Tst_JobCalloutLimits.futures: line 124, column 1"
+    },
+    {
+      "name": "plainBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: batch start 0/0 | batch execute 0/0 | batch finish 0/0",
+      "stackTrace": "Class.Tst_JobCalloutLimits.show: line 9, column 1\nClass.Tst_JobCalloutLimits.plainBatch: line 132, column 1"
+    },
+    {
+      "name": "queueables",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: test 0/100 | queueable 0/0 | its finalizer 0/100 | queueable 2 0/0 | its allowed finalizer 0/100 | allowed queueable 0/100 | its finalizer 0/100 | allowed queueable 2 0/100 | its allowed finalizer 0/100 | after stopTest 0/100",
+      "stackTrace": "Class.Tst_JobCalloutLimits.show: line 9, column 1\nClass.Tst_JobCalloutLimits.queueables: line 115, column 1"
+    },
+    {
+      "name": "scheduledJobs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: scheduled 0/100 | allowed scheduled 0/100",
+      "stackTrace": "Class.Tst_JobCalloutLimits.show: line 9, column 1\nClass.Tst_JobCalloutLimits.scheduledJobs: line 149, column 1"
+    }
+  ]
+}

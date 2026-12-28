@@ -21,7 +21,7 @@ export type Slots = ReadonlyMap<string, { name: string; value: Value }>;
 
 
 export const ACCOUNT_FROM_LEAD: [string, string][] = [['Company', 'Name'], ['Phone', 'Phone'], ['Fax', 'Fax'], ['Website', 'Website'], ['Industry', 'Industry'], ['AnnualRevenue', 'AnnualRevenue'], ['NumberOfEmployees', 'NumberOfEmployees'], ['Rating', 'Rating'], ['Street', 'BillingStreet'], ['City', 'BillingCity'], ['State', 'BillingState'], ['PostalCode', 'BillingPostalCode'], ['Country', 'BillingCountry']];
-export const CONTACT_FROM_LEAD: [string, string][] = [['FirstName', 'FirstName'], ['LastName', 'LastName'], ['Salutation', 'Salutation'], ['Title', 'Title'], ['Email', 'Email'], ['Phone', 'Phone'], ['MobilePhone', 'MobilePhone'], ['Fax', 'Fax'], ['Description', 'Description'], ['LeadSource', 'LeadSource'], ['Street', 'MailingStreet'], ['City', 'MailingCity'], ['State', 'MailingState'], ['PostalCode', 'MailingPostalCode'], ['Country', 'MailingCountry']];
+export const CONTACT_FROM_LEAD: [string, string][] = [['FirstName', 'FirstName'], ['LastName', 'LastName'], ['Salutation', 'Salutation'], ['MiddleName', 'MiddleName'], ['Suffix', 'Suffix'], ['Title', 'Title'], ['Email', 'Email'], ['Phone', 'Phone'], ['MobilePhone', 'MobilePhone'], ['Fax', 'Fax'], ['Description', 'Description'], ['LeadSource', 'LeadSource'], ['Street', 'MailingStreet'], ['City', 'MailingCity'], ['State', 'MailingState'], ['PostalCode', 'MailingPostalCode'], ['Country', 'MailingCountry']];
 
 const CLOSE_DATE_GAP = 'the CloseDate of a converted opportunity, where the ends of the month, the quarter and the fiscal year differ';
 

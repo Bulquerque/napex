@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "G no recipient Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, We can't save this record because the “Sb Email Log Template Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Recipient ID is required when using templates\n Error ID: x: []"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "H no template Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, We can't save this record because the “Sb Email Log Template Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Because you didn't specify an Email Template ID, the Subject parameter is required.\n Error ID: x: []"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "I mute contact Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Sb Email Log Template Record” process failed. Give your Salesforce admin these details. The target object's email address \"null\" is not valid\n Error ID: x: []"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "J account recipient Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Sb Email Log Template Record” process failed. Give your Salesforce admin these details. Only User, Contact, Lead, or Person objects are allowed for targetObjectId: the account.\n Error ID: x: []"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "K bad template id Insert failed. First exception on row 0; first error: INVALID_INPUT, We can't save this record because the “Sb Email Log Template Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: email template id not found: the account\n Error ID: x: [] 18 characters true"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "L lead and account Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Sb Email Log Template Record” process failed. Give your Salesforce admin these details. WhatId is not available with saveAsActivity for sending emails to Leads.\n Error ID: x: []"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "M mute, no related Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Sb Email Log Template Record” process failed. Give your Salesforce admin these details. The target object's email address \"null\" is not valid\n Error ID: x: []"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "N render fails Insert failed. First exception on row 0; first error: EMAIL_TEMPLATE_PROCESSING_ERROR, We can't save this record because the “Sb Email Log Template Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: We don't recognize the field prefix Account. Associate a record that matches the prefix or update the template to remove the merge field from the body, subject, or letterhead.\n Error ID: x: []"
+    }
+  ],
+  "exception": null
+}

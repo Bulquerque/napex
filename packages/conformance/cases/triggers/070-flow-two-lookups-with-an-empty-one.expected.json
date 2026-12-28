@@ -1,0 +1,143 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-full string out hop-parent number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-full number out null number 7.0 flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-full flag out null number null flag true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-full formula out hop-parent number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-full isnull out not null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-full text out [hop-parent][7][true] number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-second string out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-second number out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-second flag out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-second formula out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-second isnull out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-second text out [][][] number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-first string out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-first number out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-first flag out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-first formula out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-first isnull out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-first text out [][][] number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-missing string out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-missing number out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-missing flag out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-missing formula out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-missing isnull out null number null flag null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "hop-missing text out [][][] number null flag null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "full record hop-parent 7 true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "second record System.DmlException Insert failed. First exception on row 0; first error: INVALID_TYPE_ON_FIELD_IN_RECORD, Flag: value not of required type: : [Flag__c]"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "first record System.DmlException Insert failed. First exception on row 0; first error: INVALID_TYPE_ON_FIELD_IN_RECORD, Flag: value not of required type: : [Flag__c]"
+    }
+  ],
+  "exception": null
+}

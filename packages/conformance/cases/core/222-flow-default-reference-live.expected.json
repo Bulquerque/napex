@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "oCopyEarly a"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "oMergeEarly a"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "oCutEarly 3.0"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "vSrc b"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "vCopy b"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "vMerge b"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "vKeep kept"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "vHop b"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "vHalf 3.5"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "vCut 4.0"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "vIn changed"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "vInCopy changed"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "vCycleA set"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "vCycleB set"
+    }
+  ],
+  "exception": null
+}

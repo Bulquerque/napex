@@ -1,13 +1,14 @@
 // Flow runner: resources, reading and writing what a flow names: its variables, `$Record` and `$Record__Prior` fields, and the literal values of a `value` node.
 
-import type { XmlNode } from '@napex/schema';
-import { Decimal, boolean, decimal, fieldValue, findField, getField, ref, setField, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
+import { childText, type XmlNode } from '@napex/schema';
+import { Decimal, boolean, decimal, findField, findRelationship, getField, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { compileAutomaticRead } from './automatic-output.ts';
 import { compileFlowGlobal, compileLabel, compileUserRole } from './flow-global.ts';
 import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileFormula, compileRelationshipRead, compileTemplate } from './resources.ts';
+import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed } from './resources.ts';
+import { dayOf, writeField } from './field-write.ts';
 
 function pathOf(name: string): { head: string; field?: string; deep: boolean } {
   const parts = name.split('.');
@@ -42,7 +43,22 @@ export function compileRead(b: Build, element: string, name: string): Read {
   if (lower === '$flow') return compileFlowGlobal(element, field);
   if (lower === '$userrole') return compileUserRole(element, field, deep);
   if (lower === '$label') return compileLabel(element, field, deep);
-  if (deep) return (fr) => { throw flowGap(fr, element, `a relationship of ${head} (${name})`); };
+  if (deep) {
+    const el = getRecordsNamed(b, lower);
+    const one = el && childText(el.node, 'storeOutputAutomatically') === 'true' && childText(el.node, 'getFirstRecordOnly') === 'true';
+    const object = one ? childText(el.node, 'object') : undefined;
+    const slot = object ? b.slotNamed(lower) : undefined;
+    if (!object || slot === undefined) return (fr) => { throw flowGap(fr, element, `a relationship of ${head} (${name})`); };
+    const lookup = name.split('.')[1]!.split(':')[0]!;
+    const record = (fr: Frame) => {
+      const v = fr.slots[slot]!;
+      const s = v?.t === 'Ref' ? sobjectOf(v.v) : undefined;
+      if (!s) return null;
+      const key = findRelationship(s.describe, lookup);
+      return key && flowFieldValue(s, key) === null ? null : (v as { v: ApexObject }).v;
+    };
+    return compileRelationshipRead(element, name, { object, record });
+  }
   const formula = !field ? named(b.def.formulas, head) : undefined;
   if (formula) return compileFormula(b, element, formula);
   const template = !field ? named(b.def.textTemplates, head) : undefined;
@@ -83,13 +99,14 @@ export function compileWrite(b: Build, element: string, name: string): Write {
       const s = sobjectOf(fr.record!)!;
       const f = findField(s.describe, field);
       if (!f) throw flowGap(fr, element, `field ${field} of ${head}`);
-      setField(s, f, fieldValue(s.describe, f, v));
+      writeField(s, f, v);
     };
   }
   const slot = b.slotNamed(lower);
   if (slot !== undefined && !field) {
     const number = [...b.def.variables.values()].some((x) => x.name.toLowerCase() === lower && x.dataType === 'Number' && !x.isCollection);
-    return (fr, v) => { fr.slots[slot] = number ? asNumber(v) : v; };
+    const date = [...b.def.variables.values()].some((x) => x.name.toLowerCase() === lower && x.dataType === 'Date' && !x.isCollection);
+    return (fr, v) => { fr.slots[slot] = number ? asNumber(v) : date ? dayOf(v) : v; };
   }
   if (slot !== undefined && !deep) {
     return (fr, v) => {
@@ -97,7 +114,7 @@ export function compileWrite(b: Build, element: string, name: string): Write {
       const s = held?.t === 'Ref' ? sobjectOf(held.v) : undefined;
       const f = s && findField(s.describe, field!);
       if (!s || !f) throw flowGap(fr, element, `assignment to ${name}`);
-      setField(s, f, fieldValue(s.describe, f, v));
+      writeField(s, f, v);
     };
   }
   return (fr) => { throw flowGap(fr, element, `assignment to ${name}`); };

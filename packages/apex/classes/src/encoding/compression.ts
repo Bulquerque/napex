@@ -2,6 +2,7 @@
 
 import { deflateRawSync, inflateRawSync } from 'node:zlib';
 import { ApexException, blobOf, javaHashOrder, blobValue, datetimeValue, defineNativeClasses, integer, nowMs, nullPointer, string, type ApexObject, type NativeContext, type Value } from '@napex/apex-model';
+import { exceptionConstruction } from '../system/exceptions.ts';
 
 interface EntryRecord {
   name: string;
@@ -167,7 +168,7 @@ function lookup(self: Value, name: Value | undefined): EntryRecord | undefined {
 export const compressionClasses = defineNativeClasses({
   name: 'apex-classes/compression',
   register(r) {
-    r.defineClass('ZipException', { namespace: 'compression', superclass: 'Exception' });
+    r.defineClass('ZipException', { namespace: 'compression', ...exceptionConstruction({ has: [[], ['String', 'Exception']], hidden: [['String'], ['Exception']] }) });
     r.defineClass('ZipEntry', {
       namespace: 'Compression',
       instance: {

@@ -1,0 +1,383 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "0 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "1 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "2 [null] System.JSONException: Apex Type unsupported in JSON: Object"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "2 [null,null] System.JSONException: Apex Type unsupported in JSON: Object"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "2 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "3 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "3 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "3 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "4 [null] System.JSONException: Expected Json_Abstracts.Plain but found null at [line:1, column:2]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "4 [null,null] System.JSONException: Expected Json_Abstracts.Plain but found null at [line:1, column:2]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "4 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "5 [null] System.JSONException: Expected List<String> but found null at [line:1, column:2]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "5 [null,null] System.JSONException: Expected List<String> but found null at [line:1, column:2]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "5 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "6 [null] = {null}"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "6 [null,null] = {null}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "6 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "7 [null] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "7 [null,null] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "7 {\"k\":null} = {k=null}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "8 [null] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "8 [null,null] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "8 {\"k\":null} System.JSONException: Expected Json_Abstracts.Plain but found null at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "9 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "9 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "9 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "10 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "10 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "10 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "11 [null] System.JSONException: Expected Map<String,String> but found null at [line:1, column:2]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "11 [null,null] System.JSONException: Expected Map<String,String> but found null at [line:1, column:2]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "11 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "12 [null] System.JSONException: Expected Set<String> but found null at [line:1, column:2]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "12 [null,null] System.JSONException: Expected Set<String> but found null at [line:1, column:2]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "12 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "13 [null] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "13 [null,null] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "13 {\"k\":null} System.JSONException: Expected List<String> but found null at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "14 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "14 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "14 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "15 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "15 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "15 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "16 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "16 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "16 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "17 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "17 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "17 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "18 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "18 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "18 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "19 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "19 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "19 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "20 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "20 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "20 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "21 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "21 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "21 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "22 [null] = (null)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "22 [null,null] = (null, null)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "22 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.JSONException: Expected Json_Abstracts.Plain but found null at [line:1, column:4]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.JSONException: Expected Json_Abstracts.Plain but found null at [line:1, column:9]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "System.JSONException: Expected Json_Abstracts.Plain but found null at [line:1, column:8]"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.TypeException: Cannot deserialize JSON as abstract type: Local"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.TypeException: Cannot deserialize JSON as abstract type: LocalBase"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.TypeException: Cannot deserialize JSON as abstract type: Local"
+    }
+  ],
+  "exception": null
+}

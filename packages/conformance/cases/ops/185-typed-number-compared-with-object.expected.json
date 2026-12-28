@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Integer false true false true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Long false true false true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Double false true false true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Decimal false true false true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "literal false true false true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Integer false true true false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 2"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Long false true true false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1.5"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1.5"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Double false true true false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1.50"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1.50"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Decimal false true true false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "literal false true true false"
+    }
+  ],
+  "exception": null
+}

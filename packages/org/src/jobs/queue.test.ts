@@ -22,6 +22,7 @@ function fakeRunner(throwing: string[] = []) {
     newObject: instance,
     emptyListLike: () => instance('List'),
     stackTrace: () => '',
+    keptTraceFromEnqueue: () => false,
     call: (target, method) => {
       const name = (target as { v: { type: { name: string } } }).v.type.name;
       ran.push(`${name}.${method}`);
@@ -41,9 +42,9 @@ describe('running the queue', () => {
   it('runs a scheduled job after the others, and the jobs a job queues', () => {
     const { host, run, ran } = fakeRunner();
     put(host, 'scheduled', ran);
-    enqueue(host, { kind: 'queueable', name: 'first', run: (at) => void (ran.push(`running ${at.run.jobs.running}`), put(at, 'future', ran)) });
+    enqueue(host, { kind: 'queueable', name: 'first', run: (at) => void (ran.push(`running ${at.run.jobs.running}`), put(at, 'batch', ran)) });
     runQueued(host);
-    expect(ran).toEqual(['running queueable', 'future', 'scheduled']);
+    expect(ran).toEqual(['running queueable', 'batch', 'scheduled']);
     expect(run.jobs.running).toBeNull();
   });
 
@@ -63,7 +64,7 @@ describe('running the queue', () => {
     expect([ran, queued({ host, run, ran })]).toEqual([['first'], []]);
   });
 
-  it('runs 60 jobs that each queue the next, and stops with a Gap at the 61st', () => {
+  it('runs 200 jobs that each queue the next, and stops with a Gap at the 201st', () => {
     const chain = (links: number) => {
       const { host, ran } = fakeRunner();
       const link = (at: JobHost, n: number): void =>
@@ -71,12 +72,12 @@ describe('running the queue', () => {
       link(host, 1);
       return { run: () => runQueued(host), ran };
     };
-    const recorded = chain(60);
+    const recorded = chain(200);
     recorded.run();
-    expect(recorded.ran).toHaveLength(60);
+    expect(recorded.ran).toHaveLength(200);
     const endless = chain(Infinity);
-    expect(endless.run).toThrow('more than 60 jobs that each queue the next in a test');
-    expect(endless.ran).toHaveLength(60);
+    expect(endless.run).toThrow('more than 200 jobs that each queue the next in a test');
+    expect(endless.ran).toHaveLength(200);
   });
 
   it('runs a Queueable through the runner and completes its row', () => {

@@ -46,6 +46,8 @@ export function parseDecimal(text: string): Decimal {
   return new Decimal(base.unscaled, base.scale - exp);
 }
 
+const bare = (name: string) => name.toLowerCase().replace(/^system\./, '');
+
 const OBJECT: ApexType = { name: 'Object', args: [] };
 const STRING: ApexType = { name: 'String', args: [] };
 
@@ -90,16 +92,57 @@ function shapeError(ctx: NativeContext, n: Node, expected: ApexType, top: () => 
       found = `"${n.v}" at `;
       break;
     case 'num':
+    case 'null':
       found = 'null at ';
       break;
     case 'bool':
       found = `${n.v} at `;
       break;
-    default:
-      throw new NotImplementedError('a shape error at this value', ctx.loc);
   }
-  return jsonError(`Expected ${formatType(expected)} but found ${found}${where}`);
+  return jsonError(`Expected ${shapeName(ctx, expected)} but found ${found}${where}`);
 }
+
+const PLATFORM_INTERFACES = new Map(
+  ['System.Callable', 'System.Comparable', 'System.Finalizer', 'System.HttpCalloutMock', 'System.Iterable', 'System.Iterator', 'System.Queueable', 'System.Schedulable', 'Database.Batchable'].map((name) => [bare(name), name]),
+);
+const NULL_WANTS_AN_OBJECT = new Map(['Invocable.Action.Result', 'Invocable.Action.Error', 'Exception', 'System.Type', 'System.Pattern', 'System.AsyncOptions'].map((name) => [bare(name), name]));
+const NULL_IS_UNSUPPORTED = new Map(['System.HttpRequest', 'System.SelectOption', 'System.Savepoint', 'Schema.SObjectType'].map((name) => [bare(name), name]));
+NULL_IS_UNSUPPORTED.set('sobjecttype', 'Schema.SObjectType');
+const NULL_STAYS = new Set(['string', 'integer', 'long', 'decimal', 'double', 'boolean', 'date', 'datetime', 'time', 'id', 'blob', 'sobject']);
+
+const bareName = (t: ApexType) => bare(t.name);
+const isCollection = (t: ApexType) => ['list', 'set', 'map'].includes(bareName(t));
+
+function abstractName(ctx: NativeContext, type: ApexType): string | undefined {
+  const user = ctx.userClass(type);
+  if (user) return user.abstract ? user.name : undefined;
+  return PLATFORM_INTERFACES.get(bareName(type));
+}
+
+function shapeName(ctx: NativeContext, type: ApexType): string {
+  if (type.args.length && isCollection(type)) return `${type.name}<${type.args.map((a) => shapeName(ctx, a)).join(',')}>`;
+  const platform = PLATFORM_INTERFACES.get(bareName(type)) ?? NULL_WANTS_AN_OBJECT.get(bareName(type));
+  return (!ctx.userClass(type) && platform) || formatType(type);
+}
+
+function nullElement(ctx: NativeContext, n: Node, type: ApexType): Value {
+  const name = bareName(type);
+  if (name === 'object') throw unsupportedType('Object');
+  if (isCollection(type) || ctx.userClass(type) || PLATFORM_INTERFACES.has(name) || NULL_WANTS_AN_OBJECT.has(name)) throw shapeError(ctx, n, type, malformedObject);
+  const unsupported = NULL_IS_UNSUPPORTED.get(name);
+  if (unsupported) throw unsupportedType(unsupported);
+  if (NULL_STAYS.has(name) || ctx.sobject(type.name) || ctx.enumType(type.name)) return null;
+  throw new NotImplementedError(`JSON.deserialize of null into a List, Set or Map of ${formatType(type)}`, ctx.loc);
+}
+
+const member = (ctx: NativeContext, n: Node, type: ApexType, strict: boolean): Value => (n.k === 'null' ? nullElement(ctx, n, type) : typed(ctx, n, type, strict));
+
+function refuseAbstract(ctx: NativeContext, n: Node, type: ApexType, name: string): never {
+  if (n.lead && n.k !== 'obj') throw shapeError(ctx, n, type, malformedObject);
+  throw new ApexException('System.TypeException', `Cannot deserialize JSON as abstract type: ${name}`);
+}
+
+const unsupportedType = (name: string) => jsonError(`Apex Type unsupported in JSON: ${name}`);
 
 const malformedObject = () => jsonError("Malformed JSON: Expected '{' at the beginning of object");
 
@@ -139,13 +182,13 @@ export function typed(ctx: NativeContext, n: Node, type: ApexType, strict: boole
 
 function typedValue(ctx: NativeContext, n: Node, type: ApexType, strict: boolean): Value {
   if (n.k === 'null') return null;
-  const name = type.name.toLowerCase().replace(/^system\./, '');
+  const name = bareName(type);
   const unsupported = (): never => {
     throw new NotImplementedError(`JSON.deserialize of ${n.k === 'obj' ? 'an object' : n.k === 'arr' ? 'an array' : `a ${n.k}`} into ${formatType(type)}`, ctx.loc);
   };
   switch (name) {
     case 'object':
-      throw jsonError('Apex Type unsupported in JSON: Object');
+      throw unsupportedType('Object');
     case 'finalizercontext':
       if (n.k !== 'obj') return unsupported();
       throw new ApexException('System.TypeException', 'Cannot deserialize JSON as abstract type: System.FinalizerContext');
@@ -189,10 +232,11 @@ function typedValue(ctx: NativeContext, n: Node, type: ApexType, strict: boolean
         return unsupported();
       }
       const out = ctx.construct(type, []);
-      for (const x of n.items) ctx.call(out, 'add', [typed(ctx, x, type.args[0] ?? OBJECT, strict)]);
+      for (const x of n.items) ctx.call(out, 'add', [member(ctx, x, type.args[0] ?? OBJECT, strict)]);
       return out;
     }
     case 'map': {
+      if (n.k === 'arr' && !n.lead) throw jsonError("Malformed JSON: Expected '{' at the beginning of Map");
       if (n.k !== 'obj') return unsupported();
       const keyType = (type.args[0]?.name ?? '').toLowerCase();
       if (!['string', 'id', 'integer'].includes(keyType)) return unsupported();
@@ -202,10 +246,12 @@ function typedValue(ctx: NativeContext, n: Node, type: ApexType, strict: boolean
         throw jsonError(`For input string: "${k}" at [line:1, column:2]`);
       };
       const out = ctx.construct(type, []);
-      for (const [i, [k, v]] of [...n.entries].entries()) ctx.call(out, 'put', [keyType === 'integer' ? integerKey(k, i === 0) : string(k), typed(ctx, v, type.args[1] ?? OBJECT, strict)]);
+      for (const [i, [k, v]] of [...n.entries].entries()) ctx.call(out, 'put', [keyType === 'integer' ? integerKey(k, i === 0) : string(k), member(ctx, v, type.args[1] ?? OBJECT, strict)]);
       return out;
     }
   }
+  const abstract = abstractName(ctx, type);
+  if (abstract !== undefined) return refuseAbstract(ctx, n, type, abstract);
   const dbResult = deserializeDatabaseResult(ctx, n, type);
   if (dbResult !== undefined) return dbResult;
   const approvalResult = deserializeApprovalResult(ctx, n, type);
@@ -225,15 +271,13 @@ function typedValue(ctx: NativeContext, n: Node, type: ApexType, strict: boolean
   for (const [k, v] of n.entries) {
     const f = fields.find((x) => x.name.toLowerCase() === k.toLowerCase());
     if (!f || f.transient) {
-      if (strict) throw jsonError(`Unknown field: ${simpleName(type)}.${k}`);
+      if (strict) throw jsonError(`Unknown field: ${ctx.userClass(type)!.name}.${k}`);
       continue;
     }
     f.set(typed(ctx, v, f.type, strict));
   }
   return obj;
 }
-
-const simpleName = (t: ApexType) => t.name.slice(t.name.lastIndexOf('.') + 1);
 
 export function typeOf(ctx: NativeContext, t: Value): ApexType {
   const denoted = t?.t === 'Ref' ? denotedType(t.v) : undefined;

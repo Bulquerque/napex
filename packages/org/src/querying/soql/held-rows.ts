@@ -1,8 +1,8 @@
 // The rows a query cursor holds: their Ids and order stay as the cursor was made, and their values are read at each fetch, whether or not they still match the WHERE. A deleted row is left out, and a page goes past it. Only the user who made it may fetch, and a fetch checks no access again (cases soql/482-484, 491, tests/Tst_CursorAccess).
 
-import { ApexException, NotImplementedError, sobjectOf, type ApexObject, type Query } from '@napex/apex-model';
+import { ApexException, NotImplementedError, isCustomMetadata, sobjectOf, type ApexObject, type Query } from '@napex/apex-model';
 import { runningUserId, type OrgRun, type StoredRecord } from '../../records/index.ts';
-import type { Asking, Querier } from '../querier.ts';
+import { asking, type Asking, type Querier } from '../querier.ts';
 import { rowsById } from '../views/computed-views.ts';
 import { isAggregate } from './group.ts';
 import { describeOf } from './paths.ts';
@@ -24,6 +24,7 @@ export interface HeldPage {
 
 export function holdRows(run: OrgRun, querier: Querier, q: Query): HeldQuery {
   refuseForCursor(q);
+  if (isCustomMetadata(describeOf(asking(run, querier), q.from))) throw new ApexException('System.QueryException', 'External Objects cannot be used in Cursor Queries');
   const ids = query(run, querier, q).rows.map((row) => {
     const id = sobjectOf(row)!.fields.get('id')?.value;
     if (id?.t !== 'String') throw new NotImplementedError('a cursor over rows with no Id', querier.loc);

@@ -5,3 +5,4 @@ export { jobHost } from './apex-job-host.ts';
 export { jobRunner } from './job-runner.ts';
 export { saveHost } from './apex-save-host.ts';
 export { entriesOf, flowHost } from './flow-host.ts';
+export type { QueuedCopy } from './queued-copy.ts';

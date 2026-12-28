@@ -6,7 +6,7 @@ export { recordNamedById, saveChecked } from './checks/save-access.ts';
 export type { DuplicateFound } from './order-of-execution/types.ts';
 export { type Checked, dropLookups, findDuplicates, givenToCheck, matchRecordQuery, storedToCheck } from './duplicates/duplicate-search.ts';
 export * from './email/index.ts';
-export { deliverEvents, deliverBeforeFlows, enqueueEvent, publishWithCallback, queuedEvents, subscriberContext, unrunEvents, type PublishCallback, type SubscriberContext } from './platform-events/event-bus.ts';
+export { deliverEvents, deliverBeforeFlows, enqueueEvent, publishWithCallback, queuedEvents, subscriberContext, setResumeCheckpoint, subscriberCount, unrunEvents, type PublishCallback, type SubscriberContext } from './platform-events/event-bus.ts';
 export { merge, type Merged } from './merge.ts';
 export { PLATFORM } from './objects/index.ts';
 export { ROLE_GROUP_TYPES } from './objects/setup-objects.ts';

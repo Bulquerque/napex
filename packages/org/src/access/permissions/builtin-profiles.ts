@@ -18,6 +18,8 @@ const grant = (ops: string): ObjectGrant => ({ read: ops.includes('r'), create: 
 
 const SETUP_OBJECTS = ['apexclass', 'apextrigger', 'apexpage', 'flowdefinitionview', 'asyncapexjob', 'profile', 'document'];
 
+const UNREADABLE_LOOKUP_TARGETS = ['assetwarranty', 'dandbcompany', 'externaldatasource', 'individual', 'location', 'operatinghours', 'seller'];
+
 const MINIMUM_ACCESS: BuiltInProfile = {
   name: 'Minimum Access',
   objects: new Map<string, ObjectGrant>([
@@ -25,6 +27,7 @@ const MINIMUM_ACCESS: BuiltInProfile = {
     ['task', grant('r')],
     ['event', grant('r')],
     ['accountbrand', grant('')],
+    ...UNREADABLE_LOOKUP_TARGETS.map((o): [string, ObjectGrant] => [o, grant('')]),
   ]),
   standardFields: false,
   gapUnlisted: false,

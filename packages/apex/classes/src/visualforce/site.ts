@@ -1,6 +1,7 @@
 // Site and Network outside a site or community (site/100-104, tests/Tst_SiteOutsideSite). Anonymous Apex is refused; a test method gets null.
 
 import { ApexException, boolean, defineNativeClasses, string, type ApexObject, type NativeContext, type Value } from '@napex/apex-model';
+import { exceptionConstruction } from '../system/exceptions.ts';
 import { hasCommunitySite } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
 
@@ -92,9 +93,7 @@ export const siteClasses = defineNativeClasses({
     });
     r.defineClass('Site.ExternalUserCreateException', {
       namespace: 'System',
-      superclass: 'Exception',
-      exactConstructors: true,
-      constructors: [],
+      ...exceptionConstruction({ has: [], hidden: [[], ['String'], ['Exception'], ['String', 'Exception']] }),
       instance: {
         getDisplayMessages: {
           params: [],

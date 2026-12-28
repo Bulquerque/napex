@@ -15,7 +15,7 @@ import { lacksMethod } from '../references/unknown-methods.ts';
 import { refusesInstanceThroughType, refusesStaticThroughValue } from '../references/wrong-receiver.ts';
 import { chooseAt } from '../types/user-overloads.ts';
 import { exceptionBase } from '../classes/declarations.ts';
-import { classType, enumName, fullNativeName, nativeNamed, parseSig } from '../types/typing.ts';
+import { classType, enumName, fullNativeName, nativeNamed, parseSig, argumentAssignable } from '../types/typing.ts';
 
 export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
   ck.choices.delete(e);
@@ -240,7 +240,7 @@ function candidates(ck: Checker, cls: UserClass, name: string, withInterfaces: b
 }
 
 const fitting = (ck: Checker, cands: Candidate[], args: StaticType[]): Candidate[] =>
-  cands.filter((c) => c.m.params.length === args.length && c.m.params.every((p, i) => !refusesObject(args[i]!, ck.resolveRef(p.type, c.owner)) && ck.assignable(args[i]!, ck.resolveRef(p.type, c.owner)) !== 'no'));
+  cands.filter((c) => c.m.params.length === args.length && c.m.params.every((p, i) => !refusesObject(args[i]!, ck.resolveRef(p.type, c.owner)) && argumentAssignable(ck, args[i]!, ck.resolveRef(p.type, c.owner)) !== 'no'));
 
 const refusesObject = (arg: StaticType, param: StaticType): boolean => isNamed(arg, 'Object') && (isPrimitive(param) || isTextOrId(param));
 
@@ -264,7 +264,7 @@ function ambiguous(ck: Checker, fits: Candidate[], args: StaticType[]): boolean 
   if (fits.length < 2) return false;
   const params = (c: Candidate) => c.m.params.map((p) => ck.resolveRef(p.type, c.owner));
   const all = fits.map(params);
-  if (!fits.every((c, k) => all[k]!.every((p, i) => isTextAndId(args[i]!, p) || ck.assignable(args[i]!, p) === 'yes'))) return false;
+  if (!fits.every((c, k) => all[k]!.every((p, i) => isTextAndId(args[i]!, p) || argumentAssignable(ck, args[i]!, p) === 'yes'))) return false;
   const isObject = (c: Candidate, i: number) => isNamed(all[fits.indexOf(c)]![i]!, 'Object');
   const rank = (x: Candidate, y: Candidate): Rank[] => {
     const xs = all[fits.indexOf(x)]!;

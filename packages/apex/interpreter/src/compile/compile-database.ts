@@ -7,8 +7,10 @@ import { NotImplementedError, type Value } from '@napex/apex-model';
 import { after, probeOf } from '../coverage/probes.ts';
 import { bindsOf } from '../database/soql-binds.ts';
 import { block } from './compile-statements.ts';
+import { declaredTypeOf } from '../types/static-types.ts';
+import { linked } from './compiled.ts';
 import { compileExpr } from './compile.ts';
-import { dml, runAs } from '../database/dml-statements.ts';
+import { dml, runAs, runAsVersion } from '../database/dml-statements.ts';
 import { nested } from '../calls/frames.ts';
 import { runQuery } from '../database/soql.ts';
 import { searchOf } from '../database/sosl.ts';
@@ -16,10 +18,11 @@ import { searchOf } from '../database/sosl.ts';
 export function runAsStmt(b: Build, s: A.RunAsStmt): Exec {
   const user = after(compileExpr(b, s.args[0]!), probeOf(b, s));
   const body = block(b, s.body);
+  const isVersion = linked(b, (program, owner, script) => declaredTypeOf(program, s.args[0]!, owner, b, script) === 'version');
   return (rt, f) => {
     const v = user(rt, f);
     rt.at(s.loc);
-    return runAs(rt, v, s.loc, () => body(rt, f));
+    return isVersion(rt, f) ? runAsVersion(rt, v, () => body(rt, f)) : runAs(rt, v, s.loc, () => body(rt, f));
   };
 }
 

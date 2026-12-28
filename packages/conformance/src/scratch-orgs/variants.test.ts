@@ -3,9 +3,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { openStandardSchema, unreadSettings, type OrgSettings } from '@napex/schema';
-import { CONFORMANCE_API_VERSION, VARIANTS_DIR, checkCase, listCases, parseCaseHeader, prepareOrg, switchXml, unswitchOrg, variantNames, variantSettings, type OrgIo, type Switch } from '@napex/conformance';
+import { CONFORMANCE_API_VERSION, VARIANTS_DIR, checkCase, listCases, parseCaseHeader, prepareOrg, switchFiles, unswitchOrg, variantNames, variantSettings, type OrgIo, type Switch } from '@napex/conformance';
 
-const DEFAULTS: OrgSettings = { personAccounts: false, multiCurrency: false, enhancedEmail: true, contactsToMultipleAccounts: false, productSchedules: false, leadConvertRequiresValidation: true };
+const DEFAULTS: OrgSettings = { personAccounts: false, multiCurrency: false, enhancedEmail: true, contactsToMultipleAccounts: false, productSchedules: false, leadConvertRequiresValidation: true, middleNames: false, nameSuffixes: false };
 
 function fixture() {
   const root = mkdtempSync(join(tmpdir(), 'variants-test-'));
@@ -117,11 +117,15 @@ describe('the recorder', () => {
   });
 
   it('writes the Settings metadata that switches a setting', () => {
-    expect(switchXml({ setting: 'productSchedules', value: true })).toEqual({
-      type: 'Product',
-      xml: expect.stringContaining('<enableQuantitySchedule>true</enableQuantitySchedule>'),
-    });
-    expect(switchXml({ setting: 'enhancedEmail', value: false }).type).toBe('EmailAdministration');
+    expect(switchFiles([{ setting: 'productSchedules', value: true }])).toEqual([{ type: 'Product', xml: expect.stringContaining('<enableQuantitySchedule>true</enableQuantitySchedule>') }]);
+    expect(switchFiles([{ setting: 'enhancedEmail', value: false }])[0]!.type).toBe('EmailAdministration');
+  });
+
+  it('writes two settings of one type into one file', () => {
+    const files = switchFiles([{ setting: 'middleNames', value: true }, { setting: 'nameSuffixes', value: false }]);
+    expect(files.map((f) => f.type)).toEqual(['Name']);
+    expect(files[0]!.xml).toContain('<enableMiddleName>true</enableMiddleName>');
+    expect(files[0]!.xml).toContain('<enableNameSuffix>false</enableNameSuffix>');
   });
 });
 

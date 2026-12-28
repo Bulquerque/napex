@@ -1,13 +1,13 @@
 // Interpreter: value semantics — `+` with toString(), equality, hashCode, String.valueOf, truthiness.
 
 import type { Run } from '../run/run.ts';
-import { NotImplementedError, defaultObjectString, nullPointer, string, toApexString, sameSecond, blobOf, type Value, javaHash, enumConstant, nullArgumentAt, sameBoxed, denotedType, formatType, type ApexObject } from '@napex/apex-model';
+import { holdsNaN, NotImplementedError, defaultObjectString, nullPointer, string, toApexString, sameSecond, blobOf, type Value, javaHash, enumConstant, nullArgumentAt, sameBoxed, denotedType, formatType, sobjectOf, type ApexObject } from '@napex/apex-model';
 import { binary, isNumber, looseEquals } from './ops.ts';
 import { typeOf } from './literals.ts';
 import { classOf, enumName, hasPlainName, isException } from '../program/classes.ts';
 import { stubString } from '../calls/stubs.ts';
 import { nativeMethod, callNative, invoke } from '../calls/frames.ts';
-import { findByArity } from '../program/dispatch.ts';
+import { findByArity, findEqualsObject } from '../program/dispatch.ts';
 
 export function arith(rt: Run, op: '+' | '-' | '*' | '/', a: Value, b: Value): Value {
   if (op === '+' && (a?.t === 'String' || b?.t === 'String')) return string(stringify(rt, a) + stringify(rt, b));
@@ -20,6 +20,27 @@ export function equals(rt: Run, a: Value, b: Value): boolean {
   if (b.t === 'String' && enumConstant(a.v)) return false;
   return (sameSecond(a, b) === undefined ? equalsMethod(rt, a, b) : undefined) ?? looseEquals(a, b);
 }
+
+export function numberObjectEquals(rt: Run, a: Value, b: Value): boolean | undefined {
+  const other = isNumber(a) && b?.t === 'Ref' ? b : isNumber(b) && a?.t === 'Ref' ? a : undefined;
+  if (other?.t !== 'Ref') return undefined;
+  const cls = classOf(rt.program, other.v);
+  if (!cls && !isRecordedBesideNumbers(rt, other.v)) throw new NotImplementedError(`== between a number and a ${typeOf(other)}`, rt.here);
+  const own = cls && other === a && findEqualsObject(rt.program, cls);
+  return own ? truthy(rt, invoke(rt, own.m, [b], own.owner, other.v)) : false;
+}
+
+const RECORDED_BESIDE_NUMBERS = new Set(
+  [
+    'List Set Map Date Datetime Time Blob Type SelectOption Version HttpRequest HttpResponse PageReference Url Pattern Matcher UUID TimeZone',
+    'System.Location SObjectType SObjectField Schema.DescribeSObjectResult Schema.DescribeFieldResult Schema.PicklistEntry Schema.RecordTypeInfo',
+    'Schema.ChildRelationship Database.SaveResult Database.Error Database.QueryLocator Savepoint JSONGenerator JSONParser XmlStreamWriter',
+    'dom.Document RestRequest RestResponse SingleEmailMessage',
+  ].flatMap((line) => line.split(' ')),
+);
+
+const isRecordedBesideNumbers = (rt: Run, obj: ApexObject): boolean =>
+  RECORDED_BESIDE_NUMBERS.has(obj.type.name) || !!sobjectOf(obj) || !!enumConstant(obj) || rt.program.natives.findClass(obj.type.name)?.superclass === 'Exception';
 
 export function equalsMethod(rt: Run, a: Value, b: Value): boolean | undefined {
   if (a?.t !== 'Ref') return undefined;
@@ -41,12 +62,13 @@ export function systemEquals(rt: Run, a: Value, b: Value): boolean {
   if (a.t === 'Double' && isNumber(b)) return Object.is(a.v, b.t === 'Decimal' ? b.v.toNumber() : Number(b.v));
   if (a.t === 'String' && b.t === 'String' && differByCapitals(a.v, b.v)) throw new NotImplementedError('System.equals of texts equal in capitals only', rt.here);
   refuseUnrecorded(rt, a, 'equals', [b]);
+  if (holdsNaN(a) || holdsNaN(b)) return holdsNaN(a) && holdsNaN(b);
   return sameBoxed(a, b) ?? equals(rt, a, b);
 }
 
 export function systemHashCode(rt: Run, v: Value): number {
   if (v === null) throw nullArgumentAt(1);
-  if (v.t === 'Decimal') return javaDoubleHash(v.v.toNumber());
+  if (v.t === 'Decimal') return javaDoubleHash(holdsNaN(v) ? NaN : v.v.toNumber());
   refuseUnrecorded(rt, v, 'hashCode', []);
   const type = v.t === 'Ref' ? denotedType(v.v) : undefined;
   if (type && !hasPlainName(rt.program, type)) throw new NotImplementedError(`System.hashCode of the Type ${formatType(type)}`, rt.here);
@@ -105,6 +127,7 @@ export function hashCode(rt: Run, v: Value): number {
     case 'Double':
       return javaDoubleHash(v.v);
     case 'Decimal':
+      if (holdsNaN(v)) return javaDoubleHash(NaN);
       return (Math.imul(31, javaBigIntegerHash(v.v.unscaled)) + v.v.scale) | 0;
     case 'Ref': {
       const constant = enumConstant(v.v);

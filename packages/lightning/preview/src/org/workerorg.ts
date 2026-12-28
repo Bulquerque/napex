@@ -7,7 +7,7 @@ import type { Given, OrgEvents, PreviewOrg, Question, Reply, RunningApex } from 
 
 export type ToWorker<Q extends Question> = { run: number; question: Q; given: Given<Q> };
 
-export type FromWorker = { run: number; job: true } | ({ run: number; job?: never; pending: boolean; jobs?: JobReport[] } & ({ reply: unknown } | { failed: string }));
+export type FromWorker = { run: number; pending: boolean; jobs?: JobReport[] } & ({ reply: unknown } | { failed: string });
 
 export interface OrgSource {
   module: string;
@@ -33,7 +33,6 @@ interface Current extends Request {
   run: number;
   stopped?: string;
   timers: NodeJS.Timeout[];
-  deadline?: NodeJS.Timeout;
 }
 
 const HEAP_MB = 1536;
@@ -56,6 +55,7 @@ const ASKED: { [Q in Question]: { what(...given: Given<Q>): string; unanswered(m
 
 export function workerOrg(source: OrgSource, { slowAfter = 3000, limit = 60_000, grace = 3000 }: OrgTimes = {}): PreviewOrg {
   const flag = new Int32Array(new SharedArrayBuffer(4));
+  const started = new BigInt64Array(new SharedArrayBuffer(8));
   let events: OrgEvents = { running: () => {}, lost: () => {}, jobs: () => {} };
   let worker: Worker | undefined;
   const queue: Request[] = [];
@@ -67,13 +67,12 @@ export function workerOrg(source: OrgSource, { slowAfter = 3000, limit = 60_000,
 
   const start = (): Worker => {
     const made = new Worker(new URL(`./orgworker${extname(import.meta.url)}`, import.meta.url), {
-      workerData: { module: source.module, data: source.data, flag },
+      workerData: { module: source.module, data: source.data, flag, started },
       ...(source.execArgv && { execArgv: source.execArgv }),
       resourceLimits: { stackSizeMb: 256, maxOldGenerationSizeMb: HEAP_MB },
     });
     made.on('message', (answer: FromWorker) => {
       if (made !== worker || current?.run !== answer.run) return;
-      if (answer.job) return void (current.stopped ?? limitFrom(current));
       pending = answer.pending;
       const request = finish()!;
       if (answer.jobs?.length) events.jobs(withReason(answer.jobs, request.stopped) as JobReport[]);
@@ -118,10 +117,14 @@ export function workerOrg(source: OrgSource, { slowAfter = 3000, limit = 60_000,
     next();
   }
 
-  function limitFrom(request: Current): void {
-    clearTimeout(request.deadline);
-    request.deadline = setTimeout(() => stop(request.run, `stopped after ${Math.round(limit / 1000)} seconds`), limit);
-    request.timers.push(request.deadline);
+  function stopAtLimit(request: Current, wait: number): void {
+    request.timers.push(
+      setTimeout(() => {
+        const left = limit - Number(process.hrtime.bigint() - Atomics.load(started, 0)) / 1e6;
+        if (left > 0) stopAtLimit(request, left);
+        else stop(request.run, `stopped after ${Math.round(limit / 1000)} seconds`);
+      }, wait),
+    );
   }
 
   function next(): void {
@@ -133,7 +136,8 @@ export function workerOrg(source: OrgSource, { slowAfter = 3000, limit = 60_000,
     current = made;
     worker ??= start();
     made.timers.push(setTimeout(() => show({ run, what: made.what, since: Date.now() - slowAfter }), slowAfter));
-    limitFrom(made);
+    Atomics.store(started, 0, process.hrtime.bigint());
+    stopAtLimit(made, limit);
     worker.postMessage({ run, question: made.question, given: made.given });
   }
 

@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Cycle detected. Multiple references to "
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "39"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Cycle detected. Multiple references to aaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "138"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Cycle detected. Multiple references to aaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "139"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Cycle detected. Multiple references to ...abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "139"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Cycle detected. Multiple references to ...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaend"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "139"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Cycle detected. Multiple references to line\none"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "47"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Cycle detected. Multiple references to null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "43"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Cycle detected. Multiple references to Tagged:[tags={(already output)}]"
+    }
+  ],
+  "exception": null
+}

@@ -10,13 +10,12 @@ export interface ProjectFlags extends UserFlags {
   settings?: Partial<Record<OrgSetting, boolean>>;
   currency?: string;
   defaultDuplicateRules?: boolean;
-  middleNames?: boolean;
   packages?: string[];
   fakes?: string;
   keyPrefixes?: Record<string, string>;
 }
 
-const SWITCHABLE: readonly OrgSetting[] = ['enhancedEmail', 'productSchedules'];
+const SWITCHABLE: readonly OrgSetting[] = ['enhancedEmail', 'middleNames', 'nameSuffixes', 'productSchedules'];
 
 export function settingsWithFlags(base: OrgSettings, given: ProjectFlags['settings']): OrgSettings {
   const out = { ...base };

@@ -1,0 +1,858 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Id=set (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Id=set (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Id=set (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Name=Sb Else (Id, Name)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Name=Sb Deal (Id, Name)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Name=the case number (Id, Name)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Type=Account (Id, Type)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Type=Opportunity (Id, Type)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Type=Case (Id, Type)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign FirstName=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign FirstName=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign FirstName=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign LastName=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign LastName=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign LastName=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Title=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Title=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Title=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Email=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Email=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Email=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Phone=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Phone=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Phone=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign NameOrAlias=Sb Else (Id, NameOrAlias)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign NameOrAlias=Sb Deal (Id, NameOrAlias)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign NameOrAlias=the case number (Id, NameOrAlias)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Alias=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Alias=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Alias=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Username=Sb Else (Id, Username)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Username=Sb Deal (Id, Username)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign Username=the case number (Id, Username)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign IsActive=false (Id, IsActive)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign IsActive=false (Id, IsActive)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign IsActive=false (Id, IsActive)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign ProfileId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign ProfileId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign ProfileId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign UserRoleId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign UserRoleId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign UserRoleId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign RecordTypeId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign RecordTypeId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign RecordTypeId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign LastViewedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign LastViewedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign LastViewedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign LastReferencedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign LastReferencedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Campaign LastReferencedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Id=set (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Id=set (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Name=Sb Custom (Id, Name)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Name=Sb Campaign (Id, Name)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Type=Sb_Parent__c (Id, Type)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Type=Campaign (Id, Type)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account FirstName=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account FirstName=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account LastName=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account LastName=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Title=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Title=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Email=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Email=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Phone=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Phone=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account NameOrAlias=Sb Custom (Id, NameOrAlias)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account NameOrAlias=Sb Campaign (Id, NameOrAlias)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Alias=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Alias=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Username=Sb Custom (Id, Username)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account Username=Sb Campaign (Id, Username)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account IsActive=false (Id, IsActive)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account IsActive=false (Id, IsActive)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account ProfileId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account ProfileId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account UserRoleId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account UserRoleId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account RecordTypeId=set (Id, RecordTypeId)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account RecordTypeId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account LastViewedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account LastViewedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account LastReferencedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "What Account LastReferencedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead Id=set (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead Name=Ada Byron (Id, Name)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead Type=Contact (Id, Type)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead FirstName=Ada (FirstName, Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead LastName=Byron (Id, LastName)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead Title=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead Email=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead Phone=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead NameOrAlias=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead Alias=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead Username=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead IsActive=false (Id, IsActive)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead ProfileId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead UserRoleId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead RecordTypeId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead LastViewedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Lead LastReferencedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact Id=set (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact Name=Grace Hopper (Id, Name)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact Type=Lead (Id, Type)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact FirstName=Grace (FirstName, Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact LastName=Hopper (Id, LastName)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact Title=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact Email=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact Phone=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact NameOrAlias=Navy (Id, NameOrAlias)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact Alias=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact Username=Navy (Id, Username)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact IsActive=false (Id, IsActive)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact ProfileId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact UserRoleId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact RecordTypeId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact LastViewedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Who Contact LastReferencedDate=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group Id=the user (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group Name=the user (Id, Name)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group Type=User (Id, Type)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group FirstName=the user (FirstName, Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group LastName=the user (Id, LastName)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group Title=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group Email=the user (Email, Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group Phone=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group NameOrAlias=the user alias (Id, NameOrAlias)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group Alias=the user (Alias, Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group Username=the user (Id, Username)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group IsActive=the user (Id, IsActive)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group ProfileId=the user (Id, ProfileId)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group UserRoleId=null (Id)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Owner Group RecordTypeId=null (Id)"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "dotted What.Phone A-account:null, B-opportunity:null, C-case:null, D-contact:none, E-lead:none, F-custom:null, G-campaign:null"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "where What.Phone 0"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "dotted What.Username A-account:Sb Else, B-opportunity:Sb Deal, C-case:the case number, D-contact:none, E-lead:none, F-custom:Sb Custom, G-campaign:Sb Campaign"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "where What.Username 5"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "dotted What.IsActive A-account:false, B-opportunity:false, C-case:false, D-contact:none, E-lead:none, F-custom:false, G-campaign:false"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "where What.IsActive 7"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "dotted What.NameOrAlias A-account:Sb Else, B-opportunity:Sb Deal, C-case:the case number, D-contact:none, E-lead:none, F-custom:Sb Custom, G-campaign:Sb Campaign"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "where What.NameOrAlias 5"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "dotted Who.Phone A-account:none, B-opportunity:none, C-case:none, D-contact:null, E-lead:null, F-custom:none, G-campaign:none"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "where Who.Phone 0"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "dotted Who.Email A-account:none, B-opportunity:none, C-case:none, D-contact:null, E-lead:null, F-custom:none, G-campaign:none"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "where Who.Email 0"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "dotted Who.FirstName A-account:none, B-opportunity:none, C-case:none, D-contact:Ada, E-lead:Grace, F-custom:none, G-campaign:none"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "where Who.FirstName 2"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "dotted Who.Title A-account:none, B-opportunity:none, C-case:none, D-contact:null, E-lead:null, F-custom:none, G-campaign:none"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "where Who.Title 0"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "dotted Who.Username A-account:none, B-opportunity:none, C-case:none, D-contact:null, E-lead:Navy, F-custom:none, G-campaign:none"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "where Who.Username 1"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "dotted Who.IsActive A-account:none, B-opportunity:none, C-case:none, D-contact:false, E-lead:false, F-custom:none, G-campaign:none"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "where Who.IsActive 7"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "dotted Who.NameOrAlias A-account:none, B-opportunity:none, C-case:none, D-contact:null, E-lead:Navy, F-custom:none, G-campaign:none"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "where Who.NameOrAlias 1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue Name=Sb Else Queue"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue Type=Queue"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue FirstName=null"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue LastName=null"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue Title=null"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue Email=null"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue Phone=null"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue NameOrAlias=Sb Else Queue"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue Alias=null"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue Username=Sb Else Queue"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue IsActive=true"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue ProfileId=null"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue UserRoleId=null"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "queue RecordTypeId=null"
+    }
+  ],
+  "exception": null
+}

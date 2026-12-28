@@ -1,0 +1,55 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "atTheLimit",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: inside 150/150",
+      "stackTrace": "External entry point\nClass.Tst_RunAsVersionCounts.atTheLimit: line 85, column 1"
+    },
+    {
+      "name": "changesNothing",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: same user true 0/0 | inserted 1/1 | MIXED_DML_OPERATION 2/2 | after 2/2",
+      "stackTrace": "External entry point\nClass.Tst_RunAsVersionCounts.changesNothing: line 40, column 1"
+    },
+    {
+      "name": "mixedAfterTheBlock",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: MIXED_DML_OPERATION 2/2",
+      "stackTrace": "External entry point\nClass.Tst_RunAsVersionCounts.mixedAfterTheBlock: line 111, column 1"
+    },
+    {
+      "name": "mixedWithoutTheBlock",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: MIXED_DML_OPERATION 2/2",
+      "stackTrace": "External entry point\nClass.Tst_RunAsVersionCounts.mixedWithoutTheBlock: line 97, column 1"
+    },
+    {
+      "name": "nested",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: inside 1/0 | after 1/0",
+      "stackTrace": "External entry point\nClass.Tst_RunAsVersionCounts.nested: line 51, column 1"
+    },
+    {
+      "name": "nullVersion",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.NullPointerException Argument 1 cannot be null 0/0",
+      "stackTrace": "External entry point\nClass.Tst_RunAsVersionCounts.nullVersion: line 76, column 1"
+    },
+    {
+      "name": "thrownInside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.TypeException 0/0",
+      "stackTrace": "External entry point\nClass.Tst_RunAsVersionCounts.thrownInside: line 63, column 1"
+    },
+    {
+      "name": "version",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before 0/0 | inside 0/0 | after 0/0",
+      "stackTrace": "External entry point\nClass.Tst_RunAsVersionCounts.version: line 22, column 1"
+    }
+  ]
+}

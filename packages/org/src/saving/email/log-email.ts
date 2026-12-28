@@ -1,8 +1,10 @@
-// A single email a flow logs (Send Email with logEmailOnSend): what the org refuses of its recipient and related record, and the Task, EmailMessage and relations it leaves (cases dml/998, 999, 1000).
+// A single email a flow logs (Send Email with logEmailOnSend): what the org refuses of its recipient and related record, and the Task, EmailMessage and relations it leaves (cases dml/998, 999, 1000, 1161, 1165).
 
-import { NotImplementedError, string, type LoggedEmail, type LogRefusal, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, string, type LoggedEmail, type LogRefusal, type Value } from '@napex/apex-model';
 import type { SaveHost } from '../save-host.ts';
-import { insertUnstamped, isId, saveEmailActivity, senderOf, whatProblem } from './email-activity.ts';
+import { insertUnstamped, isId, saveEmailActivity, senderOf, whatProblem, type Body } from './email-activity.ts';
+import { textOfHtml, trackedHtml } from './html-body.ts';
+import { renderStoredTemplate } from './stored-template.ts';
 
 interface Recipient {
   id: string;
@@ -46,6 +48,40 @@ function relatedProblem(host: SaveHost, id: string, recipient: Recipient | null)
   return codeHidden('INVALID_ID_FIELD', 'WhatId is not available with saveAsActivity for sending emails to Leads.');
 }
 
+interface Content {
+  subject: string;
+  plain: Body;
+  html: Body;
+  taskBody?: Body;
+  templateId?: string;
+}
+
+function gapUnlessRecordedTemplateRefusal(host: SaveHost, mail: LoggedEmail & { templateId: string }, found: LogRefusal): void {
+  const recorded = found.code === 'INVALID_EMAIL_ADDRESS' || (found.code === 'INVALID_TYPE_FOR_OPERATION' && mail.relatedId === null);
+  if (!recorded) throw gap(host, `an email from a template whose recipient is refused (${found.code})`);
+  if ('code' in contentOf(host, mail.templateId, mail.recipientId, mail.relatedId)) throw gap(host, 'an email whose template fails to render and whose recipient is refused');
+}
+
+const trimmed = (subject: string): string => subject.replace(/ +$/, '');
+
+function contentOf(host: SaveHost, templateId: string, whoId: string | null, whatId: string | null): Content | LogRefusal {
+  let rendered;
+  try {
+    rendered = renderStoredTemplate(host, templateId, whoId, whatId, 'send');
+  } catch (e) {
+    if (!(e instanceof ApexException)) throw e;
+    if (e.message.startsWith('INVALID_ID_FIELD: The supplied templateId')) return { code: 'INVALID_INPUT', text: `email template id not found: ${templateId}\n` };
+    const render = /^EMAIL_TEMPLATE_[A-Z_]+: ([^]*)$/.exec(e.message.trim());
+    if (!render) throw gap(host, `an email from a template that fails to render (${e.message.trim()})`);
+    return { code: 'EMAIL_TEMPLATE_PROCESSING_ERROR', text: `${render[1]}\n` };
+  }
+  const { subject, plainTextBody: plain, htmlBody: html } = rendered;
+  if (subject === null) throw gap(host, 'an email from a template without a subject');
+  if (html === null) return { subject: trimmed(subject), plain, html: null, templateId };
+  const derived = textOfHtml(html);
+  return { subject: trimmed(subject), plain: plain || derived, html: trackedHtml(host, html), taskBody: derived, templateId };
+}
+
 export function logEmail(host: SaveHost, mail: LoggedEmail): LogRefusal | null {
   const [address, ...others] = mail.addresses;
   if (others.length || address?.includes(',')) throw gap(host, 'several addresses');
@@ -54,15 +90,26 @@ export function logEmail(host: SaveHost, mail: LoggedEmail): LogRefusal | null {
 
   const found = mail.recipientId === null ? null : recipientOf(host, mail.recipientId);
   if (found && 'code' in found) {
-    if (mail.relatedId !== null) throw gap(host, `an email whose recipient is refused (${found.code}) with a related record`);
+    if (mail.templateId !== undefined) gapUnlessRecordedTemplateRefusal(host, mail, found);
+    else if (mail.relatedId !== null) throw gap(host, `an email whose recipient is refused (${found.code}) with a related record`);
     return found;
   }
   if (found && address !== undefined) throw gap(host, 'an email to a recipient and an address');
   const refused = mail.relatedId === null ? null : relatedProblem(host, mail.relatedId, found);
+  let content: Content;
+  if (mail.templateId === undefined) content = { subject: mail.subject, plain: mail.body, html: null };
+  else {
+    const rendered = contentOf(host, mail.templateId, mail.recipientId, mail.relatedId !== null && host.run.store.records.get(mail.relatedId) ? mail.relatedId : null);
+    if ('code' in rendered) {
+      if (refused) throw gap(host, `an email whose template fails to render with a related record that is refused (${refused.code})`);
+      return rendered;
+    }
+    content = rendered;
+  }
   if (refused) return refused;
 
   const to = found?.address ?? address!;
-  const messageId = saveEmailActivity(host, { whoId: found?.id ?? null, whatId: mail.relatedId, subject: mail.subject, to: [to], cc: null, bcc: null, plain: mail.body, html: null, orgWide: false });
+  const messageId = saveEmailActivity(host, { ...content, whoId: found?.id ?? null, whatId: mail.relatedId, to: [to], cc: null, bcc: null, orgWide: false });
   saveRelations(host, messageId, found, to);
   return null;
 }

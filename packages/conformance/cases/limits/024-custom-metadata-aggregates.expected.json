@@ -1,0 +1,263 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT Note__c n, COUNT(Id) c FROM Sb_Setting__mdt GROUP BY Note__c"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Id does not support aggregate operator COUNT"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT Note__c n, COUNT(DeveloperName) c FROM Sb_Setting__mdt GROUP BY Note__c"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field DeveloperName does not support aggregate operator COUNT"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT Note__c n, MAX(Count__c) m FROM Sb_Setting__mdt GROUP BY Note__c"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Count__c does not support aggregate operator MAX"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Id) c FROM Sb_Setting__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Id does not support aggregate operator COUNT"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(DeveloperName) c FROM Sb_Setting__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field DeveloperName does not support aggregate operator COUNT"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Note__c) c FROM Sb_Setting__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Note__c does not support aggregate operator COUNT"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Count__c) c FROM Sb_Setting__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Count__c does not support aggregate operator COUNT"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT MAX(Count__c) m FROM Sb_Setting__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Count__c does not support aggregate operator MAX"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT MIN(Note__c) m FROM Sb_Setting__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Note__c does not support aggregate operator MIN"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT MAX(DeveloperName) m FROM Sb_Setting__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field DeveloperName does not support aggregate operator MAX"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT SUM(Count__c) s FROM Sb_Setting__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Count__c does not support aggregate operator SUM"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT AVG(Count__c) a FROM Sb_Setting__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Count__c does not support aggregate operator AVG"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT COUNT_DISTINCT(Note__c) c FROM Sb_Setting__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Note__c does not support aggregate operator COUNT_DISTINCT"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT COUNT_DISTINCT(DeveloperName) c FROM Sb_Setting__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field DeveloperName does not support aggregate operator COUNT_DISTINCT"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT Note__c n FROM Sb_Setting__mdt GROUP BY Note__c HAVING COUNT(Note__c) > 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Note__c does not support aggregate operator COUNT"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Group__r.DeveloperName) c FROM Sb_NpspItem__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Group__r.DeveloperName does not support aggregate operator COUNT"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(MasterLabel) c FROM Sb_Setting__mdt"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.QueryException: field MasterLabel does not support aggregate operator COUNT"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "queries=0 queryRows=0 aggregate=0"
+    }
+  ],
+  "exception": null
+}

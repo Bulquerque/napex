@@ -4,7 +4,7 @@ import { programOf } from '@napex/apex-model/host';
 import { integer, ref, string, type ApexObject, type ApexType, type NativeContext, type SObjectDescribe, type SeedRecord, type SourceLoc, type UserSettings, type Value } from '@napex/apex-model';
 import { formulaHost, type FormulaHost } from '@napex/org/formulas';
 import type { Querier } from '@napex/org/querying';
-import { createOrgRun, settleValues, splitRun, type CacheHost, type OrgHost, type OrgRun, type Snapshot } from '@napex/org/records';
+import { createOrgRun, settleValues, splitRun, type CacheHost, type LastRunSaw, type OrgHost, type OrgRun, type Snapshot } from '@napex/org/records';
 
 class ApexOrgHost implements OrgHost {
   private readonly ctx: NativeContext;
@@ -36,8 +36,8 @@ class ApexOrgHost implements OrgHost {
   runningLive(): boolean {
     return this.ctx.runningLive();
   }
-  copy(value: Value): Value {
-    return programOf(this.ctx).copy(value);
+  copy(value: Value, cached?: boolean): Value {
+    return programOf(this.ctx).copy(value, cached);
   }
   textOf(value: Value): string {
     return this.ctx.toString(value);
@@ -57,7 +57,12 @@ class ApexOrgHost implements OrgHost {
   newObject(type: ApexType, held: unknown): Value {
     return this.ctx.newObject(type, held);
   }
+  lastEventTriggerRun(): { saw?: LastRunSaw } {
+    return this.ctx.classState(LAST_EVENT_TRIGGER_RUN, () => ({}));
+  }
 }
+
+const LAST_EVENT_TRIGGER_RUN = { name: 'LastEventTriggerRun' };
 
 const ORG_RUN = { name: 'OrgRun' };
 

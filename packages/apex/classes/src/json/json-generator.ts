@@ -1,18 +1,7 @@
 // System.JSONGenerator: JSON written value by value, compact or Jackson pretty, with Jackson's out-of-sequence errors (cases jsonstream/*).
-import {
-  ApexException,
-  Decimal,
-  defineNativeClasses,
-  formatDouble,
-  type NativeContext,
-  type NativeInstanceMethod,
-  type Value,
-  string,
-  boolean,
-  blobOf,
-} from '@napex/apex-model';
+import { NotImplementedError, holdsNaN, ApexException, Decimal, defineNativeClasses, formatDouble, type NativeContext, type NativeInstanceMethod, type Value, string, boolean, blobOf } from '@napex/apex-model';
 import { jsonError, type Node } from '@napex/apex-values';
-import { quote, toNode, withDatetimeZone } from './json.ts';
+import { CUT, quote, toNode, withDatetimeZone, type Cycle } from './json.ts';
 import { toId } from '../system/id.ts';
 
 const GENERATOR = 'JSONGenerator';
@@ -21,6 +10,7 @@ interface Open {
   kind: 'object' | 'array';
   empty: boolean;
   named: boolean;
+  values: number;
 }
 
 interface GeneratorState {
@@ -61,6 +51,7 @@ function beforeValue(g: GeneratorState, kind: Kind): void {
   } else {
     if (!top.named) throw jsonError(`Can not ${EXPECTING_NAME[kind]}, expecting field name`);
     top.named = false;
+    top.values++;
     g.out += g.pretty ? ' : ' : ':';
   }
 }
@@ -78,7 +69,7 @@ function writeName(g: GeneratorState, name: string): void {
 function start(g: GeneratorState, kind: 'object' | 'array'): void {
   beforeValue(g, kind);
   g.out += kind === 'object' ? '{' : '[';
-  g.open.push({ kind, empty: true, named: false });
+  g.open.push({ kind, empty: true, named: false, values: 0 });
 }
 
 function end(g: GeneratorState, kind: 'object' | 'array'): void {
@@ -89,7 +80,7 @@ function end(g: GeneratorState, kind: 'object' | 'array'): void {
   }
   g.open.pop();
   if (kind === 'array') g.out += g.pretty ? ' ]' : ']';
-  else g.out += g.pretty ? (top.empty ? ' }' : `\n${indent(objectsOpen(g))}}`) : '}';
+  else g.out += g.pretty ? (top.values ? `\n${indent(objectsOpen(g))}}` : ' }') : '}';
 }
 
 function scalar(g: GeneratorState, kind: Kind, text: string): void {
@@ -97,7 +88,8 @@ function scalar(g: GeneratorState, kind: Kind, text: string): void {
   g.out += text;
 }
 
-function emit(g: GeneratorState, n: Node): void {
+function emit(g: GeneratorState, n: Node, cycle?: Cycle): void {
+  if (cycle && n === CUT) throw jsonError(cycle.message + cycle.through);
   switch (n.k) {
     case 'null':
       return scalar(g, 'null', 'null');
@@ -109,13 +101,13 @@ function emit(g: GeneratorState, n: Node): void {
       return scalar(g, 'text', quote(n.v));
     case 'arr':
       start(g, 'array');
-      for (const x of n.items) emit(g, x);
+      for (const x of n.items) emit(g, x, cycle);
       return end(g, 'array');
     case 'obj':
       start(g, 'object');
       for (const [k, v] of n.entries) {
         writeName(g, k);
-        emit(g, v);
+        emit(g, v, cycle);
       }
       return end(g, 'object');
   }
@@ -142,17 +134,16 @@ function numberText(value: Value): { kind: Kind; text: string } {
     case 'Double':
       return Number.isFinite(v.v) ? { kind: 'number', text: formatDouble(v.v) } : { kind: 'text', text: quote(Number.isNaN(v.v) ? 'NaN' : v.v > 0 ? 'Infinity' : '-Infinity') };
     case 'Decimal':
+      if (holdsNaN(v)) throw new NotImplementedError('JSONGenerator writing a Decimal that holds NaN');
       return { kind: 'number', text: decimalText(v.v as Decimal) };
     default:
       return { kind: 'number', text: String((v as { v: number | bigint }).v) };
   }
 }
 
-function objectNode(ctx: NativeContext, v: Value): Node {
-  return withDatetimeZone('+0000', () => {
-    const node = toNode(ctx, v, false);
-    return node.k === 'obj' && v?.t === 'Ref' && v.v.type.name === 'Map' ? { ...node, entries: [...node.entries].reverse() } : node;
-  });
+function writeValue(g: GeneratorState, ctx: NativeContext, v: Value): void {
+  const { node, cycle } = withDatetimeZone('+0000', () => toNode(ctx, v, { rootMapInOrder: true }));
+  emit(g, node, cycle);
 }
 
 type Writer = (g: GeneratorState, ctx: NativeContext, value: Value) => void;
@@ -164,12 +155,12 @@ const WRITERS: Record<string, { params: string[][]; write: Writer }> = {
     scalar(g, n.kind, n.text);
   } },
   Boolean: { params: [['Boolean']], write: (g, _, v) => scalar(g, 'boolean', String((v as { v: boolean }).v)) },
-  Date: { params: [['Date']], write: (g, ctx, v) => emit(g, toNode(ctx, v, false)) },
-  DateTime: { params: [['Datetime']], write: (g, ctx, v) => emit(g, toNode(ctx, v, false)) },
-  Time: { params: [['Time']], write: (g, ctx, v) => emit(g, toNode(ctx, v, false)) },
+  Date: { params: [['Date']], write: (g, ctx, v) => emit(g, toNode(ctx, v).node) },
+  DateTime: { params: [['Datetime']], write: (g, ctx, v) => emit(g, toNode(ctx, v).node) },
+  Time: { params: [['Time']], write: (g, ctx, v) => emit(g, toNode(ctx, v).node) },
   Id: { params: [['Id'], ['String']], write: (g, _, v) => scalar(g, 'text', quote((toId(v) as { v: string }).v)) },
   Blob: { params: [['Blob']], write: (g, _, v) => scalar(g, 'text', quote(Buffer.from(blobOf(v)!).toString('base64'))) },
-  Object: { params: [['Object']], write: (g, ctx, v) => emit(g, objectNode(ctx, v)) },
+  Object: { params: [['Object']], write: (g, ctx, v) => writeValue(g, ctx, v) },
 };
 
 export const jsonGeneratorClasses = defineNativeClasses({

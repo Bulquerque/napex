@@ -1,6 +1,7 @@
 // Running a batch job in a test: start, one execute for the scope, finish, and the rows and error events that go with them (cases tests/Tst_Batch, tests/Tst_BatchErrorEvent).
 
 import { ApexException, NotImplementedError, type Value } from '@napex/apex-model';
+import { inBatchTransaction } from '../../records/index.ts';
 import type { JobHost } from '../job-host.ts';
 import type { JobRow } from '../job-rows.ts';
 import { serializedCopy } from '../queue.ts';
@@ -31,7 +32,7 @@ export function runBatch(host: JobHost, job: Value, size: number, id: Value, row
   const batch = { id, requestId: REQUEST_ID };
   const raising = <T>(phase: BatchPhase, scope: Value[] | undefined, run: () => T): T => {
     try {
-      return run();
+      return inBatchTransaction(host.run, run);
     } catch (err) {
       if (err instanceof ApexException) raiseBatchError(host, job, batch, phase, err, scope);
       throw err;

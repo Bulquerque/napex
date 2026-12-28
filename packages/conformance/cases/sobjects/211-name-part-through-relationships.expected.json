@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Ada Byron Lovelace Jr."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Ada Byron Lovelace Jr."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Grace Brewster Hopper III"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Ada Byron Lovelace Jr."
+    }
+  ],
+  "exception": null
+}

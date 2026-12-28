@@ -36,6 +36,7 @@ A switch is on when you name it. Add `=off` to turn it off.
 | `--product-schedules` | Product schedules are on |
 | `--lead-convert-requires-validation` | "Require Validation for Converted Leads". On by default. Off in your source's `LeadConfig` settings, a conversion of a Lead with triggers, validation rules, flows or workflow rules is a Gap; off as a flag, every save is |
 | `--middle-names` | Contact, Lead and User have a `MiddleName` |
+| `--name-suffixes` | Contact, Lead and User have a `Suffix` |
 | `--default-duplicate-rules` | The duplicate rules a new org starts with |
 | `--locale <da_DK>` | Default: `en_US` |
 | `--timezone <Europe/Copenhagen>` | Default: `GMT` |
@@ -84,6 +85,16 @@ napex run script.apex --seed org-data
 - Headers are field API names.
 - Rows without an `Id` get one.
 - A wrong field or value stops the run and names the file and row.
+
+### Record type Ids
+
+Source does not say which Id your org gave a record type, so Napex makes one up. A test that holds your org's Id needs the row in `RecordType.csv`:
+
+```sh
+sf data query -q "SELECT Id, SobjectType, DeveloperName FROM RecordType" -r csv > org-data/RecordType.csv
+```
+
+A row whose `SobjectType` and `DeveloperName` name a record type of your project gives it that Id, in every test, with or without `SeeAllData`. Everything else about the record type comes from source. A row without an `Id` leaves the record type the Id Napex made up, and a second row for the same record type stops the run.
 
 > [!WARNING]
 > Seed data is usually real org data. Keep the folder **out of git**.

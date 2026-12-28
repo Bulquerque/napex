@@ -12,6 +12,9 @@ export interface NativeClass {
   readonly instance: ReadonlyMap<string, NativeInstanceMethod[]>;
   readonly constructors: readonly NativeConstructor[];
   readonly exactConstructors?: boolean;
+  readonly hiddenConstructors?: NativeClassDef['hiddenConstructors'];
+  readonly notConstructible?: true;
+  readonly takesNullLiteral?: true;
   readonly typeParams: readonly string[];
   readonly aliases: readonly string[];
   readonly namespace?: string;
@@ -116,6 +119,9 @@ export class NativeRegistry implements Registry {
     for (const [m, impls] of Object.entries(def.instance ?? {})) addAll(cls.instance, m, guard(m, impls));
     cls.constructors.push(...guard('<init>', [...(def.constructors ?? [])]));
     if (def.exactConstructors) cls.exactConstructors = true;
+    if (def.hiddenConstructors) cls.hiddenConstructors = def.hiddenConstructors;
+    if (def.notConstructible) cls.notConstructible = true;
+    if (def.takesNullLiteral) cls.takesNullLiteral = true;
     if (def.typeParams) cls.typeParams = def.typeParams;
     if (def.namespace) cls.namespace = def.namespace;
     if (def.superclass) cls.superclass = def.superclass;
@@ -125,7 +131,7 @@ export class NativeRegistry implements Registry {
     if (def.raised) cls.raised = def.raised;
     if (def.copy) cls.copy = def.copy;
     if (def.notSerializable) cls.notSerializable = def.notSerializable;
-    if (def.namespaceRequired) this.writtenWithNamespace.add(name.slice(name.indexOf('.') + 1).toLowerCase());
+    if (def.namespaceRequired) this.writtenWithNamespace.add((def.namespace ? name : name.slice(name.indexOf('.') + 1)).toLowerCase());
     const declared = [...Object.keys(def.statics ?? {}), ...Object.keys(def.instance ?? {})];
     cls.declaredNames = new Map([...(cls.declaredNames ?? []), ...declared.map((m) => [m.toLowerCase(), m] as const)]);
     if (def.removedStatics) cls.removedStatics = new Map(Object.entries(def.removedStatics).map(([m, v]) => [m.toLowerCase(), v]));

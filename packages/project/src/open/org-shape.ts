@@ -1,7 +1,8 @@
 // What an org adds to the objects of its source that source does not say: key prefixes, the Master record type, the lookups whose targets are the org's own objects, and the History and Share objects it makes (docs/explanation/design/project.md).
 
 import { idSuffix, type ChildRelationship, type RecordType } from '@napex/apex-model';
-import type { FieldSchema, SObjectSchema } from '@napex/schema';
+import { PERSON_NAME_PARTS } from '@napex/org/records';
+import type { FieldSchema, OrgSettings, SObjectSchema } from '@napex/schema';
 
 const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
@@ -60,13 +61,19 @@ export function withMaster(name: string, recordTypes: readonly RecordType[] | un
   return [...own, own.length ? MASTER : { ...MASTER, default: true }];
 }
 
-const MIDDLE_NAME_OBJECTS = ['contact', 'lead', 'user'];
+const namePart = (name: string, label: string): FieldSchema => ({ name, label, type: 'string', length: 40, nillable: true, createable: true, updateable: true, compoundFieldName: 'Name' });
 
-export function withMiddleName(o: SObjectSchema): SObjectSchema {
-  if (!MIDDLE_NAME_OBJECTS.includes(o.name.toLowerCase()) || o.fields.some((f) => f.name === 'MiddleName')) return o;
-  const at = o.fields.findIndex((f) => f.name === 'FirstName');
-  const field: FieldSchema = { name: 'MiddleName', label: 'Middle Name', type: 'string', length: 40, nillable: true, createable: true, updateable: true };
-  return { ...o, fields: at < 0 ? [...o.fields, field] : [...o.fields.slice(0, at + 1), field, ...o.fields.slice(at + 1)] };
+export function withNameParts(o: SObjectSchema, settings: Pick<OrgSettings, 'middleNames' | 'nameSuffixes'>): SObjectSchema {
+  if (![...PERSON_NAME_PARTS.keys()].some((name) => name.toLowerCase() === o.name.toLowerCase())) return o;
+  const parts: [boolean | undefined, FieldSchema, after: string][] = [
+    [settings.middleNames, namePart('MiddleName', 'Middle Name'), 'FirstName'],
+    [settings.nameSuffixes, namePart('Suffix', 'Suffix'), 'LastName'],
+  ];
+  return parts.reduce((shaped, [on, field, after]) => {
+    if (!on || shaped.fields.some((f) => f.name === field.name)) return shaped;
+    const at = shaped.fields.findIndex((f) => f.name === after);
+    return { ...shaped, fields: at < 0 ? [...shaped.fields, field] : [...shaped.fields.slice(0, at + 1), field, ...shaped.fields.slice(at + 1)] };
+  }, o);
 }
 
 function recordTypeId(object: string, developerName: string): string {

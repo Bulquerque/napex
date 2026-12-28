@@ -1,0 +1,423 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "0 {} read"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "0 {\"f\":null} read"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0 {\"f\":{}} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0 {\"f\":{\"x\":1}} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0 {\"f\":\"s\"} System.JSONException: Expected Json_Shape but found \"s\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0 {\"f\":1} System.JSONException: Expected Json_Shape but found null at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0 {\"f\":true} System.JSONException: Expected Json_Shape but found true at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0 {\"f\":[]} System.JSONException: Expected Json_Shape but found [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0 {\"f\":[{}]} System.JSONException: Expected Json_Shape but found [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1 {} read"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1 {\"f\":null} read"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 {\"f\":{}} System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 {\"f\":{\"x\":1}} System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 {\"f\":\"s\"} System.JSONException: Expected Json_Base but found \"s\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 {\"f\":1} System.JSONException: Expected Json_Base but found null at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 {\"f\":true} System.JSONException: Expected Json_Base but found true at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 {\"f\":[]} System.JSONException: Expected Json_Base but found [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 {\"f\":[{}]} System.JSONException: Expected Json_Base but found [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2 {} read"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2 {\"f\":null} read"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2 {\"f\":{}} System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2 {\"f\":{\"x\":1}} System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2 {\"f\":\"s\"} System.JSONException: Expected System.Comparable but found \"s\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2 {\"f\":1} System.JSONException: Expected System.Comparable but found null at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2 {\"f\":true} System.JSONException: Expected System.Comparable but found true at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2 {\"f\":[]} System.JSONException: Expected System.Comparable but found [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2 {\"f\":[{}]} System.JSONException: Expected System.Comparable but found [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "3 {} read"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "3 {\"f\":null} read"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "3 {\"f\":[]} read"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "3 {\"f\":[null]} System.JSONException: Expected Json_Shape but found null at [line:1, column:7]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "3 {\"f\":[{}]} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "3 {\"f\":[null,{}]} System.JSONException: Expected Json_Shape but found null at [line:1, column:7]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "3 {\"f\":{}} System.JSONException: Expected List<Json_Shape> but found { at [line:1, column:2]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "3 {\"f\":[\"s\"]} System.JSONException: Expected Json_Shape but found \"s\" at [line:1, column:7]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "4 {} read"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "4 {\"f\":null} read"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "4 {\"f\":[]} read"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "4 {\"f\":[null]} System.JSONException: Expected Json_Base but found null at [line:1, column:7]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "4 {\"f\":[{}]} System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "4 {\"f\":[null,{}]} System.JSONException: Expected Json_Base but found null at [line:1, column:7]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "4 {\"f\":{}} System.JSONException: Expected List<Json_Base> but found { at [line:1, column:2]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "4 {\"f\":[\"s\"]} System.JSONException: Expected Json_Base but found \"s\" at [line:1, column:7]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "5 {} read"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "5 {\"f\":null} read"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "5 {\"f\":[]} read"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "5 {\"f\":[null]} System.JSONException: Expected System.Comparable but found null at [line:1, column:7]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "5 {\"f\":[{}]} System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "5 {\"f\":[null,{}]} System.JSONException: Expected System.Comparable but found null at [line:1, column:7]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "5 {\"f\":{}} System.JSONException: Expected List<System.Comparable> but found { at [line:1, column:2]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "5 {\"f\":[\"s\"]} System.JSONException: Expected System.Comparable but found \"s\" at [line:1, column:7]"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "6 {\"f\":{}} System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Named"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "6 {\"g\":{}} System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Base"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "6 {\"f\":null,\"g\":null} read"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "7 {\"s\":[{}]} System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "7 {\"s\":[null]} System.JSONException: Expected System.Comparable but found null at [line:1, column:7]"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "7 {\"m\":{}} read"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "7 {\"m\":{\"k\":null}} System.JSONException: Expected Json_Shape but found null at [line:1, column:7]"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "7 {\"m\":{\"k\":{}}} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "7 {\"t\":{}} read"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "7 {\"nested\":[[]]} read"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "7 {\"nested\":[[{}]]} System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "8 {\"q\":{}} System.TypeException: Cannot deserialize JSON as abstract type: System.Queueable"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "8 {\"s\":{}} System.TypeException: Cannot deserialize JSON as abstract type: System.Schedulable"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "8 {\"c\":{}} System.TypeException: Cannot deserialize JSON as abstract type: System.Callable"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "8 {\"b\":{}} System.TypeException: Cannot deserialize JSON as abstract type: Database.Batchable"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "8 {\"i\":{}} System.TypeException: Cannot deserialize JSON as abstract type: System.Iterable"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "8 {\"it\":{}} System.TypeException: Cannot deserialize JSON as abstract type: System.Iterator"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "8 {\"h\":{}} System.TypeException: Cannot deserialize JSON as abstract type: System.HttpCalloutMock"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "8 {\"z\":{}} System.TypeException: Cannot deserialize JSON as abstract type: System.Finalizer"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "9 {\"zz\":1,\"f\":{}} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "9 {\"f\":{},\"n\":\"abc\"} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "9 {\"n\":\"abc\",\"f\":{}} System.JSONException: For input string: \"abc\" at [line:1, column:2]"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "9 {\"f\":{ System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "9 {\"f\":{\"a\": System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "9 {\"f\":{} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "9 {\"f\": {\"deep\":[1,{\"y\":2}]}} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "strict {\"zz\":1,\"f\":{}} System.JSONException: Unknown field: Json_Abstracts.OfShape.zz"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "strict {\"f\":{},\"zz\":1} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "strict {\"f\":null} read"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "strict {\"f\":{\"zz\":1}} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "strict {} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "strict null = null"
+    }
+  ],
+  "exception": null
+}

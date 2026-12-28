@@ -1,12 +1,13 @@
 // SOQL: a parsed query goes in and its rows come out, in steps: validate, find rows, filter, group, sort, shape (cases soql/*).
-import { type ApexObject, type Query } from '@napex/apex-model';
-import { countQuery, type OrgRun } from '../../records/index.ts';
+import { ApexException, findField, isCustomMetadata, type ApexObject, type Query, type SObjectDescribe } from '@napex/apex-model';
+import { countQuery, filterableType, type OrgRun } from '../../records/index.ts';
 import { inMode, refuseUnrecordedGrants } from '../../access/index.ts';
 import { asking, type Answer, type Asking, type Querier } from '../querier.ts';
 import { semiJoined } from './semi-join.ts';
 import { refuseViewAggregate, sourceRows } from '../views/computed-views.ts';
 import { matches } from './filter.ts';
 import { aggregateColumns, grouped, isAggregate } from './group.ts';
+import { inaccessibleFields } from './inaccessible-fields.ts';
 import { describeOf } from './paths.ts';
 import { unqualified } from './qualified.ts';
 import { arranged, shaped } from './shape.ts';
@@ -23,8 +24,17 @@ export function inQueryMode<T>(run: OrgRun, querier: Querier, q: Query, answerin
   if (q.userMode) return inMode(run, 'user', () => inQueryMode(run, querier, { ...q, userMode: undefined }, answering));
   if (q.securityEnforced) return inMode(run, 'securityEnforced', () => inQueryMode(run, querier, { ...q, securityEnforced: undefined }, answering));
   const at = asking(run, querier);
-  const read: Read = (sub) => query(run, querier, sub).rows;
+  const read: Read = (sub) => unnamed(() => query(run, querier, sub).rows);
   return at.access.defaultsToSystem() ? inMode(run, 'system', () => answering(at, q, read)) : answering(at, q, read);
+}
+
+function unnamed<T>(semiJoin: () => T): T {
+  try {
+    return semiJoin();
+  } catch (e) {
+    if (e instanceof ApexException && inaccessibleFields(e.data)) e.data = undefined;
+    throw e;
+  }
 }
 
 export function countedQuery(run: OrgRun, querier: Querier, q: Query): ApexObject[] {
@@ -46,6 +56,14 @@ function answer(at: Asking, written: Query, read: Read): Answer {
   if (d.name === 'ObjectPermissions') refuseUnrecordedGrants(at.run, at.loc, d, matched);
   if (columns) return grouped(at, d, matched, q, columns);
   const rows = arranged(at, d, matched, q);
-  if (!q.select.some((s) => s.kind === 'count')) return shaped(at, d, rows, q);
-  return { type: d.name, rows: [], count: rows.length, queryRows: 1 };
+  const rowsOnly = isCustomMetadata(d) && !selectsLongText(d, q);
+  if (!q.select.some((s) => s.kind === 'count')) return { ...shaped(at, d, rows, q), rowsOnly };
+  return { type: d.name, rows: [], count: rows.length, queryRows: 1, rowsOnly };
+}
+
+function selectsLongText(d: SObjectDescribe, q: Query): boolean {
+  return q.select.some((s) => {
+    const field = s.kind === 'field' && s.path.length === 1 ? findField(d, s.path[0]!) : undefined;
+    return field?.type === 'textarea' && !filterableType(field);
+  });
 }

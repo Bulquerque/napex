@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "never num | Failed 0 never thrown | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "thrown num | Failed 0 by hand | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "never index | Failed 0 never thrown | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "thrown index | Failed 0 by hand | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "never id | Failed 0 never thrown | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "thrown id | Failed 0 by hand | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "never message | Failed 0 never thrown | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "thrown message | Failed 0 by hand | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "never code | Failed 0 never thrown | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "thrown code | Failed 0 by hand | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "never type | Failed 0 never thrown | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "thrown type | Failed 0 by hand | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "never fields | Failed 0 never thrown | null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "thrown fields | Failed 0 by hand | null"
+    }
+  ],
+  "exception": null
+}

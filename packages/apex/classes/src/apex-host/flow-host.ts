@@ -4,7 +4,7 @@ import { ApexException, nullPointer } from '@napex/apex-model';
 import { programOf } from '@napex/apex-model/host';
 import type { ApexObject, FlowFormula, LoggedEmail, NativeContext, Query, Value} from '@napex/apex-model';
 import { evaluateFlowFormula, flowClock, userRoleField } from '@napex/org/formulas';
-import { runningTimeZone, undoPoint } from '@napex/org/records';
+import { runningLanguage, runningLocale, runningTimeZone, undoPoint } from '@napex/org/records';
 import { formulaHostOf, orgRun, querierOf } from './apex-org-run.ts';
 import { queryMany } from '@napex/org/querying';
 import { logEmail, save, type Verb } from '@napex/org/saving';
@@ -28,6 +28,8 @@ export const flowHost = (ctx: NativeContext) => ({
   hasOrgWideAddress: (address: Value) => ctx.items(ctx.query('SELECT Id FROM OrgWideEmailAddress WHERE Address = :address', new Map([['address', address]])))!.length > 0,
   evaluateFormula: (formula: FlowFormula) => evaluateFlowFormula(formulaHostOf(ctx), formula),
   clock: () => flowClock({ timeZone: runningTimeZone(orgRun(ctx), ctx.loc) }),
+  timeZone: () => runningTimeZone(orgRun(ctx), ctx.loc),
+  userLocale: () => ({ locale: runningLocale(orgRun(ctx), ctx.loc), language: runningLanguage(orgRun(ctx), ctx.loc) }),
   userRoleField: (field: string) => userRoleField(formulaHostOf(ctx), field),
   sobject: (name: string) => ctx.sobject(name),
   customLabel: (name: string) => programOf(ctx).customLabel(name),

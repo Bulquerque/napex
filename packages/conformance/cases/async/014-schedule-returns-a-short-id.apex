@@ -1,0 +1,22 @@
+// What the String System.schedule returns is, and what takes it: comparisons with the CronTrigger Id, binds, sets, maps and System.abortJob.
+String id = System.schedule('Sb_Short id', '0 0 0 1 1 ? 2099', new Sb_LaterSched());
+System.debug(id.left(3) + ' ' + id.length());
+CronTrigger t = [SELECT Id FROM CronTrigger WHERE CronJobDetail.Name = 'Sb_Short id'];
+String text = t.Id;
+System.debug('row text length=' + String.valueOf(t.Id).length() + ' ' + text.length());
+System.debug('String==row Id ' + (id == t.Id));
+System.debug('row Id==String ' + (t.Id == id));
+System.debug('String==row text ' + (id == text));
+System.debug('equals text ' + id.equals(text) + ' first fifteen ' + (id == text.left(15)));
+Id typed = id;
+System.debug('as Id ' + String.valueOf(typed).length() + ' equal=' + (typed == t.Id) + ' String=' + (typed == id));
+System.debug('set of Id contains String var ' + new Set<Id>{ t.Id }.contains(id));
+System.debug('set of String contains row text ' + new Set<String>{ id }.contains(text));
+System.debug('map by Id ' + new Map<Id, String>{ t.Id => 'x' }.get(id));
+System.debug('bind String=' + [SELECT COUNT() FROM CronTrigger WHERE Id = :id]);
+System.debug('bind list=' + [SELECT COUNT() FROM CronTrigger WHERE Id IN :new List<String>{ id }]);
+System.debug('dynamic bind=' + Database.countQuery('SELECT COUNT() FROM CronTrigger WHERE Id = :id'));
+System.debug('literal=' + Database.countQuery('SELECT COUNT() FROM CronTrigger WHERE Id = \'' + id + '\''));
+System.debug('jobs=' + [SELECT COUNT() FROM AsyncApexJob WHERE CronTriggerId = :id]);
+System.abortJob(id);
+System.debug('left=' + [SELECT COUNT() FROM CronTrigger WHERE Id = :id]);

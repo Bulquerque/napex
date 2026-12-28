@@ -28,8 +28,12 @@ export function modeOf(level: Value | undefined): 'system' | 'user' | undefined 
   return mode === 'SYSTEM_MODE' ? 'system' : mode === 'USER_MODE' ? 'user' : undefined;
 }
 
-export function checkAccessLevel(ctx: NativeContext, level: Value | undefined, argument: number): void {
+export function requireAccessLevel(level: Value | undefined, argument: number): asserts level is NonNullable<Value> {
   if (level === null || level === undefined) throw new ApexException('System.NullPointerException', `Argument ${argument} cannot be null`);
+}
+
+export function checkAccessLevel(ctx: NativeContext, level: Value | undefined, argument: number): void {
+  requireAccessLevel(level, argument);
   if (level.t !== 'Ref') return;
   const mode = (level.v.native as { mode?: string } | undefined)?.mode;
   if (mode === 'SYSTEM_MODE' && !ctx.runningTest() && !ctx.runningLive()) {

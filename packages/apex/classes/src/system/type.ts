@@ -39,7 +39,7 @@ export const typeClasses = defineNativeClasses({
             impl: (ctx, [ns, n]) => {
               if (n?.t !== 'String') throw nullPointer();
               if (ns?.t === 'String' && /^connectapi$/i.test(ns.v)) throw new NotImplementedError(`Type.forName of the namespace ${ns.v}`, ctx.loc);
-              if (ns?.t === 'String' && ctx.namespaceRequired(n.v)) return named(ctx, `${ns.v}.${n.v}`);
+              if (ns?.t === 'String' && ns.v !== '' && ctx.namespaceRequired(n.v)) return named(ctx, `${ns.v}.${n.v}`);
               if (ns?.t === 'String' && ns.v !== '') return null;
               return named(ctx, n.v);
             },

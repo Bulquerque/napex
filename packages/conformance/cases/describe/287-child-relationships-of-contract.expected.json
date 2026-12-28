@@ -1,0 +1,423 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "50"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AIInsightValue.SobjectLookupValueId null true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AIRecordInsight.TargetId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ActivityHistory.WhatId ActivityHistories true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2.WhatId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception.WhatId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AppUsageAssignment.RecordId AppUsageAssignments true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ApprovalSubmission.RelatedRecordId ApprovalSubmissions false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ApprovalWorkItem.RelatedRecordId ApprovalWorkItems false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AttachedContentDocument.LinkedEntityId AttachedContentDocuments true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Attachment.ParentId Attachments true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CollabDocumentMetricRecord.ParentRecordId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CollabTemplateMetricRecord.ParentRecordId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CollabUserEngmtRecordLink.ParentRecordId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CollaborationGroupRecord.RecordId RecordAssociatedGroups true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CollaborationGroupRecordChangeEvent.RecordId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CombinedAttachment.ParentId CombinedAttachments true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ContentDocumentLink.LinkedEntityId ContentDocumentLinks true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ContentDocumentLinkChangeEvent.LinkedEntityId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ContentVersion.FirstPublishLocationId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ContentVersionChangeEvent.FirstPublishLocationId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ContractContactRole.ContractId ContractContactRoles true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ContractFeed.ParentId Feeds true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ContractHistory.ContractId Histories true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "EmailMessage.RelatedToId Emails false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "EmailMessageChangeEvent.RelatedToId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "EntitySubscription.ParentId FeedSubscriptionsForEntity true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Event.WhatId Events true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "EventChangeEvent.WhatId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "EventRelationChangeEvent.RelationId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "FeedComment.ParentId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "FeedItem.ParentId null true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "FlowExecutionErrorEvent.ContextRecordId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "FlowOrchestrationWorkItem.RelatedRecordId FlowOrchestrationWorkItems false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "FlowRecordRelation.RelatedRecordId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Note.ParentId Notes true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "NoteAndAttachment.ParentId NotesAndAttachments true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "OpenActivity.WhatId OpenActivities true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Opportunity.ContractId Opportunities false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "OpportunityChangeEvent.ContractId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Order.ContractId Orders true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "OrderChangeEvent.ContractId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "OutgoingEmail.RelatedToId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ProcessInstance.TargetObjectId ProcessInstances true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ProcessInstanceChangeEvent.TargetObjectId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ProcessInstanceHistory.TargetObjectId ProcessSteps false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "RecordAction.RecordId RecordActions true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "RecordActionHistory.ParentRecordId RecordActionHistories false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Task.WhatId Tasks true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "TaskChangeEvent.WhatId null false false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "TopicAssignment.EntityId TopicAssignments true false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AIApplication AIState.AiApplicationId Applications false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AIApplication MLMigration.V2ApplicationId V2Applications false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AIApplication MLMigration.V3ApplicationId V3Applications false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AIInsightReason AIInsightReasonMLModelFactor.InsightReasonId AIInsightReasons true false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Account LiveChatTranscript.AccountId LiveChatTranscripts false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AiJobRun AiJobRunItem.AiJobRunId AiJobRuns true false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AiJobRun AiJobRunItem.SourceAiJobRunId SourceAiJobRuns false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AssetWarranty Case.AssetWarrantyId Cases false true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "BusinessHours Case.BusinessHoursId Cases false true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Case LiveChatTranscript.CaseId LiveChatTranscripts false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Contact LiveChatTranscript.ContactId LiveChatTranscripts false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ContentDocument ContentDocumentListViewMapping.ContentDocumentId ContentDocListViewMappings true false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Contract Opportunity.ContractId Opportunities false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "DataUsePurpose CommSubscription.DataUsePurposeId CommSubscriptions false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "EmailTemplate EmailContent.TemplateId EmailContents false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Entitlement Case.EntitlementId Cases false true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Event S2XEventMap.InternalRecordId S2XEventMaps true false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "FlowInterview TenantScrIstgnRmdnPlanItem.FlowInterviewId TenantScrIstgnRmdnPlanItems false true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Lead LiveChatTranscript.LeadId LiveChatTranscripts false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ListView ContentDocumentListViewMapping.ListViewId ContentDocListViewMappings true false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "MLModel AIState.TargetId Targets false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "MLPredictionDefinition AIState.TargetId Targets false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "MLRecommendationDefinition AIState.TargetId Targets false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Opportunity Order.OpportunityId Orders false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Product2 Case.ProductId Cases false true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ReturnOrderLineItem ShipmentItem.ReturnOrderLineItemId ReturnOrderLineItemShipmentItems false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ServiceContract Case.ServiceContractId Cases false true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ServiceResource ShiftAllocationRequest.CurrentAssigneeId ShiftAllocRqstCurAssignees true false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Skill LiveChatTranscript.SkillId LiveChatTranscripts false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "User TenantScrIstgnContainment.TargetUserId TenantScrIstgnContainments false false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "User TenantScrIstgnRmdnPlanItem.ExecutedById TenantScrIstgnRmdnPlanItems false false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "false"
+    }
+  ],
+  "exception": null
+}

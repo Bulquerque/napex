@@ -1,0 +1,109 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "accountLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: ParentId accessible=false permissionable=true alone: no column ParentId {Account={ParentId}} | ParentId through: No such relation 'Parent' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Account={ParentId}} | DandbCompanyId accessible=false permissionable=true alone: no column DandbCompanyId {} | DandbCompanyId through: no relationship t understand relationship  {DandBCompany={Name}} | OperatingHoursId accessible=false permissionable=true alone: no column OperatingHoursId {} | OperatingHoursId through: no relationship t understand relationship  {OperatingHours={Name}} | OwnerId accessible=true permissionable=false alone: ran | OwnerId through: ran",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.report: line 60, column 1\nClass.Tst_StandardLookups.accountLookups: line 64, column 1"
+    },
+    {
+      "name": "assetLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: ContactId accessible=false permissionable=true alone: no column ContactId {Asset={ContactId}} | ContactId through: No such relation 'Contact' on entity 'Asset'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Asset={ContactId}} | AccountId accessible=false permissionable=true alone: no column AccountId {Asset={AccountId}} | AccountId through: No such relation 'Account' on entity 'Asset'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Asset={AccountId}} | Product2Id accessible=false permissionable=true alone: no column Product2Id {Asset={Product2Id}} | Product2Id through: No such relation 'Product2' on entity 'Asset'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Asset={Product2Id}} | LocationId accessible=false permissionable=true alone: no column LocationId {} | LocationId through: no relationship t understand relationship  {Location={Name}} | AssetProvidedById accessible=false permissionable=true alone: no column AssetProvidedById {Asset={AssetProvidedById}} | AssetProvidedById through: No such relation 'AssetProvidedBy' on entity 'Asset'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Asset={AssetProvidedById}} | AssetServicedById accessible=false permissionable=true alone: no column AssetServicedById {Asset={AssetServicedById}} | AssetServicedById through: No such relation 'AssetServicedBy' on entity 'Asset'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Asset={AssetServicedById}}",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.report: line 60, column 1\nClass.Tst_StandardLookups.assetLookups: line 82, column 1"
+    },
+    {
+      "name": "campaignLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: ParentId accessible=false permissionable=true alone: no column ParentId {Campaign={ParentId}} | ParentId through: No such relation 'Parent' on entity 'Campaign'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Campaign={ParentId}}",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.report: line 60, column 1\nClass.Tst_StandardLookups.campaignLookups: line 79, column 1"
+    },
+    {
+      "name": "campaignOfOpportunityWithoutCampaignRead",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: SELECT CampaignId FROM Opportunity: no column CampaignId {} | SELECT Campaign.Name FROM Opportunity: no relationship t understand relationship  {Campaign={Name}} | SELECT AccountId FROM Opportunity: no column AccountId {Opportunity={AccountId}} | SELECT ContactId FROM Opportunity: no column ContactId {}",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.campaignOfOpportunityWithoutCampaignRead: line 169, column 1"
+    },
+    {
+      "name": "caseLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: ContactId accessible=false permissionable=true alone: no column ContactId {Case={ContactId}} | ContactId through: No such relation 'Contact' on entity 'Case'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Case={ContactId}} | AccountId accessible=false permissionable=true alone: no column AccountId {Case={AccountId}} | AccountId through: No such relation 'Account' on entity 'Case'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Case={AccountId}} | AssetId accessible=false permissionable=true alone: no column AssetId {Case={AssetId}} | AssetId through: No such relation 'Asset' on entity 'Case'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Case={AssetId}} | ParentId accessible=false permissionable=true alone: no column ParentId {Case={ParentId}} | ParentId through: No such relation 'Parent' on entity 'Case'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Case={ParentId}}",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.report: line 60, column 1\nClass.Tst_StandardLookups.caseLookups: line 70, column 1"
+    },
+    {
+      "name": "contactLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: AccountId accessible=false permissionable=true alone: no column AccountId {Contact={AccountId}} | AccountId through: No such relation 'Account' on entity 'Contact'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Contact={AccountId}} | ReportsToId accessible=false permissionable=true alone: no column ReportsToId {Contact={ReportsToId}} | ReportsToId through: No such relation 'ReportsTo' on entity 'Contact'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Contact={ReportsToId}} | OwnerId accessible=true permissionable=false alone: ran | OwnerId through: ran",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.report: line 60, column 1\nClass.Tst_StandardLookups.contactLookups: line 67, column 1"
+    },
+    {
+      "name": "contractLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Pricebook2Id accessible=false permissionable=true alone: no column Pricebook2Id {} | Pricebook2Id through: no relationship t understand relationship  {Pricebook2={Name}} | CompanySignedId accessible=false permissionable=true alone: no column CompanySignedId {Contract={CompanySignedId}} | CompanySignedId through: No such relation 'CompanySigned' on entity 'Contract'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Contract={CompanySignedId}} | CustomerSignedId accessible=false permissionable=true alone: no column CustomerSignedId {Contract={CustomerSignedId}} | CustomerSignedId through: No such relation 'CustomerSigned' on entity 'Contract'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Contract={CustomerSignedId}} | ActivatedById accessible=false permissionable=true alone: no column ActivatedById {Contract={ActivatedById}} | ActivatedById through: No such relation 'ActivatedBy' on entity 'Contract'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Contract={ActivatedById}} | AccountId accessible=true permissionable=false alone: ran | AccountId through: ran",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.report: line 60, column 1\nClass.Tst_StandardLookups.contractLookups: line 85, column 1"
+    },
+    {
+      "name": "eventLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: WhoId accessible=false permissionable=true alone: no column WhoId {Event={WhoId}} | WhoId through: No such relation 'Who' on entity 'Event'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Event={WhoId}} | WhatId accessible=false permissionable=true alone: no column WhatId {Event={WhatId}} | WhatId through: No such relation 'What' on entity 'Event'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Event={WhatId}} | OwnerId accessible=true permissionable=false alone: ran | OwnerId through: ran",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.report: line 60, column 1\nClass.Tst_StandardLookups.eventLookups: line 97, column 1"
+    },
+    {
+      "name": "granted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: SELECT ParentId, Parent.Name FROM Account: ran | SELECT ReportsTo.Name FROM Contact: ran | SELECT OperatingHoursId FROM Account: no column OperatingHoursId {} | SELECT OperatingHours.Name FROM Account: no relationship t understand relationship  {OperatingHours={Name}} | SELECT Parent.CaseNumber FROM Case: ran",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.granted: line 108, column 1"
+    },
+    {
+      "name": "leadLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: DandbCompanyId accessible=false permissionable=true alone: no column DandbCompanyId {} | DandbCompanyId through: no relationship t understand relationship  {DandBCompany={Name}}",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.report: line 60, column 1\nClass.Tst_StandardLookups.leadLookups: line 76, column 1"
+    },
+    {
+      "name": "lookupsOfFeatures",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Case.AssetWarrantyId: no column AssetWarrantyId {} | Case.BusinessHoursId: no column BusinessHoursId {Case={BusinessHoursId}} | Case.EntitlementId: no column EntitlementId {Case={EntitlementId}} | Case.ProductId: no column ProductId {Case={ProductId}} | Case.ServiceContractId: no column ServiceContractId {Case={ServiceContractId}} | Product2.SellerId: no column SellerId {} | Product2.SourceProductId: no column SourceProductId {Product2={SourceProductId}} | Opportunity.ContractId: no column ContractId {Opportunity={ContractId}} | Order.OpportunityId: no column OpportunityId {Order={OpportunityId}}",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.lookupsOfFeatures: line 158, column 1"
+    },
+    {
+      "name": "openedOfAccountContactLead",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account.CreatedById true | Account.LastModifiedById true | Account.OwnerId true | Account.MasterRecordId true | Campaign.CreatedById true | Campaign.LastModifiedById true | Campaign.OwnerId true | Campaign.CampaignMemberRecordTypeId true | Case.CreatedById true | Case.LastModifiedById true | Case.OwnerId true | Case.MasterRecordId true | Contact.CreatedById true | Contact.LastModifiedById true | Contact.OwnerId true | Contact.MasterRecordId true | Contact.IndividualId false | Lead.CreatedById true | Lead.LastModifiedById true | Lead.OwnerId true | Lead.MasterRecordId true | Lead.IndividualId false | Lead.ConvertedAccountId true | Lead.ConvertedContactId true | Lead.ConvertedOpportunityId true | Product2.CreatedById true | Product2.LastModifiedById true | Pricebook2.CreatedById true | Pricebook2.LastModifiedById true | Solution.CreatedById true | Solution.LastModifiedById true | Solution.OwnerId true",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.opened: line 123, column 1\nClass.Tst_StandardLookups.openedOfAccountContactLead: line 127, column 1"
+    },
+    {
+      "name": "openedOfOpportunityAssetContract",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Asset.CreatedById true | Asset.LastModifiedById true | Asset.OwnerId true | Asset.ParentId true | Asset.RootAssetId true | Contract.CreatedById true | Contract.LastModifiedById true | Contract.OwnerId true | Contract.AccountId true | Event.CreatedById true | Event.LastModifiedById true | Event.OwnerId true | Event.AccountId true | Event.RecurrenceActivityId true | Opportunity.CreatedById true | Opportunity.LastModifiedById true | Opportunity.OwnerId true | Opportunity.CampaignId true | Opportunity.ContactId true | Opportunity.LastAmountChangedHistoryId true | Opportunity.LastCloseDateChangedHistoryId true | Opportunity.Pricebook2Id true | Order.CreatedById true | Order.LastModifiedById true | Order.OwnerId true | Order.AccountId true | Order.ContractId true | Order.OriginalOrderId true | Order.Pricebook2Id true | Task.CreatedById true | Task.LastModifiedById true | Task.OwnerId true | Task.AccountId true | Task.RecurrenceActivityId true",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.opened: line 123, column 1\nClass.Tst_StandardLookups.openedOfOpportunityAssetContract: line 140, column 1"
+    },
+    {
+      "name": "opportunityLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: AccountId accessible=false permissionable=true alone: no column AccountId {Opportunity={AccountId}} | AccountId through: No such relation 'Account' on entity 'Opportunity'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Opportunity={AccountId}} | CampaignId accessible=true permissionable=true alone: ran | CampaignId through: ran | Pricebook2Id accessible=false permissionable=false alone: no column Pricebook2Id {} | Pricebook2Id through: no relationship t understand relationship  {Pricebook2={Name}} | ContactId accessible=true permissionable=false alone: ran",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.report: line 60, column 1\nClass.Tst_StandardLookups.opportunityLookups: line 73, column 1"
+    },
+    {
+      "name": "orderLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: CustomerAuthorizedById accessible=false permissionable=true alone: no column CustomerAuthorizedById {Order={CustomerAuthorizedById}} | CustomerAuthorizedById through: No such relation 'CustomerAuthorizedBy' on entity 'Order'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Order={CustomerAuthorizedById}} | CompanyAuthorizedById accessible=false permissionable=true alone: no column CompanyAuthorizedById {Order={CompanyAuthorizedById}} | CompanyAuthorizedById through: No such relation 'CompanyAuthorizedBy' on entity 'Order'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Order={CompanyAuthorizedById}} | BillToContactId accessible=false permissionable=true alone: no column BillToContactId {Order={BillToContactId}} | BillToContactId through: No such relation 'BillToContact' on entity 'Order'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Order={BillToContactId}} | ShipToContactId accessible=false permissionable=true alone: no column ShipToContactId {Order={ShipToContactId}} | ShipToContactId through: No such relation 'ShipToContact' on entity 'Order'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Order={ShipToContactId}} | ActivatedById accessible=false permissionable=true alone: no column ActivatedById {Order={ActivatedById}} | ActivatedById through: No such relation 'ActivatedBy' on entity 'Order'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Order={ActivatedById}} | AccountId accessible=true permissionable=false alone: ran | AccountId through: ran",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.report: line 60, column 1\nClass.Tst_StandardLookups.orderLookups: line 88, column 1"
+    },
+    {
+      "name": "product2Lookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: ExternalDataSourceId accessible=false permissionable=true alone: no column ExternalDataSourceId {}",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.report: line 60, column 1\nClass.Tst_StandardLookups.product2Lookups: line 91, column 1"
+    },
+    {
+      "name": "taskLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: WhoId accessible=false permissionable=true alone: no column WhoId {Task={WhoId}} | WhoId through: No such relation 'Who' on entity 'Task'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Task={WhoId}} | WhatId accessible=false permissionable=true alone: no column WhatId {Task={WhatId}} | WhatId through: No such relation 'What' on entity 'Task'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. {Task={WhatId}} | OwnerId accessible=true permissionable=false alone: ran | OwnerId through: ran",
+      "stackTrace": "External entry point\nClass.Tst_StandardLookups.report: line 60, column 1\nClass.Tst_StandardLookups.taskLookups: line 94, column 1"
+    }
+  ]
+}

@@ -38,6 +38,9 @@ export const connectApiClasses = defineNativeClasses({
       }
     }
     for (const [name, values] of Object.entries(ENUMS)) r.defineClass(`ConnectApi.${name}`, { enumValues: values, nullNamesNoConstant: true, json: gapJson });
-    for (const name of EXCEPTIONS) r.defineClass(`ConnectApi.${name}`, { superclass: 'Exception', exactConstructors: true, constructors: gapConstructors(`ConnectApi.${name}`) });
+    for (const name of EXCEPTIONS) {
+      const constructors = gapConstructors(`ConnectApi.${name}`);
+      r.defineClass(`ConnectApi.${name}`, { superclass: 'Exception', exactConstructors: true, constructors, hiddenConstructors: constructors.map((c) => c.params) });
+    }
   },
 });

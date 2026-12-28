@@ -239,4 +239,163 @@ private class Tst_Sharing {
         }
         Assert.fail(String.join(out, ' | ').replaceAll('[a-zA-Z0-9]{15,18}', '<id>'));
     }
+
+    static List<Sb_Private__c> foreignGone() {
+        List<Sb_Private__c> rows = new List<Sb_Private__c>{ new Sb_Private__c(Name = 'f1'), new Sb_Private__c(Name = 'f2') };
+        insert rows;
+        delete rows;
+        return rows;
+    }
+
+    static Sb_Private__c ownGone() {
+        Sb_Private__c own = new Sb_Private__c(Name = 'own');
+        insert own;
+        delete own;
+        return own;
+    }
+
+    static String mark(Id id, List<Id> ids) {
+        if (id == null) return 'null';
+        for (Integer i = 0; i < ids.size(); i++) if (ids[i] == id) return 'row' + i;
+        return 'other';
+    }
+
+    static String undeleted(Object input, Boolean allOrNone, List<Id> ids) {
+        try {
+            List<Database.UndeleteResult> results = input instanceof List<Id>
+                ? Database.undelete((List<Id>) input, allOrNone, AccessLevel.USER_MODE)
+                : Database.undelete((List<SObject>) input, allOrNone, AccessLevel.USER_MODE);
+            String out = 'results';
+            for (Database.UndeleteResult r : results) {
+                out += ' [' + r.isSuccess() + ' ' + mark(r.getId(), ids);
+                if (!r.isSuccess()) for (Database.Error e : r.getErrors()) out += ' ' + e.getStatusCode() + ' ' + e.getMessage() + ' ' + e.getFields();
+                out += ']';
+            }
+            return out;
+        } catch (Exception e) {
+            String out = e.getTypeName() + ' ' + e.getMessage();
+            if (e instanceof DmlException) {
+                out += ' numDml ' + e.getNumDml();
+                for (Integer i = 0; i < e.getNumDml(); i++) out += ' [index ' + e.getDmlIndex(i) + ' ' + e.getDmlStatusCode(i) + ' ' + e.getDmlMessage(i) + ' ' + e.getDmlFieldNames(i) + ' id ' + mark(e.getDmlId(i), ids) + ']';
+            }
+            return out.replaceAll('a[a-zA-Z0-9]{14,17}', '<id>');
+        }
+    }
+
+    @IsTest
+    static void restoreListsForeign() {
+        List<UserRole> r = roles();
+        User a = mk('shl1', r[2].Id, new List<String>{ 'Sb_Sharing' });
+        List<Sb_Private__c> gone = foreignGone();
+        List<Id> ids = new List<Id>{ gone[0].Id, gone[1].Id };
+        List<String> out = new List<String>();
+        System.runAs(a) {
+            out.add('1 ids ' + undeleted(ids, true, ids));
+            out.add('2 typed ' + undeleted(gone, true, ids));
+            out.add('3 generic ' + undeleted(new List<SObject>{ gone[0], gone[1] }, true, ids));
+            out.add('4 ids partial ' + undeleted(ids, false, ids));
+            try { undelete as user gone; out.add('5 statement ok'); } catch (DmlException e) { out.add('5 statement numDml ' + e.getNumDml()); }
+        }
+        Assert.fail(String.join(out, ' | '));
+    }
+
+    @IsTest
+    static void restoreListsMixed() {
+        List<UserRole> r = roles();
+        User a = mk('shl2', r[2].Id, new List<String>{ 'Sb_Sharing' });
+        List<Sb_Private__c> gone = foreignGone();
+        Sb_Private__c own;
+        System.runAs(a) { own = ownGone(); }
+        List<Id> ownFirst = new List<Id>{ own.Id, gone[0].Id, gone[1].Id };
+        List<Id> ownMiddle = new List<Id>{ gone[0].Id, own.Id, gone[1].Id };
+        List<String> out = new List<String>();
+        System.runAs(a) {
+            out.add('1 own first ' + undeleted(ownFirst, true, ownFirst));
+            out.add('2 own middle ' + undeleted(ownMiddle, true, ownMiddle));
+            out.add('3 own middle records ' + undeleted(new List<Sb_Private__c>{ gone[0], own, gone[1] }, true, ownMiddle));
+            out.add('4 live ' + [SELECT COUNT() FROM Sb_Private__c]);
+            out.add('5 own middle partial ' + undeleted(ownMiddle, false, ownMiddle));
+        }
+        Assert.fail(String.join(out, ' | '));
+    }
+
+    @IsTest
+    static void restorePartialOwnFirst() {
+        List<UserRole> r = roles();
+        User a = mk('shp1', r[2].Id, new List<String>{ 'Sb_Sharing' });
+        List<Sb_Private__c> gone = foreignGone();
+        Sb_Private__c own;
+        System.runAs(a) { own = ownGone(); }
+        List<Id> ids = new List<Id>{ own.Id, gone[0].Id };
+        String out;
+        System.runAs(a) { out = undeleted(ids, false, ids) + ' | live ' + [SELECT COUNT() FROM Sb_Private__c]; }
+        Assert.fail(out);
+    }
+
+    @IsTest
+    static void restorePartialOwnLast() {
+        List<UserRole> r = roles();
+        User a = mk('shp2', r[2].Id, new List<String>{ 'Sb_Sharing' });
+        List<Sb_Private__c> gone = foreignGone();
+        Sb_Private__c own;
+        System.runAs(a) { own = ownGone(); }
+        List<Id> ids = new List<Id>{ gone[0].Id, own.Id };
+        String out;
+        System.runAs(a) { out = undeleted(ids, false, ids) + ' | live ' + [SELECT COUNT() FROM Sb_Private__c]; }
+        Assert.fail(out);
+    }
+
+    @IsTest
+    static void restorePartialOwnMiddleRecords() {
+        List<UserRole> r = roles();
+        User a = mk('shp3', r[2].Id, new List<String>{ 'Sb_Sharing' });
+        List<Sb_Private__c> gone = foreignGone();
+        Sb_Private__c own;
+        System.runAs(a) { own = ownGone(); }
+        List<Id> ids = new List<Id>{ gone[0].Id, own.Id, gone[1].Id };
+        String out;
+        System.runAs(a) { out = undeleted(new List<Sb_Private__c>{ gone[0], own, gone[1] }, false, ids) + ' | live ' + [SELECT COUNT() FROM Sb_Private__c]; }
+        Assert.fail(out);
+    }
+
+    @IsTest
+    static void restorePartialOwnOnly() {
+        List<UserRole> r = roles();
+        User a = mk('shp4', r[2].Id, new List<String>{ 'Sb_Sharing' });
+        List<Sb_Private__c> gone = foreignGone();
+        Sb_Private__c own;
+        System.runAs(a) { own = ownGone(); }
+        List<Id> ids = new List<Id>{ own.Id };
+        String out;
+        System.runAs(a) { out = undeleted(ids, false, ids) + ' | live ' + [SELECT COUNT() FROM Sb_Private__c]; }
+        Assert.fail(out);
+    }
+
+    @IsTest
+    static void restorePartialForeignRecords() {
+        List<UserRole> r = roles();
+        User a = mk('shp5', r[2].Id, new List<String>{ 'Sb_Sharing' });
+        List<Sb_Private__c> gone = foreignGone();
+        Sb_Private__c own;
+        System.runAs(a) { own = ownGone(); }
+        List<Id> ids = new List<Id>{ gone[0].Id, gone[1].Id };
+        String out;
+        System.runAs(a) { out = undeleted(gone, false, ids) + ' | live ' + [SELECT COUNT() FROM Sb_Private__c]; }
+        Assert.fail(out);
+    }
+
+    @IsTest
+    static void restorePartialForeignSingle() {
+        List<UserRole> r = roles();
+        User a = mk('shp6', r[2].Id, new List<String>{ 'Sb_Sharing' });
+        List<Sb_Private__c> gone = foreignGone();
+        Sb_Private__c own;
+        System.runAs(a) { own = ownGone(); }
+        String out;
+        System.runAs(a) {
+            Database.UndeleteResult one = Database.undelete(gone[0], false, AccessLevel.USER_MODE);
+            out = one.isSuccess() + ' ' + (one.getId() == gone[0].Id) + ' ' + (one.getId() == null);
+        }
+        Assert.fail(out);
+    }
 }

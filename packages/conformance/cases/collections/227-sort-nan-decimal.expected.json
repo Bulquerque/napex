@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "nan second (3, NaN, 1, 2)"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "nan first (NaN, 1, 2, 3)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "nan last (1, 2, 3, NaN)"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "nan third (1, 3, NaN, 2)"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "nan after sorted (1, 2, 3, NaN)"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "nan before sorted (NaN, 1, 2, 3)"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "nan between descending (4, 5, NaN, 1, 2, 3)"
+    },
+    {
+      "line": 92,
+      "level": "DEBUG",
+      "message": "pair ascending (1, NaN)"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "pair descending (NaN, 1)"
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "two nans (NaN, 2, NaN, 1)"
+    },
+    {
+      "line": 128,
+      "level": "DEBUG",
+      "message": "with null (null, 2, NaN, 1)"
+    },
+    {
+      "line": 140,
+      "level": "DEBUG",
+      "message": "long (5, 6, 7, 8, 9, NaN, 1, 2, 3, 4, ...)"
+    },
+    {
+      "line": 150,
+      "level": "DEBUG",
+      "message": "set {3, NaN, 1, 2}"
+    },
+    {
+      "line": 157,
+      "level": "DEBUG",
+      "message": "map {3=1, NaN=2, 1=3, 2=4}"
+    },
+    {
+      "line": 167,
+      "level": "DEBUG",
+      "message": "double nan second (1.0, 2.0, 3.0, NaN)"
+    },
+    {
+      "line": 170,
+      "level": "DEBUG",
+      "message": "double nan first (1.0, 2.0, 3.0, NaN)"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "double nan last (1.0, 2.0, 3.0, NaN)"
+    },
+    {
+      "line": 174,
+      "level": "DEBUG",
+      "message": "double set {1.0, 2.0, 3.0, NaN}"
+    },
+    {
+      "line": 194,
+      "level": "DEBUG",
+      "message": "runs of 49 13 0..2 4..5 7..13 15..24 26..32 34..41 NaN..NaN 3..3 6..6 14..14 25..25 33..33 42..48"
+    },
+    {
+      "line": 214,
+      "level": "DEBUG",
+      "message": "runs of 200 159 0..1 3..3 6..6 8..8 11..11 13..13 16..16 18..18 21..21 23..24"
+    },
+    {
+      "line": 235,
+      "level": "DEBUG",
+      "message": "runs of 1100 14 0..180 182..213 215..399 401..438 NaN..NaN 214..214 439..618 620..837 839..1099 NaN..NaN 181..181 400..400 619..619 838..838"
+    },
+    {
+      "line": 240,
+      "level": "DEBUG",
+      "message": "set mixed {3, 1, NaN, 2}"
+    },
+    {
+      "line": 241,
+      "level": "DEBUG",
+      "message": "set descending {5, 4, NaN, 3, 2, 1}"
+    },
+    {
+      "line": 242,
+      "level": "DEBUG",
+      "message": "map mixed {3=1, 1=2, NaN=3, 2=4}"
+    },
+    {
+      "line": 245,
+      "level": "DEBUG",
+      "message": "contains true"
+    }
+  ],
+  "exception": null
+}

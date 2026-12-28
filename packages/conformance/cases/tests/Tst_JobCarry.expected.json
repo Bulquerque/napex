@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "batch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: start queueable 0/1 email 0 callouts 0/100 dml 0/0 queries 0/0 sosl 0 async 0/1 future 0/0 immediate 0 cursors 0 | start sent | start after queueable 0/1 email 0 callouts 1/100 dml 1/1 queries 1/1 sosl 0 async 0/1 future 0/0 immediate 0 cursors 0 | execute queueable 0/1 email 0 callouts 0/100 dml 0/0 queries 0/0 sosl 0 async 0/1 future 0/0 immediate 0 cursors 0 | execute sent | execute after queueable 0/1 email 0 callouts 1/100 dml 1/1 queries 1/2 sosl 0 async 0/1 future 0/0 immediate 0 cursors 0 | finish queueable 0/1 email 0 callouts 0/100 dml 0/0 queries 0/0 sosl 0 async 0/1 future 0/0 immediate 0 cursors 0 | finish sent | finish first enqueued | finish after queueable 1/1 email 0 callouts 1/100 dml 1/1 queries 0/0 sosl 0 async 1/1 future 0/0 immediate 0 cursors 0",
+      "stackTrace": "Class.Tst_JobCarry.show: line 5, column 1\nClass.Tst_JobCarry.batch: line 29, column 1"
+    },
+    {
+      "name": "failedDelivery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: writes fail queueable 0/50 email 0/10 callouts 0/100 | System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out | test queueable 0/50 email 0/10 callouts 0/100",
+      "stackTrace": "Class.Tst_JobCarry.showDelivery: line 9, column 1\nClass.Tst_JobCarry.deliverAndCallOut: line 20, column 1\nClass.Tst_JobCarry.failedDelivery: line 48, column 1"
+    },
+    {
+      "name": "finalizer",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: queueable sent | queueable System.AsyncException Maximum stack depth has been reached. | queueable queueable 0/1 email 1 callouts 1/100 dml 1/1 queries 1/1 sosl 1 async 0/51 future 0/50 immediate 1 cursors 1 | finalizer queueable 0/1 email 0 callouts 0/100 dml 0/0 queries 0/0 sosl 0 async 0/1 future 0/1 immediate 0 cursors 0 | finalizer first enqueued | finalizer after queueable 1/1 email 0 callouts 0/100 dml 1/1 queries 1/2 sosl 0 async 1/1 future 0/1 immediate 0 cursors 0",
+      "stackTrace": "Class.Tst_JobCarry.show: line 5, column 1\nClass.Tst_JobCarry.finalizer: line 38, column 1"
+    },
+    {
+      "name": "retriedDelivery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: writes retry queueable 0/50 email 0/10 callouts 0/100 | System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out | test queueable 0/50 email 0/10 callouts 0/100 | writes retry queueable 0/50 email 0/10 callouts 0/100",
+      "stackTrace": "Class.Tst_JobCarry.showDelivery: line 9, column 1\nClass.Tst_JobCarry.deliverAndCallOut: line 20, column 1\nClass.Tst_JobCarry.retriedDelivery: line 43, column 1"
+    }
+  ]
+}

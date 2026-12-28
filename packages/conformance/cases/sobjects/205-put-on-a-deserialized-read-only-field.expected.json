@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "json LogFile -> System.SObjectException: Field LogFile is not editable"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "json LogFile String -> System.SObjectException: Field LogFile is not editable"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "json LogDate -> System.SObjectException: Field LogDate is not editable"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "json LogFileLength -> System.SObjectException: Field LogFileLength is not editable"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "json EventType -> System.SObjectException: Field EventType is not editable"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "json RawMessage -> System.SObjectException: Field RawMessage is not editable"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "new RawMessage -> System.SObjectException: Field RawMessage is not editable"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "json CreatedDate -> System.SObjectException: Field CreatedDate is not editable"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "json IsDeleted -> System.SObjectException: Field IsDeleted is not editable"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "json Doubled -> System.SObjectException: Field Doubled__c is not editable"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "newSObject -> System.SObjectException: Field LogFile is not editable"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "newInstance -> System.SObjectException: Field LogFile is not editable"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "token -> System.SObjectException: Field LogFile is not editable"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "untyped -> System.SObjectException: Field LogFile is not editable"
+    },
+    {
+      "line": 107,
+      "level": "DEBUG",
+      "message": "clone -> System.SObjectException: Field LogFile is not editable"
+    }
+  ],
+  "exception": null
+}

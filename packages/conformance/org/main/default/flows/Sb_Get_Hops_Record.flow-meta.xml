@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <label>Sb Get Hops Record</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+    <start><locationX>0</locationX><locationY>0</locationY><connector><targetReference>A_Read</targetReference></connector><filterLogic>or</filterLogic><filters><field>Name</field><operator>EqualTo</operator><value><stringValue>hop-rec-full</stringValue></value></filters><filters><field>Name</field><operator>EqualTo</operator><value><stringValue>hop-rec-second</stringValue></value></filters><filters><field>Name</field><operator>EqualTo</operator><value><stringValue>hop-rec-first</stringValue></value></filters><object>Sb_Hop__c</object><recordTriggerType>Create</recordTriggerType><triggerType>RecordBeforeSave</triggerType></start>
+    <assignments>
+        <name>A_Read</name><label>A_Read</label><locationX>0</locationX><locationY>0</locationY>
+        <assignmentItems><assignToReference>$Record.Text__c</assignToReference><operator>Assign</operator><value><elementReference>$Record.Formula__r.Parent__r.Name</elementReference></value></assignmentItems><assignmentItems><assignToReference>$Record.Number__c</assignToReference><operator>Assign</operator><value><elementReference>$Record.Formula__r.Parent__r.Score__c</elementReference></value></assignmentItems><assignmentItems><assignToReference>$Record.Flag__c</assignToReference><operator>Assign</operator><value><elementReference>$Record.Formula__r.Parent__r.Active__c</elementReference></value></assignmentItems>
+        
+    </assignments>
+</Flow>

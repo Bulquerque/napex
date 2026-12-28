@@ -1,13 +1,14 @@
 // Flow runner: the Update Records element that finds its records by `<filters>`: it queries the object, assigns the input assignments to every match and saves them in one statement (case dml/239).
 
 import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
-import { fieldValue, findField, getField, newSObject, setField, sobjectOf, type ApexObject, type Query } from '@napex/apex-model';
+import { findField, getField, newSObject, setField, sobjectOf, type ApexObject, type Query } from '@napex/apex-model';
 import type { Batch, Build, Element, Entry, Frame, Read } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
 import { flowGap } from '../../running/gap.ts';
 import { compileFilters, conditionOf, filterLogicOf } from './record-filter.ts';
 import { joinOf } from '../../resources/conditions.ts';
 import { compileValue } from '../../resources/references.ts';
+import { writeField } from '../../resources/field-write.ts';
 
 export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
   const object = childText(el.node, 'object') ?? '';
@@ -48,7 +49,7 @@ function updateOf(fr: Frame,element: string, match: ApexObject, fields: { field:
   for (const { field, read } of fields) {
     const f = findField(describe, field);
     if (!f) throw flowGap(fr, element, `field ${field} of ${describe.name}`);
-    setField(s, f, fieldValue(describe, f, read(fr)));
+    writeField(s, f, read(fr));
   }
   return row;
 }

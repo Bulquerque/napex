@@ -4,6 +4,7 @@ import type * as A from '@napex/apex-parser';
 import type { UserClass } from '../classes/classes.ts';
 import { UNKNOWN, bareName, formatStatic, type StaticType } from './static-type.ts';
 import { hasUnknown, type Candidate, type Ctx, type Checker } from '../checker.ts';
+import { argumentAssignable } from './typing.ts';
 import { chooseOverload, takenAsWritten, type Rank, type Subtype } from './overload-rules.ts';
 import { EXCEPTION_CONSTRUCTORS, inheritsExceptionConstructors, sameParams } from '../classes/declarations.ts';
 
@@ -47,7 +48,7 @@ export function chooseAt<C extends Overload>(ck: Checker, at: A.Expr, fits: C[],
 
 export function chooseConstructor(ck: Checker, cls: UserClass | undefined, args: StaticType[], at: A.Expr): boolean {
   const ctors = (cls?.decl.constructors ?? []).filter((c) => c.params.length === args.length);
-  const assignable = ctors.filter((c) => c.params.every((p, i) => ck.assignable(args[i]!, ck.resolveRef(p.type, cls)) !== 'no'));
+  const assignable = ctors.filter((c) => c.params.every((p, i) => argumentAssignable(ck, args[i]!, ck.resolveRef(p.type, cls)) !== 'no'));
   if (!cls || !inheritsExceptionConstructors(ck, cls)) {
     chooseAt(ck, at, assignable.map((m) => ({ m, owner: cls })), args);
     return assignable.length > 0;

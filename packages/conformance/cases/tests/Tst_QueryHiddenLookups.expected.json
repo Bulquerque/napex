@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "lookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: unreadable lookup: Didn't understand relationship 'OperatingHours' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names. => {OperatingHours={Name}} | unreadable lookup and field: No such column 'AnnualRevenue' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. => {Account={AnnualRevenue}, OperatingHours={Name}} | hidden lookup field: No such column 'ParentId' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. => {Account={ParentId}}",
+      "stackTrace": "External entry point\nClass.Tst_QueryHiddenLookups.report: line 32, column 1\nClass.Tst_QueryHiddenLookups.asUser: line 40, column 1\nClass.Tst_QueryHiddenLookups.lookups: line 44, column 1"
+    }
+  ]
+}

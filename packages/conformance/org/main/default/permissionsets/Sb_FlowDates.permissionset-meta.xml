@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Sb Flow Dates</label>
+    <description>The object of the flows that write a Datetime to a Date field.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_FlowDate__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FlowDate__c.Mode__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FlowDate__c.At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FlowDate__c.Day__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FlowDate__c.Now__c</field><readable>true</readable></fieldPermissions>
+</PermissionSet>

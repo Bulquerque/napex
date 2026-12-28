@@ -1,0 +1,727 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "bareNewRecord",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.bareNewRecord: line 366, column 1"
+    },
+    {
+      "name": "bareNewThenFields",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Subject\" fields (Subject) id row1]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.bareNewThenFields: line 388, column 1"
+    },
+    {
+      "name": "bareRecordsPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id row0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()] [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.bareRecordsPartial: line 399, column 1"
+    },
+    {
+      "name": "caseAndAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.caseAndAccount: line 138, column 1"
+    },
+    {
+      "name": "caseIdFieldAll",
+      "outcome": "Fail",
+      "message": "Access to entity 'Case' denied",
+      "stackTrace": ""
+    },
+    {
+      "name": "caseInterleavedAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.caseInterleavedAll: line 95, column 1"
+    },
+    {
+      "name": "caseListCastFromSObjectList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.caseListCastFromSObjectList: line 282, column 1"
+    },
+    {
+      "name": "caseNewOldAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.caseNewOldAll: line 76, column 1"
+    },
+    {
+      "name": "caseNewOldPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()] [false created false id row1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.caseNewOldPartial: line 88, column 1"
+    },
+    {
+      "name": "caseNewOnlyAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.caseNewOnlyAll: line 107, column 1"
+    },
+    {
+      "name": "caseNewOnlyPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()] [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.caseNewOnlyPartial: line 119, column 1"
+    },
+    {
+      "name": "caseNoFlagOldNew",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.caseNoFlagOldNew: line 149, column 1"
+    },
+    {
+      "name": "caseOldNewAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.caseOldNewAll: line 70, column 1"
+    },
+    {
+      "name": "caseOldNewPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id row0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()] [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.caseOldNewPartial: line 82, column 1"
+    },
+    {
+      "name": "caseOldOnlyAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.caseOldOnlyAll: line 102, column 1"
+    },
+    {
+      "name": "caseOldOnlyPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id row0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()] [false created false id row1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.caseOldOnlyPartial: line 114, column 1"
+    },
+    {
+      "name": "caseTypedOldNewAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.caseTypedOldNewAll: line 125, column 1"
+    },
+    {
+      "name": "defaultFieldValue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: IsEscalated\" fields (IsEscalated) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.defaultFieldValue: line 688, column 1"
+    },
+    {
+      "name": "deletePartialId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed:  [false id row0 DELETE_FAILED]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.deletePartialId: line 622, column 1"
+    },
+    {
+      "name": "deleteSObjectList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.deleteSObjectList: line 346, column 1"
+    },
+    {
+      "name": "emptySObjectList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 0",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.emptySObjectList: line 356, column 1"
+    },
+    {
+      "name": "extFieldRefusedSecond",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SObjectException \"Field Sb_Parent__c.Ext__c is inaccessible in this context\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.extFieldRefusedSecond: line 884, column 1"
+    },
+    {
+      "name": "extHiddenMatchNewPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SObjectException \"Field Sb_Parent__c.Ext__c is inaccessible in this context\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.extHiddenMatchNewPartial: line 1018, column 1"
+    },
+    {
+      "name": "extHiddenNewMatchPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SObjectException \"Field Sb_Parent__c.Ext__c is inaccessible in this context\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.extHiddenNewMatchPartial: line 1024, column 1"
+    },
+    {
+      "name": "extHiddenNewOnlyPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SObjectException \"Field Sb_Parent__c.Ext__c is inaccessible in this context\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.extHiddenNewOnlyPartial: line 1036, column 1"
+    },
+    {
+      "name": "extHiddenTypedMatchNewPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SObjectException \"Field Sb_Parent__c.Ext__c is inaccessible in this context\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.extHiddenTypedMatchNewPartial: line 1030, column 1"
+    },
+    {
+      "name": "extMatchNewAll",
+      "outcome": "Fail",
+      "message": "Access to entity 'Sb_Parent__c' denied",
+      "stackTrace": ""
+    },
+    {
+      "name": "extMatchNewPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Sb_Parent__c' denied\" ()] [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Sb_Parent__c' denied\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.extMatchNewPartial: line 167, column 1"
+    },
+    {
+      "name": "extMatchOnlyAll",
+      "outcome": "Fail",
+      "message": "Access to entity 'Sb_Parent__c' denied",
+      "stackTrace": ""
+    },
+    {
+      "name": "extNewMatchAll",
+      "outcome": "Fail",
+      "message": "Access to entity 'Sb_Parent__c' denied",
+      "stackTrace": ""
+    },
+    {
+      "name": "extNewMatchPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Sb_Parent__c' denied\" ()] [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Sb_Parent__c' denied\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.extNewMatchPartial: line 173, column 1"
+    },
+    {
+      "name": "extNewOnlyAll",
+      "outcome": "Fail",
+      "message": "Access to entity 'Sb_Parent__c' denied",
+      "stackTrace": ""
+    },
+    {
+      "name": "fieldBothRefusedAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" fields (Score__c) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.fieldBothRefusedAll: line 245, column 1"
+    },
+    {
+      "name": "fieldNoneRefusedAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [true created false id row0] [true created true id row1]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.fieldNoneRefusedAll: line 252, column 1"
+    },
+    {
+      "name": "fieldOldNewAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" fields (Score__c) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.fieldOldNewAll: line 224, column 1"
+    },
+    {
+      "name": "fieldOldNewPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [true created false id row0] [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" (Score__c)]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.fieldOldNewPartial: line 231, column 1"
+    },
+    {
+      "name": "fieldOldRefusedAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" fields (Score__c) id row1]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.fieldOldRefusedAll: line 238, column 1"
+    },
+    {
+      "name": "fromAddAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.fromAddAll: line 759, column 1"
+    },
+    {
+      "name": "fromClone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.fromClone: line 747, column 1"
+    },
+    {
+      "name": "fromDynamicQuery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.fromDynamicQuery: line 700, column 1"
+    },
+    {
+      "name": "fromMapValues",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.fromMapValues: line 725, column 1"
+    },
+    {
+      "name": "fromStaticQuery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.fromStaticQuery: line 712, column 1"
+    },
+    {
+      "name": "fromTypedMapValues",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.fromTypedMapValues: line 736, column 1"
+    },
+    {
+      "name": "heldAsSObjectList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.heldAsSObjectList: line 270, column 1"
+    },
+    {
+      "name": "idFieldTokenManyFields",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Opened__c,Score__c,Level__c,State__c,Active__c\" fields (Opened__c, Score__c, Level__c, State__c, Active__c) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.idFieldTokenManyFields: line 914, column 1"
+    },
+    {
+      "name": "idOnlyRecord",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.idOnlyRecord: line 377, column 1"
+    },
+    {
+      "name": "insertFieldRefusedSecond",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" fields (Score__c) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.insertFieldRefusedSecond: line 539, column 1"
+    },
+    {
+      "name": "insertSObjectFieldRefusedSecond",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" fields (Score__c) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.insertSObjectFieldRefusedSecond: line 549, column 1"
+    },
+    {
+      "name": "insertSObjectList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.insertSObjectList: line 324, column 1"
+    },
+    {
+      "name": "insertStatementFieldRefusedSecond",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" fields (Score__c) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.insertStatementFieldRefusedSecond: line 559, column 1"
+    },
+    {
+      "name": "manyCustomFields",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Opened__c,Score__c,Level__c,State__c,Active__c\" fields (Opened__c, Score__c, Level__c, State__c, Active__c) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.manyCustomFields: line 439, column 1"
+    },
+    {
+      "name": "manyCustomFieldsTyped",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: State__c,Score__c,Level__c,Active__c,Opened__c\" fields (State__c, Score__c, Level__c, Active__c, Opened__c) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.manyCustomFieldsTyped: line 449, column 1"
+    },
+    {
+      "name": "manyFieldsOneOrder",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Type,Description,Priority,Subject,Reason\" fields (Status, Origin, Type, Description, Priority, Subject, Reason) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.manyFieldsOneOrder: line 419, column 1"
+    },
+    {
+      "name": "manyFieldsOtherOrder",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Origin,Status,Type,Description,Priority,Subject\" fields (Origin, Status, Type, Description, Priority, Subject) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.manyFieldsOtherOrder: line 429, column 1"
+    },
+    {
+      "name": "manyFieldsPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 1 [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Opened__c,Score__c,Level__c,State__c,Active__c\" (Opened__c, Score__c, Level__c, State__c, Active__c)]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.manyFieldsPartial: line 904, column 1"
+    },
+    {
+      "name": "mixedDeniedAndAllowedAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id row1]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.mixedDeniedAndAllowedAll: line 259, column 1"
+    },
+    {
+      "name": "nullFields",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Subject\" fields (Subject) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.nullFields: line 409, column 1"
+    },
+    {
+      "name": "nullFieldWithAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" fields (Score__c) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.nullFieldWithAccess: line 668, column 1"
+    },
+    {
+      "name": "nullFieldWithAccessTyped",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" fields (Score__c) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.nullFieldWithAccessTyped: line 678, column 1"
+    },
+    {
+      "name": "queriedAfterBareNew",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Subject\" fields (Subject) id row1]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedAfterBareNew: line 1042, column 1"
+    },
+    {
+      "name": "queriedAfterBareNewPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()] [false created false id row1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedAfterBareNewPartial: line 1118, column 1"
+    },
+    {
+      "name": "queriedAfterIdOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Subject\" fields (Subject) id row1]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedAfterIdOnly: line 1048, column 1"
+    },
+    {
+      "name": "queriedAfterTwoBareNew",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Subject\" fields (Subject) id row2]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedAfterTwoBareNew: line 1112, column 1"
+    },
+    {
+      "name": "queriedChangedAlone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Do not have access to unspecified entity\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedChangedAlone: line 988, column 1"
+    },
+    {
+      "name": "queriedChangedFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Do not have access to unspecified entity\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedChangedFirst: line 964, column 1"
+    },
+    {
+      "name": "queriedChangedFirstPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id row0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Do not have access to unspecified entity\" ()] [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Do not have access to unspecified entity\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedChangedFirstPartial: line 1054, column 1"
+    },
+    {
+      "name": "queriedChangedSecond",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedChangedSecond: line 970, column 1"
+    },
+    {
+      "name": "queriedChangedSecondPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()] [false created false id row1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedChangedSecondPartial: line 1060, column 1"
+    },
+    {
+      "name": "queriedChangedThenKept",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Do not have access to unspecified entity\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedChangedThenKept: line 1006, column 1"
+    },
+    {
+      "name": "queriedClearedAfterBareNew",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Subject\" fields (Subject) id row1]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedClearedAfterBareNew: line 1138, column 1"
+    },
+    {
+      "name": "queriedFirstOfAnotherObjectPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id row0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Do not have access to unspecified entity\" ()] [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Account' denied\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedFirstOfAnotherObjectPartial: line 1124, column 1"
+    },
+    {
+      "name": "queriedIdOnlyAfterBareNew",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedIdOnlyAfterBareNew: line 1092, column 1"
+    },
+    {
+      "name": "queriedIdOnlyAfterNew",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedIdOnlyAfterNew: line 1099, column 1"
+    },
+    {
+      "name": "queriedIdOnlyAlone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Do not have access to unspecified entity\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedIdOnlyAlone: line 1085, column 1"
+    },
+    {
+      "name": "queriedKeptAlone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Do not have access to unspecified entity\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedKeptAlone: line 994, column 1"
+    },
+    {
+      "name": "queriedKeptAlonePartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 1 [false created false id row0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Do not have access to unspecified entity\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedKeptAlonePartial: line 1066, column 1"
+    },
+    {
+      "name": "queriedKeptBoth",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Do not have access to unspecified entity\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedKeptBoth: line 1012, column 1"
+    },
+    {
+      "name": "queriedKeptFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Do not have access to unspecified entity\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedKeptFirst: line 976, column 1"
+    },
+    {
+      "name": "queriedKeptSecond",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedKeptSecond: line 982, column 1"
+    },
+    {
+      "name": "queriedKeptThenChanged",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Do not have access to unspecified entity\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedKeptThenChanged: line 1000, column 1"
+    },
+    {
+      "name": "queriedManyAfterBareNew",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,IsEscalated,Subject\" fields (Status, Origin, IsEscalated, Subject) id row1]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedManyAfterBareNew: line 1106, column 1"
+    },
+    {
+      "name": "queriedNullsAfterBareNew",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.queriedNullsAfterBareNew: line 1131, column 1"
+    },
+    {
+      "name": "queriedSingleSObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.queriedSingleSObject: line 1078, column 1"
+    },
+    {
+      "name": "readOnlyDeletePartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed:  [false id row0 DELETE_FAILED]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyDeletePartial: line 658, column 1"
+    },
+    {
+      "name": "readOnlyIdFieldToken",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyIdFieldToken: line 849, column 1"
+    },
+    {
+      "name": "readOnlyIdFieldTokenSObjectList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyIdFieldTokenSObjectList: line 861, column 1"
+    },
+    {
+      "name": "readOnlyIdOnlyAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.TypeException \"DML operation UPDATE not allowed on Account\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyIdOnlyAll: line 495, column 1"
+    },
+    {
+      "name": "readOnlyNewOldAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.readOnlyNewOldAll: line 198, column 1"
+    },
+    {
+      "name": "readOnlyNewOldPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"DML operation INSERT not allowed on Account\" ()] [false created false id row1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"DML operation INSERT not allowed on Account\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyNewOldPartial: line 634, column 1"
+    },
+    {
+      "name": "readOnlyNewOnlyAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.readOnlyNewOnlyAll: line 217, column 1"
+    },
+    {
+      "name": "readOnlyNewOnlyPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 1 [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"DML operation INSERT not allowed on Account\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyNewOnlyPartial: line 471, column 1"
+    },
+    {
+      "name": "readOnlyOldNewAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.readOnlyOldNewAll: line 191, column 1"
+    },
+    {
+      "name": "readOnlyOldNewPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id row0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"DML operation INSERT not allowed on Account\" ()] [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"DML operation INSERT not allowed on Account\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.readOnlyOldNewPartial: line 205, column 1"
+    },
+    {
+      "name": "readOnlyOldOnlyAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.run: line 64, column 1\nClass.Tst_UpsertMixedUserMode.readOnlyOldOnlyAll: line 212, column 1"
+    },
+    {
+      "name": "readOnlyOldOnlyPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 1 [false created false id row0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"DML operation UPDATE not allowed on Account\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyOldOnlyPartial: line 461, column 1"
+    },
+    {
+      "name": "readOnlySingleNew",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlySingleNew: line 769, column 1"
+    },
+    {
+      "name": "readOnlySingleOld",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlySingleOld: line 781, column 1"
+    },
+    {
+      "name": "readOnlyStatementKeyed",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyStatementKeyed: line 873, column 1"
+    },
+    {
+      "name": "readOnlyStatementSingleNew",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyStatementSingleNew: line 791, column 1"
+    },
+    {
+      "name": "readOnlyStatementSingleOld",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyStatementSingleOld: line 803, column 1"
+    },
+    {
+      "name": "readOnlyTypedAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyTypedAll: line 483, column 1"
+    },
+    {
+      "name": "readOnlyTypedBareThenFields",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyTypedBareThenFields: line 827, column 1"
+    },
+    {
+      "name": "readOnlyTypedOldNewPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id row0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"DML operation INSERT not allowed on Account\" ()] [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"DML operation INSERT not allowed on Account\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyTypedOldNewPartial: line 646, column 1"
+    },
+    {
+      "name": "readOnlyTypedStatement",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Account, check errors on Exception or Result!  fieldNames: Name\" fields (Name) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.readOnlyTypedStatement: line 815, column 1"
+    },
+    {
+      "name": "singleFieldToken",
+      "outcome": "Fail",
+      "message": "Access to entity 'Case' denied",
+      "stackTrace": ""
+    },
+    {
+      "name": "singleSObjectNew",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.singleSObjectNew: line 314, column 1"
+    },
+    {
+      "name": "singleSObjectOld",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.singleSObjectOld: line 304, column 1"
+    },
+    {
+      "name": "statementFieldToken",
+      "outcome": "Fail",
+      "message": "Access to entity 'Case' denied",
+      "stackTrace": ""
+    },
+    {
+      "name": "statementSObjectList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: Status,Origin,Subject\" fields (Status, Origin, Subject) id row0]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.statementSObjectList: line 293, column 1"
+    },
+    {
+      "name": "threeOfFourFields",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  fieldNames: IsEscalated,Subject,Type\" fields (IsEscalated, Subject, Type) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.threeOfFourFields: line 894, column 1"
+    },
+    {
+      "name": "twoArgFieldToken",
+      "outcome": "Fail",
+      "message": "Access to entity 'Case' denied",
+      "stackTrace": ""
+    },
+    {
+      "name": "typedDefaultValue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Active__c\" fields (Active__c) id null]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.typedDefaultValue: line 837, column 1"
+    },
+    {
+      "name": "typedFieldRefusedSecond",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" fields (Score__c) id row1]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.typedFieldRefusedSecond: line 529, column 1"
+    },
+    {
+      "name": "typedOldNewPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [false created false id row0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()] [false created false id null CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Access to entity 'Case' denied\" ()]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.typedOldNewPartial: line 506, column 1"
+    },
+    {
+      "name": "typedOldOnlyUpdatePartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: id row0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.typedOldOnlyUpdatePartial: line 517, column 1"
+    },
+    {
+      "name": "updateFieldRefusedPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed:  [true id row0] [false id row1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY (Score__c)]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.updateFieldRefusedPartial: line 585, column 1"
+    },
+    {
+      "name": "updateFieldRefusedSecond",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! \" numDml 1 [index 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" fields (Score__c) id row1]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.updateFieldRefusedSecond: line 572, column 1"
+    },
+    {
+      "name": "updateSObjectList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException \"Access to entity 'Case' denied\"",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.updateSObjectList: line 335, column 1"
+    },
+    {
+      "name": "upsertFieldRefusedPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [true created false id row0] [false created false id row1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" (Score__c)]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.upsertFieldRefusedPartial: line 611, column 1"
+    },
+    {
+      "name": "upsertTypedFieldRefusedPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results 2 [true created false id row0] [false created false id row1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY \"Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Score__c\" (Score__c)]",
+      "stackTrace": "External entry point\nClass.Tst_UpsertMixedUserMode.upsertTypedFieldRefusedPartial: line 598, column 1"
+    }
+  ]
+}

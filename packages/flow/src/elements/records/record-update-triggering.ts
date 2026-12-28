@@ -1,12 +1,13 @@
 // Flow runner: the Update Records element of the record that triggered the flow (`inputReference` `$Record` with `inputAssignments`): one update of that record by the fields assigned (cases dml/190-195).
 
 import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
-import { fieldValue, findField, getField, newSObject, setField, sobjectOf } from '@napex/apex-model';
+import { findField, getField, newSObject, setField, sobjectOf } from '@napex/apex-model';
 import type { Build, Element, Read } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
 import { UPDATE, faultPath } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
 import { compileValue } from '../../resources/references.ts';
+import { writeField } from '../../resources/field-write.ts';
 
 export function compileTriggeringUpdate(b: Build, el: FlowElement): Element {
   const fields: { field: string; read: Read }[] = childrenNamed(el.node, 'inputAssignments').map((a) => ({ field: childText(a, 'field') ?? '', read: compileValue(b, el.name, a.children.find((c) => c.name === 'value')) }));
@@ -23,7 +24,7 @@ export function compileTriggeringUpdate(b: Build, el: FlowElement): Element {
         for (const { field, read } of fields) {
           const f = findField(describe, field);
           if (!f) throw flowGap(fr, el.name, `field ${field} of ${describe.name}`);
-          setField(triggering, f, fieldValue(describe, f, read(fr)));
+          writeField(triggering, f, read(fr));
         }
         return next();
       }
@@ -40,7 +41,7 @@ export function compileTriggeringUpdate(b: Build, el: FlowElement): Element {
       for (const { field, read } of fields) {
         const f = findField(describe, field);
         if (!f) throw flowGap(fr, el.name, `field ${field} of ${describe.name}`);
-        setField(s, f, fieldValue(describe, f, read(fr)));
+        writeField(s, f, read(fr));
       }
       return { batch, request: [row], then: next(), ...faultPath(onFault) };
     },

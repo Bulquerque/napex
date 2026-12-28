@@ -15,6 +15,7 @@ export const SETTINGS_TYPES = [
   'Account',
   'EmailAdministration',
   'LeadConfig',
+  'Name',
   'Product',
 ] as const;
 
@@ -49,6 +50,8 @@ function readFiles(files: SettingsFiles): Partial<OrgSettings> {
     enhancedEmail: value('EmailAdministration', 'enableEnhancedEmailEnabled'),
     contactsToMultipleAccounts: value('Account', 'enableRelateContactToMultipleAccounts'),
     leadConvertRequiresValidation: value('LeadConfig', 'shouldLeadConvertRequireValidation'),
+    middleNames: value('Name', 'enableMiddleName'),
+    nameSuffixes: value('Name', 'enableNameSuffix'),
     productSchedules: quantity || revenue ? true : quantity === false && revenue === false ? false : undefined,
   };
 }

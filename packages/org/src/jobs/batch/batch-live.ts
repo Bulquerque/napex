@@ -20,8 +20,16 @@ export function startBatch(host: JobHost, job: Value, size: number, id: Value, r
   let held = job;
   const instance = (at: JobHost) => at.copy(stateful ? held : job);
   const context = (at: JobHost) => at.newObject('Database.BatchableContext', { id });
+  const unrecordedTrace = <T>(at: JobHost, phase: string, work: () => T): T => {
+    try {
+      return work();
+    } catch (err) {
+      if (err instanceof ApexException && at.keptTraceFromEnqueue(err)) throw new NotImplementedError(`${phase} of a batch that throws an exception it was queued with`, at.loc);
+      throw err;
+    }
+  };
   const first = instance(host);
-  const started = host.call(first, 'start', [context(host)]);
+  const started = unrecordedTrace(host, 'start', () => host.call(first, 'start', [context(host)]));
   if (stateful) held = first;
   const locator = started?.t === 'Ref' && started.v.type.name === 'Database.QueryLocator';
   const { items, list } = batchItems(host, started);
@@ -31,6 +39,7 @@ export function startBatch(host: JobHost, job: Value, size: number, id: Value, r
   const total = scopes.length;
   let succeeded = 0;
   let firstError: string | undefined;
+  let leftProcessing = false;
   const worker = total ? rows.worker(host) : undefined;
   worker?.(host.run, { status: 'Queued', items: { processed: 0, total } });
   rows.job(host.run, { status: 'Processing', items: { processed: 0, total } });
@@ -43,7 +52,13 @@ export function startBatch(host: JobHost, job: Value, size: number, id: Value, r
       try {
         at.call(running, 'execute', [context(at), scope]);
       } catch (err) {
-        if (err instanceof ApexException) firstError ??= err.message;
+        if (err instanceof ApexException) {
+          firstError ??= err.message;
+          if (at.keptTraceFromEnqueue(err)) {
+            if (total > 1 || at.instanceOf(job, 'Database.RaisesPlatformEvents')) throw new NotImplementedError('a batch of several scopes, or one that raises platform events, whose execute throws an exception it was queued with', at.loc);
+            leftProcessing = true;
+          }
+        }
         throw err;
       }
       if (stateful) held = running;
@@ -51,8 +66,9 @@ export function startBatch(host: JobHost, job: Value, size: number, id: Value, r
     }),
   );
   queue(host, (at) => {
+    if (leftProcessing) return;
     rows.job(at.run, { status: 'Completed', items: { processed: total, total }, errors: total - succeeded, error: firstError });
     worker?.(at.run, { status: 'Completed', items: { processed: total, total }, errors: total - succeeded });
-    at.call(instance(at), 'finish', [context(at)]);
+    unrecordedTrace(at, 'finish', () => at.call(instance(at), 'finish', [context(at)]));
   }, () => ({ status: 'Failed' }));
 }

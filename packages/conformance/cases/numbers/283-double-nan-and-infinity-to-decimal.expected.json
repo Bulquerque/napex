@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "cast kept"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "cast System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "cast System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "plus System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equal System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "less System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "assign System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "parameter 1.5 NaN"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "field System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "put System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "plus System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "equal System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "less System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "assign System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "parameter 1.5 Infinity"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "field System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "put System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cast of a Double System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "sqrt NaN"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "pow NaN NaN"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "rint NaN"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "max NaN NaN"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "sqrt Infinity"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "pow Infinity Infinity"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "rint Infinity"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "max Infinity 1.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "sqrt System.MathException: Negative argument: -Infinity"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "pow Infinity 0.0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "rint -Infinity"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "max 1.0 -Infinity"
+    }
+  ],
+  "exception": null
+}

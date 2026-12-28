@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prose__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Prose</label>
+    <referenceTo>Sb_Prose__mdt</referenceTo>
+    <relationshipLabel>Refs</relationshipLabel>
+    <relationshipName>Refs</relationshipName>
+    <type>MetadataRelationship</type>
+</CustomField>

@@ -8,7 +8,7 @@ import { xmlElements, xmlText } from '@napex/real-org';
 import { apiVersionOf } from '@napex/project';
 import { classFiles, triggerFiles } from '../case.ts';
 import type { ScratchOrg } from './scratch-org.ts';
-import { switchXml, type OrgIo } from './variants.ts';
+import { switchFiles, type OrgIo } from './variants.ts';
 import { zipOf } from './zip.ts';
 
 const POLL_MS = 300;
@@ -145,8 +145,7 @@ export function orgIoOf(org: ScratchOrg): OrgIo {
     },
     async deploySwitch(_targetOrg, switched) {
       const pkg: Package = { members: { Settings: [] }, files: new Map() };
-      for (const s of switched) {
-        const { type, xml } = switchXml(s);
+      for (const { type, xml } of switchFiles(switched)) {
         pkg.members.Settings!.push(type);
         pkg.files.set(`settings/${type}.settings`, xml);
       }

@@ -11,7 +11,7 @@ import type { Build } from '../program/scope.ts';
 import { convert } from '../types/convert.ts';
 import { after, chainProbe, probeOf } from '../coverage/probes.ts';
 import { placeCode } from './compile-assign.ts';
-import { arith, equals, truthy } from '../operators/value-semantics.ts';
+import { arith, equals, numberObjectEquals, truthy } from '../operators/value-semantics.ts';
 import { declaredCollectionOf, declaredTypeOf, staticType } from '../types/static-types.ts';
 
 type RefValue = Extract<Value, { t: 'Ref' }>;
@@ -142,7 +142,7 @@ function comparison(b: Build, e: A.BinaryExpr): Test {
           if (at === 'right') return (x.v === readAsId(at, y.v, e)) === wanted;
           if (at === 'unknown' && ((x.id && !isIdText(y.v)) || (y.id && !isIdText(x.v)))) readAsId(at, '', e);
         }
-        return (idEquals(rt, b, e, x, y, f.owner) ?? boxedEquals(rt, b, e, x, y, f.owner) ?? equals(rt, x, y)) === wanted;
+        return (idEquals(rt, b, e, x, y, f.owner) ?? boxedEquals(rt, b, e, x, y, f.owner) ?? numberObjectEquals(rt, x, y) ?? equals(rt, x, y)) === wanted;
       };
     }
     case '<':

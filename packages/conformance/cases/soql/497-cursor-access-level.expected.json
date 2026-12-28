@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "user records 2 fetched 2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "user paged records 2 fetched 2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "system records 2 fetched 2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "system paged records 2 fetched 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null level System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "null level paged System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null query System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "null query paged System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null both System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "null both paged System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null level bad query System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "local bind 2"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "system binds System.SecurityException: Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "system binds paged System.SecurityException: Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "4 6 4"
+    }
+  ],
+  "exception": null
+}

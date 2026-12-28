@@ -1,12 +1,12 @@
 // The access view: the one module callers ask what the running user may do — held sets, object and field permissions, custom permissions, Apex classes, record visibility, record types and what a save is refused for (docs/explanation/design/access.md).
 
-import type { ApexObject, FieldDescribe, SObjectDescribe } from '@napex/apex-model';
+import type { FieldDescribe, SObjectDescribe } from '@napex/apex-model';
 import { securityEnforced, systemByVersion, systemMode, type Caller } from './access-mode.ts';
 import { canField, canObject, grantsEvent, permits, restrictionOf, type FieldOp, type ObjectOp, type Restriction } from './permissions/object-and-field-access.ts';
 import { reachesClass } from './permissions/class-access.ts';
 import { grantsCustomPermission } from './permissions/custom-permissions.ts';
 import { heldBy, type Held } from './permissions/held-sets.ts';
-import { saveCheckOf, type Refusal, type SaveVerb } from './permissions/save-refusals.ts';
+import { fieldsAheadOf, saveCheckOf, type Refusal, type Saving, type Upserting } from './permissions/save-refusals.ts';
 import { Visibility, type RecordGrants } from './sharing/sharing.ts';
 import { recordTypesFor } from './permissions/user-record-types.ts';
 import { atMark, RUNNING_USER_ID, runningUserId, stringField, type OrgRun, type StoredRecord } from '../records/index.ts';
@@ -113,9 +113,16 @@ export class AccessView {
     return sees.grants(recordId, (d, op) => permits(this.run, this.caller.loc, this.restrictionNow(), d, op));
   }
 
-  saveCheck(verb: SaveVerb): ((row: ApexObject) => Refusal | undefined) | undefined {
-    const checking = { run: this.run, caller: this.caller, mine: this.mine, canObject: (d: SObjectDescribe, op: ObjectOp) => this.canObject(d, op), canField: (d: SObjectDescribe, f: FieldDescribe, op: 'edit') => this.canField(d, f, op) };
-    return saveCheckOf(checking, verb, this.enforcedOnSave(), verb === 'insert' ? null : this.records());
+  private saveChecking() {
+    return { run: this.run, caller: this.caller, mine: this.mine, canObject: (d: SObjectDescribe, op: ObjectOp) => this.canObject(d, op), canField: (d: SObjectDescribe, f: FieldDescribe, op: 'read' | 'edit') => this.canField(d, f, op) };
+  }
+
+  saveCheck(saving: Saving): ReturnType<typeof saveCheckOf> {
+    return saveCheckOf(this.saveChecking(), saving, this.enforcedOnSave(), saving.verb === 'insert' ? null : this.records());
+  }
+
+  fieldsAhead(upsert: Upserting, allOrNone: boolean): { index: number; refusal: Refusal } | undefined {
+    return fieldsAheadOf(this.saveChecking(), this.enforcedOnSave(), this.records(), upsert, allOrNone);
   }
 }
 

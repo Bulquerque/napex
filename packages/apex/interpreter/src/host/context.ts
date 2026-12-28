@@ -218,6 +218,10 @@ export class CallContext implements NativeContext, ProgramPort {
   construction(type: ApexType): ReturnType<ProgramPort['construction']> {
     return constructionOf(this.rt, type);
   }
+  everyCallerBefore(version: number): boolean {
+    return this.rt.everyCallerBefore(version);
+  }
+
   classSharing(): 'with' | 'without' {
     return this.rt.classSharing();
   }
@@ -239,8 +243,8 @@ export class CallContext implements NativeContext, ProgramPort {
   onOwnStack(loc: SourceLoc, run: (ctx: NativeContext) => void): void {
     this.rt.onOwnStack(loc, () => run(this.rt.context(loc)));
   }
-  copy(v: Value): Value {
-    return copy(this.rt, v);
+  copy(v: Value, cached?: boolean): Value {
+    return copy(this.rt, v, cached);
   }
   instanceOf(v: Value, type: string): boolean {
     if (v === null) return false;
@@ -305,6 +309,11 @@ export class CallContext implements NativeContext, ProgramPort {
   classIsGlobal(type: ApexType): boolean | undefined {
     const cls = type.args.length ? undefined : lookupClass(this.rt.program, type.name, undefined);
     return cls ? cls.decl.modifiers.some((x) => x.toLowerCase() === 'global') : undefined;
+  }
+  userClass(type: ApexType): { name: string; abstract: boolean } | undefined {
+    const cls = type.args.length ? undefined : lookupClass(this.rt.program, type.name, undefined);
+    if (!cls || cls.decl.typeKind === 'enum') return undefined;
+    return { name: cls.name, abstract: cls.decl.typeKind === 'interface' || cls.decl.modifiers.includes('abstract') };
   }
   blankObject(type: ApexType): Value {
     const { rt } = this;

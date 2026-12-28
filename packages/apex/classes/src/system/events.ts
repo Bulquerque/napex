@@ -3,7 +3,7 @@ import { orgRun, saveHost } from '../apex-host/index.ts';
 import { resultValue } from '../database/database-results.ts';
 import { checkAccessLevel, withAccessLevels } from '../database/access-level.ts';
 import { NotImplementedError, defineNativeClasses, integer, isPlatformEvent, nullPointer, sobjectOf, string, type ApexObject, type NativeClassDef, type NativeContext, type Value } from '@napex/apex-model';
-import { deliverEvents, publishChecked, publishWithCallback, subscriberContext, type PublishCallback, type RowResult, type SubscriberContext } from '@napex/org/saving';
+import { deliverEvents, publishChecked, publishWithCallback, subscriberContext, setResumeCheckpoint, subscriberCount, type PublishCallback, type RowResult, type SubscriberContext } from '@napex/org/saving';
 
 const eventsOf = (ctx: NativeContext, value: Value, isList: boolean): ApexObject[] => {
   if (value === null || value.t !== 'Ref') throw nullPointer();
@@ -51,6 +51,8 @@ const publishResult: NativeClassDef = {
   instance: { getEventUuids: { params: [], returns: 'List<String>', impl: (ctx, self) => ctx.listOf('String', ((self as { v: ApexObject }).v.native as { uuids: string[] }).uuids.map(string)) } },
 };
 
+const stringOrNull = (text: string | null): Value => (text === null ? null : string(text));
+
 export const eventsClasses = defineNativeClasses({
   name: 'apex-classes/events',
   register(r) {
@@ -83,27 +85,19 @@ export const eventsClasses = defineNativeClasses({
         setResumeCheckpoint: {
           params: ['String'],
           returns: 'void',
-          impl: (ctx) => {
-            throw new NotImplementedError('EventBus.TriggerContext.setResumeCheckpoint', ctx.loc);
-          },
+          impl: (ctx, self, [replayId]) => setResumeCheckpoint((self as { v: ApexObject }).v.native as SubscriberContext, replayId ? ctx.toString(replayId) : null, ctx.loc),
+        },
+        getResumeCheckpoint: {
+          params: [],
+          returns: 'String',
+          impl: (_, self) => stringOrNull(((self as { v: ApexObject }).v.native as SubscriberContext).checkpoint),
         },
       },
       getters: {
-        retries: { type: 'Integer', get: (self) => integer((self.native as SubscriberContext).retries) },
-        lastError: {
-          type: 'String',
-          get: (self) => {
-            const { lastError } = self.native as SubscriberContext;
-            return lastError === null ? null : string(lastError);
-          },
-        },
-        resumeCheckpoint: {
-          type: 'String',
-          get: (_, ctx) => {
-            throw new NotImplementedError('EventBus.TriggerContext.resumeCheckpoint', ctx.loc);
-          },
-        },
+        retries: { type: 'Integer', get: (self, ctx) => integer(subscriberCount(self.native as SubscriberContext, ctx.loc, (message) => ctx.warn(message)).retries) },
+        lastError: { type: 'String', get: (self, ctx) => stringOrNull(subscriberCount(self.native as SubscriberContext, ctx.loc, (message) => ctx.warn(message)).lastError) },
       },
+      unreadableFields: ['resumeCheckpoint'],
     });
     r.defineClass('TestBroker', {
       namespace: 'EventBus',

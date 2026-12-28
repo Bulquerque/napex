@@ -341,7 +341,8 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
 }
 
 function compileError({ message, loc }: { message: string; loc: { file: string; line: number } }): { text: string; at: LoadedProblem } {
-  return { text: `${message} (${loc.file}:${loc.line})`, at: { message, file: loc.file, line: loc.line } };
+  const shown = message.trimStart();
+  return { text: `${shown} (${loc.file}:${loc.line})`, at: { message: shown, file: loc.file, line: loc.line } };
 }
 
 function hasAnnotation(annotations: Annotation[], name: string): boolean {

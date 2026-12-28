@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "keepsTheObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: set [5] eventbus.InvalidReplayIdException: 5 | after retries=0 lastError=null checkpoint=null | held retries=0 lastError=null checkpoint=null | dml=0 queries=0",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextOutside.report: line 7, column 1\nClass.Tst_TriggerContextOutside.keepsTheObject: line 62, column 1"
+    },
+    {
+      "name": "reads",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: null=false same=false | fresh retries=0 lastError=null checkpoint=null | dml=0 queries=0",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextOutside.report: line 7, column 1\nClass.Tst_TriggerContextOutside.reads: line 29, column 1"
+    },
+    {
+      "name": "setsAfterAPublish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: set [1] eventbus.InvalidReplayIdException: 1 | after retries=0 lastError=null checkpoint=null | dml=1 queries=0",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextOutside.report: line 7, column 1\nClass.Tst_TriggerContextOutside.setsAfterAPublish: line 54, column 1"
+    },
+    {
+      "name": "setsOne",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: set [1] eventbus.InvalidReplayIdException: 1 | after retries=0 lastError=null checkpoint=null | dml=0 queries=0",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextOutside.report: line 7, column 1\nClass.Tst_TriggerContextOutside.setsOne: line 35, column 1"
+    },
+    {
+      "name": "setsOthers",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: set [0] eventbus.InvalidReplayIdException: 0 | after retries=0 lastError=null checkpoint=null | set [-1] eventbus.InvalidReplayIdException: -1 | after retries=0 lastError=null checkpoint=null | set [999999999] eventbus.InvalidReplayIdException: 999999999 | after retries=0 lastError=null checkpoint=null | set [abc] eventbus.InvalidReplayIdException: abc | after retries=0 lastError=null checkpoint=null | set [] eventbus.InvalidReplayIdException:  | after retries=0 lastError=null checkpoint=null | set [ ] eventbus.InvalidReplayIdException:   | after retries=0 lastError=null checkpoint=null | set [null] eventbus.InvalidReplayIdException: null | after retries=0 lastError=null checkpoint=null | dml=0 queries=0",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextOutside.report: line 7, column 1\nClass.Tst_TriggerContextOutside.setsOthers: line 47, column 1"
+    }
+  ]
+}

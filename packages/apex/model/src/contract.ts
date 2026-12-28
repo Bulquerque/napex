@@ -20,13 +20,11 @@ export interface Registry {
   defineEmailRenderer(renderer: (ctx: NativeContext, templateId: string | null, whoId: string | null, whatId: string | null) => RenderedEmail): void;
 }
 
-export interface LoggedEmail {
+export type LoggedEmail = {
   addresses: string[];
   recipientId: string | null;
   relatedId: string | null;
-  subject: string;
-  body: string;
-}
+} & ({ subject: string; body: string; templateId?: undefined } | { templateId: string });
 
 export interface LogRefusal {
   code: string;
@@ -41,7 +39,7 @@ export interface RenderedEmail {
 }
 
 export interface StatementHooks {
-  runAs<T>(ctx: NativeContext, userId: string | null, body: () => T): T;
+  runAs<T>(ctx: NativeContext, userId: () => string | null, body: () => T): T;
   inAccessMode<T>(ctx: NativeContext, mode: 'system' | 'user', body: () => T): T;
 }
 
@@ -88,6 +86,9 @@ export interface NativeClassDef {
   instance?: Record<string, NativeInstanceMethod | NativeInstanceMethod[]>;
   constructors?: NativeConstructor[];
   exactConstructors?: boolean;
+  hiddenConstructors?: readonly (readonly string[])[];
+  notConstructible?: true;
+  takesNullLiteral?: true;
   superclass?: string;
   interfaces?: string[];
   json?(ctx: NativeContext, self: ApexObject, suppressNulls: boolean): JsonValue;
@@ -189,6 +190,7 @@ export interface ApexObjects {
   construct(type: ApexType, args: Value[]): Value;
   newInstance(type: ApexType): Value;
   blankObject(type: ApexType): Value;
+  userClass(type: ApexType): { name: string; abstract: boolean } | undefined;
   createStub(type: ApexType | null, provider: Value): Value;
   userFields(obj: ApexObject): UserField[] | null;
   userMethods(obj: ApexObject, name: string): UserMethod[] | null;
@@ -210,6 +212,7 @@ export interface CallSite {
   callStack(): StackFrame[];
   callerNamespace(): string | undefined;
   callerApiVersion(): number | undefined;
+  everyCallerBefore(version: number): boolean;
   classSharing(): 'with' | 'without';
   debug(level: string, message: string): void;
   warn(message: string): void;
@@ -272,6 +275,7 @@ export interface UserSettings {
 export interface SeedRecord {
   sobject: string;
   id: string;
+  madeId?: true;
   fields: { name: string; value: Value }[];
 }
 

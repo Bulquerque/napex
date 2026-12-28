@@ -38,9 +38,9 @@ export function openLiveOrg(open: () => OpenedProject, options: { seed: (project
 
   const load = (): void => {
     try {
-      const project = keepSetupIds(withUserAudit(open()), setupIds);
-      const run = assembleRun(project, { seed: options.seed(project) });
-      loaded = { project, run, runtimes: new Map() };
+      const opened = keepSetupIds(withUserAudit(open()), setupIds);
+      const run = assembleRun(opened, { seed: options.seed(opened) });
+      loaded = { project: run.project, run, runtimes: new Map() };
       broken = undefined;
     } catch (err) {
       loaded = undefined;

@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "equal but distinct: {\"name\":\"top\",\"child\":{\"name\":\"child\",\"child\":null}}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "own toString: System.JSONException: Cycle detected. Multiple references to LOUD"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "own toString in list: System.JSONException: Cycle detected. Multiple references to LOUD"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "list to object: System.JSONException: Cycle detected. Multiple references to Box:[byName=null, items=((already output)), self=null, typedList=null]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "two lists: System.JSONException: Cycle detected. Multiple references to ((x, (already output)))"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "two maps: System.JSONException: Cycle detected. Multiple references to {back={go=(already output)}}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "deep chain: System.JSONException: Cycle detected. Multiple references to Box:[byName=null, items=null, self=(already output), typedList=null]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "field map: System.JSONException: Cycle detected. Multiple references to {again=(already output)}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "below the root: System.JSONException: Cycle detected. Multiple references to ...=null, self=Box:[byName=null, items=null, self=(already output), typedList=null], typedList=null]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "mixed: System.JSONException: Cycle detected. Multiple references to ... items=(1.50, two, null, true, 2020-01-02 00:00:00, (already output)), self=null, typedList=null]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "typed: System.JSONException: Cycle detected. Multiple references to Box:[byName=null, items=null, self=null, typedList=((already output))]"
+    }
+  ],
+  "exception": null
+}

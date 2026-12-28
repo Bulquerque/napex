@@ -1,0 +1,218 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "HP sent, invocations 0"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "HP Task Email: HP|Completed|Normal|Email|true|who the contact|what null|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: HP\\nBody:\\nab"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "HP EmailMessage HP|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related null|activity the task|dated true|template Sb_Form_HP"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "HP text ab"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "HP html <html><p>a</p><p>b</p><img alt=\"\" src=\"TRACKER\"></html>"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "HP relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "HP relation FromAddress|null|me|null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "HBr sent, invocations 0"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "HBr Task Email: HBr|Completed|Normal|Email|true|who the contact|what null|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: HBr\\nBody:\\nx\\nyz"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "HBr EmailMessage HBr|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related null|activity the task|dated true|template Sb_Form_HBr"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "HBr text x\\nyz"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "HBr html <html>x<br>y<br/>z<img alt=\"\" src=\"TRACKER\"></html>"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "HBr relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "HBr relation FromAddress|null|me|null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "HDiv sent, invocations 0"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "HDiv Task Email: HDiv|Completed|Normal|Email|true|who the contact|what null|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: HDiv\\nBody:\\na\\nb link"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "HDiv EmailMessage HDiv|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related null|activity the task|dated true|template Sb_Form_HDiv"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "HDiv text a\\nb link"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "HDiv html <html><div>a</div>\\n<div>b <a href=\"https://example.com/l\">link</a></div><img alt=\"\" src=\"TRACKER\"></html>"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "HDiv relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "HDiv relation FromAddress|null|me|null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "HEnt sent, invocations 0"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "HEnt Task Email: HEnt|Completed|Normal|Email|true|who the contact|what null|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: HEnt\\nBody:\\none & twoNBSPthree <four>"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "HEnt EmailMessage HEnt|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related null|activity the task|dated true|template Sb_Form_HEnt"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "HEnt text one & twoNBSPthree <four>"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "HEnt html <html><p>one &amp; two&nbsp;three &lt;four&gt;</p><img alt=\"\" src=\"TRACKER\"></html>"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "HEnt relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "HEnt relation FromAddress|null|me|null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "HList sent, invocations 0"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "HList Task Email: HList|Completed|Normal|Email|true|who the contact|what null|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: HList\\nBody:\\nT\\n\\n i\\n j"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "HList EmailMessage HList|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related null|activity the task|dated true|template Sb_Form_HList"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "HList text T\\n\\n i\\n j"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "HList html <html><h1>T</h1>\\n<ul>\\n  <li>i</li>\\n  <li>j</li>\\n</ul><img alt=\"\" src=\"TRACKER\"></html>"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "HList relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "HList relation FromAddress|null|me|null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "HSpace sent, invocations 0"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "HSpace Task Email: HSpace|Completed|Normal|Email|true|who the contact|what null|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: HSpace\\nBody:\\na b\\nc \\n\\nd"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "HSpace EmailMessage HSpace|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related null|activity the task|dated true|template Sb_Form_HSpace"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "HSpace text a b\\nc \\n\\nd"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "HSpace html <html><p>  a   b\\nc  </p>\\n\\n\\n<p></p>\\n<p>d</p><img alt=\"\" src=\"TRACKER\"></html>"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "HSpace relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "HSpace relation FromAddress|null|me|null"
+    }
+  ],
+  "exception": null
+}

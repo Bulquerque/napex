@@ -1,0 +1,568 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, List: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "List, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, List: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "List, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, List: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "List, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, List: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "List, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, Set: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Set, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, Set: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Set, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Set: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Set, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Set: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Set, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, Map: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Map, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, Map: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Map, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Map: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Map, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Map: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Map, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, SObject: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SObject, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, SObject: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SObject, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, SObject: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SObject, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, SObject: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SObject, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, Date: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Date, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, Date: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Date, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Date: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Date, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Date: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Date, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, Datetime: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Datetime, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, Datetime: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Datetime, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Datetime: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Datetime, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Datetime: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Datetime, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, Time: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Time, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, Time: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Time, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Time: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Time, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Time: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Time, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, enum: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "enum, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, enum: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "enum, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, enum: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "enum, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, enum: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "enum, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, Blob: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Blob, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, Blob: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Blob, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Blob: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Blob, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Blob: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Blob, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, Exception: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Exception, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, Exception: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Exception, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Exception: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Exception, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Exception: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Exception, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, Type: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Type, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, Type: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Type, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Type: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Type, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Type: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Type, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, SelectOption: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SelectOption, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, SelectOption: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SelectOption, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, SelectOption: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SelectOption, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, SelectOption: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SelectOption, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, HttpRequest: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "HttpRequest, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, HttpRequest: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "HttpRequest, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, HttpRequest: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "HttpRequest, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, HttpRequest: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "HttpRequest, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1, Version: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Version, number 1: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 0, Version: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Version, number 0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Version: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Version, number 1.0: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "number 1.0, Version: == false != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Version, number 1.0: == false != true"
+    }
+  ],
+  "exception": null
+}

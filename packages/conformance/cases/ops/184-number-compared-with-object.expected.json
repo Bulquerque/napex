@@ -1,0 +1,1228 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1, Plain: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1, Plain: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Plain, number 1: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Plain, number 1: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 2, Plain: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 2, Plain: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Plain, number 2: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Plain, number 2: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.5, Plain: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.5, Plain: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Plain, number 1.5: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Plain, number 1.5: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.50, Plain: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.50, Plain: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Plain, number 1.50: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Plain, number 1.50: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 0, Plain: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 0, Plain: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Plain, number 0: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Plain, number 0: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number null, Plain: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number null, Plain: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Plain, number null: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Plain, number null: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1, Yes: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1, Yes: != true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Yes, number 1: == true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Yes, number 1: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 2, Yes: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 2, Yes: != true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Yes, number 2: == true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Yes, number 2: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.5, Yes: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.5, Yes: != true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1.5"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Yes, number 1.5: == true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1.5"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Yes, number 1.5: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.50, Yes: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.50, Yes: != true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1.50"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Yes, number 1.50: == true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 1.50"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Yes, number 1.50: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 0, Yes: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 0, Yes: != true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Yes, number 0: == true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Yes, number 0: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number null, Yes: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number null, Yes: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Yes, number null: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Yes, number null: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1, No: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1, No: != true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "asked No: 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "No, number 1: == false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "asked No: 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "No, number 1: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 2, No: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 2, No: != true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "asked No: 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "No, number 2: == false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "asked No: 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "No, number 2: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.5, No: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.5, No: != true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "asked No: 1.5"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "No, number 1.5: == false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "asked No: 1.5"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "No, number 1.5: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.50, No: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.50, No: != true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "asked No: 1.50"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "No, number 1.50: == false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "asked No: 1.50"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "No, number 1.50: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 0, No: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 0, No: != true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "asked No: 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "No, number 0: == false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "asked No: 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "No, number 0: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number null, No: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number null, No: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "No, number null: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "No, number null: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1, Nothing: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1, Nothing: != true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "asked Nothing: 1"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Nothing, number 1: == System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "asked Nothing: 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Nothing, number 1: != System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 2, Nothing: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 2, Nothing: != true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "asked Nothing: 2"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Nothing, number 2: == System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "asked Nothing: 2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Nothing, number 2: != System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.5, Nothing: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.5, Nothing: != true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "asked Nothing: 1.5"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Nothing, number 1.5: == System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "asked Nothing: 1.5"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Nothing, number 1.5: != System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.50, Nothing: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.50, Nothing: != true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "asked Nothing: 1.50"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Nothing, number 1.50: == System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "asked Nothing: 1.50"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Nothing, number 1.50: != System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 0, Nothing: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 0, Nothing: != true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "asked Nothing: 0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Nothing, number 0: == System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "asked Nothing: 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Nothing, number 0: != System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number null, Nothing: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number null, Nothing: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Nothing, number null: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Nothing, number null: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1, Child: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1, Child: != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asked Base: 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Child, number 1: == true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asked Base: 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Child, number 1: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 2, Child: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 2, Child: != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asked Base: 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Child, number 2: == true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asked Base: 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Child, number 2: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.5, Child: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.5, Child: != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asked Base: 1.5"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Child, number 1.5: == true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asked Base: 1.5"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Child, number 1.5: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.50, Child: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.50, Child: != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asked Base: 1.50"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Child, number 1.50: == true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asked Base: 1.50"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Child, number 1.50: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 0, Child: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 0, Child: != true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asked Base: 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Child, number 0: == true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "asked Base: 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Child, number 0: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number null, Child: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number null, Child: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Child, number null: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Child, number null: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1, OnlyInteger: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1, OnlyInteger: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "OnlyInteger, number 1: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "OnlyInteger, number 1: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 2, OnlyInteger: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 2, OnlyInteger: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "OnlyInteger, number 2: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "OnlyInteger, number 2: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.5, OnlyInteger: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.5, OnlyInteger: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "OnlyInteger, number 1.5: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "OnlyInteger, number 1.5: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.50, OnlyInteger: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.50, OnlyInteger: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "OnlyInteger, number 1.50: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "OnlyInteger, number 1.50: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 0, OnlyInteger: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 0, OnlyInteger: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "OnlyInteger, number 0: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "OnlyInteger, number 0: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number null, OnlyInteger: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number null, OnlyInteger: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "OnlyInteger, number null: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "OnlyInteger, number null: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1, Throwing: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1, Throwing: != true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Throwing, number 1: == System.IllegalArgumentException: equals of 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Throwing, number 1: != System.IllegalArgumentException: equals of 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 2, Throwing: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 2, Throwing: != true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Throwing, number 2: == System.IllegalArgumentException: equals of 2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Throwing, number 2: != System.IllegalArgumentException: equals of 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.5, Throwing: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.5, Throwing: != true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Throwing, number 1.5: == System.IllegalArgumentException: equals of 1.5"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Throwing, number 1.5: != System.IllegalArgumentException: equals of 1.5"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.50, Throwing: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.50, Throwing: != true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Throwing, number 1.50: == System.IllegalArgumentException: equals of 1.50"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Throwing, number 1.50: != System.IllegalArgumentException: equals of 1.50"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 0, Throwing: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 0, Throwing: != true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Throwing, number 0: == System.IllegalArgumentException: equals of 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Throwing, number 0: != System.IllegalArgumentException: equals of 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number null, Throwing: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number null, Throwing: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Throwing, number null: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Throwing, number null: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1, null: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1, null: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null, number 1: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "null, number 1: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 2, null: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 2, null: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null, number 2: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "null, number 2: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.5, null: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.5, null: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null, number 1.5: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "null, number 1.5: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 1.50, null: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 1.50, null: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null, number 1.50: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "null, number 1.50: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number 0, null: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number 0, null: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null, number 0: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "null, number 0: != true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "number null, null: == true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "number null, null: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null, number null: == true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "null, number null: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a, Yes: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a, Yes: != true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: a"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Yes, a: == true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: a"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Yes, a: != false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "true, Yes: == false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "true, Yes: != true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Yes, true: == true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asked Yes: true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Yes, true: != false"
+    }
+  ],
+  "exception": null
+}

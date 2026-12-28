@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "both",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Ada Lovelace|Ada|Lovelace",
+      "stackTrace": "Class.Tst_UserNameParts.report: line 21, column 1\nClass.Tst_UserNameParts.both: line 26, column 1"
+    },
+    {
+      "name": "bothWithoutFirstName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Lovelace|null|Lovelace",
+      "stackTrace": "Class.Tst_UserNameParts.report: line 21, column 1\nClass.Tst_UserNameParts.bothWithoutFirstName: line 27, column 1"
+    },
+    {
+      "name": "middleName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Ada Lovelace|Ada|Lovelace",
+      "stackTrace": "Class.Tst_UserNameParts.report: line 21, column 1\nClass.Tst_UserNameParts.middleName: line 24, column 1"
+    },
+    {
+      "name": "suffix",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Ada Lovelace|Ada|Lovelace",
+      "stackTrace": "Class.Tst_UserNameParts.report: line 21, column 1\nClass.Tst_UserNameParts.suffix: line 25, column 1"
+    }
+  ]
+}

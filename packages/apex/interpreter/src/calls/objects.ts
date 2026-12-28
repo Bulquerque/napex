@@ -41,7 +41,7 @@ function constantsStatic(rt: Run, type: string, constants: readonly ApexObject[]
   throw new NotImplementedError(`${type}.${name}(${args.map(typeOf).join(', ')})`, loc);
 }
 
-export function copy(rt: Run, v: Value, seen = new Map<ApexObject, ApexObject>()): Value {
+export function copy(rt: Run, v: Value, cached = false, seen = new Map<ApexObject, ApexObject>()): Value {
   if (v?.t !== 'Ref') return v;
   const obj = v.v;
   if (enumConstant(obj) || denotedType(obj) || sobjectTypeName(obj)) return v;
@@ -53,14 +53,16 @@ export function copy(rt: Run, v: Value, seen = new Map<ApexObject, ApexObject>()
   if (cls) asUserObject(rt.program, cls, out);
   seen.set(obj, out);
   const dropped = transientKeys(rt, obj);
-  for (const [k, x] of obj.fields) out.fields.set(k, dropped.has(k) ? null : copy(rt, x, seen));
-  const stub = stubCopy(obj, (x) => copy(rt, x, seen));
+  for (const [k, x] of obj.fields) out.fields.set(k, dropped.has(k) ? null : copy(rt, x, cached, seen));
+  const stub = stubCopy(obj, (x) => copy(rt, x, cached, seen));
   if (stub) out.native = stub;
   else if (obj.native !== undefined) {
     const native = cls ? nativeBase(rt.program, cls) : nativeClassOfObject(rt.program, obj);
-    const hook = rt.program.natives.lineage(native ?? undefined).find((c) => c.copy)?.copy;
+    const lineageOfNative = rt.program.natives.lineage(native ?? undefined);
+    if (cached && lineageOfNative.includes(rt.program.natives.findClass('Exception')!)) throw new NotImplementedError('an exception carried in Platform Cache to the next transaction', rt.here);
+    const hook = lineageOfNative.find((c) => c.copy)?.copy;
     if (!hook) throw new NotImplementedError(`a copy of a ${formatType(obj.type)} for an async job`, rt.here);
-    out.native = hook(rt.context(rt.here), obj, (x) => copy(rt, x, seen));
+    out.native = hook(rt.context(rt.here), obj, (x) => copy(rt, x, cached, seen));
   }
   return ref(out);
 }

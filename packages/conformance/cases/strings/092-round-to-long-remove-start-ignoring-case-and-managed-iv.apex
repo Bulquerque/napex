@@ -12,7 +12,9 @@ System.debug('npsp__npsp__x'.removeStartIgnoreCase('NPSP__'));
 System.debug('Name'.removeStartIgnoreCase(''));
 try { System.debug('Name'.removeStartIgnoreCase(null)); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
 System.debug('NameXX'.removeEndIgnoreCase('xx'));
-Blob key = Crypto.generateAesKey(128);
+Blob key = Blob.valueOf('0123456789abcdef');
+Blob wrongKey = Blob.valueOf('fedcba9876543210');
+Blob sealed = EncodingUtil.convertFromHex('a0a1a2a3a4a5a6a7a8a9aaabacadaeaf62f9aa7bae09746ccc7d60769d5281ac');
 Blob hidden = Crypto.encryptWithManagedIV('AES128', key, Blob.valueOf('secret'));
 System.debug(hidden.size());
 System.debug(Crypto.decryptWithManagedIV('AES128', key, hidden).toString());
@@ -20,7 +22,8 @@ System.debug(Crypto.encryptWithManagedIV('AES128', key, Blob.valueOf('secret')) 
 System.debug(Crypto.encryptWithManagedIV('AES128', key, Blob.valueOf('0123456789abcdef')).size());
 System.debug(Crypto.encryptWithManagedIV('AES256', Crypto.generateAesKey(256), Blob.valueOf('')).size());
 try { Crypto.encryptWithManagedIV('AES256', key, Blob.valueOf('x')); System.debug('ok'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
-try { Crypto.decryptWithManagedIV('AES128', Crypto.generateAesKey(128), hidden); System.debug('ok'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+System.debug(Crypto.decryptWithManagedIV('AES128', key, sealed).toString());
+try { Crypto.decryptWithManagedIV('AES128', wrongKey, sealed); System.debug('ok'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
 try { Crypto.decryptWithManagedIV('AES128', key, Blob.valueOf('short')); System.debug('ok'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
 try { Crypto.encryptWithManagedIV('AES999', key, Blob.valueOf('x')); System.debug('ok'); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
 System.debug(Crypto.decryptWithManagedIV('AES128-CBC', key, Crypto.encryptWithManagedIV('AES128', key, Blob.valueOf('cbc'))).toString());

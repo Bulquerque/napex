@@ -3,7 +3,7 @@
 What Napex does as the org does, and what it cannot do yet.
 
 <!-- coverage:summary -->
-**2,414 of 2,598** recorded behaviours match the org (92.9%).
+**2,535 of 2,720** recorded behaviours match the org (93.2%).
 <!-- /coverage:summary -->
 
 Each one is a script that ran in a real org. [How that works](../explanation/how-napex-works.md#checked-against-a-real-org).
@@ -184,6 +184,7 @@ Recorded in an org, and not matched yet. You can [build one](../how-to/contribut
 | `http/010-named-callout-created-status.apex` | Not built | `type ConnectApi.NamedCredentials` |
 | `json/131-serialize-describe-user-children.apex` | Differs |  |
 | `namespaced/004-type-names.apex` | Not built | `System.hashCode of the Type Sb_NsColor` |
+| `numbers/287-sobject-field-holding-a-nan-decimal.apex` | Not built | `an SObject field set to a Decimal that holds NaN` |
 | `order/006-plan-probe-enhanced-email-off.apex` | Not built | `org setting enhancedEmail = false (no recording covers it)` |
 | `order/054-assignment-rule-by-dml-options.apex` | Not built | `assignment rule Sb_Case_Assign on Case` |
 | `order/055-escalation-rule-match.apex` | Not built | `escalation rule Sb_Case_Escalate on Case` |

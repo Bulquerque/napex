@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>The object of the flows Sb_Start_Before and Sb_Start_After, whose text variables start with a field of $Record. No other case uses it.</description>
+    <label>Sb Start</label>
+    <pluralLabel>Sb Starts</pluralLabel>
+    <nameField>
+        <label>Sb Start Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

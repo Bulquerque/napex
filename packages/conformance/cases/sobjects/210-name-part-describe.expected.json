@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Name|Full Name|STRING|121|false|false|false|true|true|true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "MiddleName|Middle Name|STRING|40|true|true|true|true|true|false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Suffix|Suffix|STRING|40|true|true|true|true|true|false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Name|Full Name|STRING|121|false|false|false|true|true|true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "MiddleName|Middle Name|STRING|40|true|true|true|true|true|false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Suffix|Suffix|STRING|40|true|true|true|true|true|false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Name|Full Name|STRING|121|false|false|false|true|true|true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "MiddleName|Middle Name|STRING|40|true|true|true|true|true|false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Suffix|Suffix|STRING|40|true|true|true|true|true|false"
+    }
+  ],
+  "exception": null
+}

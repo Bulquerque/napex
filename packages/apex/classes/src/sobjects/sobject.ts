@@ -63,10 +63,10 @@ function sameValue(ctx: NativeContext, a: Value, b: Value): boolean {
   return ctx.equals(a, b);
 }
 
-function put(s: SObjectState, name: Value, value: Value): Value {
+function put(ctx: NativeContext, s: SObjectState, name: Value, value: Value): Value {
   const f = field(s, name);
   const old = getField(s, f);
-  putField(s, f, value);
+  putField(ctx, s, f, value);
   return old;
 }
 
@@ -117,8 +117,8 @@ export const sobjectClasses = defineNativeClasses({
           { params: ['Schema.SObjectField'], returns: 'Boolean', impl: (_, self, [name]) => boolean(isFieldSet(state(self), field(state(self), token(name), 'by name').name.toLowerCase())) },
         ],
         put: [
-          { params: ['String', 'Object'], returns: 'Object', impl: (_, self, [name, value]) => put(state(self), name ?? null, value ?? null) },
-          { params: ['Schema.SObjectField', 'Object'], returns: 'Object', impl: (_, self, [name, value]) => put(state(self), token(name), value ?? null) },
+          { params: ['String', 'Object'], returns: 'Object', impl: (ctx, self, [name, value]) => put(ctx, state(self), name ?? null, value ?? null) },
+          { params: ['Schema.SObjectField', 'Object'], returns: 'Object', impl: (ctx, self, [name, value]) => put(ctx, state(self), token(name), value ?? null) },
         ],
         clone: [
           { params: [], returns: 'SObject', impl: (ctx, self) => cloneSObject(ctx, self, []) },

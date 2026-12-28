@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Which</name>
+        <label>Which</label>
+        <locationX>0</locationX><locationY>0</locationY>
+        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Is_before</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions><leftValueReference>$Record.Mode__c</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>before</stringValue></rightValue></conditions>
+            <connector><targetReference>Set_Record</targetReference></connector>
+            <label>before</label>
+        </rules>
+    </decisions>
+    <assignments>
+        <name>Set_Record</name>
+        <label>Set_Record</label>
+        <locationX>0</locationX><locationY>0</locationY>
+        <assignmentItems><assignToReference>$Record.Day__c</assignToReference><operator>Assign</operator><value><elementReference>$Record.At__c</elementReference></value></assignmentItems>
+        <assignmentItems><assignToReference>$Record.Now__c</assignToReference><operator>Assign</operator><value><elementReference>$Flow.CurrentDateTime</elementReference></value></assignmentItems>
+    </assignments>
+    <label>Sb FlowDate Before</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX><locationY>0</locationY>
+        <connector><targetReference>Which</targetReference></connector>
+        <object>Sb_FlowDate__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

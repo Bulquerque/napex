@@ -1,0 +1,228 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== true true false true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "order false false false false true true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "equals true true true false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "arithmetic NaN NaN -Infinity 0.0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "set 3 true true true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "element NaN"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "element 3.0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "element Infinity"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "instanceof true false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "map nan inf false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "list true 1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "sorted (-Infinity, 1.0, Infinity, NaN)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "cast NaN"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "double NaN NaN"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "cast System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "double Infinity Infinity"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "cast System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "double -Infinity -Infinity"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "assign System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "valueOf System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "intValue 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "longValue 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "format NaN"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "round 0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Integer 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Long System.TypeException: Invalid long: NaN"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "json NaN"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "valueOf System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "intValue 2147483647"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "longValue 9223372036854775807"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "format ∞"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "round System.MathException: Integer overflow: 9223372036854775807"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Integer 2147483647"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Long System.TypeException: Invalid long: Infinity"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "json Infinity"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "valueOf System.MathException: Cannot represent Double 'Infinity' as a Decimal"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "intValue -2147483648"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "longValue -9223372036854775808"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "format -∞"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "round System.MathException: Integer overflow: -9223372036854775808"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Integer -2147483648"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Long System.TypeException: Invalid long: -Infinity"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "json -Infinity"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "huge 2147483647 9223372036854775807 -2147483648 -9223372036854775808"
+    }
+  ],
+  "exception": null
+}

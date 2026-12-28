@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: The tag matches the version
+      - name: The tag matches the version, and its notes are written
         if: github.ref_type == 'tag' || inputs.tag != ''
         env:
           TAG: ${{ inputs.tag || github.ref_name }}
@@ -91,6 +91,9 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: package
@@ -100,4 +103,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
-        run: gh release view "$TAG" || gh release create "$TAG" "$RUNNER_TEMP"/dist/*.tgz --verify-tag --generate-notes --title "$TAG"
+        run: gh release view "$TAG" || gh release create "$TAG" "$RUNNER_TEMP"/dist/*.tgz --verify-tag --notes-file ".github/release-notes/$TAG.md" --title "$TAG"

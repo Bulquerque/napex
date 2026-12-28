@@ -16,6 +16,8 @@ interface FlowQuerying {
 interface FlowFormulas {
   evaluateFormula(formula: FlowFormula): Value;
   clock(): { date: Value; datetime: Value };
+  timeZone(): string;
+  userLocale(): { locale: string; language: string };
   userRoleField(field: string): Value;
 }
 

@@ -184,6 +184,18 @@ describe('middle names, which an org turns on and source cannot say', () => {
   it('are a field of Contact, Lead and User with --middle-names', async () => {
     expect(await run(classes, 'NameTest', [], ['--middle-names'])).toEqual(['Pass']);
   });
+
+  const contact = (body: string) => ({ [`${APP}/classes/NameTest.cls`]: test('NameTest', `insert new Contact(FirstName = 'Jette', MiddleName = 'Holk', Suffix = 'Jr.', LastName = 'Rasmussen'); ${body}`) });
+  const both = ['--middle-names', '--name-suffixes'];
+
+  it('are part of the Name of a Contact, with the suffix --name-suffixes adds', async () => {
+    expect(await run(contact(`System.assertEquals('Jette Holk Rasmussen Jr.', [SELECT Name FROM Contact].Name);`), 'NameTest', [], both)).toEqual(['Pass']);
+  });
+
+  it('are a gap where a query filters or groups by that Name, which no recording explains', async () => {
+    expect((await run(contact(`System.debug([SELECT Id FROM Contact WHERE Name = 'Jette Holk Rasmussen Jr.']);`), 'NameTest', [], both))[0]).toMatch(/filtering on the Name of a Contact with a MiddleName/);
+    expect((await run(contact(`System.debug([SELECT Name, COUNT(Id) n FROM Contact GROUP BY Name]);`), 'NameTest', [], both))[0]).toMatch(/grouping by the Name of a Contact with a MiddleName/);
+  });
 });
 
 describe('a namespaced library', () => {

@@ -5,12 +5,14 @@ import type { OrgRun, Refusal } from './run-state.ts';
 function refusedCallout(refusal: Refusal): ApexException {
   if (refusal === 'batch') return Object.assign(new ApexException('System.LimitException', 'Too many callouts: 1'), { uncatchable: true });
   if (refusal === 'undeclared') return new ApexException('System.CalloutException', 'Callout not allowed from this future method. Please enable callout by annotating the future method. eg: @Future(callout=true)');
+  if (refusal === 'trigger') return new ApexException('System.CalloutException', 'Callout from triggers are currently not supported.');
   return new ApexException('System.CalloutException', 'Callout from scheduled Apex not supported.');
 }
 
 export const MAX_CALLOUTS = 100;
 
 export const calloutsMade = ({ callouts }: OrgRun): number => callouts.counts.at(-1)!;
+export const calloutLimit = ({ callouts }: OrgRun): number => callouts.limit;
 
 const workPending = ({ callouts }: OrgRun): boolean => callouts.pendingDml || callouts.savepoint;
 

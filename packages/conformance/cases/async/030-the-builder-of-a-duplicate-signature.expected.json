@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.DuplicateMessageException"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Attempt to enqueue job with duplicate queueable signature"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "16"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AnonymousBlock: line 16, column 1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.DuplicateMessageException"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Attempt to enqueue job with duplicate queueable signature"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "16"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "AnonymousBlock: line 16, column 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "accepted after the job ran"
+    }
+  ],
+  "exception": null
+}

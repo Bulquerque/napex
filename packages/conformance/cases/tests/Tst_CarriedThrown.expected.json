@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "caughtOwn",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Tst_CarriedThrown.CarriedException|own|-1|External entry point / Tst_CarriedThrown.CarriedException|own|-1|External entry point",
+      "stackTrace": "Class.Tst_CarriedThrown.caught: line 52, column 1\nClass.Tst_CarriedThrown.caughtOwn: line 67, column 1"
+    },
+    {
+      "name": "caughtPlatform",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.MathException|platform|30|Class.Tst_CarriedThrown.made: line 30, column 1\nClass.Tst_CarriedThrown.caught: line 45, column 1\nClass.Tst_CarriedThrown.caughtPlatform: line 72, column 1 / System.MathException|platform|30|Class.Tst_CarriedThrown.made: line 30, column 1\nClass.Tst_CarriedThrown.caught: line 45, column 1\nClass.Tst_CarriedThrown.caughtPlatform: line 72, column 1",
+      "stackTrace": "Class.Tst_CarriedThrown.caught: line 52, column 1\nClass.Tst_CarriedThrown.caughtPlatform: line 72, column 1"
+    },
+    {
+      "name": "uncaughtOwn",
+      "outcome": "Fail",
+      "message": "Tst_CarriedThrown.CarriedException: own",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "uncaughtPlatform",
+      "outcome": "Fail",
+      "message": "System.MathException: platform",
+      "stackTrace": "Class.Tst_CarriedThrown.made: line 30, column 1\nClass.Tst_CarriedThrown.uncaught: line 38, column 1\nClass.Tst_CarriedThrown.uncaughtPlatform: line 62, column 1"
+    }
+  ]
+}

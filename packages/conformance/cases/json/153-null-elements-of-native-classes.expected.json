@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "0 System.JSONException: Expected Invocable.Action.Result but found null at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1 System.JSONException: Expected Invocable.Action.Error but found null at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2 System.JSONException: Expected Exception but found null at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "3 System.JSONException: Expected System.Type but found null at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "4 System.JSONException: Expected System.Pattern but found null at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "5 System.JSONException: Expected System.AsyncOptions but found null at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "6 System.JSONException: Apex Type unsupported in JSON: System.HttpRequest"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "7 System.JSONException: Apex Type unsupported in JSON: System.SelectOption"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "8 System.JSONException: Apex Type unsupported in JSON: System.Savepoint"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "9 System.JSONException: Apex Type unsupported in JSON: Schema.SObjectType"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "10 (null)"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "11 System.JSONException: Expected System.Pattern but found null at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "12 System.JSONException: Apex Type unsupported in JSON: System.HttpRequest"
+    }
+  ],
+  "exception": null
+}

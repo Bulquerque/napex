@@ -1,8 +1,8 @@
-// Query cursors (cases soql/151, 152, 491): Database.getCursor and getPaginationCursor, with and without binds. The query runs once, when the cursor is made, and fixes which rows it holds; a fetch reads them as they are then and counts as a query (cases soql/482-484, limits/018, tests/Tst_CursorLimits).
+// Query cursors (cases soql/151, 152, 491, 497, tests/Tst_CursorLevel): Database.getCursor and getPaginationCursor, with and without binds and an AccessLevel; only the forms with binds refuse SYSTEM_MODE in anonymous Apex (case soql/497). The query runs once, when the cursor is made, and fixes which rows it holds; a fetch reads them as they are then and counts as a query (cases soql/482-484, limits/018, tests/Tst_CursorLimits).
 
 import { boundMap, queryText } from './database-results.ts';
 import { ApexException, NotImplementedError, defineNativeClasses, integer, ref, type ApexObject, type NativeContext, type Query, type Value } from '@napex/apex-model';
-import { checkAccessLevel, modeOf, withAccessLevels } from './access-level.ts';
+import { checkAccessLevel, modeOf, requireAccessLevel, withAccessLevels } from './access-level.ts';
 import { immutableCopy } from '@napex/apex-values';
 import { countCursor, countCursorFetch } from '@napex/org/records';
 import { orgRun, querierOf } from '../apex-host/index.ts';
@@ -41,14 +41,26 @@ export const cursorsClasses = defineNativeClasses({
       countCursor(orgRun(ctx), held.ids.length, type === 'Database.PaginationCursor', ctx.loc);
       return ctx.newObject({ name: type, args: [] }, held);
     };
+    const atLevel = (ctx: NativeContext, type: string, query: Query, level: Value | undefined): Value => {
+      const mode = modeOf(level);
+      return made(ctx, type, mode === 'system' ? { ...query, mode } : mode === 'user' ? { ...query, userMode: true } : query);
+    };
     const withBinds = (ctx: NativeContext, type: string, q: Value | undefined, binds: Value | undefined, level: Value | undefined): Value => {
       checkAccessLevel(ctx, level, 3);
       const text = queryText(q, 1);
       const query = ctx.parseQuery(text, boundMap(ctx, text, binds, (name) => `Key '${name}' does not exist in the bindMap`));
-      const mode = modeOf(level);
-      return made(ctx, type, mode === 'system' ? { ...query, mode } : mode === 'user' ? { ...query, userMode: true } : query);
+      return atLevel(ctx, type, query, level);
     };
     const plain = (ctx: NativeContext, type: string, q: Value | undefined): Value => made(ctx, type, ctx.parseQuery(queryText(q, 1)));
+    const leveled = (ctx: NativeContext, type: string, q: Value | undefined, level: Value | undefined): Value => {
+      const text = queryText(q, 1);
+      requireAccessLevel(level, 2);
+      return atLevel(ctx, type, ctx.parseQuery(text), level);
+    };
+    const opened = (type: string) => [
+      { params: ['String'], returns: type, impl: (ctx: NativeContext, [q]: Value[]) => plain(ctx, type, q) },
+      { params: ['String', 'System.AccessLevel'], returns: type, impl: (ctx: NativeContext, [q, level]: Value[]) => leveled(ctx, type, q, level) },
+    ];
     r.defineClass('Cursor', {
       namespace: 'Database',
       copy: immutableCopy,
@@ -92,8 +104,8 @@ export const cursorsClasses = defineNativeClasses({
     });
     r.defineClass('Database', {
       statics: withAccessLevels({
-        getCursor: [{ params: ['String'], returns: 'Database.Cursor', impl: (ctx, [q]) => plain(ctx, 'Database.Cursor', q) }],
-        getPaginationCursor: [{ params: ['String'], returns: 'Database.PaginationCursor', impl: (ctx, [q]) => plain(ctx, 'Database.PaginationCursor', q) }],
+        getCursor: opened('Database.Cursor'),
+        getPaginationCursor: opened('Database.PaginationCursor'),
         getCursorWithBinds: [{ params: ['String', 'Map<String,Object>', 'System.AccessLevel'], returns: 'Database.Cursor', impl: (ctx, [q, b, level]) => withBinds(ctx, 'Database.Cursor', q, b, level) }],
         getPaginationCursorWithBinds: [
           { params: ['String', 'Map<String,Object>', 'System.AccessLevel'], returns: 'Database.PaginationCursor', impl: (ctx, [q, b, level]) => withBinds(ctx, 'Database.PaginationCursor', q, b, level) },

@@ -6,7 +6,7 @@ import type { Job, JobHost } from './job-host.ts';
 
 const LABEL: Record<AsyncKind, string> = { future: 'future', queueable: 'Queueable', batch: 'Batchable', scheduled: 'Schedulable' };
 
-const LONGEST_RECORDED_CHAIN = 60;
+const LONGEST_RECORDED_CHAIN = 200;
 
 export function enqueue(host: JobHost, job: Omit<Job, 'seq' | 'loc' | 'link'>): void {
   const state = host.run.jobs;

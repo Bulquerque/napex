@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "built before a part was added accepted"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "the first part alone accepted"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "both parts System.DuplicateMessageException"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "held first accepted"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "held again accepted"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "two letters outside ascii accepted"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "their utf8 bytes as an integer System.DuplicateMessageException"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "their utf16 bytes as an integer accepted"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "'Sb33'_5"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "'Sb33'_5"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": ""
+    }
+  ],
+  "exception": null
+}

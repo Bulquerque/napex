@@ -2,7 +2,7 @@
 
 import { acrossFolders, layerFolders, layerOnStandard, schemaFromSource, platformApexTypes, sourceObjectNames, TypeNames, type FolderContents, type SchemaStore, type OrgSettings, type SObjectSchema, type SourceFolder } from '@napex/schema';
 import { readRecordTypeVisibility, withRecordTypeAccess } from './source/profile-record-types.ts';
-import { implicitObjects, keyPrefixes, orgTargets, recordTypeRows, withFeatureWritable, withMaster, withMiddleName, withOrgTargets, withShareCascade, withCustomMetadataIds, withPlatformChildren, withMetadataChildren, withRecordTypeIds, type OrgTargets } from './org-shape.ts';
+import { implicitObjects, keyPrefixes, orgTargets, recordTypeRows, withFeatureWritable, withMaster, withNameParts, withOrgTargets, withShareCascade, withCustomMetadataIds, withPlatformChildren, withMetadataChildren, withRecordTypeIds, type OrgTargets } from './org-shape.ts';
 import type { SetupSet } from '../setup/index.ts';
 import { readCachePartitions } from './source/cache-partitions.ts';
 import { spellingsWithin, unbuiltAutomationsOf, type OrgSchema, type RecordType, type SObjectLookup } from '@napex/apex-model';
@@ -16,7 +16,6 @@ export interface SchemaOptions {
   settings?: OrgSettings;
   variantRecordTypes?: Record<string, RecordType[]>;
   permissionSets?: readonly string[];
-  middleNames?: boolean;
   keyPrefixes?: Record<string, string>;
 }
 
@@ -28,7 +27,7 @@ export interface ProjectSchema {
 }
 
 export function projectSchema(standard: SchemaStore, opts: SchemaOptions): ProjectSchema {
-  const { sourceFolders, ownNamespace, classNames = [], settings = standard.orgSettings(), variantRecordTypes = {}, middleNames = false, keyPrefixes: given = {} } = opts;
+  const { sourceFolders, ownNamespace, classNames = [], settings = standard.orgSettings(), variantRecordTypes = {}, keyPrefixes: given = {} } = opts;
   const sourceNames = new Set<string>();
   const installed = new Map<string, string>();
   const folders: FolderContents[] = [];
@@ -77,7 +76,7 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
     if (!merged.has(key)) {
       const own = standard.sobject(key);
       const typed = own && key in variantRecordTypes ? { ...own, recordTypes: [...(own.recordTypes ?? []), ...variantRecordTypes[key]!] } : own;
-      const base = typed && middleNames ? withMiddleName(typed) : typed;
+      const base = typed && withNameParts(typed, settings);
       const src = source.get(key);
       const layered = base && src ? layerOnStandard(base, src) : (base ?? src);
       const orgShaped = layered && withOrgShape({ ...layered, ...(ownNamespace && { ownNamespace }) }, prefixes.get(key), targets, !!own);

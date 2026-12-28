@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "field"
+    },
+    {
+      "line": 5,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "assignField"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "assigned"
+    },
+    {
+      "line": 10,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "putField"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "put"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "System.MathException: Cannot represent Double 'NaN' as a Decimal"
+    }
+  ],
+  "exception": null
+}

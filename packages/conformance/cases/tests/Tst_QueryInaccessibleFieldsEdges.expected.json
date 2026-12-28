@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "addToSet",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "putToEmptyMap",
+      "outcome": "Fail",
+      "message": "System.FinalException: Collection is read-only",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "putToMap",
+      "outcome": "Fail",
+      "message": "System.FinalException: Collection is read-only",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "readableOuter",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: order of names: No such column 'Total__c' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. => {Sb_Parent__c={MaxAmount__c, OpenCount__c, OpenTotal__c, Opened__c, TotalPlus__c, Total__c}} | child ids: Didn't understand relationship 'Contacts' in FROM part of query call. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names. => {Contact={AccountId}} | child named: Didn't understand relationship 'Opportunities' in FROM part of query call. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names. => {Opportunity={AccountId, Amount, Name}} | child then field: Didn't understand relationship 'Contacts' in FROM part of query call. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names. => {Account={AnnualRevenue}, Contact={AccountId, Name}} | field in where: Didn't understand relationship 'Contacts' in FROM part of query call. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names. => {Account={AnnualRevenue}, Contact={AccountId, Name}} | two children: Didn't understand relationship 'Opportunities' in FROM part of query call. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names. => {Contact={AccountId, Email}, Opportunity={AccountId, Name}} | semi join object: sObject type 'Contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {} | owner: No such column 'AnnualRevenue' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. => {Account={AnnualRevenue}} | two parent fields: No such column 'Kind__c' on entity 'Sb_Child__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. => {Sb_Child__c={Kind__c}, Sb_Parent__c={Active__c, Level__c}} | unreadable object: sObject type 'Opportunity' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Opportunity={Amount, Name}}",
+      "stackTrace": "External entry point\nClass.Tst_QueryInaccessibleFieldsEdges.report: line 32, column 1\nClass.Tst_QueryInaccessibleFieldsEdges.asUser: line 40, column 1\nClass.Tst_QueryInaccessibleFieldsEdges.readableOuter: line 59, column 1"
+    },
+    {
+      "name": "theMap",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: keys {Account} | get lower null | get missing null | contains true false false | each (AnnualRevenue, AccountNumber) | cast 1 | copy 3 2",
+      "stackTrace": "External entry point\nClass.Tst_QueryInaccessibleFieldsEdges.report: line 32, column 1\nClass.Tst_QueryInaccessibleFieldsEdges.theMap: line 95, column 1"
+    },
+    {
+      "name": "unreadableFields",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: audit: sObject type 'Account' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Account={CreatedById, CreatedDate, IsDeleted, LastModifiedDate, Name, OwnerId, SystemModstamp}} | contact: sObject type 'Contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Contact={Email, Name}} | custom audit: sObject type 'Sb_Parent__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Sb_Parent__c={CreatedDate, Name, OwnerId}} | master detail: sObject type 'Sb_Child__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Sb_Child__c={Amount__c}} | typo: No such column 'Nope__c' on entity 'Opportunity'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. => {} | only relationship: sObject type 'Opportunity' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Account={Name}} | where relationship: sObject type 'Opportunity' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Account={AnnualRevenue}} | group: sObject type 'Opportunity' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Opportunity={StageName}} | children ids: sObject type 'Account' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {} | semi join: sObject type 'Opportunity' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Opportunity={Name}}",
+      "stackTrace": "External entry point\nClass.Tst_QueryInaccessibleFieldsEdges.report: line 32, column 1\nClass.Tst_QueryInaccessibleFieldsEdges.asUser: line 40, column 1\nClass.Tst_QueryInaccessibleFieldsEdges.unreadableFields: line 44, column 1"
+    }
+  ]
+}

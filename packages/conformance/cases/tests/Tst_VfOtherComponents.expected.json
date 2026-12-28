@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "customTypes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: true; true; true; true; false.",
+      "stackTrace": "Class.Tst_VfOtherComponents.show: line 4, column 1\nClass.Tst_VfOtherComponents.customTypes: line 46, column 1"
+    },
+    {
+      "name": "customWithObjectAttribute",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: Account; a; ; {Account=null}; 0.",
+      "stackTrace": "Class.Tst_VfOtherComponents.show: line 4, column 1\nClass.Tst_VfOtherComponents.customWithObjectAttribute: line 39, column 1"
+    },
+    {
+      "name": "customWithoutNamespaceUnset",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: ; ; ; ; ; true; 0; .",
+      "stackTrace": "Class.Tst_VfOtherComponents.show: line 4, column 1\nClass.Tst_VfOtherComponents.customWithoutNamespaceUnset: line 31, column 1"
+    },
+    {
+      "name": "interviewCast",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1; true.",
+      "stackTrace": "Class.Tst_VfOtherComponents.show: line 4, column 1\nClass.Tst_VfOtherComponents.interviewCast: line 96, column 1"
+    },
+    {
+      "name": "interviewNamed",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: Sb_Bare_Formula; Sb_NoSuchFlow; Sb_NoSuchFlow.",
+      "stackTrace": "Class.Tst_VfOtherComponents.show: line 4, column 1\nClass.Tst_VfOtherComponents.interviewNamed: line 64, column 1"
+    },
+    {
+      "name": "interviewNullNameUncaught",
+      "outcome": "Fail",
+      "message": "System.VisualforceException: Invalid value for property name: null",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "interviewRefusedNames",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.VisualforceException: Invalid value for property name: null; kept ; kept  ; System.VisualforceException: Invalid value for property name: null; kept .",
+      "stackTrace": "Class.Tst_VfOtherComponents.show: line 4, column 1\nClass.Tst_VfOtherComponents.interviewRefusedNames: line 82, column 1"
+    },
+    {
+      "name": "interviewUnset",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: ; ; true; 0; true; true.",
+      "stackTrace": "Class.Tst_VfOtherComponents.show: line 4, column 1\nClass.Tst_VfOtherComponents.interviewUnset: line 53, column 1"
+    },
+    {
+      "name": "pageBlockSet",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: T; edit; h; Account; pb; false; 1; {!t}; .",
+      "stackTrace": "Class.Tst_VfOtherComponents.show: line 4, column 1\nClass.Tst_VfOtherComponents.pageBlockSet: line 18, column 1"
+    },
+    {
+      "name": "pageBlockTypes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: true; true; true; false; 0.",
+      "stackTrace": "Class.Tst_VfOtherComponents.show: line 4, column 1\nClass.Tst_VfOtherComponents.pageBlockTypes: line 25, column 1"
+    },
+    {
+      "name": "pageBlockUnset",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: ; ; ; ; ; true; 0.",
+      "stackTrace": "Class.Tst_VfOtherComponents.show: line 4, column 1\nClass.Tst_VfOtherComponents.pageBlockUnset: line 10, column 1"
+    }
+  ]
+}

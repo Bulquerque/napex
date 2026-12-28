@@ -1,5 +1,6 @@
 // SObject values: the shape the runtime and the native classes both read and write, through these helpers only (docs/explanation/design/language.md).
-import { ApexException, NotImplementedError } from './errors.ts';
+import type { NativeContext } from './contract.ts';
+import { ApexException, NotImplementedError, decimalOfDouble, holdsNaN } from './errors.ts';
 import { NO_ID, idFromText, idSuffix, isIdText } from './ids.ts';
 import { javaHashOrder } from './java-hash.ts';
 import { qualify, unprefixed } from './namespaces.ts';
@@ -136,6 +137,27 @@ export function isWriteable(f: FieldDescribe, d?: SObjectDescribe): boolean {
   return !!f.createable || !!f.updateable || f.name.toLowerCase() === 'id';
 }
 
+const NO_PUT_FROM_VERSION = 67;
+const EVENT_LOG_FILE_SET = new Set(['eventtype', 'logdate', 'logfilelength', 'logfilecontenttype', 'apiversion', 'logfile']);
+const EVENT_LOG_FILE_REFUSED = new Set(['sequence', 'interval', 'logfilefieldnames', 'logfilefieldtypes']);
+const AUDIT_FIELDS = new Set(['isdeleted', 'createdbyid', 'createddate', 'lastmodifiedbyid', 'lastmodifieddate', 'systemmodstamp']);
+
+export function isReadOnlyYetSettable(f: FieldDescribe, d: SObjectDescribe): boolean {
+  return d.name === 'EventLogFile' && EVENT_LOG_FILE_SET.has(f.name.toLowerCase());
+}
+
+export function oldCodeSets(ctx: NativeContext, d: SObjectDescribe, f: FieldDescribe): boolean {
+  return isReadOnlyYetSettable(f, d) && ctx.everyCallerBefore(NO_PUT_FROM_VERSION);
+}
+
+function oldCodePuts(ctx: NativeContext, d: SObjectDescribe, f: FieldDescribe): boolean {
+  if (!ctx.everyCallerBefore(NO_PUT_FROM_VERSION)) return false;
+  if (isReadOnlyYetSettable(f, d)) return true;
+  const name = f.name.toLowerCase();
+  if (AUDIT_FIELDS.has(name) || f.calculated || f.autoNumber || (d.name === 'EventLogFile' && EVENT_LOG_FILE_REFUSED.has(name))) return false;
+  throw new NotImplementedError(`SObject.put of the read-only field ${d.name}.${f.name} before API version ${NO_PUT_FROM_VERSION}`, ctx.loc);
+}
+
 export function fieldApexType(f: FieldDescribe): string {
   if (f.type === 'reference' && (f.referenceTo?.[0] === 'EntityDefinition' || f.referenceTo?.[0] === 'FieldDefinition')) return 'String';
   if (f.type === 'complexvalue' && f.name === 'ChangeEventHeader') return 'EventBus.ChangeEventHeader';
@@ -211,18 +233,20 @@ export function isFixedMaster(f: FieldDescribe): boolean {
   return /__c$/i.test(f.name) && !!f.cascadeDelete && !!f.createable && !f.updateable;
 }
 
-export function putField(s: SObjectState, f: FieldDescribe, value: Value): void {
+export function putField(ctx: NativeContext, s: SObjectState, f: FieldDescribe, value: Value): void {
   if (isCustomMetadata(s.describe)) {
     setField(s, f, value);
     return;
   }
   if (f.type === 'location' || f.type === 'address') throw new ApexException('System.SObjectException', `Invalid field ${f.name} for ${s.describe.name}`);
-  if (!isWriteable(f) || (isStored(s) && f.createable && !f.updateable)) throw new ApexException('System.SObjectException', `Field ${f.name} is not editable`);
+  const refused = isWriteable(f) ? isStored(s) && f.createable && !f.updateable : !oldCodePuts(ctx, s.describe, f);
+  if (refused) throw new ApexException('System.SObjectException', `Field ${f.name} is not editable`);
   setField(s, f, f.type === 'id' && value?.t === 'String' ? (isIdText(value.v) ? string(idFromText(value.v)) : value) : fieldValue(s.describe, f, value));
 }
 
 export function fieldValue(d: SObjectDescribe, f: FieldDescribe, value: Value): Value {
   if (value === null) return null;
+  if (holdsNaN(value)) throw new NotImplementedError('an SObject field set to a Decimal that holds NaN');
   if ((f.type === 'id' || f.type === 'reference') && value.t === 'String' && value.v === NO_ID) return string(NO_ID + idSuffix(NO_ID));
   if (f.type === 'id') return checkedId(d, value);
   if (f.type === 'reference' && value.t === 'String' && value.v.length === 15 && isIdText(value.v)) return string(idFromText(value.v));
@@ -235,7 +259,7 @@ export function fieldValue(d: SObjectDescribe, f: FieldDescribe, value: Value): 
   if (want === 'Long' && value.t === 'Integer') return long(BigInt(value.v));
   if (want === 'Decimal') {
     if (value.t === 'Integer' || value.t === 'Long') return decimal(Decimal.fromInt(value.v));
-    if (value.t === 'Double') return decimal(Decimal.fromDouble(value.v));
+    if (value.t === 'Double') return decimal(decimalOfDouble(value.v));
   }
   if (want === 'Datetime' && from === 'Date') return value;
   throw illegalAssignment(value, want);

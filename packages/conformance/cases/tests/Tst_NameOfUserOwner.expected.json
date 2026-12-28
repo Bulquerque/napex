@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "owner",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Title=Chief | Phone=555 | Email=qnu@example.com | Alias=qnuown | NameOrAlias=qnuown | IsActive=true | UserRoleId=set | ProfileId=set | RecordTypeId=null | dotted Chief 555 qnu@example.com qnuown",
+      "stackTrace": "External entry point\nClass.Tst_NameOfUserOwner.owner: line 24, column 1"
+    }
+  ]
+}

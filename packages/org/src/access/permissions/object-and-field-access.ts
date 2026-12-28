@@ -1,9 +1,10 @@
 // Object and field permissions: who may read, create, edit and delete an object and read or edit a field, from what the held sets grant (docs/explanation/design/access.md, cases tests/Tst_FieldAccess, Tst_UserModeAccess).
 
 import { customFieldTakesPermissions } from './permissionable-fields.ts';
-import { NotImplementedError, type FieldDescribe, type SObjectDescribe, type SourceLoc } from '@napex/apex-model';
+import { NotImplementedError, relationshipType, type FieldDescribe, type SObjectDescribe, type SourceLoc } from '@napex/apex-model';
 import { strictMode, systemMode } from '../access-mode.ts';
 import { BUILT_IN_OBJECTS, OPENED_BY, UNRECORDED_PROFILES, builtInProfile, type BuiltInProfile } from './builtin-profiles.ts';
+import { hasRecordedLookups, needsPermission } from './standard-lookups.ts';
 import { flag, type Held, type Route } from './held-sets.ts';
 import { type OrgRun, rowsNamed, type StoredRecord, stringField as text } from '../../records/index.ts';
 
@@ -202,13 +203,30 @@ export function canField(run: OrgRun, loc: SourceLoc, restriction: () => Restric
   if (systemMode(run)) return true;
   const mine = restriction();
   if (mine?.admin && (!/__c$/i.test(f.name) || !(explicit || strictMode(run)))) return true;
+  const lookup = mine && NO_ACCESS_PROFILES.test(mine.held.profile?.name ?? '') ? standardLookup(run, loc, restriction, d, f, op) : undefined;
+  if (lookup === 'closed') return false;
+  if (lookup === 'granted') return granted(run, mine!, d, f, op);
   const builtIn = mine?.builtIn ?? null;
   if (builtIn && !(!builtIn.standardFields && isOptionalActivityPicklist(d, f)) && !/__c$/i.test(f.name) && !/__c$/i.test(d.name) && !listedForProfile(run, mine!, `${d.name}.${f.name}`.toLowerCase(), builtIn.standardFields)) {
     if (builtIn.standardFields ? checked(d, builtIn) : builtIn.objects.has(d.name.toLowerCase())) return canObject(run, loc, restriction, d, op);
   }
   if (!permissionable(run, d, f, mine)) return !checked(d, builtIn) || (op === 'read' ? canObject(run, loc, restriction, d, 'read') : canObject(run, loc, restriction, d, 'create') || canObject(run, loc, restriction, d, 'edit'));
 
-  if (!mine || (mine.modifyAll && !mine.admin)) return true;
+  return !mine || granted(run, mine, d, f, op);
+}
+
+function standardLookup(run: OrgRun, loc: SourceLoc, restriction: () => Restriction | null, d: SObjectDescribe, f: FieldDescribe, op: FieldOp): 'closed' | 'granted' | undefined {
+  if (f.type !== 'reference' || f.custom || /__[a-z]+$/i.test(f.name)) return undefined;
+  if (!STANDARD_OBJECTS.has(d.name.toLowerCase()) && !hasRecordedLookups(d.name)) return undefined;
+  const target = relationshipType(f);
+  if (op === 'read' && target !== 'SObject' && !canObject(run, loc, restriction, { name: target, fields: [] }, 'read')) return 'closed';
+  const needed = needsPermission(d.name, f.name);
+  if (needed === undefined) throw new NotImplementedError(`whether a Minimum Access user may reach ${d.name}.${f.name}`, loc);
+  return needed ? 'granted' : undefined;
+}
+
+function granted(run: OrgRun, mine: Restriction, d: SObjectDescribe, f: FieldDescribe, op: FieldOp): boolean {
+  if (mine.modifyAll && !mine.admin) return true;
   const index = indexOf(run);
   return mine.held.routes.some((route) => {
     const g = fieldGrant(index, route, `${d.name}.${f.name}`.toLowerCase());

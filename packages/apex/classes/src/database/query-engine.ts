@@ -6,9 +6,9 @@ import { orgRun, querierOf } from '../apex-host/index.ts';
 import { query } from '@napex/org/querying';
 
 function runQuery(ctx: NativeContext, q: Query): Value {
-  const { type, rows, count, queryRows } = query(orgRun(ctx), querierOf(ctx), q);
+  const { type, rows, count, queryRows, rowsOnly } = query(orgRun(ctx), querierOf(ctx), q);
   const result = count === undefined ? ctx.listOf(type, rows.map(ref)) : integer(count);
-  countQuery(orgRun(ctx), queryRows, ctx.loc, result);
+  countQuery(orgRun(ctx), queryRows, ctx.loc, result, rowsOnly);
   return result;
 }
 

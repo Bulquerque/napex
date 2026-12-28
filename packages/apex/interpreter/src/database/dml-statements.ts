@@ -2,25 +2,38 @@
 
 import type { Run, Completion } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { ApexException, NotImplementedError, boolean, findField, getField, sobjectFieldValue, sobjectOf, string, type Value, type StatementHooks } from '@napex/apex-model';
+import { ApexException, NotImplementedError, boolean, findField, getField, nullArgumentAt, sobjectFieldValue, sobjectOf, string, type Value, type StatementHooks } from '@napex/apex-model';
 import { typeOf } from '../operators/literals.ts';
 import { pickOverload } from '../program/registry.ts';
 import { nested } from '../calls/frames.ts';
 import { takes } from '../program/accepts.ts';
 
 export function runAs(rt: Run, user: Value, loc: A.Loc, body: () => Completion): Completion {
+  onlyInTest(rt);
+  const userId = () => {
+    if (user === null) {
+      const npe = new ApexException('System.NullPointerException', 'Attempt to de-reference a null object', null);
+      rt.raisedNowhere(npe);
+      throw npe;
+    }
+    const record = user.t === 'Ref' ? sobjectOf(user.v) : undefined;
+    if (!record || record.describe.name !== 'User') throw new NotImplementedError(`System.runAs on ${typeOf(user)}`, loc);
+    const idField = findField(record.describe, 'Id')!;
+    if (getField(record, idField) === null) runStatement(rt, [string('insert'), user], loc);
+    const id = getField(record, idField);
+    return id?.t === 'String' ? id.v : null;
+  };
+  return statementHooks(rt, 'System.runAs', loc).runAs(rt.context(loc), userId, body);
+}
+
+export function runAsVersion(rt: Run, version: Value, body: () => Completion): Completion {
+  onlyInTest(rt);
+  if (version === null) throw nullArgumentAt(1);
+  return body();
+}
+
+function onlyInTest(rt: Run): void {
   if (!rt.test) throw new ApexException('System.TypeException', 'System.runAs can only be used within a test method: ');
-  if (user === null) {
-    const npe = new ApexException('System.NullPointerException', 'Attempt to de-reference a null object', null);
-    rt.raisedNowhere(npe);
-    throw npe;
-  }
-  const record = user.t === 'Ref' ? sobjectOf(user.v) : undefined;
-  if (!record || record.describe.name !== 'User') throw new NotImplementedError('System.runAs(Version)', loc);
-  const idField = findField(record.describe, 'Id')!;
-  if (getField(record, idField) === null) runStatement(rt, [string('insert'), user], loc);
-  const id = getField(record, idField);
-  return statementHooks(rt, 'System.runAs', loc).runAs(rt.context(loc), id?.t === 'String' ? id.v : null, body);
 }
 
 function statementHooks(rt: Run, what: string, loc: A.Loc): StatementHooks {

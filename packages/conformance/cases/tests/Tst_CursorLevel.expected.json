@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "objectAndFields",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: SELECT Name, Type FROM Account user records 1 [Name=Cl row/Type=Prospect] page records 1 [Name=Cl row/Type=Prospect] | SELECT Name, Type FROM Account system records 1 [Name=Cl row/Type=Prospect] page records 1 [Name=Cl row/Type=Prospect] | SELECT Name, Type FROM Account none made System.NullPointerException Argument 2 cannot be null page made System.NullPointerException Argument 2 cannot be null | SELECT Name, Industry FROM Account user made System.QueryException No such column 'Industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. page made System.QueryException No such column 'Industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | SELECT Name, Industry FROM Account system records 1 [Industry=Banking/Name=Cl row] page records 1 [Industry=Banking/Name=Cl row] | SELECT Name, Industry FROM Account none made System.NullPointerException Argument 2 cannot be null page made System.NullPointerException Argument 2 cannot be null | SELECT LastName FROM Contact user made System.QueryException sObject type 'Contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. page made System.QueryException sObject type 'Contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | SELECT LastName FROM Contact system records 1 [LastName=Cl contact] page records 1 [LastName=Cl contact] | SELECT LastName FROM Contact none made System.NullPointerException Argument 2 cannot be null page made System.NullPointerException Argument 2 cannot be null | queries 10",
+      "stackTrace": "External entry point\nClass.Tst_CursorLevel.objectAndFields: line 110, column 1"
+    },
+    {
+      "name": "refused",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 0 first sObject type 'Contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 1 first sObject type 'Contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 2 first sObject type 'Contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 0 after No such column 'Rating' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 1 after No such column 'Rating' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 2 after No such column 'Rating' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "External entry point\nClass.Tst_CursorLevel.refused: line 133, column 1"
+    },
+    {
+      "name": "sharedRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: with user soql 1 cursor [Name=own row] page [Name=own row] | without user soql 1 cursor [Name=own row] page [Name=own row] | with system soql 1 cursor [Name=own row] page [Name=own row] | without system soql 2 cursor [Name=admin row,Name=own row] page [Name=admin row,Name=own row] | with none System.NullPointerException Argument 2 cannot be null | without none System.NullPointerException Argument 2 cannot be null",
+      "stackTrace": "External entry point\nClass.Tst_CursorLevel.sharedRows: line 148, column 1"
+    }
+  ]
+}

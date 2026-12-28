@@ -19,10 +19,6 @@ describe('what no recording of ConnectApi shows stops with a Gap', () => {
     stops(`Type t = Type.forName('ConnectApi', 'CredentialInput');`, 'Type.forName of the namespace ConnectApi');
   });
 
-  it('constructs no exception', () => {
-    for (const name of ['ConnectApiException', 'NotFoundException', 'RateLimitException']) stops(`throw new ConnectApi.${name}();`, `constructing a ConnectApi.${name}`);
-  });
-
   it('writes no JSON but that of an empty output', () => {
     stops(`JSON.serialize(new ConnectApi.CredentialInput());`, 'JSON of a ConnectApi.CredentialInput');
     stops(`JSON.serialize(ConnectApi.CalloutStatus.Enabled);`, 'JSON of a ConnectApi.CalloutStatus');
@@ -36,7 +32,7 @@ describe('what no recording of ConnectApi shows stops with a Gap', () => {
 
   it('compares a value with no other kind', () => {
     stops(`new ConnectApi.CredentialValueInput().equals('x');`, 'comparing a ConnectApi.CredentialValueInput with a value of another kind');
-    stops(`Object a = new ConnectApi.CredentialValueInput(); Object b = 5; Boolean c = a == b;`, 'comparing a ConnectApi.CredentialValueInput with a value of another kind');
+    stops(`Object a = new ConnectApi.CredentialValueInput(); Object b = 5; Boolean c = a == b;`, '== between a number and a ConnectApi.CredentialValueInput');
   });
 
   it('prints map keys only in an order that is recorded', () => {
@@ -57,5 +53,18 @@ describe('what no recording of ConnectApi shows stops with a Gap', () => {
     stops(`Older.printed();`, 'printing a ConnectApi.NamedCredentialInput at API version 58', printed('NamedCredentialInput'), 58);
     stops(`Older.printed();`, 'printing a ConnectApi.NetworkConnection at API version 58', printed('NetworkConnection'), 58);
     expect(run(`Older.printed();`, printed('NamedCredential'), 58)).toEqual(['Pass']);
+  });
+});
+
+describe('an exception of ConnectApi', () => {
+  it('has no constructor a class may call', () => {
+    for (const name of ['ConnectApiException', 'NotFoundException', 'RateLimitException']) {
+      const { compileProblem } = orgRuntime().runAnonymous(`throw new ConnectApi.${name}();`);
+      expect(compileProblem).toBe(`Method is not visible: void ConnectApi.${name}.<init>()`);
+    }
+  });
+
+  it('stops with a Gap when Type.newInstance reaches it', () => {
+    for (const name of ['ConnectApiException', 'NotFoundException', 'RateLimitException']) stops(`ConnectApi.${name}.class.newInstance();`, `constructing a ConnectApi.${name}`);
   });
 });

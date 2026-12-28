@@ -152,7 +152,7 @@ function valueAssignment(ck: Checker, value: A.Expr, type: StaticType, to: Stati
 function runAs(ck: Checker, s: A.RunAsStmt, ctx: Ctx) {
   const types = s.args.map((e) => ck.expr(e, ctx));
   const only = types[0];
-  const ok = types.length === 1 && only!.kind !== 'null' && (only!.kind === 'unknown' || isNamed(only!, 'User') || isNamed(only!, 'Version'));
+  const ok = types.length === 1 && only!.kind !== 'null' && (only!.kind === 'unknown' || isNamed(only!, 'User') || isNamed(only!, 'Version') || isNamed(only!, 'System.Version'));
   if (!ok) ck.report("runAs requires a single argument of type 'User' or 'Version'", s.loc);
   block(ck, s.body, ctx);
 }

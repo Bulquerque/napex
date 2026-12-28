@@ -1,0 +1,107 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "double System.MathException: Negative argument: -4.0"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "double System.MathException: Negative argument: -0.5"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "double -0.0"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "double 0.0"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "decimal System.MathException: Negative argument: -4.0"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "decimal System.MathException: Negative argument: -4.5"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "decimal 0.0"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "decimal System.MathException: Negative argument: -1.0E8"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "integer System.MathException: Negative argument: -4.0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "root 0.0 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "root 1.0 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "root 1.4142135623730951 16"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "root 2.0 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "root 0.5 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "root 0.31622776601683794 17"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "root 3.1622776601683795 16"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "root 1.0E+10 -9"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "root 0.0000010 7"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": {
+    "type": "System.MathException",
+    "message": "Cannot represent Double 'NaN' as a Decimal",
+    "line": 17
+  }
+}

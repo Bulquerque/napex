@@ -16,7 +16,7 @@ const flagsOf = (...argv: string[]) => resolveProjectFlags({ argv, accepts: ACCE
 
 describe('org settings as flags', () => {
   it('has the default variant\'s value for every setting with no flags', () => {
-    expect(openProject(sfdx()).schema.orgSettings!()).toEqual({ personAccounts: false, multiCurrency: false, enhancedEmail: true, contactsToMultipleAccounts: false, productSchedules: false, leadConvertRequiresValidation: true });
+    expect(openProject(sfdx()).schema.orgSettings!()).toEqual({ personAccounts: false, multiCurrency: false, enhancedEmail: true, contactsToMultipleAccounts: false, productSchedules: false, leadConvertRequiresValidation: true, middleNames: false, nameSuffixes: false });
   });
 
   it('changes a switchable setting', () => {

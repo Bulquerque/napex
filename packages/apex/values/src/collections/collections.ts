@@ -23,7 +23,7 @@ import {
   type Value,
 } from '@napex/apex-model';
 import { sortByComparator } from './sort.ts';
-import { compareKeys, printOrder } from './collection-order.ts';
+import { printOrder, sortKeys } from './collection-order.ts';
 import { sortReferences } from './sort-references.ts';
 import { HashStore, sameValue } from './collections-store.ts';
 import { nullsOf } from './collections-list-size.ts';
@@ -163,7 +163,7 @@ function iterate(items: Value[], mod: () => number): IteratorState {
     hasNext: () => (check(), cursor < items.length),
     next: () => {
       check();
-      if (cursor >= items.length) throw new ApexException('System.NoSuchElementException', 'Iterator has no more elements.');
+      if (cursor >= items.length) throw new ApexException('System.NoSuchElementException', 'Iterator has no more elements');
       return items[cursor++]!;
     },
   };
@@ -340,11 +340,12 @@ const listMethods: Methods = {
       const key = (x: Value) => (x === null ? 0 : x.v as string | number | bigint | boolean);
       const decimals = [...tags][0] === 'Decimal';
       if (decimals) {
-        s.items.sort(compareKeys);
+        sortKeys(s.items);
         s.mod++;
         return;
       }
-      s.items.sort((a, b) => (a === null ? (b === null ? 0 : -1) : b === null ? 1 : key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
+      const unordered = (x: Value) => Number(x?.t === 'Double' && Number.isNaN(x.v));
+      s.items.sort((a, b) => (a === null ? (b === null ? 0 : -1) : b === null ? 1 : unordered(a) - unordered(b) || (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0)));
       s.mod++;
     },
   },

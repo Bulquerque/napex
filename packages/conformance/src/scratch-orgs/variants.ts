@@ -99,18 +99,22 @@ export async function unswitchOrg(header: CaseHeader, targetOrg: string, io: Org
   );
 }
 
-export function switchXml(sw: Switch): { type: 'Account' | 'EmailAdministration' | 'Product'; xml: string } {
-  const elements = {
-    enhancedEmail: ['EmailAdministration', ['enableEnhancedEmailEnabled']],
-    productSchedules: ['Product', ['enableQuantitySchedule', 'enableRevenueSchedule']],
-  } as const;
-  const entry = (elements as Record<string, readonly [string, readonly string[]]>)[sw.setting];
-  if (!entry) throw new Error(`${sw.setting} cannot be switched by a deploy`);
-  const [type, names] = entry;
-  const body = names.map((n) => `    <${n}>${sw.value}</${n}>`).join('\n');
-  return {
-    type: type as 'Account' | 'EmailAdministration' | 'Product',
-    xml: `<?xml version="1.0" encoding="UTF-8"?>\n<${type}Settings xmlns="http://soap.sforce.com/2006/04/metadata">\n${body}\n</${type}Settings>\n`,
-  };
-}
+const SWITCH_ELEMENTS = {
+  enhancedEmail: ['EmailAdministration', ['enableEnhancedEmailEnabled']],
+  middleNames: ['Name', ['enableMiddleName']],
+  nameSuffixes: ['Name', ['enableNameSuffix']],
+  productSchedules: ['Product', ['enableQuantitySchedule', 'enableRevenueSchedule']],
+} as const;
 
+type SwitchType = (typeof SWITCH_ELEMENTS)[keyof typeof SWITCH_ELEMENTS][0];
+
+export function switchFiles(switched: Switch[]): { type: SwitchType; xml: string }[] {
+  const bodies = new Map<SwitchType, string[]>();
+  for (const sw of switched) {
+    const entry = (SWITCH_ELEMENTS as Partial<Record<OrgSetting, readonly [SwitchType, readonly string[]]>>)[sw.setting];
+    if (!entry) throw new Error(`${sw.setting} cannot be switched by a deploy`);
+    const [type, names] = entry;
+    bodies.set(type, [...(bodies.get(type) ?? []), ...names.map((n) => `    <${n}>${sw.value}</${n}>`)]);
+  }
+  return [...bodies].map(([type, body]) => ({ type, xml: `<?xml version="1.0" encoding="UTF-8"?>\n<${type}Settings xmlns="http://soap.sforce.com/2006/04/metadata">\n${body.join('\n')}\n</${type}Settings>\n` }));
+}

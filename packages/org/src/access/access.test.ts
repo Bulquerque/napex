@@ -152,10 +152,10 @@ describe('object, field and record access', () => {
       for (const [name, v] of Object.entries(values)) setField(sobjectOf(made)!, field(name), value(v));
       return made;
     };
-    expect(org.view().saveCheck('delete')!(row({ Id: 'a001' }))).toMatchObject({ code: 'DELETE_FAILED', thrown: { type: 'System.TypeException' } });
-    expect(org.view().saveCheck('update')!(row({ Id: 'a001' }))).toMatchObject({ code: 'INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY' });
-    expect(org.view().saveCheck('insert')).toBeDefined();
-    expect(inMode(org.run, 'system', () => org.view().saveCheck('insert'))).toBeUndefined();
+    expect(org.view().saveCheck({ verb: 'delete', allOrNone: true })!(row({ Id: 'a001' }))).toMatchObject({ code: 'DELETE_FAILED', thrown: { type: 'System.TypeException' } });
+    expect(org.view().saveCheck({ verb: 'update', allOrNone: true })!(row({ Id: 'a001' }))).toMatchObject({ code: 'INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY' });
+    expect(org.view().saveCheck({ verb: 'insert', allOrNone: true })).toBeDefined();
+    expect(inMode(org.run, 'system', () => org.view().saveCheck({ verb: 'insert', allOrNone: true }))).toBeUndefined();
   });
 });
 

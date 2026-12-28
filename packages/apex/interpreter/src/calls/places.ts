@@ -2,7 +2,7 @@
 
 import type { Run } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { ApexException, NotImplementedError, ref, typeNameOf, fieldApexType, isStored, findChildRelationship, findField, isEventId, findRelationship, checkedId, readFieldAsSource, readParent, relationshipType, setField, setParent, sobjectOf, type FieldDescribe, type SObjectState, type Value, type SObjectDescribe, sobjectFieldValue, sobjectTypeValue, enumConstant } from '@napex/apex-model';
+import { ApexException, NotImplementedError, ref, typeNameOf, fieldApexType, isStored, findChildRelationship, findField, isEventId, findRelationship, isReadOnlyYetSettable, oldCodeSets, checkedId, readFieldAsSource, readParent, relationshipType, setField, setParent, sobjectOf, type FieldDescribe, type SObjectState, type Value, type SObjectDescribe, sobjectFieldValue, sobjectTypeValue, enumConstant } from '@napex/apex-model';
 import type { NativeClass } from '../program/registry.ts';
 import { anyType } from '../program/type-names.ts';
 import { classOf } from '../program/classes.ts';
@@ -91,8 +91,9 @@ export function memberPlace(rt: Run, value: Exclude<Value, null>, name: string, 
   throw new NotImplementedError(`field '${name}' on ${typeNameOf(value)}`, loc);
 }
 
-export function writeField(s: SObjectState, field: FieldDescribe, v: Value): void {
-  if (field.type === 'complexvalue' || (field.createable && !field.updateable && (s.queried || isStored(s)))) {
+export function writeField(rt: Run, loc: A.Loc, s: SObjectState, field: FieldDescribe, v: Value): void {
+  const hidden = isReadOnlyYetSettable(field, s.describe) && !oldCodeSets(rt.context(loc), s.describe, field);
+  if (hidden || field.type === 'complexvalue' || (field.createable && !field.updateable && (s.queried || isStored(s)))) {
     throw new ApexException('System.SObjectException', `Field is not writeable: ${s.describe.name}.${field.name}`);
   }
   setField(s, field, field.type === 'id' ? checkedId(s.describe, v) : v);
@@ -100,7 +101,7 @@ export function writeField(s: SObjectState, field: FieldDescribe, v: Value): voi
 
 function sobjectPlace(rt: Run, s: SObjectState, name: string, loc: A.Loc): Place {
   const field = findField(s.describe, name);
-  if (field) return { type: { name: fieldApexType(field), args: [], loc }, get: () => readFieldAsSource(s, field), set: (v) => writeField(s, field, v) };
+  if (field) return { type: { name: fieldApexType(field), args: [], loc }, get: () => readFieldAsSource(s, field), set: (v) => writeField(rt, loc, s, field, v) };
   if (isEventId(s.describe, name)) {
     const refuse = () => {
       throw new ApexException('System.SObjectException', 'Invalid field Id');

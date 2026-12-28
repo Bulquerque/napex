@@ -15,6 +15,7 @@ export interface JobHost {
   newObject(type: string, held: object): Value;
   emptyListLike(list: Value): Value;
   stackTrace(error: ApexException): string;
+  keptTraceFromEnqueue(error: ApexException): boolean;
   onOwnStack(loc: SourceLoc, work: (at: JobHost) => void): void;
 }
 

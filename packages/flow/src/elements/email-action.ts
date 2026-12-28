@@ -1,7 +1,7 @@
 // Flow runner: the email actions, Send Email (`emailSimple`) and Email Alert (`emailAlert`), whose alert and template come from source (spec #52, #119).
 
 import { childText, childrenNamed, hasChild, type FlowElement, type XmlNode } from '@napex/schema';
-import { ApexException, type Value } from '@napex/apex-model';
+import { ApexException, type LoggedEmail, type Value } from '@napex/apex-model';
 import type { Batch, Build, Element, Fault, Frame, Read, Step } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileValue } from '../resources/references.ts';
@@ -51,9 +51,11 @@ const isTrue = (v: Value | undefined): boolean => (v?.t === 'Boolean' && v.v) ||
 
 const idOf = (v: Value | undefined): string | null => (v?.t === 'String' && v.v !== '' ? v.v : null);
 
+const NO_TEMPLATE: Refusal = { code: 'REQUIRED_FIELD_MISSING', text: "Because you didn't specify an Email Template ID, the Subject parameter is required.\n" };
+
 function renderTemplate(fr: Frame, element: string, named: (fr: Frame, name: string) => Value | undefined): Refusal | undefined {
   const template = idOf(named(fr, 'emailTemplateId'));
-  if (template === null) return { code: 'REQUIRED_FIELD_MISSING', text: "Because you didn't specify an Email Template ID, the Subject parameter is required.\n" };
+  if (template === null) return NO_TEMPLATE;
   try {
     fr.host.renderEmailTemplate(template, idOf(named(fr, 'recipientId')), idOf(named(fr, 'relatedRecordId')));
   } catch (e) {
@@ -85,19 +87,39 @@ export function compileSendEmail(b: Build, el: FlowElement): Element {
     return { batch: refusal, request: { code, message: text, unhandled: `${text} Error ID: 1-1 (1)`, ...(hidesCode && { hidesCode }) }, then: next() };
   };
   const named = (fr: Frame, name: string) => inputs.find((i) => i.name === name)?.read(fr);
+  type To = Pick<LoggedEmail, 'addresses' | 'recipientId' | 'relatedId'>;
+  type Gap = (what: string) => Error;
+  const written = (fr: Frame, to: To, gap: Gap): LoggedEmail => {
+    const subject = named(fr, 'emailSubject');
+    const body = named(fr, 'emailBody');
+    if (subject?.t !== 'String' || isBlank(subject) || body?.t !== 'String' || isBlank(body)) throw gap('an email without a subject or a body');
+    return { ...to, subject: subject.v, body: body.v };
+  };
+  const templated = (fr: Frame, to: To, gap: Gap): LoggedEmail | Refusal => {
+    if (inputs.some((i) => i.name === 'emailSubject' || i.name === 'emailBody')) throw gap('a template with a subject or a body of its own');
+    if (to.addresses.length) throw gap('a template to an address');
+    const templateId = idOf(named(fr, 'emailTemplateId'));
+    if (templateId === null) {
+      if (to.recipientId === null) throw gap('a template without a template ID or a recipient');
+      return NO_TEMPLATE;
+    }
+    if (to.recipientId === null) return { code: 'REQUIRED_FIELD_MISSING', text: 'Recipient ID is required when using templates\n' };
+    return { ...to, templateId };
+  };
   const log = (fr: Frame): Step => {
     const gap = (what: string) => flowGap(fr, el.name, `Send Email that logs ${what}`);
-    if (isTrue(named(fr, 'useEmailTemplate')) || inputs.some((i) => i.name === 'emailTemplateId')) throw gap('an email from a template');
+    const fromTemplate = isTrue(named(fr, 'useEmailTemplate'));
+    if (!fromTemplate && inputs.some((i) => i.name === 'emailTemplateId')) throw gap('a template without useEmailTemplate');
     if (isTrue(named(fr, 'sendRichBody'))) throw gap('a rich text body');
     const sender = named(fr, 'senderType');
     if (sender !== undefined && !(sender?.t === 'String' && sender.v === 'CurrentUser')) throw gap('an email from another sender');
     const list = inputs.find((i) => i.name === 'recipientAddresses');
     if (list && !list.list) throw gap('an email to a collection of addresses');
     const addresses = [named(fr, 'emailAddresses'), ...(list?.list?.(fr) ?? [])].flatMap((a) => (a?.t === 'String' && !isBlank(a) ? [a.v] : []));
-    const subject = named(fr, 'emailSubject');
-    const body = named(fr, 'emailBody');
-    if (subject?.t !== 'String' || isBlank(subject) || body?.t !== 'String' || isBlank(body)) throw gap('an email without a subject or a body');
-    const refused = fr.host.logEmail({ addresses, recipientId: idOf(named(fr, 'recipientId')), relatedId: idOf(named(fr, 'relatedRecordId')), subject: subject.v, body: body.v });
+    const to = { addresses, recipientId: idOf(named(fr, 'recipientId')), relatedId: idOf(named(fr, 'relatedRecordId')) };
+    const mail = fromTemplate ? templated(fr, to, gap) : written(fr, to, gap);
+    if ('code' in mail) return refuse(fr, mail.code, mail.text);
+    const refused = fr.host.logEmail(mail);
     if (refused) return refuse(fr, refused.code, refused.text, refused.hidesCode);
     for (const i of inputs) i.read(fr);
     return next();

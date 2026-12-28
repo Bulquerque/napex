@@ -59,7 +59,6 @@ export function openProject(folder: string, flags: ProjectFlags = {}): OpenedPro
     settings: settingsWithFlags(store.orgSettings(), flags.settings),
     variantRecordTypes: variantRecordTypes(variant),
     permissionSets: flags.assignPerms,
-    middleNames: flags.middleNames,
     keyPrefixes: flags.keyPrefixes,
   });
   const classRows = apexClassRows([...new Set(project.classes.values())]);

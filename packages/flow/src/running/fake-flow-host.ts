@@ -64,6 +64,8 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
     hasOrgWideAddress: () => false,
     evaluateFormula: () => null,
     clock: () => ({ date: null, datetime: null }),
+    timeZone: () => 'GMT',
+    userLocale: () => ({ locale: 'en_US', language: 'en_US' }),
     userRoleField: () => null,
     sobject: (name) => objects.find((d) => d.name.toLowerCase() === name.toLowerCase()),
     customLabel: () => undefined,

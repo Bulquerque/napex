@@ -1,57 +1,78 @@
-// The limit contexts of a run: what each kind of work counts afresh, and what it goes on counting (cases tests/Tst_FutureLimits, Tst_LimitsAsync, Tst_SvEventLimits).
+// The limit contexts of a run: each job, batch transaction, finalizer and event delivery counts afresh, and they differ in their maximums and whether they may call out (cases tests/Tst_JobCounts, Tst_JobCarry, Tst_JobCarryMore, Tst_JobCalloutLimits, Tst_FutureLimits, Tst_LimitsAsync, Tst_SvEventLimits).
 
 import type { AsyncKind } from '@napex/apex-model';
+import { MAX_CALLOUTS } from './callouts.ts';
 import { freshCounts } from './org-run.ts';
 import type { OrgRun, Refusal } from './run-state.ts';
 
 type ContextKind = AsyncKind | 'event';
-type Counted = 'fresh' | 'inherited';
 
 interface Context {
   readonly maximums: 'sync' | 'async';
-  readonly callouts: Counted;
-  readonly email: Counted;
-  readonly queueableJobs: Counted;
   readonly refusal?: Refusal;
+  readonly limitWhenRefused?: number;
+  readonly leavesWorkPending?: boolean;
 }
 
 const CONTEXTS: Record<ContextKind, Context> = {
-  queueable: { maximums: 'async', callouts: 'fresh', email: 'inherited', queueableJobs: 'fresh' },
-  future: { maximums: 'async', callouts: 'fresh', email: 'fresh', queueableJobs: 'fresh' },
-  batch: { maximums: 'async', callouts: 'fresh', email: 'inherited', queueableJobs: 'inherited' },
-  scheduled: { maximums: 'sync', callouts: 'fresh', email: 'inherited', queueableJobs: 'inherited', refusal: 'scheduled' },
-  event: { maximums: 'sync', callouts: 'inherited', email: 'inherited', queueableJobs: 'inherited' },
+  queueable: { maximums: 'async', limitWhenRefused: 0 },
+  future: { maximums: 'async' },
+  batch: { maximums: 'async', limitWhenRefused: 0 },
+  scheduled: { maximums: 'sync', refusal: 'scheduled' },
+  event: { maximums: 'sync', refusal: 'trigger', leavesWorkPending: true },
 };
 
-function freshStacks({ email, jobs }: OrgRun, context: Context): number[][] {
-  return [...(context.email === 'fresh' ? [email.counts] : []), ...(context.queueableJobs === 'fresh' ? [jobs.queueableJobs] : [])];
+const freshStacks = ({ email, jobs }: OrgRun): number[][] => [email.counts, jobs.queueableJobs];
+
+function openCallouts({ callouts }: OrgRun, opened: Partial<OrgRun['callouts']>): () => void {
+  const { counts, limit, pendingDml, savepoint, refusal } = callouts;
+  Object.assign(callouts, opened);
+  return () => void Object.assign(callouts, { counts, limit, pendingDml, savepoint, refusal });
 }
 
-function openCallouts({ callouts }: OrgRun, refusal: Refusal | null): () => void {
-  const { counts, pendingDml, savepoint, refusal: outer } = callouts;
-  Object.assign(callouts, { counts: [0], pendingDml: false, savepoint: false, refusal });
-  return () => void Object.assign(callouts, { counts, pendingDml, savepoint, refusal: outer });
-}
-
-export function inLimitContext<T>(run: OrgRun, kind: ContextKind, work: () => T, refusal: Refusal | null = CONTEXTS[kind].refusal ?? null): T {
+function openContext(run: OrgRun, sync: boolean, opened: Partial<OrgRun['callouts']>): () => void {
   const { limits } = run;
-  const { maximums, callouts } = CONTEXTS[kind];
-  const stacks = freshStacks(run, CONTEXTS[kind]);
-  limits.jobs.push({ ...freshCounts(), sync: maximums === 'sync' });
-  limits.lastResult = undefined;
+  const stacks = freshStacks(run);
+  limits.jobs.push({ ...freshCounts(), sync });
   for (const stack of stacks) stack.push(0);
-  const closeCallouts = callouts === 'fresh' ? openCallouts(run, refusal) : undefined;
+  limits.lastResult = undefined;
+  const closeCallouts = openCallouts(run, { counts: [0], ...opened });
+  return () => {
+    closeCallouts();
+    limits.lastResult = undefined;
+    for (const stack of stacks) stack.pop();
+    limits.jobs.pop();
+  };
+}
+
+function within<T>(close: () => void, work: () => T): T {
   try {
     return work();
   } finally {
-    closeCallouts?.();
-    for (const stack of stacks) stack.pop();
-    limits.lastResult = undefined;
-    limits.jobs.pop();
+    close();
   }
 }
 
-const testStacks = ({ callouts, email, jobs }: OrgRun): number[][] => [callouts.counts, email.counts, jobs.queueableJobs];
+export const inBatchTransaction = <T>(run: OrgRun, work: () => T): T => within(openContext(run, false, { pendingDml: false, savepoint: false }), work);
+
+export const inFinalizerContext = <T>(run: OrgRun, work: () => T): T => within(openContext(run, false, { limit: MAX_CALLOUTS, refusal: null }), work);
+
+export function inLimitContext<T>(run: OrgRun, kind: ContextKind, work: () => T, refusal: Refusal | null = CONTEXTS[kind].refusal ?? null): T {
+  const { maximums, limitWhenRefused = MAX_CALLOUTS, leavesWorkPending } = CONTEXTS[kind];
+  const close = openContext(run, maximums === 'sync', { limit: refusal ? limitWhenRefused : MAX_CALLOUTS, pendingDml: false, savepoint: false, refusal });
+  try {
+    return work();
+  } finally {
+    const { pendingDml, savepoint } = run.callouts;
+    close();
+    if (leavesWorkPending) {
+      run.callouts.pendingDml ||= pendingDml;
+      run.callouts.savepoint ||= savepoint;
+    }
+  }
+}
+
+const testStacks = (run: OrgRun): number[][] => [run.callouts.counts, ...freshStacks(run)];
 
 const allowCallouts = ({ callouts }: OrgRun): void => void Object.assign(callouts, { pendingDml: false, savepoint: false });
 

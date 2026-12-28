@@ -1,5 +1,5 @@
 // The String class: its static and instance methods (cases strings/*).
-import { ApexException, NotImplementedError, boolean, defineNativeClasses, integer, isIdText, javaHash, nullArgument, string, validId18, type NativeContext, type NativeInstanceMethod, type Value } from '@napex/apex-model';
+import { holdsNaN, uncatchableException, ApexException, NotImplementedError, boolean, defineNativeClasses, integer, isIdText, javaHash, nullArgument, string, validId18, type NativeContext, type NativeInstanceMethod, type Value } from '@napex/apex-model';
 
 import { charsOf, stringOfChars } from './string-chars.ts';
 import { fillFormatPattern } from './string-format.ts';
@@ -122,6 +122,10 @@ export const stringClasses = defineNativeClasses({
       statics: {
         fromCharArray: { params: ['List<Integer>'], returns: 'String', impl: (ctx: NativeContext, [l]: Value[]) => stringOfChars(ctx, l ?? null) },
         valueOf: [
+          { params: ['Decimal'], returns: 'String', impl: (ctx: NativeContext, [v]: Value[]) => {
+              if (holdsNaN(v ?? null)) throw uncatchableException('System.UnexpectedException', 'Illegal arguments');
+              return v === null || v === undefined ? null : string(ctx.toString(v));
+            } },
           { params: ['Object'], returns: 'String', impl: (ctx: NativeContext, [v]: Value[]) => (v === null || v === undefined ? null : string(ctx.toString(v))) },
         ],
         valueOfGmt: { params: ['Datetime'], returns: 'String', impl: (ctx: NativeContext, [v]: Value[]) => (v === null || v === undefined ? null : string(ctx.toString(v))) },

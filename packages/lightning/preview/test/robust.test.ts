@@ -1,11 +1,11 @@
 // A preview that nothing in the project can freeze, end or walk out of: the org in its worker thread, saves of broken code, file routes, and what is checked before a URL is given out.
 
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { get as httpGet } from 'node:http';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { openProject, readOrgData } from '@napex/project';
 // @ts-expect-error a browser module, without types
 import { valueOf } from '../src/client/values.js';
@@ -16,7 +16,17 @@ const source = join(root, 'force-app/main/default');
 const here = dirname(fileURLToPath(import.meta.url));
 cpSync(join(here, 'fixture'), root, { recursive: true });
 
+const undo: (() => void)[] = [];
+
 const write = (file: string, text: string) => {
+  let made = join(source, file);
+  if (existsSync(made)) {
+    const before = readFileSync(made);
+    undo.push(() => writeFileSync(join(source, file), before));
+  } else {
+    while (!existsSync(dirname(made))) made = dirname(made);
+    undo.push(() => rmSync(made, { recursive: true, force: true }));
+  }
   mkdirSync(dirname(join(source, file)), { recursive: true });
   writeFileSync(join(source, file), text);
 };
@@ -41,17 +51,25 @@ let preview: Preview;
 beforeAll(async () => {
   const org = workerOrg({ module: new URL('./org-module.ts', import.meta.url).href, data: { root } }, { slowAfter: 200, limit: 4000, grace: 1000 });
   preview = await startPreview({ open: () => openProject(root), org, onEntry: (e) => entries.push(e) });
+  undo.length = 0;
 }, 60_000);
+
+afterEach(async () => {
+  if (!undo.length) return;
+  for (const step of undo.splice(0).reverse()) step();
+  await until(async () => !(await state()).problems.length);
+}, 30_000);
 
 afterAll(async () => {
   await preview.close();
   rmSync(root, { recursive: true, force: true });
 });
 
-const post = async (path: string, body: unknown): Promise<any> => (await fetch(preview.url + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).json();
-const state = async (): Promise<any> => (await fetch(`${preview.url}/api/state`)).json();
+const request = (path: string, init: { method?: string; headers?: Record<string, string>; body?: string } = {}) => fetch(preview.url + path, { ...init, headers: { ...init.headers, connection: 'close' } });
+const post = async (path: string, body: unknown): Promise<any> => (await request(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).json();
+const state = async (): Promise<any> => (await request('/api/state')).json();
 const call = (className: string, method: string, args: Record<string, unknown> = {}) => post('/api/call', { className, method, args });
-const records = async (): Promise<string[]> => ((await (await fetch(`${preview.url}/api/records?sobject=Account`)).json()) as any).records.map((r: any) => r.name);
+const records = async (): Promise<string[]> => ((await (await request('/api/records?sobject=Account')).json()) as any).records.map((r: any) => r.name);
 
 async function until(test: () => boolean | Promise<boolean>) {
   for (let i = 0; i < 400 && !(await test()); i++) await new Promise((done) => setTimeout(done, 25));
@@ -61,7 +79,7 @@ async function until(test: () => boolean | Promise<boolean>) {
 const rawStatus = (path: string) =>
   new Promise<number>((done) => {
     const { port } = new URL(preview.url);
-    httpGet({ host: '127.0.0.1', port, path }, (res) => {
+    httpGet({ host: '127.0.0.1', port, path, agent: false }, (res) => {
       res.resume();
       done(res.statusCode!);
     });
@@ -93,6 +111,16 @@ describe('the org in a worker thread', () => {
   it('holds each queued job to the limit by itself, not all of them together', async () => {
     const jobs = () => entries.filter((e) => e.type === 'job' && e.name.startsWith('Nap'));
     expect((await call('Slow', 'naps')).outcome.kind).toBe('result');
+    await until(() => jobs().length === 4);
+    expect(jobs().map((e) => e.type === 'job' && e.outcome.kind)).toEqual(['result', 'result', 'result', 'result']);
+  }, 30_000);
+
+  it('stops no job that kept to the limit, however late the host is to hear of it', async () => {
+    const before = entries.length;
+    const jobs = () => entries.slice(before).filter((e) => e.type === 'job');
+    expect((await call('Slow', 'naps')).outcome.kind).toBe('result');
+    await until(async () => (await state()).running?.what === 'async jobs');
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 4800);
     await until(() => jobs().length === 4);
     expect(jobs().map((e) => e.type === 'job' && e.outcome.kind)).toEqual(['result', 'result', 'result', 'result']);
   }, 30_000);
@@ -138,7 +166,7 @@ describe('a save of broken code', () => {
     for (const specifier of ['lightning', 'lightning/', 'lightning/..', 'c', '@salesforce', '']) {
       write('lwc/gapDemo/gapDemo.js', `import x from '${specifier}';\n${good}`);
       await new Promise((done) => setTimeout(done, 150));
-      expect((await fetch(`${preview.url}/api/ping`)).status).toBe(200);
+      expect((await request('/api/ping')).status).toBe(200);
     }
     write('lwc/gapDemo/gapDemo.js', good);
     await until(async () => !(await problems()).length);

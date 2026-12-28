@@ -21,7 +21,7 @@ import {
   type Value,
 } from '@napex/apex-model';
 import type { RowResult } from '../order-of-execution/types.ts';
-import { inLimitContext, rowsNamed, runAs, runAsUser, type OrgRun, runningTrigger, runningUserId, stringField, subscriberOf, undoPoint } from '../../records/index.ts';
+import { inLimitContext, rowsNamed, runAs, runAsUser, type LastRunSaw, type OrgRun, type SubscriberRun, runningTrigger, runningUserId, stringField, subscriberOf, undoPoint } from '../../records/index.ts';
 import { runTriggerEvent } from '../order-of-execution/trigger-event.ts';
 import { startEventFlows } from './event-flows.ts';
 
@@ -114,18 +114,42 @@ function runPublishCallback(run: OrgRun, callback: () => void): void {
 
 const LAST_RETRY = 9;
 
-export interface SubscriberContext {
-  retries: number;
-  lastError: string | null;
+const NOTHING_SEEN: LastRunSaw = { retries: 0, lastError: null, unordered: false };
+
+export interface SubscriberContext extends LastRunSaw {
+  checkpoint: string | null;
+  run?: SubscriberRun;
+  beforeAnyRun?: true;
 }
 
 export function subscriberContext(run: OrgRun, runningTest: boolean, loc: SourceLoc): SubscriberContext {
   const trigger = runningTrigger(run);
   const subscribed = trigger && run.events.subscribers.get(trigger.trigger);
-  if (subscribed) return { retries: subscribed.retries, lastError: subscribed.lastError };
+  if (subscribed) return { retries: subscribed.retries, lastError: subscribed.lastError, unordered: false, checkpoint: null, run: subscribed.running! };
   if (trigger) throw new NotImplementedError('EventBus.TriggerContext in a trigger that is not on a platform event', loc);
-  if (runningTest) throw new NotImplementedError('EventBus.TriggerContext in a test outside a platform event trigger', loc);
-  return { retries: 0, lastError: null };
+  if (!runningTest) return { ...NOTHING_SEEN, checkpoint: null };
+  const { saw } = run.host.lastEventTriggerRun();
+  return saw ? { ...saw, checkpoint: null } : { ...NOTHING_SEEN, checkpoint: null, beforeAnyRun: true };
+}
+
+const BEFORE_ANY_RUN =
+  'EventBus.TriggerContext retries and lastError were read before any event trigger ran in the test class: the answer is 0 and null, as in the org when the class runs on its own. In a run of several classes the org may answer what the event triggers of another class left';
+
+export function subscriberCount(context: SubscriberContext, loc: SourceLoc, warn: (message: string) => void): LastRunSaw {
+  if (context.beforeAnyRun) warn(BEFORE_ANY_RUN);
+  if (context.unordered) throw new NotImplementedError('EventBus.TriggerContext after triggers of one delivery that saw different retries, in an order the org does not promise', loc);
+  return context;
+}
+
+export function setResumeCheckpoint(context: SubscriberContext, replayId: string | null, loc: SourceLoc): void {
+  const { run } = context;
+  if (run?.ended) throw new NotImplementedError('EventBus.TriggerContext.setResumeCheckpoint after the trigger run of the context ended', loc);
+  if (replayId === null || !run?.replayIds.includes(replayId)) {
+    context.checkpoint = null;
+    throw new ApexException('eventbus.InvalidReplayIdException', String(replayId), loc);
+  }
+  context.checkpoint = replayId;
+  run.resume = replayId;
 }
 
 export function deliverEvents(run: OrgRun, host: DeliveryHost): void {
@@ -147,7 +171,10 @@ export function deliverBeforeFlows(run: OrgRun, host: DeliveryHost): () => void 
     if (name && !byType.has(name)) byType.set(name, []);
   }
   if (waiting && byType.size > 1) throw new NotImplementedError('the delivery order of events of several types while a subscriber waits to be run again', host.loc);
-  for (const [type, batch] of byType) inLimitContext(run, 'event', () => deliverBatch(run, host, type, batch));
+  const seen: LastRunSaw[] = [];
+  for (const [type, batch] of byType) inLimitContext(run, 'event', () => seen.push(...deliverBatch(run, host, type, batch)));
+  const [first] = seen;
+  if (first) run.host.lastEventTriggerRun().saw = { ...first, unordered: seen.some((c) => c.retries !== first.retries || c.lastError !== first.lastError) };
   return () => {
     const types = [...byType.keys()];
     if (types.length > 1 && [...byType.values()].some((batch) => batch.length && sobjectOf(batch[0]!)!.describe.eventFlows?.length)) host.warn(`events of ${types.join(', ')} are delivered together: the org promises no order between them, and this run took them in this one`);
@@ -155,15 +182,15 @@ export function deliverBeforeFlows(run: OrgRun, host: DeliveryHost): () => void 
   };
 }
 
-function deliverBatch(run: OrgRun, host: DeliveryHost, type: string, batch: ApexObject[]): void {
+function deliverBatch(run: OrgRun, host: DeliveryHost, type: string, batch: ApexObject[]): LastRunSaw[] {
   const d = sobjectOf(batch[0] ?? heldOf(run, type))!.describe;
   for (const e of batch) sobjectOf(e)!.readOnly = true;
-  for (const trigger of host.triggers.on(d.name, 'after insert')) deliverTo(run, trigger, d, batch);
+  return host.triggers.on(d.name, 'after insert').flatMap((trigger) => deliverTo(run, trigger, d, batch) ?? []);
 }
 
 const heldOf = (run: OrgRun, type: string): ApexObject => [...run.events.subscribers.values()].flatMap((s) => s.held).find((e) => sobjectOf(e)!.describe.name === type)!;
 
-function deliverTo(run: OrgRun, trigger: RunnableTrigger, d: SObjectDescribe, batch: ApexObject[]): void {
+function deliverTo(run: OrgRun, trigger: RunnableTrigger, d: SObjectDescribe, batch: ApexObject[]): LastRunSaw | undefined {
   const subscriber = subscriberOf(run, trigger.name);
   run.events.subscribers.set(trigger.name, subscriber);
   const news = [...subscriber.held, ...batch];
@@ -172,12 +199,18 @@ function deliverTo(run: OrgRun, trigger: RunnableTrigger, d: SObjectDescribe, ba
   if (!automated) throw new NotImplementedError(`the trigger ${trigger.name} on ${d.name} in an org with no Automated Process user`);
   const newIds = news.map((e) => eventId(replayOf(d, e), d.keyPrefix));
   const before = undoPoint(run);
+  const saw: LastRunSaw = { retries: subscriber.retries, lastError: subscriber.lastError, unordered: false };
+  const current: SubscriberRun = { replayIds: news.map((e) => String(replayOf(d, e))), resume: null, ended: false };
+  subscriber.running = current;
   const failure = runAsUser(run, automated.id, () => runTriggerEvent(run, [trigger], { object: d.name, op: 'insert', before: false, news, olds: null, newIds, oldIds: null }, 'stop'));
+  current.ended = true;
   subscriber.held = [];
-  if (!failure?.retry) return;
+  if (current.resume !== null) subscriber.held = news.slice(current.replayIds.indexOf(current.resume) + 1);
+  if (current.resume !== null || !failure?.retry) return saw;
   before.refuse();
   if (subscriber.retries === LAST_RETRY) Object.assign(subscriber, { retries: 0, lastError: null });
   else Object.assign(subscriber, { retries: subscriber.retries + 1, lastError: failure.retry.message, held: news });
+  return saw;
 }
 
 const replayOf = (d: SObjectDescribe, e: ApexObject): number => {

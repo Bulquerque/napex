@@ -25,47 +25,40 @@
  },
  "soql-lib": {
   "total": 1062,
-  "pass": 1061,
-  "open": {
-   "SOQL_Full_Test": [
-    "toListWithTypeOfElse"
-   ]
-  }
+  "pass": 1062,
+  "open": {}
+ },
+ "async-lib": {
+  "total": 440,
+  "pass": 440,
+  "open": {}
+ },
+ "dml-lib": {
+  "total": 491,
+  "pass": 491,
+  "open": {}
  },
  "fflib-apex-common": {
   "total": 194,
-  "pass": 190,
+  "pass": 192,
   "open": {
    "fflib_QueryFactoryTest": [
     "checkFieldRead_fail",
     "checkObjectRead_fail"
-   ],
-   "fflib_SObjectSelectorTest": [
-    "toSOQL_When_UserModeAndUserCannnotReadField_Expect_QueryException",
-    "toSOQL_When_UserModeAndUserCannnotReadObject_Expect_QueryException"
    ]
   }
  },
  "apex-fp": {
   "total": 337,
-  "pass": 336,
-  "open": {
-   "FnTest": [
-    "isInSkipsNaN"
-   ]
-  }
+  "pass": 337,
+  "open": {}
  },
  "force-di": {
   "total": 61,
-  "pass": 56,
+  "pass": 59,
   "open": {
    "di_BindingParamTest": [
     "givenStringsWhenGetParameterThenGetValues"
-   ],
-   "di_InjectorCMPFlowProxyControllerTest": "none pass",
-   "di_InjectorComponentControllerTest": [
-    "givenApexPageComponentGetInjectorIsValid",
-    "givenFlowNameWhenGetInjectorFlowProxyInstanceThenMethodCall"
    ],
    "di_PlatformCacheTest": [
     "givenANewConfigSettingThenGetThatInstance"
@@ -74,10 +67,9 @@
  },
  "apex-mockery": {
   "total": 133,
-  "pass": 130,
+  "pass": 131,
   "open": {
    "ArgumentTest": [
-    "givenEqualsMatchable_matchesPrimitive",
     "givenListOf10MixType_whenOfListIsCalledWithList_matchesElementsInOrder",
     "givenTypeMatchable_matchesCollection"
    ]
@@ -90,12 +82,8 @@
  },
  "SObjectFabricator": {
   "total": 124,
-  "pass": 123,
-  "open": {
-   "sfab_FabricatedSObjectTest": [
-    "toSObject_whenBlobSetOnEventLogFile_expectBlobValueSet"
-   ]
-  }
+  "pass": 124,
+  "open": {}
  },
  "dreamhouse-sfdx": {
   "total": 38,
@@ -244,12 +232,8 @@
  },
  "trigger-lib": {
   "total": 1549,
-  "pass": 1548,
-  "open": {
-   "AfterInsertTest": [
-    "mockWithParentWithoutRealQuery"
-   ]
-  }
+  "pass": 1549,
+  "open": {}
  },
  "Portwood": {
   "total": 2719,
@@ -484,7 +468,7 @@
  },
  "rflib": {
   "total": 1041,
-  "pass": 1010,
+  "pass": 1013,
   "open": {
    "rflib_ApplicationEventArchiverTest": [
     "testExecuteWithNumberOfRetainedDays",
@@ -499,9 +483,6 @@
     "testSaveCustomSetting_Insert"
    ],
    "rflib_DatabaseDmlExecutorTest": "none pass",
-   "rflib_DatabaseQueryExecutorTest": [
-    "testFetch"
-   ],
    "rflib_DefaultLoggerTest": [
     "testBatchLogEventPublisher_MixedEventTypes"
    ],
@@ -528,12 +509,6 @@
     "testRemoveUserFromGroup_OpsCenterUserWithoutPermission",
     "testRemoveUserFromGroup_Success"
    ],
-   "rflib_RetryableActionManagerTest": [
-    "testExecute_HandlerThrowsException"
-   ],
-   "rflib_SOQL_Test": [
-    "toListWithTypeOfElse"
-   ],
    "rflib_UserPermSetManagerControllerTest": [
     "testAssignPermissionSet_InvalidPermissionSetId",
     "testAssignPermissionSet_OpsCenterUserWithoutAssignPermission",
@@ -543,7 +518,7 @@
  },
  "kerndx": {
   "total": 6882,
-  "pass": 6498,
+  "pass": 6513,
   "open": {
    "API_Base_TEST": [
     "shouldCompleteASynchronousInboundSaveOfALongestSecretBearingJsonRequest"
@@ -605,9 +580,7 @@
    ],
    "DML_Builder_TEST": [
     "allowPartialUpdateWithoutEditPermissionReportsWhatTheUserModeRefusalDoes",
-    "bypassSharingAloneRefusesAChildOfAnotherObjectWhoseParentFieldTheUserCannotCreate",
     "bypassSharingAloneRefusesAChildWhoseParentIsFoundByAKeyTheUserCannotRead",
-    "bypassSharingAloneRefusesAnUpsertOnAKeyTheUserCannotRead",
     "bypassSharingAloneSavesAChildWhoseParentIsFoundByAKeyTheUserCanRead",
     "bypassSharingAloneWithAllowPartialReportsTheRefusalPerRow",
     "shouldApplyExpectedRefusalOnTheAsyncLeg",
@@ -699,20 +672,16 @@
    ],
    "QRY_BuilderBypassSharing_TEST": [
     "bypassSharingAloneChecksATypeofWhoseWhenNamesLocationLikeAnyObject",
-    "bypassSharingAloneCountsWithAChildQueryTheCountDoesNotRead",
     "bypassSharingAloneLeavesAPathThroughMoreThanFiveParentsToSoql",
     "bypassSharingAloneNeverReturnsAnAggregateFunctionWrittenAsSelectedText",
     "bypassSharingAloneReadsAChildRelationshipNameWrittenAsSoqlAcceptsIt",
-    "bypassSharingAloneReadsANameRecordFieldThatTheRelatedObjectHides",
     "bypassSharingAloneReadsTheUserFieldsOfTheNameRecordForAStandardUser",
     "bypassSharingAloneRefusesAChildQueryThroughALookupTheUserCannotRead",
-    "bypassSharingAloneRefusesAPathInAChildQueryThroughAnotherLookupTheUserCannotRead",
     "bypassSharingAloneRefusesAPathThroughALookupTheUserCannotRead",
     "bypassSharingAloneRefusesAPathThroughAParentObjectTheUserCannotRead",
     "bypassSharingAloneRefusesASelectedPathThroughALookupTheUserCannotRead",
     "bypassSharingAloneRefusesATypeofWithATypeTheUserCannotRead",
     "bypassSharingAloneRefusesSelectedTextItCannotCheckForAUserWhoCanReadEverything",
-    "bypassSharingAloneRefusesTheTypeOfTheRelatedRecordWithoutReadOnTheLookup",
     "bypassSharingAloneRefusesTheUserFieldsOfTheNameRecordForAMinimumAccessUser"
    ],
    "QRY_Builder_TEST": [
@@ -773,9 +742,6 @@
     "shouldFindTheFieldNameOfATargetThatStoresTheFieldDurableId",
     "shouldShipAJwtTargetOnApiCallAndApiIssue"
    ],
-   "SEL_User_TEST": [
-    "getCurrentUser"
-   ],
    "SEL_ValidationRules_TEST": [
     "cacheOverrideAllowsInjectedRules",
     "cacheOverrideIsUsedInsteadOfRealCache",
@@ -789,14 +755,7 @@
     "validationRuleWithGroupHandlesNullTriggerSetting",
     "validationRuleWithGroupSetsPropertiesCorrectly"
    ],
-   "SVC_EncryptedValue_TEST": [
-    "readsAMissingKeyRowOnlyOnce",
-    "shouldHoldAKeyMadeByAnEarlierTransaction"
-   ],
    "TRG_LogBatchApexError_TEST": "does not run",
-   "TRG_PersistLogEntry_TEST": [
-    "shouldAggregateFullChunkWithinGovernorBudget"
-   ],
    "TST_BuilderInternal_TEST": [
     "factoryGetListSObjectInstanceWithoutInsertAppliesReadOnlyMocks",
     "factoryPutSObjectWithMetadataRelationship"
@@ -817,8 +776,7 @@
    "UTIL_AsyncChainApi_TEST": [
     "shouldAnswerExceptionAwareFinalityProbeInsideWork",
     "shouldFailOpenToRetryableForUnfilterableStatusCodes",
-    "shouldNotInheritRetryDelayAfterRecovery",
-    "shouldRestampFinalityBeforeErrorHandlerAfterFilterDenial"
+    "shouldNotInheritRetryDelayAfterRecovery"
    ],
    "UTIL_AsyncChainRecovery_TEST": [
     "shouldBoundOperatorSweepAtCandidateCeiling",
@@ -867,8 +825,6 @@
     "shouldStampTheManualRetryAndKeepItsMarkerThroughTheRecoveredRun"
    ],
    "UTIL_AsyncChain_TEST": [
-    "shouldLaunchTheChildOnceWhenTheLaunchingStepIsRetried",
-    "shouldLeaveNoRunWhenThePlatformRefusesTheFirstJob",
     "shouldStartAChainLaunchedFromATriggerFiredByAChainStep",
     "shouldUseTheCallersOptionsForAChainLaunchedFromATriggerFiredByAChainStep"
    ],
@@ -906,10 +862,6 @@
    ],
    "UTIL_FormulaContext_TEST": [
     "caseContextHandlesAllScenarios"
-   ],
-   "UTIL_FormulaFilter_TEST": [
-    "bulkContextPreLoadQueriesOncePerBatch",
-    "bulkContextPreLoadSkippedForEmptyBatch"
    ],
    "UTIL_FrameworkMasker_TEST": [
     "shouldCompleteOnEveryHostileCardShape",
@@ -1139,7 +1091,7 @@
  },
  "apex-queue": {
   "total": 601,
-  "pass": 578,
+  "pass": 580,
   "open": {
    "QueuesAsyncApexJobRepositoryTest": [
     "should_reorder_batch_jobs_in_flex_queue"
@@ -1168,9 +1120,7 @@
     "should_publish_enabled_terminal_job_events_in_one_batch"
    ],
    "QueuesServiceTest": [
-    "should_bridge_initial_dispatcher_from_future_when_stack_is_exhausted",
-    "should_submit_native_initial_dispatcher_with_compressed_dedupe_signature_when_key_is_long",
-    "should_submit_native_initial_dispatcher_with_dedupe_signature_when_key_is_provided"
+    "should_bridge_initial_dispatcher_from_future_when_stack_is_exhausted"
    ],
    "QueuesSharingModelTest": [
     "should_block_read_only_facade_job_mutation",

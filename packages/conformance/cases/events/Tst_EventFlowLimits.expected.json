@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "afterThePublisherHasCounted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: mocked | test 1 1 1 | callout System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out | before size=1 [main tally callout] | act size=1 [main tally callout] | tally queueable=1/50 email=1 callouts=1/100 dml=12 queries=14 | after size=1 [main tally callout] | job",
+      "stackTrace": "External entry point\nClass.Tst_EventFlowLimits.report: line 25, column 1\nClass.Tst_EventFlowLimits.afterThePublisherHasCounted: line 49, column 1"
+    },
+    {
+      "name": "callsOutAfterTheDelivery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.CalloutException: You have uncommitted work pending. Please commit or rollback before calling out | before size=1 [main quiet] | act size=1 [main quiet] | after size=1 [main quiet]",
+      "stackTrace": "External entry point\nClass.Tst_EventFlowLimits.report: line 25, column 1\nClass.Tst_EventFlowLimits.callsOutAfterTheDelivery: line 61, column 1"
+    }
+  ]
+}

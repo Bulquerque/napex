@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_It</name>
+        <label>Send It</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>useEmailTemplate</name><value><booleanValue>true</booleanValue></value></inputParameters>
+        <inputParameters><name>emailTemplateId</name><value><elementReference>vTemplate</elementReference></value></inputParameters>
+        <inputParameters><name>recipientId</name><value><elementReference>vRecipient</elementReference></value></inputParameters>
+        <inputParameters><name>relatedRecordId</name><value><elementReference>vRelated</elementReference></value></inputParameters>
+        <inputParameters><name>logEmailOnSend</name><value><booleanValue>true</booleanValue></value></inputParameters>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <interviewLabel>Sb Email Log Template</interviewLabel>
+    <label>Sb Email Log Template</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Send_It</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>vRecipient</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>vRelated</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>vTemplate</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

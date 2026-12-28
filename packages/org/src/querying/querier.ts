@@ -28,6 +28,7 @@ export interface Answer {
   rows: ApexObject[];
   count?: number;
   queryRows: number;
+  rowsOnly?: boolean;
 }
 
 export type Order = Query['orderBy'][number];

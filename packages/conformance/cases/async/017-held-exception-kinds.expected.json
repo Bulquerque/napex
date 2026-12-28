@@ -1,0 +1,288 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.AssertException|a AssertException|4|AnonymousBlock: line 4, column 1|System.AssertException: a AssertException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.SecurityException|a SecurityException|5|AnonymousBlock: line 5, column 1|System.SecurityException: a SecurityException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.AsyncException|a AsyncException|6|AnonymousBlock: line 6, column 1|System.AsyncException: a AsyncException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.CalloutException|a CalloutException|7|AnonymousBlock: line 7, column 1|System.CalloutException: a CalloutException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.DuplicateMessageException|a DuplicateMessageException|8|AnonymousBlock: line 8, column 1|System.DuplicateMessageException: a DuplicateMessageException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.EmailException|a EmailException|9|AnonymousBlock: line 9, column 1|System.EmailException: a EmailException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.EmailTemplateRenderException|a EmailTemplateRenderException|10|AnonymousBlock: line 10, column 1|System.EmailTemplateRenderException: a EmailTemplateRenderException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.FlowException|a FlowException|11|AnonymousBlock: line 11, column 1|System.FlowException: a FlowException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.FormulaValidationException|a FormulaValidationException|12|AnonymousBlock: line 12, column 1|System.FormulaValidationException: a FormulaValidationException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.IllegalArgumentException|a IllegalArgumentException|13|AnonymousBlock: line 13, column 1|IllegalArgumentException:[]: a IllegalArgumentException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.InvalidHeaderException|a InvalidHeaderException|14|AnonymousBlock: line 14, column 1|InvalidHeaderException:[]: a InvalidHeaderException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.JSONException|a JSONException|15|AnonymousBlock: line 15, column 1|System.JSONException: a JSONException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.LimitException|a LimitException|16|AnonymousBlock: line 16, column 1|System.LimitException: a LimitException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.ListException|a ListException|17|AnonymousBlock: line 17, column 1|System.ListException: a ListException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.MathException|a MathException|18|AnonymousBlock: line 18, column 1|System.MathException: a MathException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException|a NoSuchElementException|19|AnonymousBlock: line 19, column 1|System.NoSuchElementException: a NoSuchElementException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.SearchException|a SearchException|20|AnonymousBlock: line 20, column 1|System.SearchException: a SearchException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.SObjectException|a SObjectException|21|AnonymousBlock: line 21, column 1|System.SObjectException: a SObjectException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.RequiredFeatureMissingException|a RequiredFeatureMissingException|22|AnonymousBlock: line 22, column 1|System.RequiredFeatureMissingException: a RequiredFeatureMissingException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.StringException|a StringException|23|AnonymousBlock: line 23, column 1|System.StringException: a StringException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.TypeException|a TypeException|24|AnonymousBlock: line 24, column 1|System.TypeException: a TypeException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.UnexpectedException|a UnexpectedException|25|AnonymousBlock: line 25, column 1|System.UnexpectedException: a UnexpectedException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.XmlException|a XmlException|26|AnonymousBlock: line 26, column 1|System.XmlException: a XmlException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.QueryException|a QueryException|27|AnonymousBlock: line 27, column 1|System.QueryException: a QueryException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.DmlException|a DmlException|28|AnonymousBlock: line 28, column 1|System.DmlException: a DmlException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.NullPointerException|Script-thrown exception|29|AnonymousBlock: line 29, column 1|System.NullPointerException: Script-thrown exception"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "eventbus.RetryableException|a RetryableException|30|AnonymousBlock: line 30, column 1|RetryableException:[]: a RetryableException"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Sb_CarriedKinds.DerivedException|a Derived|31|AnonymousBlock: line 31, column 1|DerivedException:[]: a Derived"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.AssertException|a AssertException|4|AnonymousBlock: line 4, column 1|System.AssertException: a AssertException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.SecurityException|a SecurityException|5|AnonymousBlock: line 5, column 1|System.SecurityException: a SecurityException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.AsyncException|a AsyncException|6|AnonymousBlock: line 6, column 1|System.AsyncException: a AsyncException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.CalloutException|a CalloutException|7|AnonymousBlock: line 7, column 1|System.CalloutException: a CalloutException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.DuplicateMessageException|a DuplicateMessageException|8|AnonymousBlock: line 8, column 1|System.DuplicateMessageException: a DuplicateMessageException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.EmailException|a EmailException|9|AnonymousBlock: line 9, column 1|System.EmailException: a EmailException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.EmailTemplateRenderException|a EmailTemplateRenderException|10|AnonymousBlock: line 10, column 1|System.EmailTemplateRenderException: a EmailTemplateRenderException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.FlowException|a FlowException|11|AnonymousBlock: line 11, column 1|System.FlowException: a FlowException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.FormulaValidationException|a FormulaValidationException|12|AnonymousBlock: line 12, column 1|System.FormulaValidationException: a FormulaValidationException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.IllegalArgumentException|a IllegalArgumentException|-1|External entry point|IllegalArgumentException:[]: a IllegalArgumentException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.InvalidHeaderException|a InvalidHeaderException|-1|External entry point|InvalidHeaderException:[]: a InvalidHeaderException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.JSONException|a JSONException|15|AnonymousBlock: line 15, column 1|System.JSONException: a JSONException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.LimitException|a LimitException|16|AnonymousBlock: line 16, column 1|System.LimitException: a LimitException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.ListException|a ListException|17|AnonymousBlock: line 17, column 1|System.ListException: a ListException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.MathException|a MathException|18|AnonymousBlock: line 18, column 1|System.MathException: a MathException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException|a NoSuchElementException|19|AnonymousBlock: line 19, column 1|System.NoSuchElementException: a NoSuchElementException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.SearchException|a SearchException|20|AnonymousBlock: line 20, column 1|System.SearchException: a SearchException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.SObjectException|a SObjectException|21|AnonymousBlock: line 21, column 1|System.SObjectException: a SObjectException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.RequiredFeatureMissingException|a RequiredFeatureMissingException|22|AnonymousBlock: line 22, column 1|System.RequiredFeatureMissingException: a RequiredFeatureMissingException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.StringException|a StringException|23|AnonymousBlock: line 23, column 1|System.StringException: a StringException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.TypeException|a TypeException|24|AnonymousBlock: line 24, column 1|System.TypeException: a TypeException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.UnexpectedException|a UnexpectedException|25|AnonymousBlock: line 25, column 1|System.UnexpectedException: a UnexpectedException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.XmlException|a XmlException|26|AnonymousBlock: line 26, column 1|System.XmlException: a XmlException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.QueryException|a QueryException|27|AnonymousBlock: line 27, column 1|System.QueryException: a QueryException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.DmlException|a DmlException|28|AnonymousBlock: line 28, column 1|System.DmlException: a DmlException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.NullPointerException|Script-thrown exception|29|AnonymousBlock: line 29, column 1|System.NullPointerException: Script-thrown exception"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "eventbus.RetryableException|a RetryableException|-1|External entry point|RetryableException:[]: a RetryableException"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Sb_CarriedKinds.DerivedException|a Derived|-1|External entry point|DerivedException:[]: a Derived"
+    }
+  ],
+  "exception": null
+}

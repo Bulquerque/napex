@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "listsAllOrNone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 generic System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INVALID_ID_FIELD, invalid record id: [] {2 0 INVALID_ID_FIELD INVALID_ID_FIELD id true () then 1 INVALID_ID_FIELD id} | 2 typed System.SecurityException Access to entity 'Case' denied | 3 typed held as generic System.SecurityException Access to entity 'Case' denied | 4 query System.SecurityException Access to entity 'Case' denied | 5 query held as generic System.SecurityException Access to entity 'Case' denied | 6 generic copy of query System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INVALID_ID_FIELD, invalid record id: [] {2 0 INVALID_ID_FIELD INVALID_ID_FIELD id true () then 1 INVALID_ID_FIELD id} | 7 generic id only System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INVALID_ID_FIELD, invalid record id: [] {1 0 INVALID_ID_FIELD INVALID_ID_FIELD id true ()} | 8 ids System.DmlException Undelete failed. First exception on row 0; first error: INVALID_ID_FIELD, invalid record id: [] {2 0 INVALID_ID_FIELD INVALID_ID_FIELD id null () then 1 INVALID_ID_FIELD null} | live 0",
+      "stackTrace": "External entry point\nClass.Tst_UndeleteShapesUserMode.report: line 41, column 1\nClass.Tst_UndeleteShapesUserMode.lists: line 66, column 1\nClass.Tst_UndeleteShapesUserMode.listsAllOrNone: line 86, column 1"
+    },
+    {
+      "name": "listsFromElsewhere",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 dynamic System.SecurityException Access to entity 'Case' denied | 2 inline System.SecurityException Access to entity 'Case' denied | 3 dynamic typed System.SecurityException Access to entity 'Case' denied | 4 map values System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INVALID_ID_FIELD, invalid record id: [] {2 0 INVALID_ID_FIELD INVALID_ID_FIELD id true () then 1 INVALID_ID_FIELD id} | 5 typed map values System.SecurityException Access to entity 'Case' denied | 6 clone System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INVALID_ID_FIELD, invalid record id: [] {2 0 INVALID_ID_FIELD INVALID_ID_FIELD id true () then 1 INVALID_ID_FIELD id} | 7 nested typed System.SecurityException Access to entity 'Case' denied | 8 dynamic record System.SecurityException Access to entity 'Case' denied | live 0",
+      "stackTrace": "External entry point\nClass.Tst_UndeleteShapesUserMode.report: line 41, column 1\nClass.Tst_UndeleteShapesUserMode.listsFromElsewhere: line 158, column 1"
+    },
+    {
+      "name": "listsPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 generic null INVALID_ID_FIELD invalid record id (), null INVALID_ID_FIELD invalid record id () | 2 typed true UNDELETE_FAILED Access to entity 'Case' denied (), false UNDELETE_FAILED Access to entity 'Case' denied () | 3 typed held as generic true UNDELETE_FAILED Access to entity 'Case' denied (), false UNDELETE_FAILED Access to entity 'Case' denied () | 4 query true UNDELETE_FAILED Access to entity 'Case' denied (), false UNDELETE_FAILED Access to entity 'Case' denied () | 5 query held as generic true UNDELETE_FAILED Access to entity 'Case' denied (), false UNDELETE_FAILED Access to entity 'Case' denied () | 6 generic copy of query null INVALID_ID_FIELD invalid record id (), null INVALID_ID_FIELD invalid record id () | 7 generic id only null INVALID_ID_FIELD invalid record id () | 8 ids null INVALID_ID_FIELD invalid record id (), null INVALID_ID_FIELD invalid record id () | live 0",
+      "stackTrace": "External entry point\nClass.Tst_UndeleteShapesUserMode.report: line 41, column 1\nClass.Tst_UndeleteShapesUserMode.lists: line 66, column 1\nClass.Tst_UndeleteShapesUserMode.listsPartial: line 87, column 1"
+    },
+    {
+      "name": "readableNotUndeletable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 generic System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Entity type is not undeletable: [] {2 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY id true () then 1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY id} | 2 typed System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Entity type is not undeletable: [] {2 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY id true () then 1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY id} | 3 ids System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Entity type is not undeletable: [] {2 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY id true () then 1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY id} | 4 record System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Entity type is not undeletable: [] {1 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY id true ()} | 5 id System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Entity type is not undeletable: [] {1 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY id true ()} | 1 generic true CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Entity type is not undeletable (), false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Entity type is not undeletable () | 2 typed true CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Entity type is not undeletable (), false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Entity type is not undeletable () | 3 ids true CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Entity type is not undeletable (), false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Entity type is not undeletable () | 4 record true CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Entity type is not undeletable () | 5 id true CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Entity type is not undeletable ()",
+      "stackTrace": "External entry point\nClass.Tst_UndeleteShapesUserMode.readableNotUndeletable: line 131, column 1"
+    },
+    {
+      "name": "singlesAllOrNone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 typed System.SecurityException Access to entity 'Case' denied | 2 generic System.SecurityException Access to entity 'Case' denied | 3 query System.SecurityException Access to entity 'Case' denied | 4 id only System.SecurityException Access to entity 'Case' denied | 5 id System.DmlException Undelete failed. First exception on row 0; first error: INVALID_ID_FIELD, invalid record id: [] {1 0 INVALID_ID_FIELD INVALID_ID_FIELD id null ()} | live 0",
+      "stackTrace": "External entry point\nClass.Tst_UndeleteShapesUserMode.report: line 41, column 1\nClass.Tst_UndeleteShapesUserMode.singles: line 83, column 1\nClass.Tst_UndeleteShapesUserMode.singlesAllOrNone: line 88, column 1"
+    },
+    {
+      "name": "singlesPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 typed true UNDELETE_FAILED Access to entity 'Case' denied () | 2 generic true UNDELETE_FAILED Access to entity 'Case' denied () | 3 query true UNDELETE_FAILED Access to entity 'Case' denied () | 4 id only true UNDELETE_FAILED Access to entity 'Case' denied () | 5 id null INVALID_ID_FIELD invalid record id () | live 0",
+      "stackTrace": "External entry point\nClass.Tst_UndeleteShapesUserMode.report: line 41, column 1\nClass.Tst_UndeleteShapesUserMode.singles: line 83, column 1\nClass.Tst_UndeleteShapesUserMode.singlesPartial: line 89, column 1"
+    },
+    {
+      "name": "statements",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 generic list System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INVALID_ID_FIELD, invalid record id: [] {2 0 INVALID_ID_FIELD INVALID_ID_FIELD id true () then 1 INVALID_ID_FIELD id} | 2 typed list System.SecurityException Access to entity 'Case' denied | 3 query list System.SecurityException Access to entity 'Case' denied | 4 typed System.SecurityException Access to entity 'Case' denied | 5 generic System.SecurityException Access to entity 'Case' denied | 6 query System.SecurityException Access to entity 'Case' denied | 7 generic id only System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INVALID_ID_FIELD, invalid record id: [] {1 0 INVALID_ID_FIELD INVALID_ID_FIELD id true ()} | live 0",
+      "stackTrace": "External entry point\nClass.Tst_UndeleteShapesUserMode.report: line 41, column 1\nClass.Tst_UndeleteShapesUserMode.statements: line 109, column 1"
+    }
+  ]
+}

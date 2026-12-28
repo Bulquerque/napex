@@ -1,6 +1,7 @@
 // Querying: SOQL, SOSL, and the rows the org computes for them.
 
 export type { Querier } from './querier.ts';
+export { inaccessibleFields } from './soql/inaccessible-fields.ts';
 export { bindNames } from './soql/bind-names.ts';
 export { countedQuery, query } from './soql/query.ts';
 export { heldPage, heldRows, holdRows, type HeldPage, type HeldQuery } from './soql/held-rows.ts';

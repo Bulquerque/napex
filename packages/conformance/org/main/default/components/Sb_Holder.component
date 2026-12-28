@@ -1,0 +1,4 @@
+<apex:component >
+    <apex:attribute name="title" type="String" description="A title." required="true"/>
+    <apex:attribute name="values" type="Object" description="Anything."/>
+</apex:component>

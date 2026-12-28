@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "static: rows=4 queries=0 queryRows=4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "dynamic: rows=4 queries=0 queryRows=8"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "binds: rows=1 queries=0 queryRows=9"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "count(): n=4 queries=0 queryRows=10"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "countQuery: n=4 queries=0 queryRows=11"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "for loop: queries=0 queryRows=15"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "parent: rows=3 queries=0 queryRows=18"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "children: rows=3 queries=0 queryRows=24"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "semi-join: rows=3 queries=0 queryRows=27"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "getAll and getInstance: queries=0 queryRows=27"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "long text type, short field: rows=2 queries=0 queryRows=2"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "text area selected: queries=0 queryRows=2"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "long text selected: rows=2 queries=1 queryRows=4"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "long text dynamic: rows=2 queries=1 queryRows=2"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "long text type count(): n=2 queries=0 queryRows=1"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "parent short field: rows=1 queries=0 queryRows=1"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "parent long text: rows=1 queries=0 queryRows=2"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "children of long text type: rows=2 queries=0 queryRows=3"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "child long text: queries=0 queryRows=2"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "parent of long text type, no long field: queries=0 queryRows=2"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "long text for loop: queries=1 queryRows=2"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "semi-join over long text type: queries=0 queryRows=1"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "flow get records: queries=1 queryRows=4"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "flow get records long text: queries=1 queryRows=2"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "query locator: queries=0 queryRows=0 locatorRows=4"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "query locator long text: queries=1 queryRows=0 locatorRows=6"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "cursor: System.QueryException: External Objects cannot be used in Cursor Queries"
+    },
+    {
+      "line": 112,
+      "level": "DEBUG",
+      "message": "cursor long text: System.QueryException: External Objects cannot be used in Cursor Queries"
+    },
+    {
+      "line": 116,
+      "level": "DEBUG",
+      "message": "long text, no rows: rows=0 queries=1"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "pagination cursor: System.QueryException: External Objects cannot be used in Cursor Queries"
+    }
+  ],
+  "exception": null
+}

@@ -10,7 +10,7 @@
 <p>
   <a href="https://www.npmjs.com/package/@napex/cli"><img alt="npm" src="https://img.shields.io/npm/v/@napex/cli?style=flat-square&color=14150F"></a>
   <a href="https://github.com/napex-dev/napex/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/napex-dev/napex/ci.yml?branch=main&style=flat-square&label=CI"></a>
-  <a href="https://napex.dev/reference/compatibility"><img alt="Conformance: 2414 of 2598 cases" src="https://img.shields.io/badge/conformance-2414%20%2F%202598-25744A?style=flat-square"></a>
+  <a href="https://napex.dev/reference/compatibility"><img alt="Conformance: 2535 of 2720 cases" src="https://img.shields.io/badge/conformance-2535%20%2F%202720-25744A?style=flat-square"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-77786F?style=flat-square"></a>
 </p>
 
@@ -20,7 +20,7 @@
   <a href="https://napex.dev/benchmarks"><b>Benchmarks</b></a>
 </p>
 
-<img src=".github/assets/demo.svg" alt="napex test --all runs the 3,999 tests of NPSP in 10 seconds" width="860">
+<img src=".github/assets/demo.svg" alt="napex test --all runs the 3,999 tests of NPSP in 12 seconds" width="860">
 
 <sub>The test suite of <a href="https://github.com/SalesforceFoundation/NPSP">NPSP</a> on a MacBook Pro, at real speed.</sub>
 

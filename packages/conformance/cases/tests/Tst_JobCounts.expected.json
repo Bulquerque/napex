@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "batch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: job queueable 0/1 email 0/10 callouts 0/0 | start queueable 0/1 email 0/10 callouts 0/0 | execute queueable 0/1 email 0/10 callouts 0/0 | finish queueable 0/1 email 0/10 callouts 0/0",
+      "stackTrace": "Class.Tst_JobCounts.show: line 23, column 1\nClass.Tst_JobCounts.batch: line 45, column 1"
+    },
+    {
+      "name": "batchThatEnqueuesTwo",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many queueable jobs added to the queue: 2",
+      "stackTrace": "Class.Sb_JobCountsBatch.start: line 18, column 1"
+    },
+    {
+      "name": "batchTransactions",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: start queueable 0/1 email 0/10 callouts 0/0 | start after queueable 1/1 email 1/10 callouts 0/0 | execute queueable 0/1 email 0/10 callouts 0/0 | execute after queueable 1/1 email 0/10 callouts 0/0 | finish queueable 0/1 email 0/10 callouts 0/0",
+      "stackTrace": "Class.Tst_JobCounts.show: line 23, column 1\nClass.Tst_JobCounts.batchTransactions: line 53, column 1"
+    },
+    {
+      "name": "callsOutAfterADelivery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: delivered queueable 0/50 email 0/10 callouts 0/100 | System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out | test queueable 0/50 email 0/10 callouts 0/100",
+      "stackTrace": "Class.Tst_JobCounts.show: line 23, column 1\nClass.Tst_JobCounts.callsOutAfterADelivery: line 111, column 1"
+    },
+    {
+      "name": "callsOutAfterADeliveryOfAnEarlierPublish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: writes queueable 0/50 email 0/10 callouts 0/100 | System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out | test queueable 0/50 email 0/10 callouts 0/100",
+      "stackTrace": "Class.Tst_JobCounts.show: line 23, column 1\nClass.Tst_JobCounts.callsOutAfterADeliveryOfAnEarlierPublish: line 133, column 1"
+    },
+    {
+      "name": "callsOutAfterADeliveryThatWrites",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: writes queueable 0/50 email 0/10 callouts 0/100 | System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out | test queueable 0/50 email 0/10 callouts 0/100",
+      "stackTrace": "Class.Tst_JobCounts.show: line 23, column 1\nClass.Tst_JobCounts.callsOutAfterADeliveryThatWrites: line 122, column 1"
+    },
+    {
+      "name": "callsOutAfterAQuietDeliveryOfAnEarlierPublish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: delivered queueable 0/50 email 0/10 callouts 0/100 | sent | test queueable 0/50 email 0/10 callouts 1/100",
+      "stackTrace": "Class.Tst_JobCounts.show: line 23, column 1\nClass.Tst_JobCounts.callsOutAfterAQuietDeliveryOfAnEarlierPublish: line 144, column 1"
+    },
+    {
+      "name": "eventCallsOutAfterDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: calling queueable 0/50 email 0/10 callouts 0/100 | System.CalloutException Callout from triggers are currently not supported. | calling after queueable 0/50 email 0/10 callouts 0/100",
+      "stackTrace": "Class.Tst_JobCounts.show: line 23, column 1\nClass.Tst_JobCounts.eventCallsOutAfterDml: line 100, column 1"
+    },
+    {
+      "name": "eventDelivery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: sent | delivered queueable 0/50 email 0/10 callouts 0/100 | test queueable 1/50 email 1/10 callouts 1/100 | job queueable 0/1 email 0/10 callouts 0/0 | stopped queueable 0/50 email 0/10 callouts 0/100",
+      "stackTrace": "Class.Tst_JobCounts.show: line 23, column 1\nClass.Tst_JobCounts.eventDelivery: line 89, column 1"
+    },
+    {
+      "name": "queueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: sent | test queueable 1/50 email 1/10 callouts 1/100 | job queueable 0/1 email 0/10 callouts 0/0 | stopped queueable 0/50 email 0/10 callouts 0/100",
+      "stackTrace": "Class.Tst_JobCounts.show: line 23, column 1\nClass.Tst_JobCounts.queueable: line 35, column 1"
+    },
+    {
+      "name": "scheduled",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: job queueable 0/1 email 0/10 callouts 0/0 | scheduled queueable 0/50 email 0/10 callouts 0/100",
+      "stackTrace": "Class.Tst_JobCounts.show: line 23, column 1\nClass.Tst_JobCounts.scheduled: line 75, column 1"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "a_reads",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: start retries=0 lastError=null",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextLeftover.report: line 7, column 1\nClass.Tst_TriggerContextLeftover.a_reads: line 23, column 1"
+    },
+    {
+      "name": "b_leaves",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: left retries=2 lastError=Script-thrown exception",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextLeftover.report: line 7, column 1\nClass.Tst_TriggerContextLeftover.b_leaves: line 30, column 1"
+    },
+    {
+      "name": "c_reads",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: start retries=2 lastError=Script-thrown exception",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextLeftover.report: line 7, column 1\nClass.Tst_TriggerContextLeftover.c_reads: line 36, column 1"
+    },
+    {
+      "name": "d_leavesAfterAnEarlierMethod",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: start retries=2 lastError=Script-thrown exception | left retries=1 lastError=once",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextLeftover.report: line 7, column 1\nClass.Tst_TriggerContextLeftover.d_leavesAfterAnEarlierMethod: line 44, column 1"
+    },
+    {
+      "name": "e_anotherTrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: left retries=1 lastError=once | other retries=0 lastError=null",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextLeftover.report: line 7, column 1\nClass.Tst_TriggerContextLeftover.e_anotherTrigger: line 54, column 1"
+    },
+    {
+      "name": "f_reads",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: start retries=0 lastError=null",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextLeftover.report: line 7, column 1\nClass.Tst_TriggerContextLeftover.f_reads: line 60, column 1"
+    },
+    {
+      "name": "g_runsOut",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: spent retries=9 lastError=always 8",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextLeftover.report: line 7, column 1\nClass.Tst_TriggerContextLeftover.g_runsOut: line 67, column 1"
+    },
+    {
+      "name": "h_reads",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: start retries=9 lastError=always 8",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextLeftover.report: line 7, column 1\nClass.Tst_TriggerContextLeftover.h_reads: line 73, column 1"
+    },
+    {
+      "name": "i_leavesAtStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: stopped retries=0 lastError=null | retried retries=1 lastError=once",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextLeftover.report: line 7, column 1\nClass.Tst_TriggerContextLeftover.i_leavesAtStopTest: line 84, column 1"
+    }
+  ]
+}

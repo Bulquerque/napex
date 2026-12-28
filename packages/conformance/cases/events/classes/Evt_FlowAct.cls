@@ -26,6 +26,10 @@ public class Evt_FlowAct {
         return 'user=' + UserInfo.getName() + '/' + UserInfo.getUserType() + ' mark=' + mark + ' trigger=' + Trigger.isExecuting + ' dml=' + Limits.getDmlStatements() + '/' + Limits.getDmlRows() + ' queries=' + Limits.getQueries() + '/' + Limits.getLimitQueries() + ' cpu=' + Limits.getLimitCpuTime() + ' async=' + (System.isFuture() || System.isQueueable() || System.isBatch());
     }
 
+    static String tally() {
+        return 'queueable=' + Limits.getQueueableJobs() + '/' + Limits.getLimitQueueableJobs() + ' email=' + Limits.getEmailInvocations() + ' callouts=' + Limits.getCallouts() + '/' + Limits.getLimitCallouts() + ' dml=' + Limits.getDmlStatements() + ' queries=' + Limits.getQueries();
+    }
+
     static String callout() {
         try {
             HttpRequest request = new HttpRequest();
@@ -44,6 +48,7 @@ public class Evt_FlowAct {
         String all = String.join(texts, ',');
         if (requests[0].tag == 'before' && all.contains('callout')) note('callout ' + callout());
         note(requests[0].tag + ' size=' + requests.size() + ' [' + (requests.size() > 10 ? texts[0] + ' to ' + texts[texts.size() - 1] : all) + ']' + (all.contains('context') ? ' ' + context() : ''));
+        if (requests[0].tag == 'act' && all.contains('tally')) note('tally ' + tally());
         if (requests[0].tag != 'act') return;
         for (Request r : requests) {
             if (r.text.contains('throw')) throw new IllegalArgumentException('boom ' + r.text);

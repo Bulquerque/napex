@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "put new -> System.SObjectException: Field LogFile is not editable"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "put json -> System.SObjectException: Field LogFile is not editable"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "put LogDate -> System.SObjectException: Field LogDate is not editable"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "put RawMessage -> System.SObjectException: Field RawMessage is not editable"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "put CreatedDate -> System.SObjectException: Field CreatedDate is not editable"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "assign -> System.SObjectException: Field is not writeable: EventLogFile.LogFile"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "ctor ok true"
+    }
+  ],
+  "exception": null
+}

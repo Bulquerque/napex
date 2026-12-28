@@ -73,7 +73,8 @@ export function readSeed(files: SeedFile[], sobject: (name: string) => SObjectDe
       const where = `${f.file} row ${i + 2}`;
       if (row.length === 1 && row[0] === '' && header.length > 1) return;
       if (row.length !== header.length) throw new SeedError(`${where}: ${row.length} values for ${header.length} columns`);
-      const id = idColumn >= 0 && row[idColumn] ? toId18(row[idColumn]!, describe, where) : newId(describe, counters, where);
+      const given = idColumn >= 0 && row[idColumn] ? toId18(row[idColumn]!, describe, where) : undefined;
+      const id = given ?? newId(describe, counters, where);
       if (seen.has(id)) throw new SeedError(`${where}: Id ${id} is in the seed twice`);
       seen.add(id);
       const fields: SeedRecord['fields'] = [];
@@ -84,10 +85,22 @@ export function readSeed(files: SeedFile[], sobject: (name: string) => SObjectDe
       for (const field of describe.fields) {
         if (field.type === 'boolean' && !fields.some((x) => x.name === field.name)) fields.push({ name: field.name, value: boolean(field.defaultValue === true) });
       }
-      records.push({ sobject: describe.name, id, fields: [{ name: 'Id', value: string(id) }, ...fields] });
+      if (describe.name === 'RecordType') refuseSecondRecordType(fields, sobject, seen, where);
+      records.push({ sobject: describe.name, id, ...(given === undefined && { madeId: true as const }), fields: [{ name: 'Id', value: string(id) }, ...fields] });
     });
   }
   return { records, warnings };
+}
+
+function refuseSecondRecordType(fields: SeedRecord['fields'], sobject: (name: string) => SObjectDescribe | undefined, seen: Set<string>, where: string): void {
+  const [object, developerName] = ['SobjectType', 'DeveloperName'].map((name) => {
+    const value = fields.find((f) => f.name === name)?.value;
+    return value?.t === 'String' ? value.v : undefined;
+  });
+  if (!object || !developerName) return;
+  const key = `${sobject(object)?.name ?? object}.${developerName}`.toLowerCase();
+  if (seen.has(key)) throw new SeedError(`${where}: the record type ${object}.${developerName} is in the seed twice`);
+  seen.add(key);
 }
 
 export const ZIPPED_FOLDER = '<zipped folder>';

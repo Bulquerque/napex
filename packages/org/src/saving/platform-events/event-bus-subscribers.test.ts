@@ -18,8 +18,9 @@ const subscriber: SObjectDescribe = {
   ],
 } as SObjectDescribe;
 
-function runTest(body: string, triggers: string[] = [`trigger Ping_Trg on Ping__e (after insert) {}`]) {
+function runTest(body: string, triggers: string[] = [`trigger Ping_Trg on Ping__e (after insert) {}`], helper?: string) {
   const rt = orgRuntime({ objects: [ping, quiet, subscriber, userObject], setupData: [automatedProcessRow] });
+  if (helper) rt.loadClass(helper);
   triggers.forEach((t, i) => rt.loadTrigger(t, `T${i}.trigger`));
   rt.loadClass(`@IsTest private class T { @IsTest static void m() { ${body} } }`);
   return rt.runTests('T').methods[0]!;
@@ -56,13 +57,21 @@ describe('EventBusSubscriber', () => {
     expect(m.message).toContain('Ping_Trg|Ping__e|ApexTrigger|0|null|Running;');
   });
 
-  it('reports EventBus.TriggerContext as a gap where no event trigger runs in a test, whose answer in the org depends on earlier tests', () => {
-    expect(runTest(`Integer n = EventBus.TriggerContext.currentContext().retries;`).notImplemented).toMatch(/outside a platform event trigger/);
+  it('reports the retries as a gap after one delivery whose triggers saw different ones, as the org promises no order between them', () => {
+    const triggers = [
+      `trigger A_Trg on Ping__e (after insert) { if (EventBus.TriggerContext.currentContext().retries < 1) throw new EventBus.RetryableException('a'); }`,
+      `trigger B_Trg on Ping__e (after insert) {}`,
+    ];
+    const read = `Integer n = EventBus.TriggerContext.currentContext().retries;`;
+    const again = `${PUBLISH} Test.getEventBus().deliver(); EventBus.publish(new Ping__e(Note__c = 'b')); Test.getEventBus().deliver();`;
+    expect(runTest(`${again} ${read}`, triggers).notImplemented).toMatch(/different retries/);
+    expect(runTest(`${PUBLISH} ${read}`, triggers).outcome).toBe('Pass');
   });
 
-  it('reports a resume checkpoint as a gap', () => {
-    const resuming = [`trigger Ping_Trg on Ping__e (after insert) { EventBus.TriggerContext.currentContext().setResumeCheckpoint('1'); }`];
-    expect(runTest(PUBLISH, resuming).notImplemented).toMatch(/setResumeCheckpoint/);
+  it('reports a checkpoint set on the context of a trigger run that has ended as a gap', () => {
+    const keeping = [`trigger Ping_Trg on Ping__e (after insert) { Keep.context = EventBus.TriggerContext.currentContext(); }`];
+    const m = runTest(`${PUBLISH} Keep.context.setResumeCheckpoint('1');`, keeping, `public class Keep { public static EventBus.TriggerContext context; }`);
+    expect(m.notImplemented).toMatch(/context ended/);
   });
 
   it('delivers to every trigger of the event: one that throws does not stop the next', () => {

@@ -7,7 +7,12 @@ import { dmlOptionsOf } from './dml-options.ts';
 import type { ResultState } from './database-results.ts';
 
 export function dml(ctx: NativeContext, op: Verb, value: Value, allOrNone: boolean, options?: SaveOptions): RowResult[] {
-  return saveChecked(saveHost(ctx), { verb: op, rows: recordsOf(ctx, value), allOrNone, options });
+  return saveChecked(saveHost(ctx), { verb: op, rows: recordsOf(ctx, value), allOrNone, options, ...asSObjectsOf(value) });
+}
+
+export function asSObjectsOf(value: Value): { asSObjects?: true } {
+  const element = value?.t === 'Ref' ? value.v.type.args?.[0]?.name : undefined;
+  return element?.toLowerCase() === 'sobject' ? { asSObjects: true } : {};
 }
 
 export function recordsOf(ctx: NativeContext, value: Value): ApexObject[] {

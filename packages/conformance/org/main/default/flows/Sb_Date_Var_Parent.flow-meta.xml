@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <label>Sb Date Var Parent</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+    <start><locationX>0</locationX><locationY>0</locationY><connector><targetReference>Sub</targetReference></connector></start>
+    <subflows><name>Sub</name><label>Sub</label><locationX>0</locationX><locationY>0</locationY><flowName>Sb_Date_Var</flowName><inputAssignments><name>vMode</name><value><stringValue>input</stringValue></value></inputAssignments><inputAssignments><name>vDay</name><value><elementReference>vAt</elementReference></value></inputAssignments><outputAssignments><assignToReference>vOut</assignToReference><name>vOut</name></outputAssignments></subflows>
+    <variables><name>vAt</name><dataType>DateTime</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>false</isOutput></variables>
+    <variables><name>vOut</name><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput></variables>
+</Flow>

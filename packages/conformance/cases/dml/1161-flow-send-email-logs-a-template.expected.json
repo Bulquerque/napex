@@ -1,0 +1,268 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "A text, related sent, invocations 0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "A text, related Task Email: Text CarlaCarla re Mail Tmpl Account|Completed|Normal|Email|true|who the contact|what the account|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Text CarlaCarla re Mail Tmpl Account\\nBody:\\nDear TemplatedTemplated,\\nabout Mail Tmpl Account."
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "A text, related EmailMessage Text CarlaCarla re Mail Tmpl Account|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related the account|activity the task|dated true|template Sb_Log_Text"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "A text, related text Dear TemplatedTemplated,\\nabout Mail Tmpl Account."
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "A text, related html null"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "A text, related relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "A text, related relation FromAddress|null|me|null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "B text sent, invocations 0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "B text Task Email: Text CarlaCarla re Mail Tmpl Account|Completed|Normal|Email|true|who the contact|what null|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Text CarlaCarla re Mail Tmpl Account\\nBody:\\nDear TemplatedTemplated,\\nabout Mail Tmpl Account."
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "B text EmailMessage Text CarlaCarla re Mail Tmpl Account|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related null|activity the task|dated true|template Sb_Log_Text"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "B text text Dear TemplatedTemplated,\\nabout Mail Tmpl Account."
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "B text html null"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "B text relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "B text relation FromAddress|null|me|null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "C custom, related sent, invocations 0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "C custom, related Task Email: Custom Carla|Completed|Normal|Email|true|who the contact|what the account|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Custom Carla\\nBody:\\nTemplated\\nMail Tmpl Account"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "C custom, related EmailMessage Custom Carla|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related the account|activity the task|dated true|template Sb_Log_Custom"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "C custom, related text plain Templated / Mail Tmpl Account"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "C custom, related html <html><p>Templated</p>\\n<p><b>Mail Tmpl Account</b></p><img alt=\"\" src=\"TRACKER\"></html>"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "C custom, related relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "C custom, related relation FromAddress|null|me|null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "D lightning sent, invocations 0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "D lightning Task Email: Light Carla|Completed|Normal|Email|true|who the contact|what null|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Light Carla\\nBody:\\nTemplated\\nbold text"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "D lightning EmailMessage Light Carla|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related null|activity the task|dated true|template Sb_Log_Light"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "D lightning text Templated\\nbold text"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "D lightning html <html><p>Templated</p>\\n<p><b>bold</b> text</p><img alt=\"\" src=\"TRACKER\"></html>"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "D lightning relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "D lightning relation FromAddress|null|me|null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "E lightning, related sent, invocations 0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "E lightning, related Task Email: Light Carla|Completed|Normal|Email|true|who the contact|what the account|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Light Carla\\nBody:\\nTemplated\\nbold text"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "E lightning, related EmailMessage Light Carla|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related the account|activity the task|dated true|template Sb_Log_Light"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "E lightning, related text Templated\\nbold text"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "E lightning, related html <html><p>Templated</p>\\n<p><b>bold</b> text</p><img alt=\"\" src=\"TRACKER\"></html>"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "E lightning, related relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "E lightning, related relation FromAddress|null|me|null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "F text, lead sent, invocations 0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "F text, lead Task Email: Text LenaLena re Mail Tmpl|Completed|Normal|Email|true|who the lead|what null|owner me|due 0|To: sandbar-lead@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Text LenaLena re Mail Tmpl\\nBody:\\nDear Templated LeadTemplated Lead,\\nabout Mail Tmpl."
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "F text, lead EmailMessage Text LenaLena re Mail Tmpl|to sandbar-lead@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related null|activity the task|dated true|template Sb_Log_Text"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "F text, lead text Dear Templated LeadTemplated Lead,\\nabout Mail Tmpl."
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "F text, lead html null"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "F text, lead relation ToAddress|the lead|sandbar-lead@example.com|Lead"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "F text, lead relation FromAddress|null|me|null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "G no recipient System.FlowException:  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information., invocations 0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "H no template System.FlowException:  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information., invocations 0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "I mute contact System.FlowException:  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information., invocations 0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "J account recipient System.FlowException:  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information., invocations 0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "K template fails System.FlowException:  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information., invocations 0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "L lead and account System.FlowException:  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information., invocations 0"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "Sb_Log_Bad used null, dated false"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "Sb_Log_Custom used null, dated false"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "Sb_Log_Light used null, dated false"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "Sb_Log_Text used null, dated false"
+    }
+  ],
+  "exception": null
+}

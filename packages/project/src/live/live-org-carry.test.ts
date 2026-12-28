@@ -141,6 +141,18 @@ describe('Platform Cache across transactions', () => {
     expect(report('read').outcome).toMatchObject({ kind: 'gap', message: expect.stringContaining("the Platform Cache value of 'k'") });
   });
 
+  it('stops with a Gap where a later call reads a cached exception, which no recording carries', () => {
+    const { org, write, value, report } = project(files());
+    write('force-app/classes/C.cls', `public class C {
+      public class Box { public Exception held = new MathException('boom'); }
+      @AuraEnabled public static void put() { Cache.Org.put('k', new Box()); }
+      @AuraEnabled public static Object read() { return String.valueOf(Cache.Org.get('k')); }
+    }`);
+    org.reload();
+    value('put');
+    expect(report('read').outcome).toMatchObject({ kind: 'gap', message: expect.stringContaining('holding a MathException for another transaction') });
+  });
+
   it('keeps the call that put an uncopyable value, and nothing after it throws until it is read', () => {
     const { org, value, report } = project(files());
     expect(report('pattern').outcome.kind).toBe('result');

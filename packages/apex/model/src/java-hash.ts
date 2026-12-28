@@ -1,4 +1,4 @@
-// Java's String.hashCode and the order a java.util.HashMap iterates String keys in: what the org's hashCode and its native maps show (cases http/005, compression, json/009).
+// Java's String.hashCode and the order a java.util.HashMap iterates String keys in: what the org's hashCode and its native maps show (cases http/005, compression, json/009, tests/Tst_UpsertMixedUserMode).
 
 export function javaHash(s: string): number {
   let h = 0;
@@ -6,8 +6,8 @@ export function javaHash(s: string): number {
   return h;
 }
 
-export function javaHashOrder(names: string[]): string[] {
-  let capacity = 16;
+export function javaHashOrder(names: string[], initialCapacity = 16): string[] {
+  let capacity = initialCapacity;
   while (names.length > capacity * 0.75) capacity *= 2;
   const buckets = new Map<number, string[]>();
   for (const name of names) {

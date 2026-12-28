@@ -18,7 +18,7 @@ export { deployClasses, orgIoOf } from './scratch-orgs/deploy.ts';
 export { buildConformanceOrg, type BuildOptions, groupedByElement, type Sf, type SfAnswer } from './scratch-orgs/org-build.ts';
 export { inPoolTurn, openPool, refuseOverEmailLimit } from './scratch-orgs/pool.ts';
 export { openScratchOrg, type ScratchOrg } from './scratch-orgs/scratch-org.ts';
-export { type OrgIo, parseCaseHeader, prepareOrg, type Switch, switchXml, unswitchOrg, VARIANTS_DIR, variantSettings } from './scratch-orgs/variants.ts';
+export { type OrgIo, parseCaseHeader, prepareOrg, type Switch, switchFiles, unswitchOrg, VARIANTS_DIR, variantSettings } from './scratch-orgs/variants.ts';
 export { maskIds } from './script-case.ts';
 export { runSteps, stepsOf, waitsOf } from './steps.ts';
 export { suiteClasses } from './suite-classes.ts';

@@ -46,6 +46,10 @@ function mayConvert(arg: Named, param: Named, subtype: Subtype): boolean {
   return atLeastAsSpecific(arg, param, subtype) !== 'no' || atLeastAsSpecific(param, arg, subtype) !== 'no' || CONVERTS.has(`${from}>${ruleName(param)}`);
 }
 
+const UNBOUND = new Set(['iterable', 'iterator', 'comparator']);
+
+export const takesAnyArgument = (arg: Named, param: Named): boolean => !arg.user && !param.user && UNBOUND.has(ruleName(arg)) && ruleName(arg) === ruleName(param);
+
 function narrowsList(arg: Named, param: Named): boolean {
   const [from] = arg.args;
   const [to] = param.args;
@@ -68,7 +72,7 @@ export function chooseOverload<O>(fits: readonly O[], params: (o: O) => readonly
   const exact = fits.filter((o) => of(o).every((p, i) => given[i] !== null && above(given[i]!, p) && above(p, given[i]!)));
   if (exact.length === 1) return exact[0];
 
-  const strict = fits.filter((o) => of(o).every((p, i) => given[i] === null || above(given[i]!, p) || narrowsList(given[i]!, p)));
+  const strict = fits.filter((o) => of(o).every((p, i) => given[i] === null || above(given[i]!, p) || narrowsList(given[i]!, p) || takesAnyArgument(given[i]!, p)));
   const wins = mostSpecific(strict, (x, y) => of(x).map((p, i) => atLeastAsSpecific(p, of(y)[i]!, subtype)), true);
   if (wins.length !== 1) return undefined;
   const win = wins[0]!;

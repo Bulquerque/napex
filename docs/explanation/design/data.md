@@ -24,6 +24,8 @@ A row prints its fields in SELECT order. Reading a field that was not selected t
 
 `SeeAllData=true` tests and anonymous scripts read the org's records. The user supplies them as `<SObject>.csv` files. They are read and typed before any code runs, so a bad file fails with its file, row and field. Pulling records on each run was rejected: tests would depend on a connection.
 
+A `RecordType` row that names a record type of source is not a record of its own: it gives that record type its Id, which ADR 0158 would otherwise derive, so every test reads it.
+
 ## Formulas run on a vendored engine
 
 `packages/formula` is a copy of [sf-formula-parser](https://github.com/jetstreamapp/sf-formula-parser), changed in place: its numbers, blanks and date rules differed from the org's. `VENDORED.md` lists each change, and the files keep upstream's layout so that fixes can be copied over.

@@ -3,9 +3,10 @@
 import type { FlowVariable } from '@napex/schema';
 import { asString, type ApexObject, type Value } from '@napex/apex-model';
 import { itemsOf } from '../resources/collections.ts';
+import { dayOf } from '../resources/field-write.ts';
 import type { CompiledFlow, Frame } from './compiled.ts';
 import type { FlowHost } from './host.ts';
-import { startVariables } from './variable-start.ts';
+import { isDate, startVariables } from './variable-start.ts';
 
 export interface FrameStart {
   record?: ApexObject;
@@ -22,7 +23,9 @@ export function newFrame(host: FlowHost, flow: CompiledFlow, start: FrameStart =
 }
 
 export function interviewFrame(host: FlowHost, flow: CompiledFlow, inputs: ReadonlyMap<string, Value>, caller?: Frame): Frame {
-  return newFrame(host, flow, caller?.onEvent ? { onEvent: true } : {}, inputs);
+  const dates = new Set(caller && [...flow.def.variables.values()].filter(isDate).map((v) => v.name.toLowerCase()));
+  const given = new Map([...inputs].map(([name, value]) => [name, dates.has(name) ? dayOf(value) : value]));
+  return newFrame(host, flow, caller?.onEvent ? { onEvent: true } : {}, given);
 }
 
 export function declaredOutputs(frame: Frame): Map<string, Value> {

@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Task A-acc Name"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Type"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Bogus__c System.SObjectException Invalid field Bogus__c for Name"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Task B-case Name"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Type"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Bogus__c System.SObjectException Invalid field Bogus__c for Name"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Event A-acc Name"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Type"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Bogus__c System.SObjectException Invalid field Bogus__c for Name"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Event B-case Name"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Type"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Bogus__c System.SObjectException Invalid field Bogus__c for Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT What.CaseNumber FROM Task System.QueryException No such column 'CaseNumber' on entity 'Name'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT What.CaseNumber FROM Event System.QueryException No such column 'CaseNumber' on entity 'Name'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Task WHERE What.CaseNumber != null System.QueryException No such column 'CaseNumber' on entity 'Name'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Task ORDER BY What.CaseNumber System.QueryException No such column 'CaseNumber' on entity 'Name'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    }
+  ],
+  "exception": null
+}

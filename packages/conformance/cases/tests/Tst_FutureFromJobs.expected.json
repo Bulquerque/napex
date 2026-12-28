@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "batchTriggerCalls",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: trigger System.AsyncException Future method cannot be called from a future or batch method: Sb_PlaceFuture.later(), batch inserted, finish / stopped / BatchApex null Completed",
+      "stackTrace": "External entry point\nClass.Tst_FutureFromJobs.stop: line 116, column 1\nClass.Tst_FutureFromJobs.batchTriggerCalls: line 175, column 1"
+    },
+    {
+      "name": "bodyAndFinalizerCall",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: body 1/50, finalizer 0/1, called 1/1 / stopped / Queueable null Completed",
+      "stackTrace": "External entry point\nClass.Tst_FutureFromJobs.stop: line 116, column 1\nClass.Tst_FutureFromJobs.bodyAndFinalizerCall: line 159, column 1"
+    },
+    {
+      "name": "finalizerCalls",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: queueable, finalizer called, future calls 1/1 / stopped / Queueable null Completed",
+      "stackTrace": "External entry point\nClass.Tst_FutureFromJobs.stop: line 116, column 1\nClass.Tst_FutureFromJobs.finalizerCalls: line 145, column 1"
+    },
+    {
+      "name": "finalizerCallsTwice",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many future calls: 2",
+      "stackTrace": "Class.Tst_FutureFromJobs.FinalizerCallsTwice.execute: line 38, column 1"
+    },
+    {
+      "name": "futureThrowsAtMethodEnd",
+      "outcome": "Fail",
+      "message": "System.MathException: Divide by 0",
+      "stackTrace": "Class.Tst_FutureFromJobs.throwsLater: line 94, column 1"
+    },
+    {
+      "name": "queueableCalls",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caller / stopped / Queueable null Completed",
+      "stackTrace": "External entry point\nClass.Tst_FutureFromJobs.stop: line 116, column 1\nClass.Tst_FutureFromJobs.queueableCalls: line 123, column 1"
+    },
+    {
+      "name": "queueableCallsBeforeSecondQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caller, waiting queueable / stopped / Queueable null Completed, Queueable null Completed",
+      "stackTrace": "External entry point\nClass.Tst_FutureFromJobs.stop: line 116, column 1\nClass.Tst_FutureFromJobs.queueableCallsBeforeSecondQueueable: line 138, column 1"
+    },
+    {
+      "name": "queueableFromFutureCalls",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: first future, caller / stopped / Queueable null Completed",
+      "stackTrace": "External entry point\nClass.Tst_FutureFromJobs.stop: line 116, column 1\nClass.Tst_FutureFromJobs.queueableFromFutureCalls: line 130, column 1"
+    },
+    {
+      "name": "queueableOfFutureThrowsAtMethodEnd",
+      "outcome": "Fail",
+      "message": "System.MathException: Divide by 0",
+      "stackTrace": "Class.Tst_FutureFromJobs.Throws.execute: line 65, column 1"
+    },
+    {
+      "name": "queueableTriggerCalls",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: queueable inserted, trigger called, future calls 1/50 / stopped / Queueable null Completed",
+      "stackTrace": "External entry point\nClass.Tst_FutureFromJobs.stop: line 116, column 1\nClass.Tst_FutureFromJobs.queueableTriggerCalls: line 167, column 1"
+    },
+    {
+      "name": "scheduledTriggerCalls",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Sbffj scheduled inserted, Sbffj trigger called / stopped / ScheduledApex null Queued",
+      "stackTrace": "External entry point\nClass.Tst_FutureFromJobs.stop: line 116, column 1\nClass.Tst_FutureFromJobs.scheduledTriggerCalls: line 182, column 1"
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 // Flow runner: the formulas and text templates a flow defines, as readers of their value (case dml/172).
 
 import { childText, type FlowFormula, type FlowTextTemplate } from '@napex/schema';
-import { findField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
-import type { Build, Read } from '../running/compiled.ts';
+import { MS_PER_DAY, temporalOf, findField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
+import { formatPattern } from '@napex/apex-values';
+import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 
 const MERGE_FIELD = /\{!\s*([^}]*?)\s*\}/g;
@@ -47,7 +48,7 @@ function lookupsRead(b: Build, formula: FlowFormula): { lookups: { name: string;
   };
   scan(formula.expression, [formula.name.toLowerCase()]);
   const lookups = [...heads].flatMap((lower) => {
-    const el = [...b.def.elements.values()].find((e) => e.kind === 'recordLookups' && e.name.toLowerCase() === lower);
+    const el = getRecordsNamed(b, lower);
     const object = el && childText(el.node, 'object');
     const slot = el && b.slotNamed(lower);
     return el && object && slot !== undefined ? [{ name: el.name, object, slot }] : [];
@@ -55,14 +56,22 @@ function lookupsRead(b: Build, formula: FlowFormula): { lookups: { name: string;
   return { lookups, readsRecord };
 }
 
+export const getRecordsNamed = (b: Build, lower: string) => [...b.def.elements.values()].find((e) => e.kind === 'recordLookups' && e.name.toLowerCase() === lower);
+
 const FIELD_RESULT_TYPE: Record<string, FlowFormulaType> = { boolean: 'boolean', double: 'number', int: 'number', long: 'number', currency: 'number', percent: 'number', date: 'date', datetime: 'datetime' };
 
-export function compileRelationshipRead(element: string, path: string): Read {
-  const parts = path.split('.').slice(1);
-  const expression = `{!${path}}`;
+interface Got {
+  object: string;
+  record: (fr: Frame) => ApexObject | null;
+}
+
+export function compileRelationshipRead(element: string, path: string, got?: Got): Read {
+  const [head, ...parts] = path.split('.');
+  const expression = `{!$Record.${parts.join('.')}}`;
+  const triggering = head!.toLowerCase() === '$record';
   return (fr) => {
-    const object = fr.record && sobjectOf(fr.record)?.describe;
-    if (!object) throw flowGap(fr, element, `a relationship of $Record (${path}) in a flow that runs for no record`);
+    const object = got ? fr.host.sobject(got.object) : fr.record && sobjectOf(fr.record)?.describe;
+    if (!object) throw flowGap(fr, element, got ? `a relationship of ${head} (${path})` : `a relationship of $Record (${path}) in a flow that runs for no record`);
     let at = object;
     let field: FieldDescribe | undefined;
     for (const [i, segment] of parts.entries()) {
@@ -71,17 +80,33 @@ export function compileRelationshipRead(element: string, path: string): Read {
       const targets = field?.referenceTo ?? [];
       const target = as === undefined ? (targets.length === 1 ? targets[0] : undefined) : targets.find((t) => t.toLowerCase() === as.toLowerCase());
       const next = i < parts.length - 1 && target ? fr.host.sobject(target) : undefined;
-      if (!field || (i < parts.length - 1 && !next)) throw flowGap(fr, element, `a relationship of $Record (${path})`);
+      if (!field || (i < parts.length - 1 && !next)) throw flowGap(fr, element, `a relationship of ${head} (${path})`);
       if (next) at = next;
     }
     const type = FIELD_RESULT_TYPE[field!.type.toLowerCase()] ?? 'string';
-    return fr.host.evaluateFormula({ object, expression, type, record: fr.record!, what: `flow ${fr.flow.def.name}.${element}, ${path}` });
+    if (!triggering && path.includes(':')) throw flowGap(fr, element, `a polymorphic lookup of ${head} (${path})`);
+    if (type === 'boolean' && parts.length > 3) throw flowGap(fr, element, `a checkbox across three lookups of ${head} (${path})`);
+    const record = got ? got.record(fr) : fr.record!;
+    if (!record) return null;
+    const what = `flow ${fr.flow.def.name}.${element}, ${path}`;
+    const reached = () => fr.host.evaluateFormula({ object, expression: `{!$Record.${[...parts.slice(0, -1), 'Id'].join('.')}}`, type: 'string', record, what });
+    if (type === 'boolean' && parts.length === 3 && reached() === null) return null;
+    return fr.host.evaluateFormula({ object, expression, type, record, what });
   };
 }
 
 const formulasOf = (formulas: ReadonlyMap<string, FlowFormula>): Record<string, string> => Object.fromEntries([...formulas.values()].map((f) => [f.name.toLowerCase(), f.expression]));
 
 const RESULT_TYPE: Record<string, FlowFormulaType> = { String: 'string', Boolean: 'boolean', Number: 'number', Currency: 'number', Date: 'date', DateTime: 'datetime' };
+
+const TEMPLATE_DATES: Readonly<Record<string, string>> = { en_US: 'MMMM d, yyyy', da_DK: 'd. MMMM yyyy' };
+
+function dateText(fr: Frame, element: string, days: number): string {
+  const user = fr.host.userLocale();
+  const pattern = user.language === 'en_US' ? TEMPLATE_DATES[user.locale] : undefined;
+  if (!pattern) throw flowGap(fr, element, `a Date in a text template, for a user of the locale ${user.locale} and the language ${user.language}`);
+  return formatPattern(pattern, days * MS_PER_DAY, 'GMT', user, fr.host.loc);
+}
 
 const plain = (text: string): string => (text.includes('.') ? text.replace(/\.?0+$/, '') : text);
 
@@ -101,7 +126,10 @@ export function compileTemplate(b: Build, element: string, template: FlowTextTem
           if (typeof p === 'string') return p;
           const v = p(fr);
           if (v?.t === 'Decimal' && v.v.scale < 0) throw flowGap(fr, element, 'a number with a negative scale in a text template');
-          return v === null ? '' : v.t === 'Decimal' ? plain(v.v.toString()) : fr.host.textOf(v);
+          if (v === null) return '';
+          const t = temporalOf(v);
+          if (t?.kind === 'Date') return dateText(fr, element, t.key);
+          return v.t === 'Decimal' ? plain(v.v.toString()) : fr.host.textOf(v);
         })
         .join(''),
     );

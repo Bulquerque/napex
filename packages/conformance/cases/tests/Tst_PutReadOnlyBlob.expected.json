@@ -1,0 +1,61 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "accepted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: LogFile was null now Blob[3];LogFile was null now null;logfile was null now Blob[3];EventType was null now Login;LogDate was null now 2020-01-02 03:04:05;LogFileLength was null now 5;LogFileContentType was null now text/csv;ApiVersion was null now 55;",
+      "stackTrace": "Class.Tst_PutReadOnlyBlob.accepted: line 30, column 1"
+    },
+    {
+      "name": "assignment",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "constructor",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "onDeserialized",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: EventLogFile:{LogFile=Blob[3]} {\"attributes\":{\"type\":\"EventLogFile\"},\"LogFile\":{\"asByteArray\":\"YWJj\",\"inputStream\":{},\"length\":3,\"maxToKeep\":4}}",
+      "stackTrace": "Class.Tst_PutReadOnlyBlob.onDeserialized: line 16, column 1"
+    },
+    {
+      "name": "onNew",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "otherObjects",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: CreatedDate System.SObjectException: Field CreatedDate is not editable;IsDeleted System.SObjectException: Field IsDeleted is not editable;Doubled__c System.SObjectException: Field Doubled__c is not editable;Name System.SObjectException: Field Name is not editable;",
+      "stackTrace": "Class.Tst_PutReadOnlyBlob.otherObjects: line 64, column 1"
+    },
+    {
+      "name": "refused",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Sequence System.SObjectException: Field Sequence is not editable;Interval System.SObjectException: Field Interval is not editable;LogFileFieldNames System.SObjectException: Field LogFileFieldNames is not editable;LogFileFieldTypes System.SObjectException: Field LogFileFieldTypes is not editable;IsDeleted System.SObjectException: Field IsDeleted is not editable;CreatedDate System.SObjectException: Field CreatedDate is not editable;CreatedById System.SObjectException: Field CreatedById is not editable;LastModifiedDate System.SObjectException: Field LastModifiedDate is not editable;LastModifiedById System.SObjectException: Field LastModifiedById is not editable;SystemModstamp System.SObjectException: Field SystemModstamp is not editable;",
+      "stackTrace": "Class.Tst_PutReadOnlyBlob.refused: line 54, column 1"
+    },
+    {
+      "name": "throughNewerClasses",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: ok System.SObjectException: Field LogFile is not editable System.SObjectException: Field LogFile is not editable",
+      "stackTrace": "Class.Tst_PutReadOnlyBlob.throughNewerClasses: line 86, column 1"
+    },
+    {
+      "name": "wrongValue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: LogFile System.SObjectException: Illegal assignment from String to Blob;LogDate System.SObjectException: Illegal assignment from String to Datetime;",
+      "stackTrace": "Class.Tst_PutReadOnlyBlob.wrongValue: line 38, column 1"
+    }
+  ]
+}

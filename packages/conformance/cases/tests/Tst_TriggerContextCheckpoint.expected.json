@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "checkpointsTheLast",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: run [last,b,c] replay [1,2,3] retries=0 lastError=null checkpoint=null | set [3] taken, checkpoint=3 other=null | delivery 1 rows 1 | delivery 2 rows 1 | Sb_CheckpointTrg retries=0 lastError=null status=Running",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextCheckpoint.report: line 25, column 1\nClass.Tst_TriggerContextCheckpoint.checkpointsTheLast: line 39, column 1"
+    },
+    {
+      "name": "checkpointThenAsks",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: run [asks,b,c] replay [1,2,3] retries=0 lastError=null checkpoint=null | set [1] taken, checkpoint=1 other=null | delivery 1 rows 1 | run [b,c] replay [2,3] retries=0 lastError=null checkpoint=null | set [1] eventbus.InvalidReplayIdException: 1, checkpoint=null | delivery 2 rows 2 | delivery 3 rows 2 | Sb_CheckpointTrg retries=0 lastError=null status=Running",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextCheckpoint.report: line 25, column 1\nClass.Tst_TriggerContextCheckpoint.checkpointThenAsks: line 60, column 1"
+    },
+    {
+      "name": "checkpointThenThrows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: run [throws,b,c] replay [1,2,3] retries=0 lastError=null checkpoint=null | set [1] taken, checkpoint=1 other=null | delivery 1 rows 1 | run [b,c] replay [2,3] retries=0 lastError=null checkpoint=null | set [1] eventbus.InvalidReplayIdException: 1, checkpoint=null | delivery 2 rows 2 | delivery 3 rows 2 | Sb_CheckpointTrg retries=0 lastError=null status=Running",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextCheckpoint.report: line 25, column 1\nClass.Tst_TriggerContextCheckpoint.checkpointThenThrows: line 53, column 1"
+    },
+    {
+      "name": "invalidReplayIds",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: run [invalid] replay [1] retries=0 lastError=null checkpoint=null | set [999999999] eventbus.InvalidReplayIdException: 999999999, checkpoint=null | set [abc] eventbus.InvalidReplayIdException: abc, checkpoint=null | set [] eventbus.InvalidReplayIdException: , checkpoint=null | set [null] eventbus.InvalidReplayIdException: null, checkpoint=null | delivery 1 rows 1 | delivery 2 rows 1 | Sb_CheckpointTrg retries=0 lastError=null status=Running",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextCheckpoint.report: line 25, column 1\nClass.Tst_TriggerContextCheckpoint.invalidReplayIds: line 46, column 1"
+    },
+    {
+      "name": "outsideAfterACheckpoint",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: run [first,b,c] replay [1,2,3] retries=0 lastError=null checkpoint=null | set [1] taken, checkpoint=1 other=null | delivery 1 rows 1 | outside retries=0 lastError=null checkpoint=null | Sb_CheckpointTrg retries=0 lastError=null status=Running",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextCheckpoint.report: line 25, column 1\nClass.Tst_TriggerContextCheckpoint.outsideAfterACheckpoint: line 85, column 1"
+    },
+    {
+      "name": "publishedWhileResuming",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: run [first,b] replay [1,2] retries=0 lastError=null checkpoint=null | set [1] taken, checkpoint=1 other=null | delivery 1 rows 1 | run [b,later] replay [2,3] retries=0 lastError=null checkpoint=null | set [1] eventbus.InvalidReplayIdException: 1, checkpoint=null | delivery 1 rows 2 | delivery 2 rows 2 | Sb_CheckpointTrg retries=0 lastError=null status=Running",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextCheckpoint.report: line 25, column 1\nClass.Tst_TriggerContextCheckpoint.publishedWhileResuming: line 76, column 1"
+    },
+    {
+      "name": "resumesAfterTheFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: run [first,b,c] replay [1,2,3] retries=0 lastError=null checkpoint=null | set [1] taken, checkpoint=1 other=null | delivery 1 rows 1 | run [b,c] replay [2,3] retries=0 lastError=null checkpoint=null | set [1] eventbus.InvalidReplayIdException: 1, checkpoint=null | delivery 2 rows 2 | delivery 3 rows 2 | Sb_CheckpointTrg retries=0 lastError=null status=Running",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextCheckpoint.report: line 25, column 1\nClass.Tst_TriggerContextCheckpoint.resumesAfterTheFirst: line 32, column 1"
+    },
+    {
+      "name": "resumesAtStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: run [first,b,c] replay [1,2,3] retries=0 lastError=null checkpoint=null | set [1] taken, checkpoint=1 other=null | stopped rows 1 | run [b,c] replay [2,3] retries=0 lastError=null checkpoint=null | set [1] eventbus.InvalidReplayIdException: 1, checkpoint=null | delivery 1 rows 2 | delivery 2 rows 2 | Sb_CheckpointTrg retries=0 lastError=null status=Running",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextCheckpoint.report: line 25, column 1\nClass.Tst_TriggerContextCheckpoint.resumesAtStopTest: line 102, column 1"
+    },
+    {
+      "name": "retriesThenCheckpoints",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: run [retried,b,c] replay [1,2,3] retries=0 lastError=null checkpoint=null | delivery 1 rows 0 | run [retried,b,c] replay [1,2,3] retries=1 lastError=retried checkpoint=null | set [1] taken, checkpoint=1 other=null | delivery 2 rows 1 | run [b,c] replay [2,3] retries=1 lastError=retried checkpoint=null | set [1] eventbus.InvalidReplayIdException: 1, checkpoint=null | delivery 3 rows 2 | delivery 4 rows 2 | Sb_CheckpointTrg retries=1 lastError=retried status=Running",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextCheckpoint.report: line 25, column 1\nClass.Tst_TriggerContextCheckpoint.retriesThenCheckpoints: line 67, column 1"
+    },
+    {
+      "name": "setsTwice",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: run [twice,b,c] replay [1,2,3] retries=0 lastError=null checkpoint=null | set [2] taken, checkpoint=2 other=null | set [1] taken, checkpoint=1 other=null | set [999999999] eventbus.InvalidReplayIdException: 999999999, checkpoint=null | delivery 1 rows 1 | run [b,c] replay [2,3] retries=0 lastError=null checkpoint=null | set [1] eventbus.InvalidReplayIdException: 1, checkpoint=null | delivery 2 rows 2 | delivery 3 rows 2 | Sb_CheckpointTrg retries=0 lastError=null status=Running",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextCheckpoint.report: line 25, column 1\nClass.Tst_TriggerContextCheckpoint.setsTwice: line 92, column 1"
+    }
+  ]
+}

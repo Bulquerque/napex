@@ -153,7 +153,7 @@ function memberWriter(b: Build, e: A.AssignExpr, target: A.DotExpr, rhs: Code): 
             const v = rhs(rt, f);
             rt.at(e.loc);
             const value = as(rt.program, v);
-            writeField(s, to, value);
+            writeField(rt, e.loc, s, to, value);
             return value;
           }
         }

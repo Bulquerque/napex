@@ -7,6 +7,8 @@ export const ORG_SETTINGS = [
   'contactsToMultipleAccounts',
   'productSchedules',
   'leadConvertRequiresValidation',
+  'middleNames',
+  'nameSuffixes',
 ] as const;
 
 export type OrgSetting = (typeof ORG_SETTINGS)[number];

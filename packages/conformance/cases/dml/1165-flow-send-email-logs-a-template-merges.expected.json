@@ -1,0 +1,163 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "A other account sent, invocations 0"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "A other account Task Email: M Related Account|Completed|Normal|Email|true|who the contact|what the other account|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: M Related Account\\nBody:\\n[Related Account|222|Mona|Related Account|]"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "A other account EmailMessage M Related Account|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related the other account|activity the task|dated true|template Sb_Mrg_Text"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "A other account text [Related Account|222|Mona|Related Account|]"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "A other account html null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "A other account relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "A other account relation FromAddress|null|me|null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "B opportunity sent, invocations 0"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "B opportunity Task Email: M Own Account|Completed|Normal|Email|true|who the contact|what the opportunity|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: M Own Account\\nBody:\\n[Own Account|111|Mona|Own Account|Merge Opp]"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "B opportunity EmailMessage M Own Account|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related the opportunity|activity the task|dated true|template Sb_Mrg_Text"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "B opportunity text [Own Account|111|Mona|Own Account|Merge Opp]"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "B opportunity html null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "B opportunity relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "B opportunity relation FromAddress|null|me|null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "D lightning System.FlowException:  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information., invocations 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "E document sent, invocations 0"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "E document Task Email: Doc|Completed|Normal|Email|true|who the contact|what null|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Doc\\nBody:\\none & two"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "E document EmailMessage Doc|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related null|activity the task|dated true|template Sb_Mrg_Doc"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "E document text plain"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "E document html <html>\\n<head><style>p { color: red; }</style></head>\\n<body>\\n<p>one &amp; two</p>\\n<img alt=\"\" src=\"TRACKER\"></body>\\n</html>"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "E document relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "E document relation FromAddress|null|me|null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "F no plain body sent, invocations 0"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "F no plain body Task Email: NoPlain|Completed|Normal|Email|true|who the contact|what null|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: NoPlain\\nBody:\\nonly html"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "F no plain body EmailMessage NoPlain|to sandbar-contact@example.com|cc null|bcc null|from me|from name true|validated me|3|false|related null|activity the task|dated true|template Sb_Mrg_NoPlain"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "F no plain body text only html"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "F no plain body html <html><p>only html</p><img alt=\"\" src=\"TRACKER\"></html>"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "F no plain body relation ToAddress|the contact|sandbar-contact@example.com|Contact"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "F no plain body relation FromAddress|null|me|null"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "render M Own Account [Own Account|111|Mona|Own Account|]"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "render M Lead Company [Lead Company|||Lead Company|]"
+    }
+  ],
+  "exception": null
+}

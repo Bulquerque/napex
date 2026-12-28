@@ -1,0 +1,218 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "custom new"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "type Sb_CarriedException\nmessage fresh\nline 8\nstack Class.Sb_Carried.make: line 8, column 1\nstring Sb_CarriedException:[code=8, note=changed]: fresh\ncode 8 note changed"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "custom thrown"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "type Sb_CarriedException\nmessage outer\nline 16\nstack Class.Sb_Carried.make: line 16, column 1\nCaused by\nClass.Sb_Carried.make: line 14, column 1\nstring Sb_CarriedException:[code=7, note=kept]: outer\ncode 7 note kept\ncause {type System.MathException\nmessage Divide by 0\nline 14\nstack Class.Sb_Carried.make: line 14, column 1\nstring System.MathException: Divide by 0}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "dml new"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "type System.DmlException\nmessage never thrown\nline 21\nstack Class.Sb_Carried.make: line 21, column 1\nstring System.DmlException: never thrown"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "dml thrown"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "type System.DmlException\nmessage by hand\nline 23\nstack Class.Sb_Carried.make: line 23, column 1\nstring System.DmlException: by hand"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "dml raised"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "type System.DmlException\nmessage Insert failed. First exception on row 1; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nline 28\nstack Class.Sb_Carried.make: line 28, column 1\nstring System.DmlException: Insert failed. First exception on row 1; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nrows 1\nrow 1 no id REQUIRED_FIELD_MISSING REQUIRED_FIELD_MISSING (Name) Required fields are missing: [Name]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "dml updated"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "type System.DmlException\nmessage Update failed. First exception on row 0 with id 0019O000025bBMnQAM; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nline 37\nstack Class.Sb_Carried.make: line 37, column 1\nstring System.DmlException: Update failed. First exception on row 0 with id 0019O000025bBMnQAM; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nrows 2\nrow 0 id REQUIRED_FIELD_MISSING REQUIRED_FIELD_MISSING (Name) Required fields are missing: [Name]\nrow 2 id REQUIRED_FIELD_MISSING REQUIRED_FIELD_MISSING (Name) Required fields are missing: [Name]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "math new"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "type System.MathException\nmessage Script-thrown exception\nline 41\nstack Class.Sb_Carried.make: line 41, column 1\nstring System.MathException: Script-thrown exception"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "math raised"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "type System.MathException\nmessage Divide by 0\nline 43\nstack Class.Sb_Carried.make: line 43, column 1\nstring System.MathException: Divide by 0"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "query raised"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "type System.QueryException\nmessage List has no rows for assignment to SObject\nline 48\nstack Class.Sb_Carried.make: line 48, column 1\nstring System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "custom caused"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "type Sb_CarriedException\nmessage Script-thrown exception\nline 52\nstack Class.Sb_Carried.make: line 52, column 1\nCaused by\nClass.Sb_Carried.make: line 53, column 1\nstring Sb_CarriedException:[code=7, note=kept]: Script-thrown exception\ncode 7 note kept\ncause {type System.ListException\nmessage under\nline 53\nstack Class.Sb_Carried.make: line 53, column 1\nstring System.ListException: under}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_Carried custom caused"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "type Sb_CarriedException\nmessage Script-thrown exception\nline -1\nstack External entry point\nCaused by\nClass.Sb_Carried.make: line 53, column 1\nstring Sb_CarriedException:[code=7, note=null]: Script-thrown exception\ncode 7 note null\ncause {type System.ListException\nmessage under\nline 53\nstack Class.Sb_Carried.make: line 53, column 1\nstring System.ListException: under}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_Carried custom new"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "type Sb_CarriedException\nmessage fresh\nline -1\nstack External entry point\nstring Sb_CarriedException:[code=8, note=null]: fresh\ncode 8 note null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_Carried custom thrown"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "type Sb_CarriedException\nmessage outer\nline -1\nstack External entry point\nCaused by\nClass.Sb_Carried.make: line 14, column 1\nstring Sb_CarriedException:[code=7, note=null]: outer\ncode 7 note null\ncause {type System.MathException\nmessage Divide by 0\nline 14\nstack Class.Sb_Carried.make: line 14, column 1\nstring System.MathException: Divide by 0}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_Carried dml new"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "type System.DmlException\nmessage never thrown\nline 21\nstack Class.Sb_Carried.make: line 21, column 1\nstring System.DmlException: never thrown"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_Carried dml raised"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "type System.DmlException\nmessage Insert failed. First exception on row 1; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nline 28\nstack Class.Sb_Carried.make: line 28, column 1\nstring System.DmlException: Insert failed. First exception on row 1; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nrows 1\nrow 1 no id null null null null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_Carried dml thrown"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "type System.DmlException\nmessage by hand\nline 23\nstack Class.Sb_Carried.make: line 23, column 1\nstring System.DmlException: by hand"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_Carried dml updated"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "type System.DmlException\nmessage Update failed. First exception on row 0 with id 0019O000025bBMnQAM; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nline 37\nstack Class.Sb_Carried.make: line 37, column 1\nstring System.DmlException: Update failed. First exception on row 0 with id 0019O000025bBMnQAM; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nrows 2\nrow 0 id null null null null\nrow 2 id null null null null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_Carried math new"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "type System.MathException\nmessage Script-thrown exception\nline 41\nstack Class.Sb_Carried.make: line 41, column 1\nstring System.MathException: Script-thrown exception"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_Carried math raised"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "type System.MathException\nmessage Divide by 0\nline 43\nstack Class.Sb_Carried.make: line 43, column 1\nstring System.MathException: Divide by 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_Carried query raised"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "type System.QueryException\nmessage List has no rows for assignment to SObject\nline 48\nstack Class.Sb_Carried.make: line 48, column 1\nstring System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Sb_Carried then"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "same object true\nrethrown true\ntype System.DmlException\nmessage Insert failed. First exception on row 1; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nline 28\nstack Class.Sb_Carried.make: line 28, column 1\nstring System.DmlException: Insert failed. First exception on row 1; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nrows 1\nrow 1 no id null null null null\ninitCause taken\nSystem.TypeException Cause has already been set\ntype Sb_CarriedException\nmessage set in the job\nline -1\nstack External entry point\nCaused by\nClass.Sb_CarriedJob.execute: line 26, column 1\nstring Sb_CarriedException:[code=8, note=null]: set in the job\ncode 8 note null\ncause {type System.MathException\nmessage added\nline 26\nstack Class.Sb_CarriedJob.execute: line 26, column 1\nstring System.MathException: added}"
+    }
+  ],
+  "exception": null
+}

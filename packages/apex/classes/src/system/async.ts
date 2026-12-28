@@ -7,7 +7,7 @@ import { REQUEST_ID, abortJob, attachFinalizer, currentScope, enqueueQueueable, 
 import { inQueueableBody, queueableJobsAdded, runningJobKind } from '@napex/org/records';
 import { contextId, defineBatchJobs } from '../database/batch-jobs.ts';
 import { defineRequest } from './async-request.ts';
-import { defineSignatures } from './duplicate-signature.ts';
+import { defineSignatures, signatureKey } from './duplicate-signature.ts';
 
 function scheduledBatch(ctx: NativeContext, job: Value | undefined, name: Value | undefined, minutes: Value | undefined, size: number | null): Value {
   const text = name?.t === 'String' ? name.v : null;
@@ -32,7 +32,7 @@ function optionsOf(v: Value): QueueableOptions {
   return {
     max: int('MaximumQueueableStackDepth'),
     delay: int('MinimumQueueableDelayInMinutes'),
-    signature: sig === null ? null : ((sig as { v: ApexObject }).v.native as { key: string }).key,
+    signature: sig === null ? null : signatureKey(sig),
   };
 }
 

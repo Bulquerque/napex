@@ -3,7 +3,7 @@
 import { execSync, spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { once } from 'node:events';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -31,6 +31,16 @@ describe('the tag of a release', () => {
 
   it('stops the release when none is named', () => {
     expect(checkTag().status).toBe(1);
+  });
+
+  it('stops the release when its notes are not written', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'napex-release-notes-'));
+    mkdirSync(join(dir, 'scripts'));
+    cpSync(`${repo}/scripts/check-tag.mjs`, join(dir, 'scripts/check-tag.mjs'));
+    writeFileSync(join(dir, 'package.json'), '{"version":"9.9.9"}');
+    const r = spawnSync(process.execPath, [join(dir, 'scripts/check-tag.mjs'), 'v9.9.9'], { encoding: 'utf8' });
+    expect(r.stderr).toBe('The release has no notes: write .github/release-notes/v9.9.9.md from .github/release-notes/TEMPLATE.md.\n');
+    expect(r.status).toBe(1);
   });
 });
 

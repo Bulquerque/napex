@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "afterADelivery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: delivered retries=0 lastError=null checkpoint=null | set [1] eventbus.InvalidReplayIdException: 1 | after retries=0 lastError=null checkpoint=null | set [7] eventbus.InvalidReplayIdException: 7 | after retries=0 lastError=null checkpoint=null",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextAfter.report: line 7, column 1\nClass.Tst_TriggerContextAfter.afterADelivery: line 32, column 1"
+    },
+    {
+      "name": "whileARetryWaits",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: asked retries=0 lastError=null checkpoint=null | set [1] eventbus.InvalidReplayIdException: 1 | after retries=0 lastError=null checkpoint=null | retried retries=1 lastError=once checkpoint=null",
+      "stackTrace": "External entry point\nClass.Tst_TriggerContextAfter.report: line 7, column 1\nClass.Tst_TriggerContextAfter.whileARetryWaits: line 43, column 1"
+    }
+  ]
+}

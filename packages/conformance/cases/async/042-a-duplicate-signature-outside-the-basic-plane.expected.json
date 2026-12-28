@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Builder:[bytesConsumed=6, signature=(a😀b)]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "'a😀b'"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "6 true true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Builder:[bytesConsumed=1, signature=(?)]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "'?'"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "3 true true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Builder:[bytesConsumed=1, signature=(?)]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "'?'"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "3 true true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Builder:[bytesConsumed=3, signature=(a?b)]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "'a?b'"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "5 true true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "enqueued"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "enqueued"
+    }
+  ],
+  "exception": null
+}

@@ -25,6 +25,16 @@
         "--person-accounts"
       ]
     },
+    "async-lib": {
+      "repo": "beyond-the-cloud-dev/async-lib",
+      "commit": "f0964ec95bca920154900c73a0aa453715fbd0a8",
+      "milestone": 1
+    },
+    "dml-lib": {
+      "repo": "beyond-the-cloud-dev/dml-lib",
+      "commit": "58dca501288388cad02276208d8ca7216fe7c9e9",
+      "milestone": 1
+    },
     "fflib-apex-common": {
       "repo": "apex-enterprise-patterns/fflib-apex-common",
       "commit": "785a4d23ec874c9f4a1cba8666c3a770d6f8600c",

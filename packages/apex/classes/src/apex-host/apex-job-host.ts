@@ -5,6 +5,7 @@ import type { ApexException, NativeContext, SourceLoc, Value } from '@napex/apex
 import type { JobHost } from '@napex/org/jobs';
 import { type OrgRun } from '@napex/org/records';
 import { orgRun } from './apex-org-run.ts';
+import { keepsTheTraceItWasQueuedWith } from './queued-copy.ts';
 import type { DeliveryHost } from '@napex/org/saving';
 import { saveHost } from './apex-save-host.ts';
 
@@ -27,6 +28,9 @@ class ApexJobHost implements JobHost {
   }
   call(target: Value, method: string, args: Value[]): Value {
     return this.ctx.call(target, method, args);
+  }
+  keptTraceFromEnqueue(error: ApexException): boolean {
+    return !!error.object && keepsTheTraceItWasQueuedWith(error.object);
   }
   copy(value: Value): Value {
     return programOf(this.ctx).copy(value);

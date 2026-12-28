@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "finalizers",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 200 lines: 1 depth 1 of none, 2 depth 1 of none, 3 depth 1 of none, 198 depth 1 of none, 199 depth 1 of none, 200 depth 1 of none / jobs Completed 200 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_LongJobChain.stop: line 69, column 1\nClass.Tst_LongJobChain.finalizers: line 76, column 1"
+    },
+    {
+      "name": "finalizersAtMethodEnd",
+      "outcome": "Fail",
+      "message": "System.IllegalArgumentException: link 200 ran",
+      "stackTrace": "Class.Tst_LongJobChain.Finalized.execute: line 34, column 1"
+    },
+    {
+      "name": "finalizersWithDepth",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 200 lines: 1 depth 1 of 5, 2 depth 1 of 5, 3 depth 1 of 5, 198 depth 1 of 5, 199 depth 1 of 5, 200 depth 1 of 5 / jobs Completed 200 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_LongJobChain.stop: line 69, column 1\nClass.Tst_LongJobChain.finalizersWithDepth: line 83, column 1"
+    },
+    {
+      "name": "queueablesAtMethodEnd",
+      "outcome": "Fail",
+      "message": "System.IllegalArgumentException: link 200 ran",
+      "stackTrace": "Class.Tst_LongJobChain.Deep.execute: line 15, column 1"
+    },
+    {
+      "name": "queueablesBeyondDepth",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 151 lines: 1 depth 1 of 150, 2 depth 2 of 150, 3 depth 3 of 150, 149 depth 149 of 150, 150 depth 150 of 150, 150 System.AsyncException Maximum stack depth has been reached. / jobs Completed 150 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_LongJobChain.stop: line 69, column 1\nClass.Tst_LongJobChain.queueablesBeyondDepth: line 97, column 1"
+    },
+    {
+      "name": "queueablesWithinDepth",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 200 lines: 1 depth 1 of 200, 2 depth 2 of 200, 3 depth 3 of 200, 198 depth 198 of 200, 199 depth 199 of 200, 200 depth 200 of 200 / jobs Completed 200 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_LongJobChain.stop: line 69, column 1\nClass.Tst_LongJobChain.queueablesWithinDepth: line 90, column 1"
+    },
+    {
+      "name": "queueablesWithoutDepth",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 2 lines: 1 depth 1 of none, 1 System.AsyncException Maximum stack depth has been reached. / jobs Completed 1 / stopTest returned",
+      "stackTrace": "External entry point\nClass.Tst_LongJobChain.stop: line 69, column 1\nClass.Tst_LongJobChain.queueablesWithoutDepth: line 104, column 1"
+    }
+  ]
+}

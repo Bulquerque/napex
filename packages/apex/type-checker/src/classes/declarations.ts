@@ -6,7 +6,7 @@ import { VOID, formatStatic, isNamed, sameStatic, type StaticType } from '../typ
 import { Scope, type Ctx, Checker, signature, typeRefText, hasUnknown } from '../checker.ts';
 import { block, initialValue } from '../walk/statements.ts';
 import { sobjectDescribe } from '../database/soql.ts';
-import { isWrittenWithRefusedSystem, refuseSystemName } from '../types/typing.ts';
+import { erasedArguments, isWrittenWithRefusedSystem, refuseSystemName } from '../types/typing.ts';
 import { refuseReservedMembers } from './reserved-names.ts';
 import { DECLARATION, rankOf } from './problem-order.ts';
 
@@ -24,6 +24,7 @@ export function checkClass(ck: Checker, cls: UserClass, topLevel: boolean, inScr
     checkExceptionName(ck, cls);
     checkRedeclaredExceptionConstructors(ck, cls);
     ck.ranked(DECLARATION, () => {
+      checkDuplicates(ck, cls);
       checkOverrides(ck, cls);
       checkExceptionOverrides(ck, cls);
       checkInterfaces(ck, cls);
@@ -57,6 +58,31 @@ function checkAccessors(ck: Checker, cls: UserClass) {
       const c = ctx(VOID);
       c.scope.declare('value', ck.resolveRef(p.type, cls));
       block(ck, p.setter.body, c);
+    }
+  }
+}
+
+type Declared = { name: string; returns?: A.TypeRef | null; params: A.Param[]; loc: A.Loc };
+
+function checkDuplicates(ck: Checker, cls: UserClass) {
+  if (cls.stub) return;
+  const declared: Declared[] = [...cls.decl.constructors.map((c) => ({ name: '<init>', params: c.params, loc: c.loc })), ...cls.decl.methods.map((m) => ({ name: m.name, returns: m.returnType, params: m.params, loc: m.loc }))];
+  const alike = new Map<string, Declared[]>();
+  for (const d of declared) {
+    const key = `${d.name.toLowerCase()}/${d.params.length}`;
+    alike.set(key, [...(alike.get(key) ?? []), d]);
+  }
+  const shown = (ref: A.TypeRef, seenAs: (t: StaticType) => StaticType = (t) => t): string => {
+    const t = ck.resolveRef(ref, cls);
+    return hasUnknown(t) ? typeRefText(ref) : formatStatic(seenAs(t));
+  };
+  for (const group of alike.values()) {
+    if (group.length < 2) continue;
+    const seen = new Set<string>();
+    for (const d of group) {
+      const key = d.params.map((p) => shown(p.type, erasedArguments)).join().toLowerCase();
+      if (seen.has(key)) ck.report(`Method already defined: ${d.name} ${d.returns ? shown(d.returns) : 'void'} ${cls.name}.${d.name}(${d.params.map((p) => shown(p.type)).join(', ')}) from the type ${cls.name}`, d.loc);
+      seen.add(key);
     }
   }
 }

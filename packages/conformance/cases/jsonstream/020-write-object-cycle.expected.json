@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cycle detected. Multiple references to Node:[name=n, self=(already output)]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "{\"self\"}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cycle detected. Multiple references to (1, (already output)) (through reference chain: java.util.ArrayList[1])"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "[1,[1]]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cycle detected. Multiple references to {a=1, m=(already output)} (through reference chain: java.util.LinkedHashMap[\"m\"])"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "{\"a\":1,\"m\":{\"m\"}}"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cycle detected. Multiple references to Node:[name=n, self=(already output)]"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "{\n  \"f\" : {\n    \"self\" }\n}"
+    }
+  ],
+  "exception": null
+}

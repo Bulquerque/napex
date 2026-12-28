@@ -9,6 +9,7 @@ import type { CheckCache } from '@napex/apex-type-checker';
 import { fakeClasses, packageStubs, type OpenedProject, type SourceUnit } from '../open/index.ts';
 import { reachable, reachableFromScript, unitsWhenNeeded } from './reach.ts';
 import { readSetupData } from '../setup/index.ts';
+import { withSeededRecordTypes } from './seeded-record-types.ts';
 
 export interface RunOptions {
   seed?: readonly SeedRecord[];
@@ -19,6 +20,7 @@ export interface RunOptions {
 }
 
 export interface ProjectRun {
+  project: OpenedProject;
   orgData: readonly SeedRecord[];
   forClass(className: string, warn: (message: string) => void): Runtime;
   forScript(source: string, warn: (message: string) => void): Runtime;
@@ -35,7 +37,8 @@ function runtimeUser(project: OpenedProject): UserSettings | undefined {
   return given && { timeZone: given.timeZone ?? DEFAULT_USER.timeZone, locale: given.locale ?? DEFAULT_USER.locale, ...(given.currency && { currency: given.currency }) };
 }
 
-export function assembleRun(project: OpenedProject, { seed = [], checkCache, census, coverage, trace }: RunOptions = {}): ProjectRun {
+export function assembleRun(opened: OpenedProject, { seed: given = [], checkCache, census, coverage, trace }: RunOptions = {}): ProjectRun {
+  const { project, seed } = withSeededRecordTypes(opened, given);
   const orgData = seed.filter((r) => !isSetupObject(r.sobject));
   const setup = readSetupData(project);
   const inputs = {
@@ -70,6 +73,7 @@ export function assembleRun(project: OpenedProject, { seed = [], checkCache, cen
   };
 
   return {
+    project,
     orgData,
     forClass: (className, warn) => loaded(reachable(project, className), warn),
     forScript: (source, warn) => loaded(reachableFromScript(project, source), warn),

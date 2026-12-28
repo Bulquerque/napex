@@ -14,6 +14,8 @@
     "enhancedEmail": true,
     "contactsToMultipleAccounts": false,
     "productSchedules": false,
-    "leadConvertRequiresValidation": true
+    "leadConvertRequiresValidation": true,
+    "middleNames": false,
+    "nameSuffixes": false
   }
 }

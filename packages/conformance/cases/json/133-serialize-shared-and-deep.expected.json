@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "{\"two\":{\"x\":1},\"one\":{\"x\":1},\"many\":[{\"x\":1},{\"x\":1}],\"byName\":{\"b\":{\"x\":1},\"a\":{\"x\":1}}}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "{\n  \"two\" : {\n    \"x\" : 1\n  },\n  \"one\" : {\n    \"x\" : 1\n  },\n  \"many\" : [ {\n    \"x\" : 1\n  }, {\n    \"x\" : 1\n  } ],\n  \"byName\" : {\n    \"b\" : {\n      \"x\" : 1\n    },\n    \"a\" : {\n      \"x\" : 1\n    }\n  }\n}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[[1],[1],{\"s\":[1]}]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "30: 274"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "100: 904"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "900: 8104"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1100: 9904"
+    }
+  ],
+  "exception": null
+}

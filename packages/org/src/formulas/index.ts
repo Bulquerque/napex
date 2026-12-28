@@ -1,6 +1,6 @@
 // Formulas: the values the org computes from a record.
 
-export { reachesParent } from './composed-fields.ts';
+export { reachesParent, refuseUnrecordedName } from './composed-fields.ts';
 export { flowClock } from './flow-clock.ts';
 export { evaluateFlowFormula } from './flow-formulas.ts';
 export { userRoleField } from './flow-user-role.ts';

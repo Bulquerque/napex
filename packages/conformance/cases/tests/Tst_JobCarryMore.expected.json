@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "batch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: execute queueable 0/1 email 0 callouts 0/100 dml 0/0 queries 0/0 sosl 0 async 0/1 future 0/0 immediate 0 cursors 0 | execute sent | finish queueable 0/1 email 0 callouts 0/100 dml 0/0 queries 0/0 sosl 0 async 0/1 future 0/0 immediate 0 cursors 0 | finish sent",
+      "stackTrace": "Class.Tst_JobCarryMore.show: line 5, column 1\nClass.Tst_JobCarryMore.batch: line 14, column 1"
+    },
+    {
+      "name": "batchWritesSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: execute saved | finish wrote",
+      "stackTrace": "Class.Tst_JobCarryMore.show: line 5, column 1\nClass.Tst_JobCarryMore.batchWritesSetup: line 22, column 1"
+    },
+    {
+      "name": "finalizerWritesSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: finalizer saved",
+      "stackTrace": "Class.Tst_JobCarryMore.show: line 5, column 1\nClass.Tst_JobCarryMore.finalizerWritesSetup: line 30, column 1"
+    }
+  ]
+}

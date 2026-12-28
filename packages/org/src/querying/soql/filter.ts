@@ -76,7 +76,7 @@ export function matches(at: Asking, d: SObjectDescribe, r: StoredRecord, c: Quer
     return negation ? matches(at, d, r, negation, allRows) : !matches(at, d, r, c.item, allRows);
   }
   if (c.kind !== 'compare') return c.kind === 'and' ? c.items.every((x) => matches(at, d, r, x, allRows)) : c.items.some((x) => matches(at, d, r, x, allRows));
-  const raw = valueAt(at, d, r, c.path, allRows);
+  const raw = valueAt(at, d, r, c.path, allRows, 'filtering on');
   const v = c.toLabel ? labelOf(fieldAt(at, d, c.path), raw) : raw;
   return holds(at, d, c, v);
 }

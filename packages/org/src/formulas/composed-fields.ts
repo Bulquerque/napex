@@ -1,8 +1,8 @@
-// The fields a row holds no value of, which the org composes when it is read: a person's Name, EmailMessage.Name (cases dml/312), EmailTemplate.FolderName (cases messaging/100, tests/Tst_Q90Folder) and compound addresses (case sobjects/113). What a formula reads of one is narrower (cases metadata/033, 034, formulaeval/034).
+// The fields a row holds no value of, which the org composes when it is read: a person's Name (cases sobjects/207-212), EmailMessage.Name (cases dml/312), EmailTemplate.FolderName (cases messaging/100, tests/Tst_Q90Folder) and compound addresses (case sobjects/113). What a formula reads of one is narrower (cases metadata/033, 034, formulaeval/034).
 
 import { NotImplementedError, findField, string, type FieldDescribe, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { ADDRESS_PARTS, addressOf } from '@napex/apex-values';
-import { gapOfHeld, rowsNamed, type StoredRecord } from '../records/index.ts';
+import { PERSON_NAME_PARTS, gapOfHeld, rowsNamed, type StoredRecord } from '../records/index.ts';
 import type { FormulaHost } from './formula-host.ts';
 
 const PERSONAL_FOLDER = 'My Personal Email Templates';
@@ -31,12 +31,25 @@ export const hiddenName = (d: SObjectDescribe, f: FieldDescribe): boolean => f.n
 
 export const refusedInFormulas = (d: SObjectDescribe, f: FieldDescribe): boolean => f.name === 'IsDeleted' || hiddenName(d, f);
 
+const stringPart = (r: StoredRecord, part: string): string => {
+  const value = r.fields.get(part)?.value;
+  return value?.t === 'String' ? value.v : '';
+};
+
+const heldNamePart = (r: StoredRecord): string | undefined => ['MiddleName', 'Suffix'].find((n) => stringPart(r, n.toLowerCase()) !== '');
+
 function personName(host: FormulaHost, r: StoredRecord): Value {
-  const part = (n: string) => r.fields.get(n)?.value;
-  const unrecorded = ['MiddleName', 'Suffix'].find((n) => part(n.toLowerCase())?.t === 'String');
+  const order = PERSON_NAME_PARTS.get(r.describe.name);
+  const unrecorded = order ? undefined : heldNamePart(r);
   if (unrecorded) throw new NotImplementedError(`the Name of a ${r.describe.name} with a ${unrecorded}`, host.loc);
-  const parts = [part('firstname'), part('lastname')].filter((v): v is Extract<Value, { t: 'String' }> => v?.t === 'String' && v.v !== '');
-  return parts.length ? string(parts.map((p) => p.v).join(' ')) : null;
+  const parts = (order ?? ['firstname', 'lastname']).map((part) => stringPart(r, part)).filter((v) => v !== '');
+  return parts.length ? string(parts.join(' ')) : null;
+}
+
+export function refuseUnrecordedName(host: FormulaHost, r: StoredRecord, f: FieldDescribe, use: string): void {
+  if (!isPersonName(r.describe, r.fields, f) || r.describe.name === 'User') return;
+  const held = heldNamePart(r);
+  if (held) throw new NotImplementedError(`${use} the Name of a ${r.describe.name} with a ${held}`, host.loc);
 }
 
 function emailName(r: StoredRecord): Value {

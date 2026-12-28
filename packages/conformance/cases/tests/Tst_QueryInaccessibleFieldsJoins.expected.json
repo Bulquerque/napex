@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "childAccessUnread",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: master detail: sObject type 'Sb_Child__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Sb_Child__c={Amount__c, Parent__c}} | subquery: Didn't understand relationship 'Children__r' in FROM part of query call. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names. => {Sb_Child__c={Amount__c, Parent__c}}",
+      "stackTrace": "External entry point\nClass.Tst_QueryInaccessibleFieldsJoins.report: line 32, column 1\nClass.Tst_QueryInaccessibleFieldsJoins.asUser: line 40, column 1\nClass.Tst_QueryInaccessibleFieldsJoins.childAccessUnread: line 55, column 1"
+    },
+    {
+      "name": "clearMap",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "lookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: direct lookup: sObject type 'Contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Contact={AccountId, Email}} | direct lookup where: sObject type 'Opportunity' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Opportunity={AccountId}} | parents from unreadable: sObject type 'Opportunity' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Account={AnnualRevenue}, Opportunity={AccountId, Name, OwnerId}} | address: No such column 'BillingCity' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. => {Account={BillingAddress, ShippingAddress}} | having: No such column 'AnnualRevenue' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. => {Account={AnnualRevenue}} | date function: No such column 'SLAExpirationDate__c' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. => {}",
+      "stackTrace": "External entry point\nClass.Tst_QueryInaccessibleFieldsJoins.report: line 32, column 1\nClass.Tst_QueryInaccessibleFieldsJoins.asUser: line 40, column 1\nClass.Tst_QueryInaccessibleFieldsJoins.lookups: line 44, column 1"
+    },
+    {
+      "name": "names",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: name parts: sObject type 'Contact' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Contact={MailingAddress, Name, Title}} | lead: sObject type 'Lead' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. => {Lead={Company, Name}}",
+      "stackTrace": "External entry point\nClass.Tst_QueryInaccessibleFieldsJoins.report: line 32, column 1\nClass.Tst_QueryInaccessibleFieldsJoins.asUser: line 40, column 1\nClass.Tst_QueryInaccessibleFieldsJoins.names: line 62, column 1"
+    },
+    {
+      "name": "order",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account (Website, AnnualRevenue, AccountNumber, Industry, Rating); Contact (AccountId, Email) | again {Account={AccountNumber, Added, AnnualRevenue, Industry, Rating}, Contact={AccountId, Email}} | same false | outer later (Opportunity, Account) | cleared {Account={AnnualRevenue}, Opportunity={AccountId, Name}} | keys {Sb_Child__c, Sb_Parent__c}",
+      "stackTrace": "External entry point\nClass.Tst_QueryInaccessibleFieldsJoins.report: line 32, column 1\nClass.Tst_QueryInaccessibleFieldsJoins.order: line 98, column 1"
+    },
+    {
+      "name": "removeFromMap",
+      "outcome": "Fail",
+      "message": "System.FinalException: Collection is read-only",
+      "stackTrace": "External entry point"
+    }
+  ]
+}

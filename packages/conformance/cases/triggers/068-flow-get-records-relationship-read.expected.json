@@ -1,0 +1,708 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "row gr-bare type Sb_Alpha"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "row gr-full type Sb_Alpha"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "none gr-full out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "none gr-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "type gr-full out Sb_Alpha two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "type gr-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "twice gr-full out Sb_Alpha two Sb_Alpha number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "twice gr-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "two gr-full out Sb_Alpha two Sb Alpha number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "two gr-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "isnull gr-full out no two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "isnull gr-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "eq gr-full out yes two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "eq gr-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text gr-full out [Sb_Alpha] two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text gr-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "formula gr-full out Sb_Alpha two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "formula gr-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "rtid gr-full out 0129O00000FfellQAB two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "rtid gr-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "queried gr-full System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "queried gr-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "queried_id gr-full out Sb_Alpha two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "queried_id gr-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "none gr-bare out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "none gr-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "type gr-bare out Sb_Alpha two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "type gr-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "twice gr-bare out Sb_Alpha two Sb_Alpha number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "twice gr-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "two gr-bare out Sb_Alpha two Sb Alpha number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "two gr-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "isnull gr-bare out no two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "isnull gr-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "eq gr-bare out yes two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "eq gr-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text gr-bare out [Sb_Alpha] two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text gr-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "formula gr-bare out Sb_Alpha two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "formula gr-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "rtid gr-bare out 0129O00000FfellQAB two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "rtid gr-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "queried gr-bare System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "queried gr-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "queried_id gr-bare out Sb_Alpha two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "queried_id gr-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "none gr-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "none gr-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "type gr-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "type gr-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "twice gr-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "twice gr-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "two gr-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "two gr-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "isnull gr-missing out yes two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "isnull gr-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "eq gr-missing out no two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "eq gr-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text gr-missing out [] two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text gr-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "formula gr-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "formula gr-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "rtid gr-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "rtid gr-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "queried gr-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "queried gr-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "queried_id gr-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "queried_id gr-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_get gr-f-full out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_get gr-f-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_tier gr-f-full out gold two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_tier gr-f-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_hops gr-f-full out Sb_Alpha two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_hops gr-f-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_both gr-f-full out gold two Sb_Alpha number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_both gr-f-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_score gr-f-full out null two null number 7.0 flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_score gr-f-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_active gr-f-full out null two null number null flag true"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_active gr-f-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_null gr-f-full out no two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_null gr-f-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_formula gr-f-full out Sb_Alpha two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_formula gr-f-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_get gr-f-bare out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_get gr-f-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_tier gr-f-bare out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_tier gr-f-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_hops gr-f-bare out Sb_Alpha two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_hops gr-f-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_both gr-f-bare out null two Sb_Alpha number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_both gr-f-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_score gr-f-bare out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_score gr-f-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_active gr-f-bare out null two null number null flag false"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_active gr-f-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_null gr-f-bare out yes two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_null gr-f-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_formula gr-f-bare out Sb_Alpha two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_formula gr-f-bare queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_get gr-f-none out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_get gr-f-none queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_tier gr-f-none out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_tier gr-f-none queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_hops gr-f-none out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_hops gr-f-none queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_both gr-f-none out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_both gr-f-none queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_score gr-f-none out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_score gr-f-none queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_active gr-f-none out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_active gr-f-none queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_null gr-f-none out yes two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_null gr-f-none queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_formula gr-f-none out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_formula gr-f-none queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_get gr-f-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_get gr-f-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_tier gr-f-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_tier gr-f-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_hops gr-f-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_hops gr-f-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_both gr-f-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_both gr-f-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_score gr-f-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_score gr-f-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_active gr-f-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_active gr-f-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_null gr-f-missing out yes two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_null gr-f-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_formula gr-f-missing out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_formula gr-f-missing queries 1 rows 0"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_stale gr-f-full out changed two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_stale gr-f-full queries 2 rows 2"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_cached gr-f-bare out null two changed number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_cached gr-f-bare queries 2 rows 2"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_assigned gr-f-full out null two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_assigned gr-f-full queries 1 rows 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_moved gr-f-full out changed two null number null flag null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "c_moved gr-f-full queries 2 rows 2"
+    }
+  ],
+  "exception": null
+}

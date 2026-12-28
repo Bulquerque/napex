@@ -15,6 +15,7 @@ const PROJECT_FLAG_HELP = `${pc.bold('project flags')} (run, test, preview, gaps
   --user-name <name>  --role <name>  --assign-perms <a,b>  --assign-psg <a,b>   the running user
   --default-duplicate-rules        the standard duplicate rules of a new org (off by default)
   --middle-names                   the org has middle names on: Contact, Lead and User have MiddleName
+  --name-suffixes                  the org has name suffixes on: Contact, Lead and User have Suffix
 
 ${pc.bold('command flags in .napexrc')}: --seed <dir>, --jobs <n>, --target-org <org> and --allow-gaps may stand in a .napexrc too, for the commands that take them
 ${pc.bold('switches')} take =on (or =true) and =off (or =false), in a file and on the command line, which wins`;

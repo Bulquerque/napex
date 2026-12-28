@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "abortTheReturnedText",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: cron=0 ran=0",
+      "stackTrace": "Class.Tst_ScheduleId.abortTheReturnedText: line 26, column 1"
+    },
+    {
+      "name": "triggerIdAtStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: returned=15 name=18 site=18 valueOf=18 site==returned false site==row true asId==returned true job==returned true jobText=18",
+      "stackTrace": "Class.Tst_ScheduleId.triggerIdAtStopTest: line 11, column 1"
+    }
+  ]
+}

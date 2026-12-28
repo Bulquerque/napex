@@ -24,6 +24,12 @@ function withOrgAssigned(o: SObjectDescribe): SObjectDescribe {
   return { ...o, ...(recordTypes && { recordTypes }), fields };
 }
 
+function withStandardChildren(described: SObjectSchema, standard: SObjectSchema | undefined): SObjectSchema {
+  const held = new Set(described.childRelationships?.map((c) => `${c.childSObject}.${c.field}`));
+  const left = standard?.childRelationships?.filter((c) => !held.has(`${c.childSObject}.${c.field}`));
+  return left?.length ? { ...described, childRelationships: [...(described.childRelationships ?? []), ...left] } : described;
+}
+
 export const RUNNING_USER_SETS = [
   'Sb_Conformance',
   'Sb_Conformance_Lead',
@@ -88,7 +94,7 @@ export function scratchSchema(variant: string, classesDir: string, settings: Par
     if (!built.has(key)) {
       const described = data.sobject(name);
       const own = schema.sobject(name);
-      const o = described && own ? rulesOnDescribe(described, own as SObjectSchema) : (described ?? own);
+      const o = described && own ? rulesOnDescribe(withStandardChildren(described, standard.sobject(name) as SObjectSchema | undefined), own as SObjectSchema) : (described ?? own);
       const prefix = KEY_PREFIXES[key];
       built.set(key, o && withOrgRecordTypeIds(withOrgAssigned(prefix ? { ...o, keyPrefix: prefix } : o), recordTypes));
     }

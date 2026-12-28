@@ -3,6 +3,7 @@
 import type * as A from '@napex/apex-parser';
 import type { UserClass } from '../classes/classes.ts';
 import { PRIMITIVES, UNKNOWN, VOID, bareName, isCollectionOrMap, isPrimitive, isNamed, named, refusedScalars, sameStatic, type Named, type StaticType } from './static-type.ts';
+import { takesAnyArgument } from './overload-rules.ts';
 import { Checker, type NativeTypeInfo, hasUnknown, splitTop } from '../checker.ts';
 import { exceptionBase } from '../classes/declarations.ts';
 
@@ -176,6 +177,17 @@ export function genericFits(ck: Checker, from: StaticType, to: StaticType): bool
   if (source === 'map') return both(sameStatic(from.args[0]!, to.args[0]!), elementFits(ck, from.args[1]!, to.args[1]!, false));
   return false;
 }
+
+const ERASED = new Set<Kind | undefined>(['iterable', 'iterator', 'comparator']);
+const ITERATES = new Set<Kind | undefined>(['iterable', 'iterator']);
+
+export function argumentAssignable(ck: Checker, arg: StaticType, param: StaticType): 'yes' | 'no' | 'maybe' {
+  if (arg.kind === 'named' && param.kind === 'named' && kindOf(arg) && takesAnyArgument(arg, param)) return 'yes';
+  const [from, to] = [kindOf(arg), kindOf(param)];
+  return ITERATES.has(from) && ITERATES.has(to) ? 'no' : ck.assignable(arg, param);
+}
+
+export const erasedArguments = (t: StaticType): StaticType => (t.kind === 'named' && ERASED.has(kindOf(t)) ? named(t.name) : t);
 
 const concrete = (t: Named): boolean => (t.user ? t.user.decl.typeKind !== 'interface' : isCollectionOrMap(t));
 

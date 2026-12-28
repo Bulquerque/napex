@@ -28,7 +28,8 @@ export function adoptValue(rt: Run, v: Value, types: Set<string> = new Set(), se
   const record = sobjectOf(obj);
   const describe = record && describeNow(rt, record);
   const native = cls ? nativeBase(rt.program, cls) : nativeClassOfObject(rt.program, obj);
-  const hook = rt.program.natives.lineage(native ?? undefined).find((c) => c.copy)?.copy;
+  const lineageOfNative = rt.program.natives.lineage(native ?? undefined);
+  const hook = lineageOfNative.includes(rt.program.natives.findClass('Exception')!) ? undefined : lineageOfNative.find((c) => c.copy)?.copy;
   if (!hook) throw new NotImplementedError(`holding a ${formatType(obj.type)} for another transaction`);
   const copied = hook(rt.context(rt.here), obj, adopt);
   out.native = describe ? { ...(copied as object), describe } : copied;

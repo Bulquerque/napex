@@ -1,0 +1,97 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "executeQueueableThenSchedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: queueable async 1/1 | schedule async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.batch: line 13, column 1\nClass.Tst_SecondAsyncCall.executeQueueableThenSchedule: line 97, column 1"
+    },
+    {
+      "name": "finalizerBatchThenQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: batch async 1/1 | queueable async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.finalizer: line 7, column 1\nClass.Tst_SecondAsyncCall.finalizerBatchThenQueueable: line 42, column 1"
+    },
+    {
+      "name": "finalizerFutureThenQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: future async 1/1 | queueable async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.finalizer: line 7, column 1\nClass.Tst_SecondAsyncCall.finalizerFutureThenQueueable: line 32, column 1"
+    },
+    {
+      "name": "finalizerQueueableThenBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: queueable async 1/1 | batch async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.finalizer: line 7, column 1\nClass.Tst_SecondAsyncCall.finalizerQueueableThenBatch: line 37, column 1"
+    },
+    {
+      "name": "finalizerQueueableThenFuture",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: queueable async 1/1 | future async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.finalizer: line 7, column 1\nClass.Tst_SecondAsyncCall.finalizerQueueableThenFuture: line 27, column 1"
+    },
+    {
+      "name": "finalizerQueueableThenSchedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: queueable async 1/1 | schedule async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.finalizer: line 7, column 1\nClass.Tst_SecondAsyncCall.finalizerQueueableThenSchedule: line 47, column 1"
+    },
+    {
+      "name": "finalizerScheduleThenQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: schedule async 1/1 | queueable async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.finalizer: line 7, column 1\nClass.Tst_SecondAsyncCall.finalizerScheduleThenQueueable: line 52, column 1"
+    },
+    {
+      "name": "finishBatchThenBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: batch async 1/1 | batch async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.batch: line 13, column 1\nClass.Tst_SecondAsyncCall.finishBatchThenBatch: line 67, column 1"
+    },
+    {
+      "name": "finishBatchThenQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: batch async 1/1 | queueable async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.batch: line 13, column 1\nClass.Tst_SecondAsyncCall.finishBatchThenQueueable: line 62, column 1"
+    },
+    {
+      "name": "finishBatchThenSchedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: batch async 1/1 | schedule async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.batch: line 13, column 1\nClass.Tst_SecondAsyncCall.finishBatchThenSchedule: line 82, column 1"
+    },
+    {
+      "name": "finishQueueableThenBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: queueable async 1/1 | batch async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.batch: line 13, column 1\nClass.Tst_SecondAsyncCall.finishQueueableThenBatch: line 57, column 1"
+    },
+    {
+      "name": "finishQueueableThenSchedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: queueable async 1/1 | schedule async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.batch: line 13, column 1\nClass.Tst_SecondAsyncCall.finishQueueableThenSchedule: line 72, column 1"
+    },
+    {
+      "name": "finishScheduleThenBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: schedule async 1/1 | batch async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.batch: line 13, column 1\nClass.Tst_SecondAsyncCall.finishScheduleThenBatch: line 87, column 1"
+    },
+    {
+      "name": "finishScheduleThenQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: schedule async 1/1 | queueable async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.batch: line 13, column 1\nClass.Tst_SecondAsyncCall.finishScheduleThenQueueable: line 77, column 1"
+    },
+    {
+      "name": "finishScheduleThenSchedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: schedule async 1/1 | schedule async 2/1",
+      "stackTrace": "Class.Tst_SecondAsyncCall.stopAndShow: line 22, column 1\nClass.Tst_SecondAsyncCall.batch: line 13, column 1\nClass.Tst_SecondAsyncCall.finishScheduleThenSchedule: line 92, column 1"
+    }
+  ]
+}

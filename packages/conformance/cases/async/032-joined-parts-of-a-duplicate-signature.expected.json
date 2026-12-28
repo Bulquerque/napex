@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "split integer accepted"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "repeated integer accepted"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "strings around an integer accepted"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "strings before an integer System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "integer as big endian text System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "integer as little endian text accepted"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "id and its 15 characters System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "id from 15 characters System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "two ids swapped accepted"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "id then string accepted"
+    }
+  ],
+  "exception": null
+}

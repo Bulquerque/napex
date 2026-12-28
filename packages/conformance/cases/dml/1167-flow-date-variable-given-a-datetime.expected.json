@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "America/Los_Angeles at 2024-03-05 03:00"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "assign day \"2024-03-05T00:00:00.000Z\" text day March 5, 2024"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "input day \"2024-03-04T00:00:00.000Z\" text day March 4, 2024"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "sub day null text day March 5, 2024"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "America/Los_Angeles at 2024-03-05 23:30"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "assign day \"2024-03-05T00:00:00.000Z\" text day March 5, 2024"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "input day \"2024-03-05T00:00:00.000Z\" text day March 5, 2024"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "sub day null text day March 5, 2024"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "field text day January 9, 2024"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "formula text day November 30, 2024"
+    }
+  ],
+  "exception": null
+}

@@ -1,10 +1,11 @@
 // The hash table behind Set and Map (cases collections/014-023): Apex equality, insertion order, equals-based lookup.
 
-import type { NativeContext, Value } from '@napex/apex-model';
+import { holdsNaN, type NativeContext, type Value } from '@napex/apex-model';
 
 export function sameValue(ctx: Pick<NativeContext, 'equals'>, a: Value, b: Value): boolean {
   if (a === null || b === null) return a === b;
   if (a.t === 'String' && b.t === 'String') return a.v === b.v;
+  if (holdsNaN(a) || holdsNaN(b)) return holdsNaN(a) && holdsNaN(b);
   if (a.t === 'Decimal' && b.t === 'Decimal') return a.v.unscaled === b.v.unscaled && a.v.scale === b.v.scale;
   if (a.t === 'Ref' && b.t === 'Ref' && a.v === b.v) return true;
   return ctx.equals(a, b);

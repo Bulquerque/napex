@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "set: Cycle detected. Multiple references to BOX"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "set written: Cycle detected. Multiple references to BOX (through reference chain: java.util.LinkedHashSet[1])"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "[\"a\",{\"tags\":[\"a\"]}]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "set field: Cycle detected. Multiple references to BOX (through reference chain: java.util.LinkedHashSet[1])"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "{\"f\":[\"a\",{\"tags\":[\"a\"]}]}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "list: Cycle detected. Multiple references to BOX"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "list written: Cycle detected. Multiple references to BOX (through reference chain: java.util.ArrayList[1])"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "[{\"tags\":null,\"self\":null},{\"tags\":null,\"self\"}]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list field: Cycle detected. Multiple references to BOX (through reference chain: java.util.ArrayList[1])"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "{\"f\":[{\"tags\":null,\"self\":null},{\"tags\":null,\"self\"}]}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "typed map: Cycle detected. Multiple references to BOX"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "typed map written: Cycle detected. Multiple references to BOX (through reference chain: java.util.LinkedHashMap[\"7\"])"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "{\"7\":{\"tags\":null,\"self\"}}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "typed map field: Cycle detected. Multiple references to BOX (through reference chain: java.util.LinkedHashMap[\"7\"])"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "{\"f\":{\"7\":{\"tags\":null,\"self\"}}}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "quoted key: Cycle detected. Multiple references to BOX"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "quoted key written: Cycle detected. Multiple references to BOX (through reference chain: java.util.LinkedHashMap[\"a\"b\"])"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "{\"a\\\"b\":{\"tags\":null,\"self\"}}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "quoted key field: Cycle detected. Multiple references to BOX (through reference chain: java.util.LinkedHashMap[\"a\"b\"])"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "{\"f\":{\"a\\\"b\":{\"tags\":null,\"self\"}}}"
+    }
+  ],
+  "exception": null
+}

@@ -41,11 +41,11 @@ export function nativeContext({ objects = [], program = {}, ...stated }: Partial
     orgSettings: unreadSettings,
     runningLive: () => false,
     equals: unstated, equalsMethod: unstated, systemEquals: unstated, hashCode: unstated, systemHashCode: unstated, toString: unstated, instanceOf: unstated, call: unstated,
-    newObject: unstated, construct: unstated, newInstance: unstated, blankObject: unstated, createStub: unstated,
+    newObject: unstated, construct: unstated, newInstance: unstated, blankObject: unstated, userClass: unstated, createStub: unstated,
     items: unstated, entries: unstated, listOf: unstated, mapOf: unstated, jsonOf: unstated, qualifiedTypeName: unstated,
     userFields: unstated, userMethods: unstated, enumValue: unstated, userEnumValue: unstated, enumType: unstated, enumName: unstated,
     findType: unstated, namespaceRequired: unstated, isAssignable: unstated,
-    callStack: unstated, callerNamespace: unstated, callerApiVersion: unstated, classSharing: unstated, debug: unstated, warn: unstated,
+    callStack: unstated, callerNamespace: unstated, callerApiVersion: unstated, everyCallerBefore: unstated, classSharing: unstated, debug: unstated, warn: unstated,
     orgDomain: unstated, hasPage: unstated, user: unstated, runningTest: unstated,
     query: unstated, parseQuery: unstated, sosl: unstated,
     program: {

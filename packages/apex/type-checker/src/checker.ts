@@ -52,6 +52,9 @@ export interface NativeTypeInfo {
   noClone?: true;
   constructors?: readonly { readonly params: readonly string[] }[];
   exactConstructors?: boolean;
+  hiddenConstructors?: readonly (readonly string[])[];
+  notConstructible?: true;
+  takesNullLiteral?: true;
   namespace?: string;
   readOnlyFields?: ReadonlySet<string>;
   unreadableFields?: ReadonlySet<string>;
@@ -311,7 +314,7 @@ export class Checker {
     const user = this.table.lookup(t.name, from);
     if (user) return classType(this, user);
     const native = this.natives.findClass(t.name);
-    if (native) return named(native.enumConstants ? enumName(native) : qualifiedNative(native, t.name), t.args.map((a) => this.resolveRef(a, from)));
+    if (native && (/^system\./i.test(t.name) || !this.natives.namespaceRequired(t.name))) return named(native.enumConstants ? enumName(native) : qualifiedNative(native, t.name), t.args.map((a) => this.resolveRef(a, from)));
     const sobject = sobjectDescribe(this, t.name);
     if (sobject) return sobjectType(sobject);
     if (isInvalidType(this, t, from)) this.report(`Invalid type: ${t.name}`, t.loc);

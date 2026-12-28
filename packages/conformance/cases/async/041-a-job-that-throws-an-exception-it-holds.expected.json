@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "custom new | Failed 0 0/0 fresh | completed false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "custom thrown | Processing 0 0/0 null | completed false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "dml new | Processing 0 0/0 null | completed false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "dml raised | Processing 0 0/0 null | completed false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "math new | Processing 0 0/0 null | completed false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "math raised | Processing 0 0/0 null | completed false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "custom thrown alone | Failed 0 0/0 thrown without a cause | completed false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "custom over custom | Failed 0 0/0 over | completed false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "custom over system | Processing 0 0/0 null | completed false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "illegal argument new | Failed 0 0/0 never thrown | completed false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "wrapped | Processing 0 0/0 null | completed false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "batch | Processing 0 0/1 null | completed false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "batch custom | Completed 1 1/1 First error: fresh | completed true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "1"
+    }
+  ],
+  "exception": null
+}

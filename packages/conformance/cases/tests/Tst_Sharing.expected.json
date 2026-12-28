@@ -16,6 +16,54 @@
       "stackTrace": "External entry point\nClass.Tst_Sharing.hierarchy: line 222, column 1"
     },
     {
+      "name": "restoreListsForeign",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 ids System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] numDml 2 [index 0 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id () id row0] [index 1 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id () id row1] | 2 typed System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] numDml 2 [index 0 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id () id row0] [index 1 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id () id row1] | 3 generic System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] numDml 2 [index 0 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id () id row0] [index 1 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id () id row1] | 4 ids partial results [false row0 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id ()] [false row1 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id ()] | 5 statement numDml 2",
+      "stackTrace": "External entry point\nClass.Tst_Sharing.restoreListsForeign: line 299, column 1"
+    },
+    {
+      "name": "restoreListsMixed",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 own first System.DmlException Undelete failed. First exception on row 1 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] numDml 2 [index 1 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id () id row1] [index 2 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id () id row2] | 2 own middle System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] numDml 2 [index 0 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id () id row0] [index 2 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id () id row2] | 3 own middle records System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] numDml 2 [index 0 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id () id row0] [index 2 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id () id row2] | 4 live 0 | 5 own middle partial results [false row0 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id ()] [true row1] [false row2 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id ()]",
+      "stackTrace": "External entry point\nClass.Tst_Sharing.restoreListsMixed: line 319, column 1"
+    },
+    {
+      "name": "restorePartialForeignRecords",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results [false row0 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id ()] [false row1 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id ()] | live 0",
+      "stackTrace": "External entry point\nClass.Tst_Sharing.restorePartialForeignRecords: line 384, column 1"
+    },
+    {
+      "name": "restorePartialForeignSingle",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: false true false",
+      "stackTrace": "External entry point\nClass.Tst_Sharing.restorePartialForeignSingle: line 399, column 1"
+    },
+    {
+      "name": "restorePartialOwnFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results [true row0] [false row1 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id ()] | live 1",
+      "stackTrace": "External entry point\nClass.Tst_Sharing.restorePartialOwnFirst: line 332, column 1"
+    },
+    {
+      "name": "restorePartialOwnLast",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results [false row0 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id ()] [true row1] | live 1",
+      "stackTrace": "External entry point\nClass.Tst_Sharing.restorePartialOwnLast: line 345, column 1"
+    },
+    {
+      "name": "restorePartialOwnMiddleRecords",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results [false row0 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id ()] [true row1] [false row2 INSUFFICIENT_ACCESS_OR_READONLY insufficient access rights on object id ()] | live 1",
+      "stackTrace": "External entry point\nClass.Tst_Sharing.restorePartialOwnMiddleRecords: line 358, column 1"
+    },
+    {
+      "name": "restorePartialOwnOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: results [true row0] | live 1",
+      "stackTrace": "External entry point\nClass.Tst_Sharing.restorePartialOwnOnly: line 371, column 1"
+    },
+    {
       "name": "restores",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Assertion failed: 1 a restore foreign in with System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] | in without ok | 2 a restore own (owner a, deleted by admin) in with System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] | 3 a restore own user mode System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] | 4 m (above a) restore a record of a in with System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] | 5 rows now 1 | 6 a deletes own then restores in with ok | user mode ok | 7 owner a, deleted by admin, restored by a in with System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] | 8 m after a deleted own... System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: []",

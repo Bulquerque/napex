@@ -37,7 +37,6 @@ function keyPrefixOf(raw: string): [string, string] {
 
 export const PROJECT_FLAGS: Record<string, FlagSpec> = {
   '--default-duplicate-rules': { switch: true, set: (f, v) => (f.defaultDuplicateRules = switchValue('--default-duplicate-rules', v[v.length - 1]!)) },
-  '--middle-names': { switch: true, set: (f, v) => (f.middleNames = switchValue('--middle-names', v[v.length - 1]!)) },
   '--package': { repeatable: true, set: (f, v, dir) => (f.packages = [...(f.packages ?? []), ...v.map((p) => path(dir, p))]) },
   '--fakes': { set: (f, v, dir) => (f.fakes = path(dir, v[v.length - 1]!)) },
   '--key-prefix': { repeatable: true, set: (f, v) => (f.keyPrefixes = { ...f.keyPrefixes, ...Object.fromEntries(v.map(keyPrefixOf)) }) },

@@ -18,7 +18,7 @@ import {
   type Value,
 } from '@napex/apex-model';
 import { blobArg, utf8Text } from '../encoding/blob.ts';
-import { MAX_CALLOUTS, callOut, callOutWithoutRequest, calloutsMade, answeringMock, refuseTestWithoutMock, setCalloutMock } from '@napex/org/records';
+import { callOut, callOutWithoutRequest, calloutLimit, calloutsMade, answeringMock, refuseTestWithoutMock, setCalloutMock } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
 import { setWebServiceMock } from './web-service-callout.ts';
 
@@ -205,7 +205,7 @@ export const httpClasses = defineNativeClasses({
       namespace: 'System',
       statics: {
         getCallouts: { params: [], returns: 'Integer', impl: (ctx) => integer(calloutsMade(orgRun(ctx))) },
-        getLimitCallouts: { params: [], returns: 'Integer', impl: () => integer(MAX_CALLOUTS) },
+        getLimitCallouts: { params: [], returns: 'Integer', impl: (ctx) => integer(calloutLimit(orgRun(ctx))) },
       },
     });
   },

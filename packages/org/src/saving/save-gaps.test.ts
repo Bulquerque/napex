@@ -16,13 +16,14 @@ const person: SObjectDescribe = {
     lookup('Order__c', ['Order']),
   ],
 };
+const other: SObjectDescribe = { ...person, name: 'Individual', keyPrefix: '0PK' };
 const order: SObjectDescribe = { name: 'Order', keyPrefix: '801', fields: [Id] };
 
-const run = (script: string) => orgRuntime({ objects: [person, order] }).runAnonymous(script);
+const run = (script: string) => orgRuntime({ objects: [person, other, order] }).runAnonymous(script);
 
-describe('the Name of a Lead with name parts no recording shows', () => {
+describe('the Name of a person with name parts no recording shows', () => {
   it('stops with a gap', () => {
-    expect(run(`insert new Lead(LastName = 'a', MiddleName = 'b'); System.debug([SELECT Name FROM Lead].Name);`).notImplemented).toMatch(/the Name of a Lead with a MiddleName/);
+    expect(run(`insert new Individual(LastName = 'a', MiddleName = 'b'); System.debug([SELECT Name FROM Individual].Name);`).notImplemented).toMatch(/the Name of a Individual with a MiddleName/);
   });
 
   it('is read for a lead without them', () => {

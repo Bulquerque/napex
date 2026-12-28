@@ -1,0 +1,603 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 0 {} System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 0 {\"x\":1} System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "type 0 null = null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 0 \"s\" System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 0 1 System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 0 true System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 0 [] System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 0 [{}] System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 1 {} System.TypeException: Cannot deserialize JSON as abstract type: System.Queueable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 1 {\"x\":1} System.TypeException: Cannot deserialize JSON as abstract type: System.Queueable"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "type 1 null = null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 1 \"s\" System.TypeException: Cannot deserialize JSON as abstract type: System.Queueable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 1 1 System.TypeException: Cannot deserialize JSON as abstract type: System.Queueable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 1 true System.TypeException: Cannot deserialize JSON as abstract type: System.Queueable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 1 [] System.TypeException: Cannot deserialize JSON as abstract type: System.Queueable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 1 [{}] System.TypeException: Cannot deserialize JSON as abstract type: System.Queueable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 2 {} System.TypeException: Cannot deserialize JSON as abstract type: System.Callable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 2 {\"x\":1} System.TypeException: Cannot deserialize JSON as abstract type: System.Callable"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "type 2 null = null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 2 \"s\" System.TypeException: Cannot deserialize JSON as abstract type: System.Callable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 2 1 System.TypeException: Cannot deserialize JSON as abstract type: System.Callable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 2 true System.TypeException: Cannot deserialize JSON as abstract type: System.Callable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 2 [] System.TypeException: Cannot deserialize JSON as abstract type: System.Callable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 2 [{}] System.TypeException: Cannot deserialize JSON as abstract type: System.Callable"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 3 {} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 3 {\"x\":1} System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "type 3 null = null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 3 \"s\" System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 3 1 System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 3 true System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 3 [] System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 3 [{}] System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 4 {} System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 4 {\"x\":1} System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "type 4 null = null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 4 \"s\" System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 4 1 System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 4 true System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 4 [] System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 4 [{}] System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 5 {} System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Named"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 5 {\"x\":1} System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Named"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "type 5 null = null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 5 \"s\" System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Named"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 5 1 System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Named"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 5 true System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Named"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 5 [] System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Named"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 5 [{}] System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Named"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 6 {} System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Base"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 6 {\"x\":1} System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Base"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "type 6 null = null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 6 \"s\" System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Base"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 6 1 System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Base"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 6 true System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Base"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 6 [] System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Base"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "type 6 [{}] System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Base"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 0 [] = ()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 0 [null] System.JSONException: Expected System.Comparable but found null at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 0 [{}] System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 0 [\"s\"] System.JSONException: Expected System.Comparable but found \"s\" at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 0 [1] System.JSONException: Expected System.Comparable but found null at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 0 {} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 0 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 0 {\"k\":{}} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 0 null = null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 1 [] = ()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 1 [null] System.JSONException: Expected Json_Shape but found null at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 1 [{}] System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 1 [\"s\"] System.JSONException: Expected Json_Shape but found \"s\" at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 1 [1] System.JSONException: Expected Json_Shape but found null at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 1 {} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 1 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 1 {\"k\":{}} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 1 null = null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 2 [] = ()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 2 [null] System.JSONException: Expected Json_Base but found null at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 2 [{}] System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 2 [\"s\"] System.JSONException: Expected Json_Base but found \"s\" at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 2 [1] System.JSONException: Expected Json_Base but found null at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 2 {} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 2 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 2 {\"k\":{}} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 2 null = null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 3 [] = {}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 3 [null] System.JSONException: Expected Json_Shape but found null at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 3 [{}] System.TypeException: Cannot deserialize JSON as abstract type: Json_Shape"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 3 [\"s\"] System.JSONException: Expected Json_Shape but found \"s\" at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 3 [1] System.JSONException: Expected Json_Shape but found null at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 3 {} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 3 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 3 {\"k\":{}} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 3 null = null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 4 [] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 4 [null] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 4 [{}] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 4 [\"s\"] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 4 [1] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 4 {} = {}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 4 {\"k\":null} System.JSONException: Expected System.Comparable but found null at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 4 {\"k\":{}} System.TypeException: Cannot deserialize JSON as abstract type: System.Comparable"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 4 null = null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 5 [] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 5 [null] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 5 [{}] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 5 [\"s\"] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 5 [1] System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 5 {} = {}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 5 {\"k\":null} System.JSONException: Expected Json_Base but found null at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 5 {\"k\":{}} System.TypeException: Cannot deserialize JSON as abstract type: Json_Base"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 5 null = null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 6 [] = ()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 6 [null] System.JSONException: Expected Json_Abstracts.Named but found null at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 6 [{}] System.TypeException: Cannot deserialize JSON as abstract type: Json_Abstracts.Named"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 6 [\"s\"] System.JSONException: Expected Json_Abstracts.Named but found \"s\" at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 6 [1] System.JSONException: Expected Json_Abstracts.Named but found null at [line:1, column:2]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 6 {} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 6 {\"k\":null} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list 6 {\"k\":{}} System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list 6 null = null"
+    }
+  ],
+  "exception": null
+}

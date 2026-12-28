@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "gr-base 1 queries 1 rows 1 got gr-one"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "gr-base 3 queries 1 rows 3 got gr-one gr-two gr-three"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "gr-read 1 queries 1 rows 1 got Sb_Alpha"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "gr-read 3 queries 1 rows 3 got Sb_Alpha Sb_Alpha Sb_Alpha"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,688 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "TYPEOF What WHEN Account THEN Name ELSE Name, Type END"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "A-acc Account case=false account=true name=false"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Name=Acme"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Type"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Account"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Name)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Account"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "B-opp Name case=false account=false name=true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Name=Deal"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Type=Opportunity"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Name, Type)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "C-case Name case=false account=false name=true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Name=the case number"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Type=Case"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Name, Type)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "D-custom Name case=false account=false name=true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Name=Custom"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Type=Sb_Parent__c"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Name, Type)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "E-none null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "TYPEOF What WHEN Case THEN CaseNumber ELSE Name END"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "A-acc Name case=false account=false name=true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Name=Acme"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Type"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Name)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "B-opp Name case=false account=false name=true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Name=Deal"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Type"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Name)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "C-case Case case=true account=false name=false"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Name System.SObjectException Invalid field Name for Case"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Case.Type"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "CaseNumber=the case number"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException Invalid field Phone for Case"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(CaseNumber, Id)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Case"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "D-custom Name case=false account=false name=true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Name=Custom"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Type"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Name)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "E-none null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "TYPEOF What WHEN Account THEN Phone ELSE Id END"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "A-acc Account case=false account=true name=false"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Name System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Type"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Account"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Phone=123"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Phone)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Account"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "B-opp Name case=false account=false name=true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Name System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Type"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "C-case Name case=false account=false name=true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Name System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Type"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "D-custom Name case=false account=false name=true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Name System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Type"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "E-none null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "TYPEOF What WHEN Account THEN Phone ELSE Type END"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "A-acc Account case=false account=true name=false"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Name System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Type System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Type"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Account"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Phone=123"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Phone)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Account"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "B-opp Name case=false account=false name=true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Name System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Name"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Type=Opportunity"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Type)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "C-case Name case=false account=false name=true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Name System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Name"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Type=Case"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Type)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "D-custom Name case=false account=false name=true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Name System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Name"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Type=Sb_Parent__c"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Name"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Name.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Type)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "E-none null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "TYPEOF What WHEN Account THEN Name, Type END"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "A-acc Account case=false account=true name=false"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Name=Acme"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Type=Prospect"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "CaseNumber System.SObjectException Invalid field CaseNumber for Account"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "Phone System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Phone"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "(Id, Name, Type)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "Account"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "B-opp null"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "C-case null"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "D-custom null"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "E-none null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "TYPEOF What WHEN Account THEN Name ELSE CaseNumber END System.QueryException No such column 'CaseNumber' on entity 'Name'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "TYPEOF What WHEN Account THEN Name ELSE Bogus__c END System.QueryException No such column 'Bogus__c' on entity 'Name'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "TYPEOF What WHEN Account THEN Name ELSE Account.Name END System.QueryException Didn't understand relationship 'Account' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "TYPEOF What WHEN Case THEN Name ELSE Name END System.QueryException No such column 'Name' on entity 'Case'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    }
+  ],
+  "exception": null
+}

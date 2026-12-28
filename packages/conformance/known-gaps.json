@@ -144,6 +144,7 @@
   "http/010-named-callout-created-status.apex": "not-implemented: not implemented: type ConnectApi.NamedCredentials (http/010-named-callout-created-status.apex:6:1)",
   "json/131-serialize-describe-user-children.apex": "fail",
   "namespaced/004-type-names.apex": "not-implemented: not implemented: System.hashCode of the Type Sb_NsColor (namespaced/classes/Sb_NsTypes.cls:4:34)",
+  "numbers/287-sobject-field-holding-a-nan-decimal.apex": "not-implemented: not implemented: an SObject field set to a Decimal that holds NaN (numbers/287-sobject-field-holding-a-nan-decimal.apex:15:47)",
   "order/006-plan-probe-enhanced-email-off.apex": "not-implemented: not implemented: org setting enhancedEmail = false (no recording covers it) (order/006-plan-probe-enhanced-email-off.apex:8:1)",
   "order/054-assignment-rule-by-dml-options.apex": "not-implemented: not implemented: assignment rule Sb_Case_Assign on Case (order/054-assignment-rule-by-dml-options.apex:6:1)",
   "order/055-escalation-rule-match.apex": "not-implemented: not implemented: escalation rule Sb_Case_Escalate on Case (order/055-escalation-rule-match.apex:3:5)",

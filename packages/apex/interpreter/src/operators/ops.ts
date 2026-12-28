@@ -1,6 +1,6 @@
 // Operator semantics. Each rule here should be backed by a conformance case.
 
-import { ApexException, Decimal, NotImplementedError, boolean, decimal, double, integer, MS_PER_DAY, dateValue, datetimeValue, long, nullPointer, pow10, string, temporalEquals, temporalOf, datetimeOfDate, toApexString, wholeOfDouble, type Value } from '@napex/apex-model';
+import { holdsNaN, uncatchableException, ApexException, Decimal, NotImplementedError, boolean, decimal, double, integer, MS_PER_DAY, dateValue, datetimeValue, long, nullPointer, pow10, string, temporalEquals, temporalOf, datetimeOfDate, decimalOfDouble, notADecimal, toApexString, wholeOfDouble, type Value } from '@napex/apex-model';
 import { isBitwiseOp, type BinaryOp } from '@napex/apex-parser';
 import { divideDecimals } from './decimal-divide.ts';
 import { bitwise } from './bitwise.ts';
@@ -13,6 +13,8 @@ function isNum(v: Value): v is Num {
   return v !== null && (v.t === 'Integer' || v.t === 'Long' || v.t === 'Decimal' || v.t === 'Double');
 }
 
+const uncatchableNaN = () => notADecimal('NaN', true);
+
 function widen(v: Num, to: Num['t']): Num {
   if (v.t === to) return v;
   switch (to) {
@@ -20,7 +22,7 @@ function widen(v: Num, to: Num['t']): Num {
       return long(BigInt(v.v as number)) as Num;
     case 'Decimal':
       if (v.t === 'Integer' || v.t === 'Long') return decimal(Decimal.fromInt(v.v)) as Num;
-      if (v.t === 'Double') return decimal(Decimal.fromDouble(v.v)) as Num;
+      if (v.t === 'Double') return decimal(decimalOfDouble(v.v)) as Num;
       break;
     case 'Double':
       if (v.t === 'Integer') return double(v.v) as Num;
@@ -86,11 +88,12 @@ function compareNums(a: Num, b: Num): number {
   }
   const p = x.v as number | bigint;
   const q = y.v as number | bigint;
-  return p < q ? -1 : p > q ? 1 : 0;
+  return p < q ? -1 : p > q ? 1 : p === q ? 0 : NaN;
 }
 
 export function looseEquals(a: Value, b: Value): boolean {
   if (a === null || b === null) return a === b;
+  if (holdsNaN(a) && holdsNaN(b)) throw uncatchableException('System.UnexpectedException', 'Illegal arguments');
   if (a.t === 'Double' && b.t === 'Double') return Object.is(a.v, b.v);
   if (isNum(a) && isNum(b)) return compareNums(a, b) === 0;
   if (a.t === 'String' && b.t === 'String') return a.v.toLowerCase() === b.v.toLowerCase();
@@ -230,12 +233,14 @@ export function numericTag(typeName: string): NumTag | undefined {
 
 export function widenCast(v: Num, to: NumTag): Num {
   if (v.t === to) return v;
+  if (to === 'Double' && holdsNaN(v)) throw uncatchableNaN();
   if (v.t === 'Decimal' && to === 'Double') return double(v.v.toNumber()) as Num;
-  if (v.t === 'Double' && to === 'Decimal') return decimal(Decimal.fromDouble(v.v)) as Num;
+  if (v.t === 'Double' && to === 'Decimal') return decimal(decimalOfDouble(v.v)) as Num;
   return widen(v, to);
 }
 
 export function narrowCast(v: Num, to: 'Integer' | 'Long'): Num {
+  if (holdsNaN(v)) throw uncatchableNaN();
   let whole: bigint;
   if (v.t === 'Integer') whole = BigInt(v.v);
   else if (v.t === 'Long') whole = v.v;

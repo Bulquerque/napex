@@ -19,7 +19,7 @@ import {
   type SObjectState,
   type Value,
 } from '@napex/apex-model';
-import { parse, NULL, type Node } from '@napex/apex-values';
+import { jsonError, parse, NULL, type Node } from '@napex/apex-values';
 import { typed, typeOf, untyped } from './json-typed.ts';
 
 const API_VERSION = LATEST_API_VERSION.toFixed(1);
@@ -42,7 +42,48 @@ export function withDatetimeZone<T>(zone: 'Z' | '+0000', fn: () => T): T {
   }
 }
 
-export function toNode(ctx: NativeContext, v: Value, suppressNulls: boolean): Node {
+interface Walk {
+  ctx: NativeContext;
+  suppressNulls: boolean;
+  rootMapInOrder: boolean;
+  inside: Set<ApexObject>;
+  step?: string;
+  cycle?: Cycle;
+}
+
+export interface Cycle {
+  message: string;
+  through: string;
+}
+
+export const CUT: Node = { k: 'null' };
+
+export function toNode(ctx: NativeContext, v: Value, { suppressNulls = false, rootMapInOrder = false } = {}): { node: Node; cycle?: Cycle } {
+  const walk: Walk = { ctx, suppressNulls, rootMapInOrder, inside: new Set() };
+  return { node: valueNode(walk, v, true), cycle: walk.cycle };
+}
+
+function shortened(text: string): string {
+  return text.length > 100 ? `...${text.slice(-97)}` : text;
+}
+
+function cut(walk: Walk, obj: ApexObject, v: Value): Node {
+  if (sobjectOf(obj)) throw new NotImplementedError('JSON.serialize of an SObject that holds itself', walk.ctx.loc);
+  const message = `Cycle detected. Multiple references to ${shortened(walk.ctx.toString(v))}`;
+  walk.cycle = { message, through: walk.step === undefined ? '' : ` (through reference chain: ${walk.step})` };
+  return CUT;
+}
+
+function collect<T, R>(walk: Walk, items: readonly T[], each: (item: T, index: number) => R): R[] {
+  const out: R[] = [];
+  for (const [index, item] of items.entries()) {
+    out.push(each(item, index));
+    if (walk.cycle) break;
+  }
+  return out;
+}
+
+function valueNode(walk: Walk, v: Value, root = false): Node {
   if (v === null) return NULL;
   switch (v.t) {
     case 'String':
@@ -67,18 +108,41 @@ export function toNode(ctx: NativeContext, v: Value, suppressNulls: boolean): No
     return str(`${gmtDatetime(temporal.key)}.${String(((temporal.key % 1000) + 1000) % 1000).padStart(3, '0')}Z`.replace(' ', 'T'));
   }
   const obj = v.v;
+  if (walk.inside.has(obj)) return cut(walk, obj, v);
+  const collection = isA(v, 'List') || isA(v, 'Set') || isA(v, 'Map');
+  if (!(root && collection)) walk.inside.add(obj);
+  const node = objectNode(walk, v, root);
+  walk.inside.delete(obj);
+  return node;
+}
+
+function objectNode(walk: Walk, v: Value & { t: 'Ref' }, root: boolean): Node {
+  const { ctx, suppressNulls } = walk;
+  const obj = v.v;
   const own = ctx.jsonOf(obj, suppressNulls);
-  if (own !== undefined) return shaped(ctx, own, suppressNulls);
+  if (own !== undefined) return shaped(walk, own);
   const constant = ctx.enumName(obj);
   if (constant !== undefined) return str(constant);
-  if (isA(v, 'List') || isA(v, 'Set')) return { k: 'arr', items: ctx.items(v)!.map((x) => toNode(ctx, x, suppressNulls)), pos: 0 };
+  if (isA(v, 'List') || isA(v, 'Set')) {
+    const type = v.v.type.name === 'List' ? 'java.util.ArrayList' : 'java.util.LinkedHashSet';
+    const items = collect(walk, ctx.items(v)!, (x, i) => {
+      if (root) walk.step = `${type}[${i}]`;
+      return valueNode(walk, x);
+    });
+    return { k: 'arr', items, pos: 0 };
+  }
   if (isA(v, 'Map')) {
     const keys = ctx.items(ctx.call(v, 'keySet', []))!;
-    const entries: [string, Node][] = keys.map((k) => [keyText(ctx, k, suppressNulls), toNode(ctx, ctx.call(v, 'get', [k]), suppressNulls)]);
-    return { k: 'obj', entries: entries.reverse(), pos: 0 };
+    const ordered = root && walk.rootMapInOrder ? keys : [...keys].reverse();
+    const entries = collect(walk, ordered, (k): [string, Node] => {
+      const key = keyText(ctx, k, suppressNulls);
+      if (root) walk.step = `java.util.LinkedHashMap["${key}"]`;
+      return [key, valueNode(walk, ctx.call(v, 'get', [k]))];
+    });
+    return { k: 'obj', entries, pos: 0 };
   }
   const s = sobjectOf(obj);
-  if (s) return sobjectNode(ctx, s, suppressNulls);
+  if (s) return sobjectNode(walk, s);
   const fields = ctx.userFields(obj);
   if (fields) {
     const entries: [string, Node][] = [];
@@ -86,13 +150,14 @@ export function toNode(ctx: NativeContext, v: Value, suppressNulls: boolean): No
       if (f.transient) continue;
       const value = f.get();
       if (value === null && suppressNulls) continue;
-      entries.push([f.name, toNode(ctx, value, suppressNulls)]);
+      entries.push([f.name, valueNode(walk, value)]);
+      if (walk.cycle) break;
     }
     return { k: 'obj', entries, pos: 0 };
   }
   if (isA(v, 'UserData')) {
     const fields = [...obj.fields].filter(([, value]) => !suppressNulls || value !== null);
-    return { k: 'obj', entries: fields.map(([k, value]) => [k, toNode(ctx, value, suppressNulls)]), pos: 0 };
+    return { k: 'obj', entries: collect(walk, fields, ([k, value]): [string, Node] => [k, valueNode(walk, value)]), pos: 0 };
   }
   throw new NotImplementedError(`JSON.serialize of a ${formatType(obj.type)}`, ctx.loc);
 }
@@ -102,10 +167,10 @@ function keyText(ctx: NativeContext, key: Value, suppressNulls: boolean): string
   return ctx.toString(key);
 }
 
-function shaped(ctx: NativeContext, json: JsonValue, suppressNulls: boolean): Node {
-  if (json !== null && 'items' in json) return { k: 'arr', items: json.items.map((x) => shaped(ctx, x, suppressNulls)), pos: 0 };
-  if (json !== null && 'members' in json) return { k: 'obj', entries: json.members.map(([k, x]) => [k, shaped(ctx, x, suppressNulls)]), pos: 0 };
-  return toNode(ctx, json, suppressNulls);
+function shaped(walk: Walk, json: JsonValue): Node {
+  if (json !== null && 'items' in json) return { k: 'arr', items: collect(walk, json.items, (x) => shaped(walk, x)), pos: 0 };
+  if (json !== null && 'members' in json) return { k: 'obj', entries: collect(walk, json.members, ([k, x]): [string, Node] => [k, shaped(walk, x)]), pos: 0 };
+  return valueNode(walk, json);
 }
 
 function byClass<T extends { name: string; declaredBy: string }>(fields: T[]): T[] {
@@ -124,17 +189,18 @@ function blobFieldNode(bytes: Uint8Array): Node {
   return { k: 'obj', entries, pos: 0 };
 }
 
-function sobjectNode(ctx: NativeContext, s: SObjectState, suppressNulls: boolean): Node {
+function sobjectNode(walk: Walk, s: SObjectState): Node {
+  const { ctx } = walk;
   const id = s.fields.get('id')?.value;
   const attributes: [string, Node][] = [['type', str(s.describe.name)]];
   if (id?.t === 'String') attributes.push(['url', str(`/services/data/v${API_VERSION}/sobjects/${s.describe.name}/${id.v}`)]);
   const entries: [string, Node][] = [['attributes', { k: 'obj', entries: attributes, pos: 0 }]];
-  for (const slot of orderedFields(s)) entries.push([slot.name, blobOf(slot.value ?? undefined) ? blobFieldNode(blobOf(slot.value ?? undefined)!) : toNode(ctx, slot.value, suppressNulls)]);
-  for (const slot of s.parents.values()) entries.push([slot.name, toNode(ctx, slot.value, suppressNulls)]);
+  for (const slot of orderedFields(s)) entries.push([slot.name, blobOf(slot.value ?? undefined) ? blobFieldNode(blobOf(slot.value ?? undefined)!) : valueNode(walk, slot.value)]);
+  for (const slot of s.parents.values()) entries.push([slot.name, valueNode(walk, slot.value)]);
   for (const slot of s.children.values()) {
     const rows = slot.value && (isA(slot.value, 'List') || isA(slot.value, 'Set')) ? ctx.items(slot.value)! : [];
     if (!rows.length) continue;
-    const result: [string, Node][] = [['totalSize', num(String(rows.length))], ['done', { k: 'bool', v: true }], ['records', { k: 'arr', items: rows.map((x) => toNode(ctx, x, suppressNulls)), pos: 0 }]];
+    const result: [string, Node][] = [['totalSize', num(String(rows.length))], ['done', { k: 'bool', v: true }], ['records', { k: 'arr', items: rows.map((x) => valueNode(walk, x)), pos: 0 }]];
     entries.push([slot.name, { k: 'obj', entries: result, pos: 0 }]);
   }
   return { k: 'obj', entries, pos: 0 };
@@ -187,8 +253,13 @@ function writePretty(n: Node, indent: string): string {
 export const jsonClasses = defineNativeClasses({
   name: 'apex-classes/json',
   register(r) {
-    const serialize = (ctx: NativeContext, v: Value, suppress: Value | undefined) => string(write(toNode(ctx, v, suppress?.t === 'Boolean' && suppress.v)));
-    const pretty = (ctx: NativeContext, v: Value, suppress: Value | undefined) => string(writePretty(toNode(ctx, v, suppress?.t === 'Boolean' && suppress.v), ''));
+    const complete = (ctx: NativeContext, v: Value, suppress: Value | undefined): Node => {
+      const { node, cycle } = toNode(ctx, v, { suppressNulls: suppress?.t === 'Boolean' && suppress.v });
+      if (cycle) throw jsonError(cycle.message);
+      return node;
+    };
+    const serialize = (ctx: NativeContext, v: Value, suppress: Value | undefined) => string(write(complete(ctx, v, suppress)));
+    const pretty = (ctx: NativeContext, v: Value, suppress: Value | undefined) => string(writePretty(complete(ctx, v, suppress), ''));
     r.defineClass('JSON', {
       namespace: 'System',
       statics: {

@@ -3,6 +3,10 @@
 import {
   ApexException,
   Decimal,
+  decimalOfDouble,
+  formatDouble,
+  holdsNaN,
+  notADecimal,
   NotImplementedError,
   boolean,
   decimal,
@@ -59,13 +63,16 @@ function toDecimal(v: Value): Decimal {
     case 'Long':
       return Decimal.fromInt(v.v);
     case 'Double':
-      return Decimal.fromDouble(v.v);
+      return decimalOfDouble(v.v);
   }
   throw new Error(`expected a number, got ${v.t}`);
 }
 
 const dec = (v: Value) => toDecimal(v);
-const asDouble = (v: Value): number => (v?.t === 'Double' ? v.v : dec(v).toNumber());
+const asDouble = (v: Value): number => {
+  if (holdsNaN(v)) throw notADecimal('NaN', true);
+  return v?.t === 'Double' ? v.v : dec(v).toNumber();
+};
 
 function integerInRange(whole: bigint): Value {
   if (BigInt.asIntN(32, whole) !== whole) throw new ApexException('System.MathException', `Integer overflow: ${whole}`);
@@ -91,11 +98,30 @@ function notANumber(ctx: NativeContext, v: Exclude<Value, null>, kind: 'integer'
   return new NotImplementedError(`${kind[0]!.toUpperCase()}${kind.slice(1)}.valueOf of an Object that is a ${v.t}`, ctx.loc);
 }
 
+const AROUND_A_DOUBLE = /^[\x00- ]+|[\x00- ]+$/g;
+const DECIMAL_DOUBLE = /^([+-]?(?:NaN|Infinity|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?[dDfF]?))$/;
+const HEX_DOUBLE = /^([+-]?)0[xX](?=\.?[\da-fA-F])([\da-fA-F]*)\.?([\da-fA-F]*)[pP]([+-]?\d+)[dDfF]?$/;
+const SMALLEST_BINARY_EXPONENT = -1074;
+
+function hexDouble(ctx: NativeContext, [, sign, whole, fraction, power]: RegExpExecArray): number {
+  const mantissa = Number(`0x0${whole}${fraction}`);
+  const exponent = Number(power) - 4 * fraction!.length;
+  if (!Number.isSafeInteger(mantissa) || exponent < SMALLEST_BINARY_EXPONENT) {
+    throw new NotImplementedError('Double.valueOf of a hexadecimal text past the precision of a Double', ctx.loc);
+  }
+  const magnitude = mantissa === 0 ? 0 : mantissa * 2 ** exponent;
+  return sign === '-' ? -magnitude : magnitude;
+}
+
 function parseDouble(ctx: NativeContext, v: Value): Value {
   if (v === null) throw nullArgument();
   if (v.t === 'String') {
-    if (!/^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?\s*$/.test(v.v)) throw notANumber(ctx, v, 'double');
-    return double(Number(v.v));
+    const text = v.v.replace(AROUND_A_DOUBLE, '');
+    const decimalMatch = DECIMAL_DOUBLE.exec(text);
+    if (decimalMatch) return double(Number(decimalMatch[1]!.replace(/[dDfF]$/, '')));
+    const hexMatch = HEX_DOUBLE.exec(text);
+    if (hexMatch) return double(hexDouble(ctx, hexMatch));
+    throw notANumber(ctx, v, 'double');
   }
   if (!isNumberValue(v)) throw notANumber(ctx, v, 'double');
   return double(toDecimal(v).toNumber());
@@ -112,7 +138,7 @@ function parseInteger(ctx: NativeContext, v: Value, kind: 'integer' | 'long'): V
     return kind === 'integer' ? integer(Number(b)) : long(b);
   }
   if (!isNumberValue(v)) throw notANumber(ctx, v, kind);
-  const d = setScale(toDecimal(v), 0, 'DOWN').unscaled;
+  const d = v.t === 'Double' && !Number.isFinite(v.v) ? wholeOfDouble(v.v, kind === 'integer' ? 32 : 64) : setScale(toDecimal(v), 0, 'DOWN').unscaled;
   return kind === 'integer' ? integer(Number(d)) : long(d);
 }
 
@@ -176,14 +202,12 @@ function numberType(v: Value): 'Integer' | 'Long' | 'Decimal' | 'Double' {
 function pick(a: Value, b: Value, max: boolean): Value {
   numberType(a);
   numberType(b);
+  if (a?.t === 'Double' && b?.t === 'Double' && !(Number.isFinite(a.v) && Number.isFinite(b.v))) return double(max ? Math.max(a.v, b.v) : Math.min(a.v, b.v));
   const [x, y] = Decimal.align(toDecimal(a), toDecimal(b));
   return (max ? x >= y : x <= y) ? a : b;
 }
 
-function decimalResult(x: number): Value {
-  if (!Number.isFinite(x)) throw new ApexException('System.MathException', `Cannot represent Double '${Number.isNaN(x) ? 'NaN' : 'Infinity'}' as a Decimal`);
-  return decimal(Decimal.fromDouble(x));
-}
+const decimalResult = (x: number): Value => decimal(decimalOfDouble(x));
 
 const mathFunction = (parameters: number, compute: (...args: number[]) => number): NativeMethod[] =>
   ([['Double', double], ['Decimal', decimalResult]] as const).map(([type, result]) => ({
@@ -191,6 +215,11 @@ const mathFunction = (parameters: number, compute: (...args: number[]) => number
     returns: type,
     impl: (_, args) => result(compute(...args.map(asDouble))),
   }));
+
+const squareRoot = (x: number): number => {
+  if (x < 0) throw new ApexException('System.MathException', `Negative argument: ${formatDouble(x)}`);
+  return Math.sqrt(x);
+};
 
 const withinOne = (compute: (x: number) => number) => (x: number): number => {
   if (Math.abs(x) > 1) throw new ApexException('System.MathException', 'Invalid argument');
@@ -239,8 +268,8 @@ export const numbersClasses = defineNativeClasses({
       },
       instance: {
         ...SYSTEM_COMPARED,
-        intValue: { params: [], returns: 'Integer', impl: (_, self) => integer(Math.trunc((self as { v: number }).v)) },
-        longValue: { params: [], returns: 'Long', impl: (_, self) => long(BigInt(Math.trunc((self as { v: number }).v))) },
+        intValue: { params: [], returns: 'Integer', impl: (_, self) => integer(Number(wholeOfDouble((self as { v: number }).v, 32))) },
+        longValue: { params: [], returns: 'Long', impl: (_, self) => long(wholeOfDouble((self as { v: number }).v, 64)) },
       },
     });
 
@@ -392,7 +421,7 @@ export const numbersClasses = defineNativeClasses({
           params: [param],
           returns: 'Double',
           impl: (_: NativeContext, [a]: Value[]) => {
-            const x = dec(a!).toNumber();
+            const x = asDouble(a!);
             const r = Math.round(x);
             const rounded = Math.abs(x % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r;
             return double(rounded === 0 ? 0 : rounded);
@@ -406,8 +435,8 @@ export const numbersClasses = defineNativeClasses({
           { params: ['Double'], returns: 'Double', impl: (_, [a]) => double(Math.ceil(asDouble(a!))) },
           { params: ['Decimal'], returns: 'Decimal', impl: (_, [a]) => decimal(setScale(dec(a!), 0, 'CEILING')) },
         ],
-        pow: { params: ['Double', 'Double'], returns: 'Double', impl: (_, [a, b]) => double(Math.pow(dec(a!).toNumber(), dec(b!).toNumber())) },
-        sqrt: { params: ['Double'], returns: 'Double', impl: (_, [a]) => double(Math.sqrt(dec(a!).toNumber())) },
+        pow: { params: ['Double', 'Double'], returns: 'Double', impl: (_, [a, b]) => double(Math.pow(asDouble(a!), asDouble(b!))) },
+        sqrt: mathFunction(1, squareRoot),
       },
     });
   },

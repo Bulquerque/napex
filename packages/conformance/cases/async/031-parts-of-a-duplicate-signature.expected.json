@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException Cannot add null to a deduplication signature"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException Cannot add null to a deduplication signature"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException Cannot add null to a deduplication signature"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "integer and string accepted"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "id and string accepted"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "split string System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "case of a string accepted"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException Cannot add an empty string to a deduplication signature"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "no parts System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "built before and after System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature"
+    }
+  ],
+  "exception": null
+}

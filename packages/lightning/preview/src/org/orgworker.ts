@@ -6,12 +6,11 @@ import { stoppable } from '@napex/apex-interpreter';
 import { answerer, type Question } from './questions.ts';
 import type { FromWorker, ToWorker } from './workerorg.ts';
 
-const { module, data, flag } = workerData as { module: string; data: unknown; flag: Int32Array };
-let serving = 0;
+const { module, data, flag, started } = workerData as { module: string; data: unknown; flag: Int32Array; started: BigInt64Array };
 const post = (message: FromWorker) => parentPort!.postMessage(message);
 const opened = import(module).then(async (m: { openOrg(data: unknown): LiveOrg }) => {
   const org = await m.openOrg(data);
-  org.onJob?.(() => post({ run: serving, job: true }));
+  org.onJob?.(() => void Atomics.store(started, 0, process.hrtime.bigint()));
   return { org, answer: answerer(org) };
 });
 opened.catch(() => {});
@@ -21,7 +20,6 @@ parentPort!.on('message', async ({ run, question, given }: ToWorker<Question>) =
   try {
     held = await opened;
     stoppable(flag, run);
-    serving = run;
     const { reply, jobs } = held.answer(question, given);
     post({ run, reply, jobs, pending: held.org.pendingJobs });
   } catch (err) {

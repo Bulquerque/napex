@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.VisualforceException: Visualforce Component types can only be created within a controller class for a Visualforce page."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.VisualforceException: Visualforce Component types can only be created within a controller class for a Visualforce page."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.VisualforceException: Visualforce Component types can only be created within a controller class for a Visualforce page."
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "custom new"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "type Sb_CarriedException\nmessage fresh\nline -1\nstack External entry point\nstring Sb_CarriedException:[code=8, note=null]: fresh\ncode 8 note null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "custom thrown"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "type Sb_CarriedException\nmessage outer\nline -1\nstack External entry point\nCaused by\nClass.Sb_Carried.make: line 14, column 1\nClass.Sb_HeldBatch.<init>: line 2, column 1\nstring Sb_CarriedException:[code=7, note=null]: outer\ncode 7 note null\ncause {type System.MathException\nmessage Divide by 0\nline 14\nstack Class.Sb_Carried.make: line 14, column 1\nClass.Sb_HeldBatch.<init>: line 2, column 1\nstring System.MathException: Divide by 0}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "dml new"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "type System.DmlException\nmessage never thrown\nline 21\nstack Class.Sb_Carried.make: line 21, column 1\nClass.Sb_HeldBatch.<init>: line 2, column 1\nstring System.DmlException: never thrown"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "dml thrown"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "type System.DmlException\nmessage by hand\nline 23\nstack Class.Sb_Carried.make: line 23, column 1\nClass.Sb_HeldBatch.<init>: line 2, column 1\nstring System.DmlException: by hand"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "dml raised"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "type System.DmlException\nmessage Insert failed. First exception on row 1; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nline 28\nstack Class.Sb_Carried.make: line 28, column 1\nClass.Sb_HeldBatch.<init>: line 2, column 1\nstring System.DmlException: Insert failed. First exception on row 1; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nrows 1\nrow 1 no id null null null null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "math raised"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "type System.MathException\nmessage Divide by 0\nline 43\nstack Class.Sb_Carried.make: line 43, column 1\nClass.Sb_HeldBatch.<init>: line 2, column 1\nstring System.MathException: Divide by 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "custom caused"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "type Sb_CarriedException\nmessage Script-thrown exception\nline -1\nstack External entry point\nCaused by\nClass.Sb_Carried.make: line 53, column 1\nClass.Sb_HeldBatch.<init>: line 2, column 1\nstring Sb_CarriedException:[code=7, note=null]: Script-thrown exception\ncode 7 note null\ncause {type System.ListException\nmessage under\nline 53\nstack Class.Sb_Carried.make: line 53, column 1\nClass.Sb_HeldBatch.<init>: line 2, column 1\nstring System.ListException: under}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "raised in start"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "type System.NullPointerException\nmessage Attempt to de-reference a null object\nline 7\nstack Class.Sb_HeldBatch.start: line 7, column 1\nstring System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "raised in execute"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "type System.DmlException\nmessage Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nline 16\nstack Class.Sb_HeldBatch.execute: line 16, column 1\nstring System.DmlException: Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]\nrows 1\nrow 0 no id null null null null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "custom in execute"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "type Sb_CarriedException\nmessage thrown in execute\nline -1\nstack External entry point\nstring Sb_CarriedException:[code=7, note=null]: thrown in execute\ncode 7 note null"
+    }
+  ],
+  "exception": null
+}

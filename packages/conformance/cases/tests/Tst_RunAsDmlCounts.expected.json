@@ -1,0 +1,91 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "freshInTestContext",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: started 0/0 | inside 1/0 | stopped 1/0 | after 1/0",
+      "stackTrace": "External entry point\nClass.Tst_RunAsDmlCounts.freshInTestContext: line 145, column 1"
+    },
+    {
+      "name": "lastAllowed",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: inside 150/1",
+      "stackTrace": "External entry point\nClass.Tst_RunAsDmlCounts.lastAllowed: line 155, column 1"
+    },
+    {
+      "name": "nested",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before 0/0 | outer 1/0 | same 2/0 | unsaved 4/1 | back 4/1 | after 4/1",
+      "stackTrace": "External entry point\nClass.Tst_RunAsDmlCounts.nested: line 93, column 1"
+    },
+    {
+      "name": "nullOverTheLimit",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many DML statements: 151",
+      "stackTrace": "Class.Tst_RunAsDmlCounts.nullOverTheLimit: line 199, column 1"
+    },
+    {
+      "name": "nullUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.NullPointerException 1/0",
+      "stackTrace": "External entry point\nClass.Tst_RunAsDmlCounts.nullUser: line 130, column 1"
+    },
+    {
+      "name": "overTheLimit",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many DML statements: 151",
+      "stackTrace": "Class.Tst_RunAsDmlCounts.overTheLimit: line 161, column 1"
+    },
+    {
+      "name": "runningUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before 0/0 | inside 1/0 | after 1/0 | again 2/0",
+      "stackTrace": "External entry point\nClass.Tst_RunAsDmlCounts.runningUser: line 47, column 1"
+    },
+    {
+      "name": "savedUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before 1/1 | inside 2/1 | inserted 3/2 | after 3/2",
+      "stackTrace": "External entry point\nClass.Tst_RunAsDmlCounts.savedUser: line 61, column 1"
+    },
+    {
+      "name": "thrownInside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.TypeException 1/0",
+      "stackTrace": "External entry point\nClass.Tst_RunAsDmlCounts.thrownInside: line 105, column 1"
+    },
+    {
+      "name": "unsavedAtTheLimit",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: inside 150/149",
+      "stackTrace": "External entry point\nClass.Tst_RunAsDmlCounts.unsavedAtTheLimit: line 191, column 1"
+    },
+    {
+      "name": "unsavedOverTheLimitByTheBlock",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many DML statements: 151",
+      "stackTrace": "Class.Tst_RunAsDmlCounts.unsavedOverTheLimitByTheBlock: line 170, column 1"
+    },
+    {
+      "name": "unsavedOverTheLimitByTheUser",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many DML statements: 151",
+      "stackTrace": "Class.Tst_RunAsDmlCounts.unsavedOverTheLimitByTheUser: line 179, column 1"
+    },
+    {
+      "name": "unsavedUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before 0/0 | inside 2/1 | after 2/1 | second 3/1 | id true",
+      "stackTrace": "External entry point\nClass.Tst_RunAsDmlCounts.unsavedUser: line 75, column 1"
+    },
+    {
+      "name": "unsavedUserRefused",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException 2/1",
+      "stackTrace": "External entry point\nClass.Tst_RunAsDmlCounts.unsavedUserRefused: line 117, column 1"
+    }
+  ]
+}

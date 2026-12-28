@@ -69,6 +69,14 @@ export function findByArity(program: Program, cls: UserClass, key: string, arity
   return found ?? undefined;
 }
 
+export function findEqualsObject(program: Program, cls: UserClass): FoundMethod | undefined {
+  for (const owner of lineage(program, cls)) {
+    const m = owner.methods.get('equals')?.find((o) => signature(program, o, owner) === 'object');
+    if (m) return { m, owner };
+  }
+  return undefined;
+}
+
 export function fieldKeysOf(program: Program, cls: UserClass): readonly string[] {
   const info = program.world.info(cls);
   return (info.fieldKeys ??= lineage(program, cls).flatMap((owner) =>

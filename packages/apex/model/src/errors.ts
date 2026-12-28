@@ -1,5 +1,5 @@
 import type { SourceLoc } from './gap.ts';
-import type { ApexObject } from './values.ts';
+import { Decimal, type ApexObject, type Value } from './values.ts';
 
 export * from './gap.ts';
 
@@ -42,6 +42,28 @@ export function uncatchableException(type: string, message: string): ApexExcepti
   err.uncatchable = true;
   return err;
 }
+
+export function notADecimal(double: 'NaN' | 'Infinity' = 'NaN', uncatchable = false): ApexException {
+  const err = new ApexException('System.MathException', `Cannot represent Double '${double}' as a Decimal`);
+  err.uncatchable = uncatchable;
+  return err;
+}
+
+export function decimalOfDouble(d: number): Decimal {
+  if (!Number.isFinite(d)) throw notADecimal(Number.isNaN(d) ? 'NaN' : 'Infinity');
+  return Decimal.fromDouble(d);
+}
+
+function decimalHoldingNaN(): Decimal {
+  const read = (): never => {
+    throw notADecimal();
+  };
+  return Object.defineProperties(new Decimal(0n, 0), { unscaled: { get: read }, scale: { get: read }, toNumber: { value: read }, toString: { value: () => 'NaN' } });
+}
+
+export const NAN_DECIMAL = decimalHoldingNaN();
+
+export const holdsNaN = (v: Value): boolean => v?.t === 'Decimal' && v.v === NAN_DECIMAL;
 
 export const nullPointer = () => new ApexException('System.NullPointerException', 'Attempt to de-reference a null object');
 

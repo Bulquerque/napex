@@ -1,13 +1,14 @@
 // Flow runner: the Create Records element, for one record built from field assignments or for the records of a variable: the interviews that reach it together insert in one DML statement (cases dml/170, 171).
 
 import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
-import { fieldValue, findField, getField, newSObject, ref, setField, sobjectOf, string, type ApexObject } from '@napex/apex-model';
+import { findField, getField, newSObject, ref, sobjectOf, string, type ApexObject } from '@napex/apex-model';
 import { recordsIn } from '../../resources/collections.ts';
 import type { Build, Element, Read, Write } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
 import { faultPath } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
 import { compileRead, compileValue, compileWrite } from '../../resources/references.ts';
+import { writeField } from '../../resources/field-write.ts';
 
 export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const object = childText(el.node, 'object') ?? '';
@@ -46,7 +47,7 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
       for (const { field, read } of fields) {
         const f = findField(describe, field);
         if (!f) throw flowGap(fr, el.name, `field ${field} of ${object}`);
-        setField(s, f, fieldValue(describe, f, read(fr)));
+        writeField(s, f, read(fr));
       }
       return { batch, request: [row], then: next(), ...faultPath(onFault) };
     },

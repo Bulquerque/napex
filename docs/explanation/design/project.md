@@ -26,7 +26,7 @@ Every shape is in `packages/apex/model/src/sobject-schema.ts`. The `schema` pack
 
 ## One module assembles a run
 
-`assembleRun` (`packages/project/src/run/run.ts`) turns an opened project and its seed into runtimes, for every command. Tests of a made-up org use `syntheticSchema`, `nativeContext` and `orgRuntime`, which fill in what a test does not state. The conformance runner does not use it: it runs an org variant, not a project.
+`assembleRun` (`packages/project/src/run/run.ts`) turns an opened project and its seed into runtimes, for every command. It first gives the record types the Ids that seeded `RecordType` rows name (`run/seeded-record-types.ts`), so the schema and the setup records it hands on, as `ProjectRun.project`, say the same Id. Tests of a made-up org use `syntheticSchema`, `nativeContext` and `orgRuntime`, which fill in what a test does not state. The conformance runner does not use it: it runs an org variant, not a project.
 
 A runtime starts with what its root names. A trigger of an object nothing named runs all the same, loaded at the object's first save, and so does a class asked for by name; a unit that does not compile fails only what needs it.
 

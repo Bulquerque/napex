@@ -1,0 +1,17 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "100 long text queries: queries=100"
+    }
+  ],
+  "exception": {
+    "type": "System.LimitException",
+    "message": "Too many SOQL queries: 101",
+    "line": 6
+  }
+}

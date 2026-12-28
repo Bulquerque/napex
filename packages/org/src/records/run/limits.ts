@@ -25,6 +25,7 @@ const LIMIT_CURSOR_ROWS = 50000000;
 const LIMIT_CURSOR_FETCHES = 100;
 const LIMIT_PAGINATION_CURSORS = 50;
 const LIMIT_PAGINATION_CURSOR_ROWS = 100000;
+const SECOND_ASYNC_CALL = 2;
 
 function exceeded(run: OrgRun, what: string, used: number, limit: number, loc: SourceLoc): never {
   if (used !== limit + 1 || inJob(run)) throw new NotImplementedError(`going over the ${what} limit (${used} of ${limit}) there`, loc);
@@ -61,9 +62,11 @@ export function countSosl(run: OrgRun, loc: SourceLoc): void {
 export function countAsyncCall(run: OrgRun, future: boolean, loc: SourceLoc): void {
   const c = current(run);
   c.asyncCalls++;
-  beyond('async calls', c.asyncCalls, inJob(run) ? 51 : 200, loc);
+  const maximum = maximumOf(run, 'asyncCalls');
+  if (c.asyncCalls > (maximum === 1 ? SECOND_ASYNC_CALL : maximum)) throw new NotImplementedError(`going over the async calls limit (${c.asyncCalls} of ${maximum})`, loc);
   if (!future) return;
   c.futureCalls++;
+  if (run.jobs.current?.inFinalizer && c.futureCalls > 1) throw new ApexException('System.LimitException', `Too many future calls: ${c.futureCalls}`);
   beyond('future calls', c.futureCalls, LIMIT_FUTURE_CALLS, loc);
 }
 
@@ -92,11 +95,11 @@ export function countCursorFetch(run: OrgRun, rows: Value, loc: SourceLoc, atLea
   countQuery(run, Math.max(rowsOf(run, rows), atLeast), loc, rows);
 }
 
-export function countQuery(run: OrgRun, rows: number, loc: SourceLoc, result?: Value): void {
+export function countQuery(run: OrgRun, rows: number, loc: SourceLoc, result?: Value, rowsOnly = false): void {
   if (run.limits.uncounted) return;
   run.limits.lastResult = result === undefined ? undefined : { result, rows };
   const c = current(run);
-  c.queries++;
+  if (!rowsOnly) c.queries++;
   if (c.queries > (inJob(run) ? 200 : LIMIT_QUERIES)) exceeded(run, 'SOQL queries', c.queries, inJob(run) ? 200 : LIMIT_QUERIES, loc);
   c.queryRows += rows;
   if (c.queryRows > LIMIT_QUERY_ROWS) throw new NotImplementedError(`going over the query rows limit (${c.queryRows} of ${LIMIT_QUERY_ROWS})`, loc);
@@ -166,6 +169,9 @@ const MAXIMUM = {
 export const countOf = (run: OrgRun, counter: Counter): number => current(run)[counter];
 
 export function maximumOf(run: OrgRun, limit: keyof typeof MAXIMUM): number {
+  const ownTransaction = run.jobs.current?.inFinalizer ? 1 : run.jobs.running === 'batch' && inJob(run) ? 0 : undefined;
+  if (limit === 'asyncCalls' && ownTransaction !== undefined) return 1;
+  if (limit === 'futureCalls' && ownTransaction !== undefined) return ownTransaction;
   const maximum = MAXIMUM[limit];
   return typeof maximum === 'number' ? maximum : maximum[inJob(run) ? 1 : 0];
 }

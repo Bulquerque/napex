@@ -26,7 +26,7 @@ export interface ProgramPort {
   orgHolds(id: string): boolean;
   idCounters(): Map<string, number> | undefined;
   triggersOn(sobject: string, event?: TriggerEvent): RunnableTrigger[];
-  copy(v: Value): Value;
+  copy(v: Value, cached?: boolean): Value;
   adopt(v: Value, types?: Set<string>): Value;
   stackTraceOf(err: ApexException): string;
   freshStatics(): void;

@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.QueryException No such column 'Name' on entity 'Case'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.SObjectException Invalid field Name for Case"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Case"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "1"
+    }
+  ],
+  "exception": null
+}

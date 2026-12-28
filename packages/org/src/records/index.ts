@@ -1,10 +1,11 @@
 // Records: the stored rows of a run, and the running user, limits and calendar beside them.
 
 export { typeOfId } from './id-types.ts';
+export { PERSON_NAME_PARTS } from './person-name-parts.ts';
 export { gapOfHeld, UNHELD, unheldFields, unrecorded } from './store/unheld.ts';
 export { autoNumberFields, unmadeFields } from './store/auto-number.ts';
-export { callOut, callOutToWebService, callOutWithoutRequest, calloutsMade, MAX_CALLOUTS, markDml } from './run/callouts.ts';
-export { closeTestContext, inLimitContext, openTestContext } from './run/limit-context.ts';
+export { callOut, callOutToWebService, callOutWithoutRequest, calloutLimit, calloutsMade, markDml } from './run/callouts.ts';
+export { closeTestContext, inBatchTransaction, inFinalizerContext, inLimitContext, openTestContext } from './run/limit-context.ts';
 export { ENTITY_DEFINITION, entityId, entityName, entityRecord, FIELD_DEFINITION, fieldDefinitionValue, fieldRecord, isEntityLookup, isFieldLookup } from './entity-definition.ts';
 export { dropSetupRows, hiddenFromQuery } from './store/hidden-setup-rows.ts';
 export { claimSignature, countQueueable, jobAborted } from './run/async-jobs-state.ts';
@@ -40,7 +41,7 @@ export { chain, checkSetupOwner, hierarchySettingValue, mergedSettings, ownedBy,
 export type { HeldStore, JobScope, MetadataRow, ModeState, OrgHost, OrgRun, Refusal, Saving } from './run/run-state.ts';
 export { createRecordStore, type RecordStore, type SeedInput, STANDARD_PRICEBOOK_ID, type StoredFields } from './store/record-store.ts';
 export type { TriggerContext, TriggerOp } from './run/trigger-context.ts';
-export type { Subscriber } from './run/run-state.ts';
+export type { LastRunSaw, Subscriber, SubscriberRun } from './run/run-state.ts';
 export { subscriberOf } from './run/subscribers.ts';
 export { type FieldError, putField, stringField } from './store/stored-row.ts';
 export { describeDefault, fillDescribeDefaults, fillSystemFields, literalDefault } from './store/system-fields.ts';

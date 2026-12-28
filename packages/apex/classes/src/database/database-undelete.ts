@@ -5,7 +5,7 @@ import { RESULT_MEMBERS, resultJson, resultValue } from './database-results.ts';
 import { NotImplementedError, defineNativeClasses, nullPointer, sobjectOf, type ApexObject, type NativeContext, type Value } from '@napex/apex-model';
 import { undelete } from '@napex/org/saving';
 import { accessFlag, withAccessLevels } from './access-level.ts';
-import { allOrNone } from './dml-call.ts';
+import { allOrNone, asSObjectsOf } from './dml-call.ts';
 
 export function undeleteTargets(ctx: NativeContext, v: Value | undefined): (string | ApexObject)[] {
   if (v === null || v === undefined) throw nullPointer();
@@ -25,8 +25,8 @@ export function undeleteTargets(ctx: NativeContext, v: Value | undefined): (stri
 export const undeleteClasses = defineNativeClasses({
   name: 'apex-classes/undelete',
   register(r) {
-    const one = (ctx: NativeContext, v: Value | undefined, all = true) => resultValue(ctx, 'UndeleteResult', undelete(saveHost(ctx), undeleteTargets(ctx, v), all)[0]!);
-    const many = (ctx: NativeContext, v: Value | undefined, all = true) => ctx.listOf('Database.UndeleteResult', undelete(saveHost(ctx), undeleteTargets(ctx, v), all).map((res) => resultValue(ctx, 'UndeleteResult', res)));
+    const one = (ctx: NativeContext, v: Value | undefined, all = true) => resultValue(ctx, 'UndeleteResult', undelete(saveHost(ctx), undeleteTargets(ctx, v), all, asSObjectsOf(v ?? null))[0]!);
+    const many = (ctx: NativeContext, v: Value | undefined, all = true) => ctx.listOf('Database.UndeleteResult', undelete(saveHost(ctx), undeleteTargets(ctx, v), all, asSObjectsOf(v ?? null)).map((res) => resultValue(ctx, 'UndeleteResult', res)));
     r.defineClass('Database', {
       statics: withAccessLevels({
         undelete: [

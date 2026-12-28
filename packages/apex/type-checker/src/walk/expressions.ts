@@ -1,7 +1,7 @@
 // Checker: expressions — names, members, operators, instanceof, `new`.
 
 import * as A from '@napex/apex-parser';
-import { findField, isEventId, isWriteable, sharingReason, type SObjectDescribe } from '@napex/apex-model';
+import { findField, isEventId, isReadOnlyYetSettable, isWriteable, sharingReason, type SObjectDescribe } from '@napex/apex-model';
 import { isStatic, type UserClass } from '../classes/classes.ts';
 import { UNKNOWN, formatStatic, isNamed, isPrimitive, named, objectSide, sobjectType, numericRank, type StaticType, bareName } from '../types/static-type.ts';
 import { type Ctx, type Target, type NativeTypeInfo, Checker } from '../checker.ts';
@@ -260,7 +260,24 @@ function compoundPath(ck: Checker, owner: StaticType | undefined, name: string, 
   return true;
 }
 
-const sharesExceptionConstructors = (ck: Checker, native: NativeTypeInfo): boolean => !native.exactConstructors && ck.natives.lineage(native).some((c) => c.name === 'Exception');
+function nativeConstruction(ck: Checker, e: A.NewExpr, native: NativeTypeInfo, args: StaticType[]) {
+  if (native.notConstructible) return ck.report(`Type cannot be constructed: ${native.name}`, e.loc);
+  const own = native.constructors ?? [];
+  const exception = ck.natives.lineage(native).some((c) => c.name === 'Exception');
+  const hidden = native.hiddenConstructors ?? [];
+  const oneParameter = [...own.map((c) => c.params), ...hidden].filter((params) => params.length === 1);
+  if (args.length === 1 && args[0]!.kind === 'null' && oneParameter.length > 1 && !native.takesNullLiteral && exception) {
+    return ck.report(`Ambiguous method signature: void <init>(${formatStatic(args[0]!)})`, e.loc);
+  }
+  if (!native.exactConstructors) return;
+  const takes = (params: readonly string[]) => params.length === args.length && params.every((p, i) => ck.assignable(args[i]!, parseSig(ck, p, () => undefined)) !== 'no');
+  const name = exception ? enumName(native) : fullNativeName(native);
+  const invisible = hidden.find(takes);
+  if (invisible) return ck.report(`Method is not visible: void ${name}.<init>(${invisible.join(', ')})`, e.loc);
+  const fields = e.args.some((a) => a.kind === 'Assign');
+  if (!(exception && fields) && own.some((c) => takes(c.params))) return;
+  ck.report(fields ? `Invalid constructor syntax, name=value pairs can only be used for SObjects: ${name}` : `Constructor not defined: [${name}].<Constructor>(${args.map(formatStatic).join(', ')})`, e.loc);
+}
 
 export function newExpr(ck: Checker, e: A.NewExpr, ctx: Ctx): StaticType {
   const t = ck.resolveRef(e.type, ctx.owner);
@@ -280,19 +297,7 @@ export function newExpr(ck: Checker, e: A.NewExpr, ctx: Ctx): StaticType {
   if (init?.kind === 'Size') ck.expr(init.size, ctx);
   if ((init?.kind === 'Elements' || init?.kind === 'Pairs') && ck.problems.length > before) return UNKNOWN;
   const native = t.kind === 'named' && !t.user && !t.sobject ? ck.natives.findClass(t.name) : undefined;
-  if (native?.exactConstructors && native.constructors && !e.type.args.length && !init) {
-    const fitsNative = native.constructors.some(
-      (c) => c.params.length === args.length && c.params.every((p, i) => ck.assignable(args[i]!, parseSig(ck, p, () => undefined)) !== 'no'),
-    );
-    if (!fitsNative) {
-      const name = fullNativeName(native);
-      const fields = e.args.some((a) => a.kind === 'Assign');
-      ck.report(fields ? `Invalid constructor syntax, name=value pairs can only be used for SObjects: ${name}` : `Constructor not defined: [${name}].<Constructor>(${args.map(formatStatic).join(', ')})`, e.loc);
-    }
-  }
-  if (args.length === 1 && args[0]!.kind === 'null' && native && sharesExceptionConstructors(ck, native)) {
-    ck.report(`Ambiguous method signature: void <init>(${formatStatic(args[0]!)})`, e.loc);
-  }
+  if (native && !e.type.args.length && !init) nativeConstruction(ck, e, native, args);
   const cls = t.kind === 'named' ? t.user : undefined;
   if (!cls || e.type.args.length || init || cls.decl.typeKind !== 'class') return t;
   if (cls.decl.modifiers.includes('abstract')) {
@@ -386,7 +391,7 @@ export function writeable(ck: Checker, owner: StaticType | undefined, name: stri
   if (/__mdt$/i.test(owner.sobject.name)) return true;
   const f = field(ck, owner.sobject, name);
   if (!f || isWriteable(f)) return true;
-  if (f.type === 'complexvalue' && !ctx.scriptBody) return true;
+  if ((f.type === 'complexvalue' || isReadOnlyYetSettable(f, owner.sobject)) && !ctx.scriptBody) return true;
   ck.report(`Field is not writeable: ${owner.sobject.name}.${f.name}`, loc);
   return false;
 }

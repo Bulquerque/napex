@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "assignment",
+      "outcome": "Fail",
+      "message": "System.SObjectException: Field is not writeable: EventLogFile.LogFile",
+      "stackTrace": "Class.Tst_PutReadOnlyBlobAt67.assignment: line 21, column 1"
+    },
+    {
+      "name": "constructor",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "shows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: LogFile System.SObjectException: Field LogFile is not editable;System.SObjectException: Field LogFile is not editable",
+      "stackTrace": "Class.Tst_PutReadOnlyBlobAt67.shows: line 9, column 1"
+    }
+  ]
+}

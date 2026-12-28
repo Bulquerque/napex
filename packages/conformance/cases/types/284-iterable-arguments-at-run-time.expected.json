@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "(a, 1, null, 2020-01-02 00:00:00)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a|b|"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "iterable of String"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "object"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "object"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "object"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ctor iterable (a, 1, null, 2020-01-02 00:00:00)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ctor object"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "iterable of Integer"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "a"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "true"
+    }
+  ],
+  "exception": null
+}

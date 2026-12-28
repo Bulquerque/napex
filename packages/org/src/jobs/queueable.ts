@@ -1,7 +1,7 @@
 // System.enqueueJob, a Queueable's run with its finalizer, and attaching one (cases tests/Tst_Finalizer).
 
 import { ApexException, NotImplementedError, string, type Value } from '@napex/apex-model';
-import { claimSignature, countAsyncCall, countQueueable, inLimitContext, jobAborted, type JobScope, type OrgRun } from '../records/index.ts';
+import { claimSignature, countAsyncCall, countQueueable, inFinalizerContext, inLimitContext, jobAborted, type JobScope, type OrgRun } from '../records/index.ts';
 import type { JobHost } from './job-host.ts';
 import { jobRecord, type JobRow } from './job-rows.ts';
 import { calloutRefusal, enqueue, serializedCopy } from './queue.ts';
@@ -14,12 +14,14 @@ export interface QueueableOptions {
 
 const STACK_DEPTH = 'Maximum stack depth has been reached.';
 
-export const queueableLimit = (run: OrgRun): number => (run.jobs.current || run.jobs.running === 'future' ? 1 : 50);
+const enqueuesOne = ({ current, running }: OrgRun['jobs']): boolean => current !== null || running === 'future' || running === 'batch';
 
-function duplicateSignature(): ApexException {
-  const err = new ApexException('System.DuplicateMessageException', 'Attempt to enqueue job with duplicate queueable signature', null);
-  err.noApexFrame = true;
-  return err;
+export const queueableLimit = (run: OrgRun): number => (enqueuesOne(run.jobs) ? 1 : 50);
+
+function duplicateSignature(inTest: boolean): ApexException {
+  const [type, message] = ['System.DuplicateMessageException', 'Attempt to enqueue job with duplicate queueable signature'];
+  if (!inTest) return new ApexException(type, message);
+  return Object.assign(new ApexException(type, message, null), { noApexFrame: true });
 }
 
 export function enqueueQueueable(host: JobHost, job: Value, opts: QueueableOptions | null, delayArg: number | null): Value {
@@ -46,29 +48,30 @@ export function enqueueQueueable(host: JobHost, job: Value, opts: QueueableOptio
   }
   const count = countQueueable(run);
   if (count > queueableLimit(run)) {
-    if (!parent && run.jobs.running !== 'future') throw new NotImplementedError('more than 50 Queueable jobs in a test method', host.loc);
+    if (!enqueuesOne(run.jobs)) throw new NotImplementedError('more than 50 Queueable jobs in a test method', host.loc);
     throw new ApexException('System.LimitException', `Too many queueable jobs added to the queue: ${count}`);
   }
   const signature = opts?.signature ?? null;
-  if (signature && !claimSignature(run, signature)) throw duplicateSignature();
+  if (signature !== null && !claimSignature(run, signature)) throw duplicateSignature(host.runningTest);
   countAsyncCall(run, false, host.loc);
   const id = string(run.store.records.mint('707'));
   const copy = serializedCopy(host, job);
   const row = jobRecord(run, id, job, 'Queueable');
+  let stuck = false;
   enqueue(host, {
     kind: 'queueable',
     name: (job as { v: { type: { name: string } } }).v.type.name,
-    run: (at) => inLimitContext(at.run, 'queueable', () => runQueueable(at, copy, { id, depth, max, finalizer: null, inFinalizer: false }, signature, row), calloutRefusal(at, copy, 'undeclared')),
-    failed: (at, error) => row(at.run, { status: 'Failed', detail: error }),
+    run: (at) => inLimitContext(at.run, 'queueable', () => runQueueable(at, copy, { id, depth, max, finalizer: null, inFinalizer: false }, signature, row, () => void (stuck = true)), calloutRefusal(at, copy, 'undeclared')),
+    failed: (at, error) => row(at.run, stuck ? { status: 'Processing' } : { status: 'Failed', detail: error }),
   });
   return id;
 }
 
-function runQueueable(host: JobHost, job: Value, scope: JobScope, signature: string | null, row: JobRow): void {
+function runQueueable(host: JobHost, job: Value, scope: JobScope, signature: string | null, row: JobRow, leftProcessing: () => void): void {
   const { run } = host;
   const state = run.jobs;
   const { id } = scope;
-  if (signature) state.signatures.delete(signature);
+  if (signature !== null) state.signatures.delete(signature);
   if (jobAborted(run, id)) return;
   row(run, { status: 'Processing' });
   const context = (name: string, held: object) => host.newObject(name, held);
@@ -83,10 +86,15 @@ function runQueueable(host: JobHost, job: Value, scope: JobScope, signature: str
       if (!(err instanceof ApexException)) throw err;
       failure = err;
     }
+    if (failure && !host.runningTest && host.keptTraceFromEnqueue(failure)) {
+      if (scope.finalizer) throw new NotImplementedError('a finalizer after a job that throws an exception it was queued with', host.loc);
+      leftProcessing();
+    }
     if (scope.finalizer) {
       if (failure?.uncatchable) throw new NotImplementedError(`a finalizer after ${failure.type}, which no catch clause can catch`, host.loc);
       scope.inFinalizer = true;
-      host.call(scope.finalizer, 'execute', [context('FinalizerContext', { id, failure })]);
+      const { finalizer } = scope;
+      inFinalizerContext(run, () => host.call(finalizer, 'execute', [context('FinalizerContext', { id, failure })]));
     }
   } finally {
     state.current = outer;

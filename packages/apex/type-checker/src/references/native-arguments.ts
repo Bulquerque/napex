@@ -25,7 +25,7 @@ const HIDDEN: Record<string, string> = { 'datetime.adddays(long)': 'Method is no
 const SCALARS = new Set(['string', 'id', 'boolean', 'integer', 'long', 'decimal', 'double', 'date', 'datetime', 'time', 'blob']);
 const COLLECTIONS = new Set(['list', 'set', 'map']);
 const QUALIFIED: Record<string, string> = { type: 'System.Type', sobjecttype: 'Schema.SObjectType', sobjectfield: 'Schema.SObjectField' };
-const SHOWN: Record<string, string> = { ...QUALIFIED, iterable: 'System.Iterable' };
+const SHOWN: Record<string, string> = { ...QUALIFIED, iterable: 'System.Iterable', iterator: 'System.Iterator' };
 
 interface Call {
   ck: Checker;
@@ -44,6 +44,7 @@ function argumentFits(ck: Checker, from: StaticType, to: StaticType): boolean {
   if (isNamed(from, 'Object')) return false;
   if (sameStatic(from, to)) return true;
   const [a, b] = [platform(from), platform(to)];
+  if (a === b && (a === 'iterable' || a === 'iterator') && from.args.length && to.args.length) return argumentFits(ck, from.args[0]!, to.args[0]!);
   if (COLLECTIONS.has(a) || COLLECTIONS.has(b)) return takesCollection(ck, from, to);
   if (SCALARS.has(a) || SCALARS.has(b)) return SCALARS.has(a) && SCALARS.has(b) && !refusedScalars(from, to);
   if (from.user && to.user) return ck.table.isSubtype(from.user, to.user) || !!ck.table.foreignBase(from.user) || !ck.table.interfacesKnown(from.user);

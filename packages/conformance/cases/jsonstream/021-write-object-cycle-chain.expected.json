@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cycle detected. Multiple references to Box:[byName=null, items=null, self=(already output), z=1] (through reference chain: java.util.ArrayList[1])"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[0,{\"z\":1,\"self\"}]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cycle detected. Multiple references to Box:[byName=null, items=null, self=(already output), z=1] (through reference chain: java.util.LinkedHashMap[\"k\"])"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "{\"first\":1,\"k\":{\"z\":1,\"self\"}}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cycle detected. Multiple references to Box:[byName=null, items=null, self=(already output), z=1] (through reference chain: java.util.ArrayList[1])"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[0,{\"k\":[1,{\"z\":1,\"self\"}]}]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cycle detected. Multiple references to Box:[byName=null, items=(1, (already output)), self=null, z=null]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "{\"z\":null,\"self\":null,\"items\":[1]}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cycle detected. Multiple references to {a=1, me=(already output)}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "{\"z\":null,\"self\":null,\"items\":null,\"byName\":{\"me\"}}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cycle detected. Multiple references to {a=1, me=(already output)} (through reference chain: java.util.ArrayList[1])"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[\"r\",{\"z\":null,\"self\":null,\"items\":null,\"byName\":{\"me\"}}]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cycle detected. Multiple references to ((x, (already output))) (through reference chain: java.util.ArrayList[1])"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[\"x\",[[\"x\"]]]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cycle detected. Multiple references to {back={go=(already output), p=1, r=3}, q=2} (through reference chain: java.util.LinkedHashMap[\"go\"])"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "{\"p\":1,\"go\":{\"back\":{\"r\":3,\"go\"}}}"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "caught"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "{\"z\":1,\"self\":5}"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "{\n  \"b\" }"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "{\n  \"a\" : 1,\n  \"b\"\n}"
+    }
+  ],
+  "exception": null
+}

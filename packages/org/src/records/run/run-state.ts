@@ -17,13 +17,26 @@ export interface OrgHost {
   user(): UserSettings;
   idCounters(): Map<string, number> | undefined;
   runningLive(): boolean;
-  copy(value: Value): Value;
+  copy(value: Value, cached?: boolean): Value;
   textOf(value: Value): string;
   sizeOf(list: Value): number;
   itemAt(list: Value, index: number): Value;
   listOf(type: string, records: readonly ApexObject[]): Value;
   mapOf(type: string, records: readonly (readonly [string, ApexObject])[]): Value;
   newObject(type: ApexType, held: unknown): Value;
+  lastEventTriggerRun(): { saw?: LastRunSaw };
+}
+
+export interface LastRunSaw {
+  retries: number;
+  lastError: string | null;
+  unordered: boolean;
+}
+
+export interface SubscriberRun {
+  replayIds: readonly string[];
+  resume: string | null;
+  ended: boolean;
 }
 
 export interface HeldStore {
@@ -122,12 +135,13 @@ interface CalloutState {
   liveMock?: () => Value;
   webServiceMock: Value | undefined;
   counts: number[];
+  limit: number;
   pendingDml: boolean;
   savepoint: boolean;
   refusal: Refusal | null;
 }
 
-export type Refusal = 'undeclared' | 'batch' | 'scheduled';
+export type Refusal = 'undeclared' | 'batch' | 'scheduled' | 'trigger';
 
 interface EmailState {
   counts: number[];
@@ -138,6 +152,7 @@ export interface Subscriber {
   retries: number;
   lastError: string | null;
   held: ApexObject[];
+  running?: SubscriberRun;
 }
 
 interface EventState {

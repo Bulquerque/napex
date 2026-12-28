@@ -1,5 +1,6 @@
 // Platform Cache: Cache.Org, Cache.Session, partitions, Visibility and cache exceptions (cases cache/*, docs/explanation/design/project.md).
 import { ApexException, NotImplementedError, boolean, defineNativeClasses, double, string, type ApexObject, type NativeContext, type NativeInstanceMethod, type NativeMethod, type Value, stringIn } from '@napex/apex-model';
+import { exceptionConstruction } from '../system/exceptions.ts';
 import { CACHE_KINDS, INVALID_KEY, cacheGet, cacheHas, cacheKeys, cachePut, cacheRemove, cacheUsed, checkKey, checkKeys, defaultPartition, findPartition, invalidParam, partitionName, resolveKey, type CacheKind, type Partition } from '@napex/org/records';
 import { cacheHost } from '../apex-host/index.ts';
 
@@ -165,8 +166,11 @@ export const cacheClasses = defineNativeClasses({
       namespace: 'System',
       statics: { ...shortcuts('session'), isAvailable: { params: [], returns: 'Boolean', impl: (ctx) => (defaultPartition(cacheHost(ctx), 'session'), boolean(true)) } },
     });
-    for (const name of ['cache.InvalidParamException', 'cache.ItemSizeLimitExceededException', 'cache.BulkApiKeysLimitExceededException', 'cache.Org.OrgCacheException', 'cache.Session.SessionCacheException', 'cache.Session.SessionCacheNoSessionException']) {
-      r.defineClass(name, { namespace: 'System', superclass: 'Exception' });
+    for (const name of ['cache.InvalidParamException', 'cache.ItemSizeLimitExceededException', 'cache.BulkApiKeysLimitExceededException']) {
+      r.defineClass(name, { namespace: 'System', ...exceptionConstruction() });
+    }
+    for (const name of ['cache.Org.OrgCacheException', 'cache.Session.SessionCacheException', 'cache.Session.SessionCacheNoSessionException']) {
+      r.defineClass(name, { namespace: 'System', ...exceptionConstruction({ takesNullLiteral: true }) });
     }
   },
 });

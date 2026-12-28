@@ -1,5 +1,6 @@
 // The state of an org run: each kind made fresh, undone and carried to the next transaction, all in one table (docs/explanation/design/saves.md, cases tests/Tst_RefusedListJobs, Tst_JobsOfRefusedDml, Tst_JobsAfterUndo, Tst_JobsAfterUndoNext, Tst_HttpDml, events/Tst_UndoneEvents, Tst_SavepointOfRefused).
 
+import { MAX_CALLOUTS } from './callouts.ts';
 import type { Value } from '@napex/apex-model';
 import { carriedValues } from './carried-values.ts';
 import { LazyStore } from '../store/held-store.ts';
@@ -87,7 +88,7 @@ const KINDS: Kinds<OrgState> = {
     carry: 'fresh',
   },
   callouts: {
-    fresh: () => ({ mock: undefined, webServiceMock: undefined, counts: [0], pendingDml: false, savepoint: false, refusal: null }),
+    fresh: () => ({ mock: undefined, webServiceMock: undefined, counts: [0], limit: MAX_CALLOUTS, pendingDml: false, savepoint: false, refusal: null }),
     undo(s) {
       const pendingDml = s.pendingDml;
       return { rollBack: () => void (s.pendingDml = pendingDml) };
@@ -101,7 +102,7 @@ const KINDS: Kinds<OrgState> = {
     fresh: () => ({ values: new Map(), expiries: new Map(), sizes: new Map(), revived: new Map() }),
     undo: 'stays',
     carry: ({ values, expiries, sizes }, { host }) => ({
-      values: host.runningLive() ? carriedValues(values) : new Map([...values].map(([id, held]) => [id, new Map([...held].map(([k, v]): [string, Value] => [k, host.copy(v)]))])),
+      values: host.runningLive() ? carriedValues(values) : new Map([...values].map(([id, held]) => [id, new Map([...held].map(([k, v]): [string, Value] => [k, host.copy(v, true)]))])),
       expiries: new Map(expiries),
       sizes: new Map(sizes),
       revived: new Map(),

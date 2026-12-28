@@ -7,6 +7,7 @@ import {
   findChildRelationship,
   findField,
   findRelationship,
+  isCustomMetadata,
   relationshipType,
   type SObjectDescribe,
 } from '@napex/apex-model';
@@ -52,6 +53,10 @@ export function soql(ck: Checker, e: A.SoqlExpr, q: A.SoqlQuery, ctx: Ctx, child
   };
   for (const s of q.select) {
     if (s.kind === 'children') childQuery(ck, e, s.query, ctx, d);
+    if (s.kind === 'aggregate' && d && isCustomMetadata(d)) {
+      const name = s.path.length > 1 ? s.path.join('.') : findField(d, s.path[0]!)?.name;
+      if (name && refused(s.col, `field ${name} does not support aggregate operator ${s.fn.toUpperCase()}`)) return;
+    }
     if (s.kind !== 'field' || !d || d.partial) continue;
     const date = dateFunctionOf(s.path);
     const target = date?.path.length === 1 ? findField(d, date.path[0]!) : undefined;

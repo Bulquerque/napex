@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.ListException read the same"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.NullPointerException read the same"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.TypeException read the same"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.TypeException read the same"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.JSONException read the same"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.StringException read the same"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.SObjectException read the same"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException read the same"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.XmlException read the same"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException read the same"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.AsyncException read the same"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.EmailException read the same"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.IllegalArgumentException|null is not a valid list.|-1|External entry point|IllegalArgumentException:[]: null is not a valid list."
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.InvalidHeaderException|Header name \"null\" is not allowed.|-1|External entry point|InvalidHeaderException:[]: Header name \"null\" is not allowed."
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "System.FormulaValidationException read the same"
+    }
+  ],
+  "exception": null
+}

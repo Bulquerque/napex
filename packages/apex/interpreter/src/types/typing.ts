@@ -1,7 +1,7 @@
 // Interpreter: types at run time — casts, instanceof, resolving written types. `owner` is the class whose code writes the type.
 
 import type * as A from '@napex/apex-parser';
-import { ApexException, NotImplementedError, asString, datetimeOfDate, formatRuntimeType, toId, isIdText, readAsIds, temporalOf, toApexString, sobjectOf, type ApexObject, type ApexType, type Value, type SObjectDescribe } from '@napex/apex-model';
+import { ApexException, NAN_DECIMAL, NotImplementedError, decimal, asString, datetimeOfDate, formatRuntimeType, toId, isIdText, readAsIds, temporalOf, toApexString, sobjectOf, type ApexObject, type ApexType, type Value, type SObjectDescribe } from '@napex/apex-model';
 import { isNumber, narrowCast, numericTag, widenCast } from '../operators/ops.ts';
 import { splitTop, type UserClass } from '@napex/apex-type-checker';
 import { PRIMITIVE_NAMES, PRIMITIVE_CONFORMS, isIdTypeName } from '../program/type-names.ts';
@@ -32,8 +32,10 @@ export function cast(program: Program, e: A.CastExpr, v: Value, owner: UserClass
   }
   const to = numericTag(e.type.name);
   if (to && isNumber(v)) {
-    if (conforms(program, v, e.type, owner)) return widenCast(v, to);
+    const held = conforms(program, v, e.type, owner);
+    if (held && !(to === 'Decimal' && v.t === 'Double' && Number.isNaN(v.v))) return widenCast(v, to);
     const from = staticType(program, e.value, owner, b, script);
+    if (held) return from?.toLowerCase() === 'object' ? decimal(NAN_DECIMAL) : widenCast(v, to);
     if (from === undefined) throw new NotImplementedError(`narrowing cast to ${to} of an expression whose static type is unknown`, e.loc);
     if (numericTag(from) && to !== 'Decimal' && to !== 'Double') return narrowCast(v, to);
   } else if (conforms(program, v, e.type, owner, () => castReadsTexts(program, e, owner, b, script))) return /^(system\.)?string$/i.test(e.type.name) ? asString(v) : v;
@@ -217,7 +219,7 @@ export function findTypeByName(program: Program, name: string, byName = false): 
   const user = lookupClass(program, base, undefined);
   if (user) return byName && isPrivateInner(user) ? null : { name: user.name, args: [] };
   const native = program.natives.findClass(base);
-  if (native) return { name: native.name, args: [] };
+  if (native) return { name: native.namespace && program.natives.namespaceRequired(native.name) ? `${native.namespace}.${native.name}` : native.name, args: [] };
   if (/^object$/i.test(base)) return { name: 'Object', args: [] };
   if (/^void$/i.test(base)) return VOID_TYPE;
   const sobject = sobjectType(program, base);

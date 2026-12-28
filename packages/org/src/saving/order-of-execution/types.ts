@@ -67,6 +67,7 @@ export interface SaveCall extends SaveTerms {
 export interface SaveRequest extends SaveTerms {
   rows: ApexObject[];
   matchOn?: { sobject: string; field: string };
+  asSObjects?: true;
   uncounted?: true;
   once?: true;
 }

@@ -3,6 +3,7 @@ import { dmlOptionsJson } from '../json/json-dml-options.ts';
 import { STATUS_CODES } from './status-codes.ts';
 import { OPS, RESULT, allOrNone, dml, dmlOptions } from './dml-call.ts';
 import { errorsOf, queryText, bindMap, copySaveResult, resultValue, result, rowError, statusCode, strings, succeeded, RESULT_MEMBERS, resultJson, type ResultState } from './database-results.ts';
+import { bindNames } from '@napex/org/querying';
 import { setSavepoint, releaseSavepoint, rollback, type UndoPoint } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
 import { defineLimits } from '../system/limits-class.ts';
@@ -46,17 +47,27 @@ export const databaseClasses = defineNativeClasses({
             ]),
       ];
     }
+    const countOnly = /^\s*select\s+count\(\s*\)\s+from\s/i;
+    const listed = (ctx: NativeContext, q: string, binds?: Map<string, Value>): Value => {
+      if (!countOnly.test(q)) return ctx.query(q, binds);
+      try {
+        ctx.query(q, binds && new Map([...bindNames(q).map((name): [string, Value] => [name.toLowerCase(), null]), ...binds]));
+      } catch (e) {
+        if (!(e instanceof ApexException && e.type === 'System.SecurityException')) throw e;
+      }
+      throw new ApexException('System.QueryException', 'use countQuery() for [select count()...] queries');
+    };
     const counted = (ctx: NativeContext, q: string, binds?: Map<string, Value>): Value => {
-      if (!/^\s*select\s+count\(\s*\)\s+from\s/i.test(q)) throw new NotImplementedError('Database.countQuery of a query that is not SELECT COUNT()', ctx.loc);
+      if (!countOnly.test(q)) throw new NotImplementedError('Database.countQuery of a query that is not SELECT COUNT()', ctx.loc);
       return ctx.query(q, binds);
     };
     const queries = {
       query: [
-        { params: ['String'], returns: 'List<SObject>', impl: (ctx: NativeContext, [q]: Value[]) => ctx.query(queryText(q ?? null, 1)) },
-        { params: ['String', 'System.AccessLevel'], returns: 'List<SObject>', impl: (ctx: NativeContext, [q, level]: Value[]) => { checkAccessLevel(ctx, level, 2); return ctx.query(queryText(q ?? null, 1)); } },
+        { params: ['String'], returns: 'List<SObject>', impl: (ctx: NativeContext, [q]: Value[]) => listed(ctx, queryText(q ?? null, 1)) },
+        { params: ['String', 'System.AccessLevel'], returns: 'List<SObject>', impl: (ctx: NativeContext, [q, level]: Value[]) => { checkAccessLevel(ctx, level, 2); return listed(ctx, queryText(q ?? null, 1)); } },
       ],
       queryWithBinds: [
-        { params: ['String', 'Map<String,Object>', 'System.AccessLevel'], returns: 'List<SObject>', impl: (ctx: NativeContext, [q, b, level]: Value[]) => { checkAccessLevel(ctx, level, 3); return ctx.query(queryText(q ?? null, 1), bindMap(ctx, b ?? null)); } },
+        { params: ['String', 'Map<String,Object>', 'System.AccessLevel'], returns: 'List<SObject>', impl: (ctx: NativeContext, [q, b, level]: Value[]) => { checkAccessLevel(ctx, level, 3); return listed(ctx, queryText(q ?? null, 1), bindMap(ctx, b ?? null)); } },
       ],
       countQuery: [
         { params: ['String'], returns: 'Integer', impl: (ctx: NativeContext, [q]: Value[]) => counted(ctx, queryText(q ?? null, 1)) },
