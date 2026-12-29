@@ -53,8 +53,9 @@ export function checkUnreachableField(ck: Checker, e: A.Expr, left: Target, ctx:
   if (!mayBeNamespace && !ck.orgTypes.mayBeType(e.name)) missingName(ck, e.name, e.loc, ctx);
 }
 
-function forwardReference(name: string, ctx: Ctx): A.FieldDecl | undefined {
-  const field = ctx.initializing && ctx.owner?.fields.get(name.toLowerCase());
+function forwardReference(name: string, ctx: Ctx): A.FieldDecl | A.PropertyDecl | undefined {
+  const key = name.toLowerCase();
+  const field = ctx.initializing && (ctx.owner?.fields.get(key) ?? ctx.owner?.properties.get(key));
   if (!field || ctx.scope.lookup(name)) return undefined;
   const [from, to] = [ctx.initializing!, field.loc];
   return to.line > from.line || (to.line === from.line && to.col >= from.col) ? field : undefined;
@@ -123,6 +124,7 @@ export function targetOf(ck: Checker, e: A.Expr, ctx: Ctx): Target {
     if (e.target.kind === 'Dot' && compoundPath(ck, ck.types.get(e.target.target), e.target.name, e.loc)) return note(ck, e, { type: UNKNOWN });
     noteNativeMember(ck, e, left);
     if ('cls' in left) return note(ck, e, { type: staticMember(ck, left.cls, e.name, e.loc) });
+    if ('native' in left && left.native.getters?.size === 0) ck.report(`Variable does not exist: ${e.name}`, e.loc);
     if ('native' in left && left.native.name === 'SObjectType' && e.target.kind === 'Name' && ck.orgTypes?.mayBeType(e.name) === false) {
       ck.report(`Variable does not exist: ${qualified}`, e.loc);
     }
