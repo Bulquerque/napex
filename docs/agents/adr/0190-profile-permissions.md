@@ -10,10 +10,18 @@ A user is restricted only where the run knows the profile's grants: from source,
 
 ## Consequences
 
-An administrator is held to field permissions only where the org's list gives the profile a set. Changes to the grant tables need a recording, or raise a Gap.
+An administrator is held to field permissions only where the org's list gives the profile a set. A library under a namespace (`--source <namespace>=<folder>`) is taken as a package installed for all users, not for admins only: every profile whose licence such an install grants gets its field permissions (docs/explanation/design/access.md, cases packaged/001 and 002). Changes to the grant tables need a recording, or raise a Gap.
 
 ## In the code
 
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `indexOf.listing`: A row on a packaged field is one an install left, so it neither makes a built-in profile one that its sets decide nor makes the object's standard fields permissionable.
+- `packages/org/src/access/permissions/package-grants.ts`, `GRANTED_LICENSES`: The licences whose profiles held a row after an install for all users, and those whose profiles held none (`UNGRANTED_LICENSES`): the case prints every profile with its licence and rows (cases packaged/001). Any other licence is a Gap at a packaged field. A profile of source that names none has the Salesforce licence (packaged/003).
+- `packages/org/src/access/permissions/package-grants.ts`, `OBJECT_GRANTS`: The object permissions both kinds of install left on the package's objects (cases packaged/001, 002).
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `grantChanged`: The org keeps what a context has read of a field through a grant, a revoke and a rollback, but what it has not read yet follows the change for some kinds of change and not for others (cases tests/Tst_OwnFieldGrant, Tst_OwnFieldRevoke). Napex does not track what was read, so a field whose grant differs from the one the context began with is a Gap.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `readsOnly`: The org gave an administrator `isUpdateable` on a field a set only reads, where a Standard User has none (tests/Tst_OwnFieldGrant.raisedRow, raisedRowOfStandardUser). What a save does then is not recorded: Gap `whether an administrator may edit a field their sets only read`.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `ofPackageFields`: A project's administrator has no field permissions from source, but has the rows an install left: only packaged fields go by them.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `refuseUnrecordedInstall`: No recorded package has an auto number, and no recording shows other licences: Gap `the field permissions an install grants on a packaged auto number`, Gap `the field permissions an install grants a profile of the license`.
+- `packages/org/src/saving/checks/field-checks.ts`, `UNBOUNDED`: The org describes `FieldPermissions.Field` as 40 long and stores longer names (case packaged/Tst_PackageFieldAccess).
 - `packages/org/src/access/permissions/object-and-field-access.ts`, `Index`: The grants of every permission set by Id, and the fields some set grants (the permissionable standard ones), made once per run from the rows.
 - `packages/org/src/access/permissions/object-and-field-access.ts`, `indexOf.rows`: Runs that left the seed's rows alone read the same lists (record-store.ts), and so share what is made of them.
 - `packages/org/src/access/permissions/object-and-field-access.ts`, `indexOf.listedOnly`: The rows of the org's own profiles are for queries (case soql/277): what such a profile may do is the run's built-in grants (builtin-profiles.ts).

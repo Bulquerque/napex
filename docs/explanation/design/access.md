@@ -12,6 +12,18 @@ A class below API version 67 runs statements with no mode in system mode, inside
 
 Modify All Data does not grant field-level security: in user mode the org refuses an administrator a custom field that no set grants. A run knows an administrator's field permissions only from an org's own list, which the conformance runs have and a project does not. A project's run therefore leaves the administrator's custom fields open. Holding every administrator to source failed 210 Nebula Logger methods that pass in an org.
 
+## A library under a namespace is a package installed for all users
+
+An install for all users leaves each profile of an internal licence (and Company Communities; not Chatter, portal, partner, guest or Work.com licences) a `FieldPermissions` row for each custom field of the package that takes field permissions: read, and edit unless the field is a formula or a roll-up. Master-detail fields and the fields of custom settings get none. A required field is left out too: that it takes no field permissions is recorded on a field of no package (`describe/183`), and the recorded packages have no required field outside their custom settings. An install for admins only leaves the same rows for the System Administrator and none for the other profiles (cases `packaged/001` and `002`). A custom profile deployed from source after the install has the rows of its licence, and one that names no licence gets the Salesforce licence (`packaged/003`).
+
+Both installs also leave `ObjectPermissions` rows on the package's custom objects, custom settings aside: everything for the System Administrator, read and View All for Analytics Cloud Integration User. No other profile gets one. A field row does not open the object: a user who may not read the object has no access to the field, and updating a row changes what its profile's users may do (`packaged/Tst_PackageFieldAccess`).
+
+A field is a package's when its name has a namespace other than the project's own. Napex takes a `--source <namespace>=<folder>` package as installed for all users: a test of a package's own fields runs as users of other profiles, which have the rows only after such an install. A profile of source that lists a field keeps what it lists. A packaged auto number is a Gap, as is a profile whose licence no recording shows: no recorded package has the one, no recorded org the other.
+
+## A change to the running user's field permissions is a Gap until the next context
+
+What the running user has read of a field stays as it was in the transaction or `runAs` block, whether a test then inserts, raises or takes away a row or an assignment, or rolls the change back; a new `runAs` block sees the rows as they are (`tests/Tst_OwnFieldGrant`, `Tst_OwnFieldRevoke`, `packaged/Tst_PackageFieldAccessAdmin`). What was not read yet follows a new or changed row, but not a changed assignment. Napex does not track what was read: a check of a field whose grant differs from the one the context began with raises a Gap, and one that does not differ, after a rollback for one, answers (`tests/Tst_OwnFieldRollback`).
+
 ## One view of the running user's access
 
 Callers ask `accessView(run, caller)`: the run holds the rows and the user, the caller says which class and API version asks. `held-sets.ts` alone turns assignments into the sets a user holds. This was worked out in three places before, and they disagreed. A view lives for one operation, so an assignment made in a test counts at the next question, and a save of many records reads the rows once.
@@ -43,7 +55,7 @@ A restricted user sees and changes a record when the first of these gives access
 5. **Implicit sharing** on a Private Account: the owner of an Opportunity, Case or Contact of it reads the Account (an `ImplicitParent` row), and the rows of the Account give their users access to its Opportunities, Cases and Contacts at the level of their Opportunity, Case and Contact columns (the owner gets its Contacts at Edit and its Opportunities and Cases at None).
 6. **Owner-based sharing rules** of source (`sharingRules/`). A criteria-based rule is read and gives nothing: in a test the org applies none.
 
-Share rows are made as the org makes them: a new record of a Private (or Read) object gets an owner row (`All`, cause `Owner`); a change of owner moves it and drops the manual rows (Apex-reason rows stay); deleting a record removes its rows and undelete brings them back. A manual share at the level of the default is refused (`FIELD_INTEGRITY_EXCEPTION`), and `All` is `INVALID_ACCESS_LEVEL`.
+Share rows are made as the org makes them: a new record of a Private (or Read) object gets an owner row (`All`, cause `Owner`); a change of owner moves it and drops the manual rows (Apex-reason rows stay), also on a custom object that is Public Read/Write inside only, which has no owner row; deleting a record removes its rows and undelete brings them back. A manual share at the level of the default is refused (`FIELD_INTEGRITY_EXCEPTION`), and `All` is `INVALID_ACCESS_LEVEL`.
 
 ### Files
 

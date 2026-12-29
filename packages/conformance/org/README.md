@@ -169,6 +169,9 @@ A scratch org allows 15 single emails a day (`sf limits api display`, `SingleEma
 - The `Sbs88_*` validation rules (Opportunity, `Sb_Parent__c`, `Sb_Wf__c`), the flows `Sbs88_Wf_Before` and `Sbs88_Wf_After`, the matching rule `Sbs88_Wf_Note` and the duplicate rule `Sbs88_Wf_Block`, each gated on the names the `Tst_S88*` cases use
 - History is enabled on Account (Name, Industry tracked), Contact (Title) and Lead (Company, Status), for case dml/560
 - `Sb_Hist__c` (`Code__c`, `Amount__c`, history tracked on them and on the name), for field history (cases dml/558-560); access in `Sb_Conformance_Hist`
+- `Sb_Filt__c` has the sharing reason `Sb_FiltReason__c`, for the owner change of a Public Read/Write record (cases tests/Tst_ReadWriteShareRows); access for the users the case makes in `Sb_Open`
+- `Sb_OpenRead__c`, Public Read/Write inside and Public Read Only outside, with the sharing reason `Sb_OpenReadReason__c`, for its share rows (cases tests/Tst_ReadWriteShareRows); access in `Sb_Open`
+- `Sb_Open__c`, Public Read/Write for internal and external users, for its share object (cases describe/289, tests/Tst_ReadWriteShareRows); access in `Sb_Open`, to be assigned to the running user
 - `Sb_Readonly__c`, with public read only sharing so that it has `Sb_Readonly__Share`, and the permission set `Sb_Conformance_Readonly` that gives its access (cases tests/Tst_ShareRows). The set is assigned to the running user and to the users the case makes. `Sb_Conformance` itself could not be redeployed while the org had changes it lacked, so the new object has a set of its own
 - `Sb_Stop__c` (`Mode__c`, `Note__c`, `Score__c`), the object of the Custom Error flows (cases/dml/363, 364, 366, 368-371), picked by `Mode__c`: `Sb_Stop_Before` and `Sb_Stop_Before_Two` (before-save), `Sb_Stop_After` and `Sb_Stop_After_Two` (after-save, modes `a_...`), `Sb_Stop_Delete` (before-delete, modes `d_...`), `Sb_Stop_Nest` (after-save, creates a row whose mode is the `Note__c` of its own) and the autolaunched `Sb_Stop_Maker` (creates one of mode `vMode`; its fault path returns `$Flow.FaultMessage`). The trigger `Dml_StopTrg` in cases/dml/classes logs into `Dml_StopTrace`. The org refuses an element with two record-level messages ("Create only one error message for a page"). The permission set `Sb_Conformance_Stop` gives the access: assign it to the running user
 - `Sb_Get_None` (autolaunched, on `Sb_Stop__c` by the inputs `vMode` and `vKey`): Get Records of many records that finds none, into the automatic output or the variable `vRows`, then a Decision on IsNull (case dml/365)
@@ -206,6 +209,19 @@ A case's rules run from `main/` itself (validation rules, duplicate rules, match
 ## UI API cases
 
 A UI API case (`cases/uiapi/`) with a `user` leaves an active user in the org, `sb-uiapi-<hash>-<n>@<org id>.sb`, made with `sf org create user` so that `sf` holds its sign-in on this machine. A machine without the sign-in deactivates that user and makes another, which frees its licence.
+
+## Orgs with the base packages of NPSP
+
+`packaged` (the base packages of NPSP installed for all users; cases/packaged/001 and 003, packaged/Tst_PackageFieldAccess and Tst_PackageFieldAccessAdmin) and `packaged-admins` (for admins only; cases/packaged/002) are variants of their own: an org holds a package once. Each is a plain Developer scratch org with nothing of `main/` deployed. `<type>` is `AllUsers` or `AdminsOnly`:
+
+```
+sf org create scratch -v <hub> -f def.json -a <alias> -y 7
+for p in 04tKW000000EntbYAC 04t4w000000gfNKAAY 04t4w000000gfNFAAY 04t4w000001A00cAAC 04t4w000000tQ1HAAU; do
+  sf package install -o <alias> -p $p -w 30 -r --no-prompt --security-type <type>
+done
+```
+
+`def.json` is `{"orgName":"Company","edition":"Developer","country":"US","language":"en_US"}`. The packages are Contacts & Organizations 3.24, Households 3.19, Recurring Donations 3.26, Relationships 3.16, Affiliations 3.14. Nonprofit Success Pack itself does not install into such an org: its field sets need an Account record type. `variant-source/packaged/unpackaged/` holds the three custom profiles of case 003: deploy it to the `packaged` org after the packages (`sf project deploy start -o <alias> -d <path of unpackaged>/profiles`). `variant-source/packaged/<namespace>/` holds the fields the cases read, cut from the packages' public source; the local check gives the profiles their rows from them.
 
 ## Managed package
 

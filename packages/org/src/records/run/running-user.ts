@@ -17,12 +17,15 @@ export function runningUserId(run: OrgRun): string {
   return (users.length ? users[users.length - 1] : undefined) ?? ownUserId(run);
 }
 
-export function runAs<T>({ user }: OrgRun, id: string | null, body: () => T): T {
+export function runAs<T>(run: OrgRun, id: string | null, body: () => T): T {
+  const { user } = run;
   user.runAs.push(id);
+  user.contexts.push({ mark: run.store.records.mark() });
   try {
     return body();
   } finally {
     user.runAs.pop();
+    user.contexts.pop();
   }
 }
 

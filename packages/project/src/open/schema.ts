@@ -2,10 +2,10 @@
 
 import { acrossFolders, layerFolders, layerOnStandard, schemaFromSource, platformApexTypes, sourceObjectNames, TypeNames, type FolderContents, type SchemaStore, type OrgSettings, type SObjectSchema, type SourceFolder } from '@napex/schema';
 import { readRecordTypeVisibility, withRecordTypeAccess } from './source/profile-record-types.ts';
-import { implicitObjects, keyPrefixes, orgTargets, recordTypeRows, withFeatureWritable, withMaster, withNameParts, withOrgTargets, withShareCascade, withCustomMetadataIds, withPlatformChildren, withMetadataChildren, withRecordTypeIds, type OrgTargets } from './org-shape.ts';
+import { implicitObjects, unsettledShares, keyPrefixes, orgTargets, recordTypeRows, withFeatureWritable, withMaster, withNameParts, withOrgTargets, withShareCascade, withCustomMetadataIds, withPlatformChildren, withMetadataChildren, withRecordTypeIds, type OrgTargets } from './org-shape.ts';
 import type { SetupSet } from '../setup/index.ts';
 import { readCachePartitions } from './source/cache-partitions.ts';
-import { spellingsWithin, unbuiltAutomationsOf, type OrgSchema, type RecordType, type SObjectLookup } from '@napex/apex-model';
+import { NotImplementedError, spellingsWithin, unbuiltAutomationsOf, type OrgSchema, type RecordType, type SObjectLookup } from '@napex/apex-model';
 
 const DEFAULT_ORG_DOMAIN = 'napex.my.salesforce.com';
 
@@ -24,6 +24,7 @@ export interface ProjectSchema {
   missingStandard: string[];
   recordTypeRows: SetupSet['rows'];
   unbuiltAutomations: string[];
+  packaged: { object: SObjectSchema; fields: SObjectSchema['fields']; own: boolean }[];
 }
 
 export function projectSchema(standard: SchemaStore, opts: SchemaOptions): ProjectSchema {
@@ -56,6 +57,7 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
     const bare = ns && o.name.slice(ns.length + 2).toLowerCase();
     if (bare && !source.has(bare)) installed.set(bare, o.name.toLowerCase());
   }
+  const unsettled = unsettledShares([...source.values()]);
   if (ownNamespace) {
     for (const o of source.values()) {
       for (const spelling of spellingsWithin(ownNamespace, o.name).map((name) => name.toLowerCase())) {
@@ -65,6 +67,21 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
       }
     }
   }
+  const packagedNames = new Map<string, { fields: Set<string>; own: boolean }>();
+  for (const folder of folders) {
+    const prefix = folder.namespace && folder.namespace !== ownNamespace ? `${folder.namespace}__`.toLowerCase() : undefined;
+    if (!prefix) continue;
+    for (const o of folder.objects.values()) {
+      const found = packagedNames.get(o.name.toLowerCase()) ?? { fields: new Set<string>(), own: false };
+      found.own ||= o.name.toLowerCase().startsWith(prefix);
+      for (const f of o.fields) if (f.name.toLowerCase().startsWith(prefix)) found.fields.add(f.name.toLowerCase());
+      packagedNames.set(o.name.toLowerCase(), found);
+    }
+  }
+  const packaged = [...packagedNames].flatMap(([key, { fields, own }]) => {
+    const object = source.get(key);
+    return object ? [{ object, fields: object.fields.filter((f) => fields.has(f.name.toLowerCase())), own }] : [];
+  });
   const targets = orgTargets([...source.values()]);
   const standardPrefixes = standard.index.objects.flatMap((o) => (o.keyPrefix ? [o.keyPrefix] : []));
   const named = new Map(Object.entries(given).map(([n, p]) => [n.toLowerCase(), p]));
@@ -85,7 +102,15 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
     }
     return merged.get(key);
   };
-  const sobject = (name: string, opts?: SObjectLookup): SObjectSchema | undefined => listed(name) ?? (opts?.unlisted ? standard.sobject(name, { unlisted: true }) : undefined);
+  const unlisted = (name: string): SObjectSchema | undefined => {
+    const own = standard.sobject(name, { unlisted: true });
+    return own && { ...own, fields: withOrgTargets(own.name, own.fields, targets) };
+  };
+  const sobject = (name: string, opts?: SObjectLookup): SObjectSchema | undefined => {
+    const parent = unsettled.get(name.toLowerCase());
+    if (parent) throw new NotImplementedError(`the share object of ${parent}, whose object file states no sharingModel`, undefined, 'project-data');
+    return listed(name) ?? (opts?.unlisted ? unlisted(name) : undefined);
+  };
   const platform = 'standard' in standard.index.from ? platformApexTypes(standard.index.from.apiVersion) : undefined;
   const types = new TypeNames([...standard.sobjectNames(), ...sourceNames], platform && { platform, classes: classNames }, platform !== undefined);
   let names: readonly string[] | undefined;
@@ -109,7 +134,7 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
     orgSettings: () => settings,
   };
   const typed = [...new Set([...source.values()].map((o) => o.name).concat(Object.keys(variantRecordTypes)))].map((n) => sobject(n)).filter((o): o is SObjectSchema => !!o?.recordTypes);
-  return { schema, missingStandard, recordTypeRows: typed.flatMap((o) => recordTypeRows(o)), unbuiltAutomations: [...source.values()].flatMap(unbuiltAutomationsOf).sort() };
+  return { schema, missingStandard, packaged, recordTypeRows: typed.flatMap((o) => recordTypeRows(o)), unbuiltAutomations: [...source.values()].flatMap(unbuiltAutomationsOf).sort() };
 }
 
 function withOrgShape(o: SObjectSchema, keyPrefix: string | undefined, targets: OrgTargets, standard: boolean): SObjectSchema {

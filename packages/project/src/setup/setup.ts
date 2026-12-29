@@ -1,7 +1,7 @@
 // Setup records of a run: the default org's built-in ones, the running user shaped by flags, and the profiles, permission sets, groups, queues, roles and email templates of source, by name (docs/explanation/design/project.md).
 
 import { childText, childrenNamed, layerFiles, layerProfiles, NAMESPACED, standardSetupRecords, type SourceFolder, type SourceKind } from '@napex/schema';
-import { addCustomPermissions, addGrants, addObjectAccess, addProfilePermissionSets, rowNamed } from './setup-permissions.ts';
+import { addCustomPermissions, addGrants, addObjectAccess, addPackageGrants, addProfilePermissionSets, rowNamed, type InstallGrants } from './setup-permissions.ts';
 import { addRoleHierarchy, type SourceXml } from './setup-hierarchy.ts';
 import { siteSource, type SiteSource } from './setup-sites.ts';
 import { addBuiltInUsers, addSites, ORG_ID_LOWER, type SetupBuilder } from './setup-users.ts';
@@ -71,7 +71,7 @@ const LICENSE_USER_TYPES: Record<string, string> = {
   'silver partner': 'PowerPartner',
 };
 
-export function setupRecords(folders: SourceFolder[], flags: UserFlags = {}, classIds: ReadonlyMap<string, string> = new Map()): SetupSet[] {
+export function setupRecords(folders: SourceFolder[], flags: UserFlags = {}, classIds: ReadonlyMap<string, string> = new Map(), install: InstallGrants = { fields: [], objects: [] }): SetupSet[] {
   const sets = new Map<string, Row[]>();
   const add = (sobject: string, row: Row) => {
     const rows = sets.get(sobject);
@@ -111,8 +111,8 @@ export function setupRecords(folders: SourceFolder[], flags: UserFlags = {}, cla
   for (const { name, value } of profiles) {
     if (name === 'Admin' || taken('Profile', 'Name', name)) continue;
     const license = value('userLicense');
-    const licenseRow = license === undefined ? undefined : (sets.get('UserLicense') ?? []).find((r) => String(r.Name).toLowerCase() === license.toLowerCase());
-    add('Profile', { Id: idOf('00e'), Name: name, UserType: (license !== undefined && LICENSE_USER_TYPES[license.toLowerCase()]) || 'Standard', ...(licenseRow && { UserLicenseId: licenseRow.Id! }) });
+    const licenseRow = (sets.get('UserLicense') ?? []).find((r) => String(r.Name).toLowerCase() === (license ?? 'Salesforce').toLowerCase());
+    add('Profile', { Id: idOf('00e'), Name: name, UserType: (license !== undefined && LICENSE_USER_TYPES[license.toLowerCase()]) || 'Standard', UserLicenseId: licenseRow?.Id ?? idOf('100') });
   }
 
   const found = layerFiles(folders, SETUP_KINDS);
@@ -193,6 +193,7 @@ export function setupRecords(folders: SourceFolder[], flags: UserFlags = {}, cla
   });
   addBuiltInUsers(builder);
   addProfilePermissionSets(builder, String(profile.Id));
+  addPackageGrants(builder, install);
   addSites(builder, sites);
   const assign = (flag: string, names: string[] | undefined, sobject: string, key: string, column: string, label: string) => {
     for (const name of names ?? []) {

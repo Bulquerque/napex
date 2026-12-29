@@ -1,7 +1,7 @@
 // What an org adds to the objects of its source that source does not say: key prefixes, the Master record type, the lookups whose targets are the org's own objects, and the History and Share objects it makes (docs/explanation/design/project.md).
 
 import { idSuffix, type ChildRelationship, type RecordType } from '@napex/apex-model';
-import { PERSON_NAME_PARTS } from '@napex/org/records';
+import { PERSON_NAME_PARTS, hasShareTable, isShareableCustom } from '@napex/org/records';
 import type { FieldSchema, OrgSettings, SObjectSchema } from '@napex/schema';
 
 const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -98,10 +98,6 @@ export function recordTypeRows(o: SObjectSchema): Record<string, string | boolea
   return (o.recordTypes ?? []).filter((r) => !r.master && r.id).map((r) => ({ Id: r.id!, DeveloperName: r.developerName, Name: r.name, SobjectType: o.name, IsActive: !!r.active, NamespacePrefix: null, Description: null }));
 }
 
-function hasShare(o: SObjectSchema): boolean {
-  return [o.sharingModel, o.externalSharingModel].some((model) => model === 'Private' || model === 'Read');
-}
-
 type PlatformChild = [child: string, field: string, relationship: string | undefined, cascade: boolean];
 
 const CUSTOM_CHILDREN: PlatformChild[] = [
@@ -177,7 +173,7 @@ export function withPlatformChildren(o: SObjectSchema, children: readonly ChildR
     ...CUSTOM_CHILDREN,
     ...(o.activities ? ACTIVITY_CHILDREN : []),
     ...(o.history ? [[`${stem}__History`, 'ParentId', 'Histories', true] as PlatformChild] : []),
-    ...(hasShare(o) || o.sharingModel === 'ReadWrite' ? [[`${stem}__Share`, 'ParentId', 'Shares', true] as PlatformChild] : []),
+    ...(hasShareTable(o) ? [[`${stem}__Share`, 'ParentId', 'Shares', true] as PlatformChild] : []),
   ];
   const have = new Set((children ?? []).filter((r) => r.relationshipName).map((r) => r.relationshipName!.toLowerCase()));
   return [
@@ -207,12 +203,16 @@ export function orgTargets(source: SObjectSchema[]): OrgTargets {
 
 const ATTACHABLE_LOOKUPS = ['contentdocumentlink.linkedentityid', 'contentversion.firstpublishlocationid', 'note.parentid', 'attachment.parentid'];
 const ACTIVITY_LOOKUPS = ['task.whatid', 'event.whatid', 'emailmessage.relatedtoid'];
+const SERIES_LOOKUPS = ['activityrecurrence2.whatid', 'activityrecurrence2exception.whatid'];
 
 export function withOrgTargets(name: string, fields: readonly FieldSchema[], targets: OrgTargets): readonly FieldSchema[] {
   return fields.map((f) => {
     const key = `${name}.${f.name}`.toLowerCase();
-    const extra = ATTACHABLE_LOOKUPS.includes(key) ? targets.attachable : ACTIVITY_LOOKUPS.includes(key) ? targets.activities : [];
-    return extra.length && f.referenceTo ? { ...f, referenceTo: [...f.referenceTo, ...extra.filter((t) => !f.referenceTo!.includes(t))] } : f;
+    const series = SERIES_LOOKUPS.includes(key);
+    const extra = series || ATTACHABLE_LOOKUPS.includes(key) ? targets.attachable : ACTIVITY_LOOKUPS.includes(key) ? targets.activities : [];
+    if (!extra.length || !f.referenceTo) return f;
+    const referenceTo = [...f.referenceTo, ...extra.filter((t) => !f.referenceTo!.includes(t))];
+    return { ...f, referenceTo: series ? referenceTo.sort() : referenceTo };
   });
 }
 
@@ -255,17 +255,20 @@ function historyOf(parent: SObjectSchema, name: string): SObjectSchema {
 function shareOf(parent: SObjectSchema, name: string, cause: FieldSchema): SObjectSchema {
   return {
     name,
-    label: `${parent.label} Share`,
+    label: `Share: ${parent.label}`,
+    labelPlural: `Share: ${parent.label}`,
     custom: true,
     queryable: true,
     createable: true,
     updateable: true,
     deletable: true,
+    childRelationships: [],
+    recordTypes: [],
     fields: [
-      { name: 'Id', label: 'Share ID', type: 'id', defaultedOnCreate: true, idLookup: true },
-      { name: 'ParentId', label: 'Parent ID', type: 'reference', createable: true, cascadeDelete: true, referenceTo: [parent.name], relationshipName: 'Parent' },
+      { name: 'Id', label: 'Custom Object Share ID', type: 'id', defaultedOnCreate: true, idLookup: true },
+      { name: 'ParentId', label: 'Parent ID', type: 'reference', createable: true, cascadeDelete: true, cascadeUndescribed: true, referenceTo: [parent.name], relationshipName: 'Parent' },
       { name: 'UserOrGroupId', label: 'User/Group ID', type: 'reference', createable: true, referenceTo: ['Group', 'User'], relationshipName: 'UserOrGroup', namePointing: true },
-      { name: 'AccessLevel', label: 'Access Level', type: 'picklist', length: 40, createable: true, updateable: true, restrictedPicklist: true, picklist: ['Read', 'Edit', 'All'].map((value) => ({ value, label: value, active: true })) },
+      { name: 'AccessLevel', label: 'Custom Object Access', type: 'picklist', length: 40, createable: true, updateable: true, restrictedPicklist: true, picklist: [['Read', 'Read Only'], ['Edit', 'Read/Write'], ['All', 'Owner']].map(([value, label]) => ({ value: value!, label: label!, active: true })) },
       { ...cause, picklist: [...(parent.sharingReasons ?? []), ...(cause.picklist ?? [])] },
       audit('LastModifiedDate', 'Last Modified Date', 'datetime'),
       audit('LastModifiedById', 'Last Modified By ID', 'reference', 'User'),
@@ -274,13 +277,19 @@ function shareOf(parent: SObjectSchema, name: string, cause: FieldSchema): SObje
   };
 }
 
+export function unsettledShares(source: SObjectSchema[]): Map<string, string> {
+  const names = new Set(source.map((o) => o.name.toLowerCase()));
+  const open = source.filter((o) => isShareableCustom(o) && !o.sharingModel && !hasShareTable(o));
+  return new Map(open.map((o) => [`${o.name.slice(0, -'__c'.length)}__share`.toLowerCase(), o.name] as const).filter(([share]) => !names.has(share)));
+}
+
 export function implicitObjects(source: SObjectSchema[], shareCause: () => FieldSchema): SObjectSchema[] {
   const names = new Set(source.map((o) => o.name.toLowerCase()));
   const out: SObjectSchema[] = [];
-  for (const o of source.filter((x) => /__c$/i.test(x.name) && !x.customSetting)) {
+  for (const o of source.filter(isShareableCustom)) {
     const stem = o.name.slice(0, -'__c'.length);
     if (o.history && !names.has(`${stem}__history`.toLowerCase())) out.push(historyOf(o, `${stem}__History`));
-    if (hasShare(o) && !names.has(`${stem}__share`.toLowerCase())) out.push(shareOf(o, `${stem}__Share`, shareCause()));
+    if (hasShareTable(o) && !names.has(`${stem}__share`.toLowerCase())) out.push(shareOf(o, `${stem}__Share`, shareCause()));
   }
   return out;
 }

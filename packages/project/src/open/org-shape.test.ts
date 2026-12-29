@@ -139,6 +139,19 @@ describe('polymorphic lookups that depend on the org', () => {
     }
   });
 
+  it('lets the series of an activity point to any custom object, in the order of the names, without listing it', () => {
+    const { schema } = openProject(sfdx({ ...objectFile('Thing__c'), ...objectFile('Hier__c', '<customSettingsType>Hierarchy</customSettingsType>'), ...objectFile('Fired__e') }));
+    for (const name of ['ActivityRecurrence2', 'ActivityRecurrence2Exception']) {
+      expect(schema.sobject!(name)).toBeUndefined();
+      const fields = schema.sobject!(name, { unlisted: true })!.fields;
+      const what = fields.find((f) => f.name === 'WhatId')!.referenceTo!;
+      expect(what).toEqual(expect.arrayContaining(['Account', 'Hier__c', 'Thing__c']));
+      expect(what).not.toContain('Fired__e');
+      expect(what).toEqual([...what].sort());
+      expect(fields.find((f) => f.name === 'WhoId')!.referenceTo).toEqual(['Contact', 'Lead']);
+    }
+  });
+
   it('leaves the standard targets alone when the project has no custom object', () => {
     const { schema } = openProject(sfdx({ 'force-app/README.md': 'no metadata' }));
     expect(targets(schema, 'Task', 'WhatId')).not.toContain('Thing__c');
@@ -165,14 +178,17 @@ describe('objects the org makes for the objects of source', () => {
     expect(project.missingStandard).toEqual([]);
   });
 
-  it('makes Thing__Share for an object whose default access is private or read only, and for no other', () => {
-    const dir = sfdx({ ...objectFile('Priv__c', '<sharingModel>Private</sharingModel>'), ...objectFile('Ro__c', '<sharingModel>Read</sharingModel>'), ...objectFile('Open__c', '<sharingModel>ReadWrite</sharingModel>'), ...objectFile('Kid__c', '<sharingModel>ControlledByParent</sharingModel>') });
+  it('makes Thing__Share unless the object is controlled by its parent or open to users inside and outside', () => {
+    const model = (name: string, internal: string, external?: string) => objectFile(name, `<sharingModel>${internal}</sharingModel>${external ? `<externalSharingModel>${external}</externalSharingModel>` : ''}`);
+    const dir = sfdx({ ...model('Priv__c', 'Private'), ...model('Ro__c', 'Read'), ...model('Rw__c', 'ReadWrite'), ...model('Open__c', 'ReadWrite', 'ReadWrite'), ...model('Kid__c', 'ControlledByParent') });
     const { schema } = openProject(dir);
-    for (const name of ['Priv__Share', 'Ro__Share']) {
+    for (const name of ['Priv__Share', 'Ro__Share', 'Rw__Share']) {
       expect(schema.sobject!(name)!.fields.map((f) => f.name), name).toEqual(expect.arrayContaining(['ParentId', 'UserOrGroupId', 'AccessLevel', 'RowCause']));
       expect(schema.mayBeType(name)).toBe(true);
     }
     for (const name of ['Open__Share', 'Kid__Share']) expect(schema.sobject!(name), name).toBeUndefined();
+    const sharesOf = (name: string) => schema.sobject!(name)!.childRelationships!.filter((r) => r.relationshipName === 'Shares').map((r) => r.childSObject);
+    expect([sharesOf('Rw__c'), sharesOf('Open__c')]).toEqual([['Rw__Share'], []]);
   });
 
   it('has the share objects of standard objects, from the standard schema', () => {
