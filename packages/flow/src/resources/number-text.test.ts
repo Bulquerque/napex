@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Decimal, decimal, double, integer, long, type Value } from '@napex/apex-model';
-import { atDeclaredScale, givenByApex, heldByFlow, isTextOnly, numberText, sameText, savedField, sum, withoutText } from './number-text.ts';
+import { atDeclaredScale, givenByApex, heldByFlow, numberText, sameText, savedField, sumText, withoutText } from './number-text.ts';
 
 const number = (text: string): Value => decimal(Decimal.parse(text));
 const field = (text: string, scale = 2) => savedField(number(text), scale);
@@ -36,19 +36,26 @@ describe('the text of a number', () => {
   });
 });
 
-describe('a sum', () => {
-  it('of what a flow holds and a field is known as text only, with the scale both the field and the variable declare', () => {
-    const total = sum(heldByFlow(number('0.0'), '0'), field('1.5'), 2)!;
-    expect([numberText(total), isTextOnly(total)]).toEqual(['1.50', true]);
+describe('the text of a sum', () => {
+  const held = heldByFlow(number('0'), '0');
+
+  it('of what a flow holds and a field has the scale both the field and the variable declare', () => {
+    expect(numberText(sumText(held, field('1.5'), number('1.5'), 2))).toBe('1.50');
   });
 
   it.each<[string, Value, Value, number]>([
     ['a null', null, field('5'), 2],
     ['a literal added', field('5'), heldByFlow(number('1'), '1'), 2],
-    ['a formula added', heldByFlow(number('0'), '0'), atDeclaredScale(number('2'), 2), 2],
-    ['a variable that holds the field added', heldByFlow(number('0'), '0'), sameText(field('5'), number('5'), 2), 2],
-    ['a variable of another scale', heldByFlow(number('0'), '0'), field('5'), 3],
+    ['a formula added', held, atDeclaredScale(number('2'), 2), 2],
+    ['a variable that holds the field added', held, sameText(field('5'), number('5'), 2), 2],
+    ['a variable of another scale', held, field('5'), 3],
+    ['a sum added to', sumText(held, field('5'), number('5'), 2), field('5'), 2],
   ])('with %s is not recorded', (_, before, after, scale) => {
-    expect(sum(before, after, scale)).toBeUndefined();
+    expect(numberText(sumText(before, after, number('6'), scale))).toBeUndefined();
+  });
+
+  it('is not recorded for a copy', () => {
+    const total = sumText(held, field('5'), number('5'), 2);
+    expect(numberText(sameText(total, total, 2))).toBeUndefined();
   });
 });

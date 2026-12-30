@@ -2,19 +2,20 @@
 
 import { childText, childrenNamed, type FlowVariable } from '@napex/schema';
 import { Decimal, boolean, dateValue, datetimeValue, decimal, findField, sobjectOf, string, temporalOf, type ApexObject, type Value } from '@napex/apex-model';
-import { parseIsoDate, parseIsoDatetime, setScale } from '@napex/apex-values';
+import { parseIsoDate, parseIsoDatetime } from '@napex/apex-values';
 import type { Frame } from './compiled.ts';
 import { flowGap } from './gap.ts';
 import { dayOf } from '../resources/field-write.ts';
-import { heldByFlow, isTextOnly, sameText, textOnly, withoutText } from '../resources/number-text.ts';
+import { defaultForm, heldForm, linkedForm } from '../resources/number-scale.ts';
+import { heldByFlow, notInACopy, sameText, withoutText } from '../resources/number-text.ts';
 import { flowFieldValue } from '../resources/references.ts';
+import { named } from '../resources/resources.ts';
 import { isDate, isNumber } from '../resources/variable-types.ts';
 
 const WHOLE_MERGE = /^\{!(.*)\}$/s;
 const RECORD_FIELD = /^\$Record\.(\w+)$/i;
 const MERGEABLE = /^(\$Record\.)?\w+$/i;
 const DECIMALS = /\.(\d*?)0*$/;
-const EXPONENT_FROM = 1e7;
 
 const REFERABLE: Readonly<Record<string, string>> = { String: 'String', Boolean: 'Boolean', Number: 'Number', Currency: 'Number', Date: 'Date', DateTime: 'DateTime' };
 
@@ -43,20 +44,19 @@ function savedRecord({ flow, record }: Frame): ApexObject | undefined {
   return saves ? record : undefined;
 }
 
-function shortest(d: Decimal): Value {
-  let { unscaled, scale } = d;
-  while (scale > 1 && unscaled % 10n === 0n) [unscaled, scale] = [unscaled / 10n, scale - 1];
-  return decimal(scale < 1 ? new Decimal(unscaled * 10n ** BigInt(1 - scale), 1) : new Decimal(unscaled, scale));
+const WRITTEN_WITH_AN_EXPONENT = 1e7;
+
+function defaultNumber(v: FlowVariable, literal: string): Value {
+  const held = decimal(defaultForm(Decimal.parse(literal)));
+  if (Math.abs(Number(literal)) < WRITTEN_WITH_AN_EXPONENT) return heldByFlow(held, literal);
+  return v.dataType === 'Currency' ? held : notInACopy(heldByFlow(held, literal));
 }
 
-function givenNumber(frame: Frame, v: FlowVariable, value: NonNullable<Value>): Value {
-  if (value.t === 'Decimal') return shortest(value.v);
-  if (value.t === 'Double') return shortest(Decimal.parse(String(value.v)));
-  if (value.t === 'Integer' || value.t === 'Long') {
-    const n = Number(value.v);
-    if (Number.isSafeInteger(n)) return decimal(Decimal.fromDouble(n));
-  }
-  throw flowGap(frame, v.name, `a ${value.t} given to a ${v.dataType} variable`);
+function givenNumber(frame: Frame, v: FlowVariable, value: Value): Value {
+  const stored = heldForm(value);
+  if (stored === null) return null;
+  if (stored.t === 'Decimal' && (value?.t !== 'Long' || Number.isSafeInteger(Number(value.v)))) return stored;
+  throw flowGap(frame, v.name, `a ${value?.t} given to a ${v.dataType} variable`);
 }
 
 export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> | undefined): void {
@@ -94,9 +94,7 @@ export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> 
       case 'Number numberValue':
       case 'Currency numberValue':
         if (v.scale !== undefined && (DECIMALS.exec(literal.text)?.[1]?.length ?? 0) > v.scale) throw gap();
-        if (Math.abs(Number(literal.text)) < EXPONENT_FROM) return heldByFlow(shortest(Decimal.parse(literal.text)), literal.text);
-        if (v.dataType === 'Currency' || v.isOutput) throw gap();
-        return textOnly(heldByFlow(decimal(Decimal.parse(literal.text)), literal.text));
+        return defaultNumber(v, literal.text);
       case 'Date dateValue': {
         const days = parseIsoDate(literal.text);
         if (days === undefined) throw gap();
@@ -131,13 +129,11 @@ export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> 
       start(i);
       return () => {
         const value = frame.slots[i]!;
-        if (isTextOnly(value)) throw gap();
-        if (!isNumber(v) || value?.t !== 'Decimal') return value;
-        return shortest(v.scale !== undefined && value.v.scale > v.scale ? setScale(value.v, v.scale, 'HALF_UP') : value.v);
+        return isNumber(v) && value?.t === 'Decimal' ? decimal(linkedForm(value.v, v.scale)) : value;
       };
     }
     if (v.dataType !== 'String') throw gap();
-    const template = [...frame.flow.def.textTemplates.values()].find((t) => t.name.toLowerCase() === lower);
+    const template = named(frame.flow.def.textTemplates, name);
     if (template) return string(template.text);
     const constant = childrenNamed(frame.flow.def.node, 'constants').find((c) => childText(c, 'name')?.toLowerCase() === lower);
     const fixed = constant?.children.find((c) => c.name === 'value')?.children[0];

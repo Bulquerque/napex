@@ -1,6 +1,6 @@
 // Flow runner: the collections and records a flow's variables hold, as Apex values: the kind of a value, the records and the items of a record or a collection, and which items came in a collection from Apex.
 
-import { sobjectOf, temporalOf, type ApexObject, type Value } from '@napex/apex-model';
+import { copySObjectState, sobjectOf, temporalOf, type ApexObject, type Value } from '@napex/apex-model';
 
 export const kindOf = (v: Value): string => temporalOf(v)?.kind ?? v?.t ?? 'null';
 
@@ -23,3 +23,8 @@ export function noteGivenItems(values: Iterable<Value>): void {
 }
 
 export const holdsGivenItem = (items: readonly Value[]): boolean => items.some((item) => item?.t === 'Ref' && given.has(item.v));
+
+export function withCopy(record: ApexObject): ApexObject {
+  const state = sobjectOf(record);
+  return state ? { ...record, fields: new Map(record.fields), native: copySObjectState(state, (v) => v) } : record;
+}

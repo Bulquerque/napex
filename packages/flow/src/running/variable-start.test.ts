@@ -49,16 +49,11 @@ describe('a default of ten million or more', () => {
   });
 
   it.each([
-    ['a Number that Apex reads', held('vBig', 'Number', large)],
-    ['a Currency that Apex reads', held('vBig', 'Currency', large)],
-    ['a Currency', own('Currency')],
-    ['a Number that another default names', own('Number') + held('vBig2', 'Number', reference('vBig'))],
-  ])('stops with a Gap for %s', (_, body) => {
-    expect(() => run(body)).toThrow(/flow Starts\.vBig2?: the default value of a (Number|Currency) variable/);
-  });
-
-  it('stops with a Gap when it is assigned to an output', () => {
-    expect(() => run(own('Number') + variable('vOut', 'Number', 'output') + assign('Put', 'vOut', reference('vBig')) + startAt('Put'))).toThrow('flow Starts.Put: reading vBig');
+    ['a Currency', own('Currency'), 'Which', 'vBig'],
+    ['a copy', own('Number') + variable('vCopy', 'Number', 'output') + assign('Copy', 'vCopy', reference('vBig'), 'Which'), 'Copy', 'vCopy'],
+    ['another default that names it', own('Number') + held('vBig2', 'Number', reference('vBig')), 'Which', 'vBig2'],
+  ])('stops with a Gap where a condition needs the text of %s', (_, body, first, compared) => {
+    expect(() => run(texts + body + decide.replace('vBig', compared) + assign('Then', 'vOut', literal('met')) + startAt(first), { vIn: string('1') })).toThrow(/flow Starts\.Which: condition StartsWith with the number .*, whose text no recording gives/);
   });
 });
 

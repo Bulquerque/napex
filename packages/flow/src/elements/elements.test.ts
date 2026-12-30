@@ -146,6 +146,7 @@ describe('an element the runner cannot run', () => {
     ['Send Email that logs a rich text body', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('sendRichBody', '<booleanValue>true</booleanValue>') + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs a rich text body'],
     ['Send Email that logs an email from the default workflow user', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('senderType', literal('DefaultWorkflowUser')) + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs an email from another sender'],
     ['an email alert the source lacks', saving(call('emailAlert', 'Widget__c.Missing', ''), 'Call'), "flow Triggered.Call: email alert Widget__c.Missing is not in the project's source"],
+    ['a loop that names its own variable for the item', stops(flow('Outer', `<loops><name>Each</name><assignNextValueToReference>vItem</assignNextValueToReference></loops>${startAt('Each')}`)), 'flow Outer.Each: Loop with assignNextValueToReference'],
     ['a subflow that is not in the source', stops(flow('Outer', `<subflows><name>Call</name><flowName>Gone</flowName></subflows>${startAt('Call')}`)), 'flow Outer.Call: subflow Gone is not in the source'],
     ['a screen flow as a subflow', stops(flow('Outer', `<subflows><name>Call</name><flowName>Screen</flowName></subflows>${startAt('Call')}`), [flow('Screen', '', 'Flow')]), 'subflow Screen of the process type Flow, which the org does not deploy'],
     ['a record-triggered subflow', stops(flow('Outer', `<subflows><name>Call</name><flowName>Rec</flowName></subflows>${startAt('Call')}`), [flow('Rec', recordStart('x'))]), 'subflow Rec is a RecordAfterSave flow, which the org does not deploy'],
@@ -212,15 +213,14 @@ describe('a sum of a saved field', () => {
   });
 
   it.each([
-    ['assigned to another variable', assign('Then', 'vCopy', reference('vSum'))],
-    ['added to again', assign('Then', 'vSum', reference('$Record.Num__c')).replace('<operator>Assign<', '<operator>Add<')],
-    ['compared as a number', decide('EqualTo').replace('Which', 'Then') + stop],
-    ['written into a text', stop.replace('Stop', 'Then').replace('met', '{!vSum}')],
-  ])('stops with a Gap when it is %s', (_, then) => {
-    expect(() => run(add('$Record.Num__c', 'Then') + then)).toThrow('flow Triggered.Then: reading vSum, a number recorded only as the text a condition compares with');
+    ['of a copy', add('$Record.Num__c', 'Copy') + assign('Copy', 'vCopy', reference('vSum'), 'Which') + decide('StartsWith', 'vCopy')],
+    ['of a second sum', add('$Record.Num__c', 'Again') + add('$Record.Num__c', 'Which').replace('<name>Add<', '<name>Again<') + decide('StartsWith')],
+    ['of a sum with a formula', add('fx', 'Which') + decide('StartsWith')],
+  ])('stops with a Gap where a condition needs the text %s', (_, body) => {
+    expect(() => run(body + stop)).toThrow(/flow Triggered\.Which: condition StartsWith with the number .*, whose text no recording gives/);
   });
 
-  it('stops with a Gap when a formula is added', () => {
-    expect(() => run(add('fx', 'Which') + decide('StartsWith') + stop)).toThrow('flow Triggered.Add: assignment operator Add of a Decimal to a Decimal');
+  it('is compared as a number', () => {
+    expect(run(add('$Record.Num__c', 'Which') + `<decisions><name>Which</name><rules><name>Yes</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vSum</leftValueReference><operator>EqualTo</operator><rightValue><numberValue>5</numberValue></rightValue></conditions>${to('Stop')}</rules></decisions>` + stop)).toMatchObject([{ errors: [{ message: 'met' }] }]);
   });
 });

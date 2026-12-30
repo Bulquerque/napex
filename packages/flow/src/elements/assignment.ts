@@ -1,54 +1,44 @@
-// Flow runner: the Assignment element, which writes values to variables and to fields of `$Record`.
+// Flow runner: the Assignment element, which writes values to variables, to fields of a record variable and to fields of `$Record`.
 
-import { childText, childrenNamed, type FlowElement } from '@napex/schema';
-import { string } from '@napex/apex-model';
-import type { Build, Element, Read, Write } from '../running/compiled.ts';
+import { childText, childrenNamed, type FlowElement, type XmlNode } from '@napex/schema';
+import { dateValue, ref, sobjectOf, type Value } from '@napex/apex-model';
+import { parseIsoDate } from '@napex/apex-values';
+import type { Build, Element, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
-import { itemsOf, kindOf } from '../resources/collections.ts';
-import { sum } from '../resources/number-text.ts';
-import { compileRead, compileValue, compileWrite } from '../resources/references.ts';
+import { compileCalculation } from '../resources/calculation.ts';
+import { withCopy } from '../resources/collections.ts';
+import { compileValue, compileWrite } from '../resources/references.ts';
 
-const ITEMS = { String: 'String', Date: 'Date', DateTime: 'Datetime', Boolean: 'Boolean' } as const;
-const ADDED: Readonly<Record<string, readonly string[]>> = { String: ['String', 'null'], Date: ['Date', 'null'], DateTime: ['Datetime', 'null'], Boolean: ['null'] };
+type Item = (fr: Frame) => void;
 
-function added(b: Build, element: string, target: string, more: Read): Read {
-  const current = compileRead(b, element, target);
-  const variable = [...b.def.variables.values()].find((v) => v.name.toLowerCase() === target.toLowerCase());
-  const text = variable?.dataType === 'String';
-  const collection = variable?.isCollection === true;
-  const addsNumbers = variable?.dataType === 'Number' && !collection && !variable.isOutput;
-  return (fr) => {
-    const [before, after] = [current(fr), more(fr)];
-    const unbuilt = () => flowGap(fr, element, `assignment operator Add of a ${kindOf(after)} to ${collection ? `a ${variable!.dataType} collection` : `a ${before?.t ?? 'null'}`}`);
-    if (addsNumbers) {
-      const total = sum(before, after, variable.scale);
-      if (total) return total;
-    }
-    if (collection) {
-      if (!ADDED[variable!.dataType]?.includes(kindOf(after))) throw unbuilt();
-      return fr.host.scalarList(ITEMS[variable!.dataType as keyof typeof ITEMS], [...itemsOf(before), after]);
-    }
-    if (after?.t !== 'String' && !(text && after === null)) throw unbuilt();
-    if (before !== null && before.t !== 'String') throw unbuilt();
-    return string((before?.v ?? '') + (after?.t === 'String' ? after.v : ''));
-  };
+const ASSIGNED_INTO_NOTHING = new Set(['double', 'currency', 'int', 'string', 'date']);
+
+function compileAssigned(b: Build, element: string, node: XmlNode | undefined): Read {
+  const lit = node?.children[0];
+  const days = lit?.name === 'dateValue' ? parseIsoDate(lit.text) : undefined;
+  if (days === undefined) return compileValue(b, element, node);
+  const v = dateValue(days);
+  return () => v;
+}
+
+const ownCopy = (v: Value): Value => (v?.t === 'Ref' && sobjectOf(v.v) ? ref(withCopy(v.v)) : v);
+
+function compileItem(b: Build, element: string, operator: string, target: string, value: Read): Item {
+  if (operator === 'Add' || operator === 'Subtract') return compileCalculation(b, element, target, operator, value);
+  if (operator !== 'Assign') return (fr) => { throw flowGap(fr, element, `assignment operator ${operator}`); };
+  const write = compileWrite(b, element, target, ASSIGNED_INTO_NOTHING);
+  return (fr) => write(fr, ownCopy(value(fr)));
 }
 
 export function compileAssignment(b: Build, el: FlowElement): Element {
-  const items: { write: Write; read: Read }[] = [];
-  for (const item of childrenNamed(el.node, 'assignmentItems')) {
-    const operator = childText(item, 'operator') ?? '';
-    const target = childText(item, 'assignToReference') ?? '';
-    const read = compileValue(b, el.name, item.children.find((c) => c.name === 'value'));
-    if (operator === 'Assign') items.push({ write: compileWrite(b, el.name, target), read });
-    else if (operator === 'Add') items.push({ write: compileWrite(b, el.name, target), read: added(b, el.name, target, read) });
-    else items.push({ write: (fr) => { throw flowGap(fr, el.name, `assignment operator ${operator}`); }, read: () => null });
-  }
+  const items = childrenNamed(el.node, 'assignmentItems').map((item) =>
+    compileItem(b, el.name, childText(item, 'operator') ?? '', childText(item, 'assignToReference') ?? '', compileAssigned(b, el.name, item.children.find((c) => c.name === 'value'))),
+  );
   const next = b.link(el.node);
   return {
     name: el.name,
     run(fr) {
-      for (const { write, read } of items) write(fr, read(fr));
+      for (const item of items) item(fr);
       return next();
     },
   };

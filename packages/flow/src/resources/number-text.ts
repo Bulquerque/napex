@@ -1,13 +1,13 @@
-// Flow runner: how a flow writes a number as text. The number carries its text from where it came: given by Apex, held by the flow itself, or read at a declared scale. One that came any other way carries none, and so stops a condition that needs it (cases dml/1215, 1218-1220, triggers/072). A sum and a large default are recorded as text only: any other read of them is a Gap.
+// Flow runner: how a flow writes a number as text. The number carries its text from where it came: given by Apex, held by the flow itself, or read at a declared scale. One that came any other way carries none, and so stops a condition that needs it (cases dml/1215, 1218-1220, triggers/072). The text of a sum and of a large default is recorded only where it is held, so a copy carries none.
 
-import { Decimal, decimal, type Value } from '@napex/apex-model';
+import { Decimal, type Value } from '@napex/apex-model';
 import { setScale } from '@napex/apex-values';
 
 interface Written {
   text: string;
   scale: number;
   savedField?: true;
-  textOnly?: true;
+  stays?: true;
 }
 
 const EXPONENT = /e/i;
@@ -17,8 +17,6 @@ const written = (v: Value): Written | undefined => (v as { written?: Written } |
 
 export const numberText = (v: Value): string | undefined => written(v)?.text;
 
-export const isTextOnly = (v: Value): boolean => written(v)?.textOnly === true;
-
 function writtenAs(v: Value, as: Written | undefined): Value {
   if (v === null || (!as && !written(v))) return v;
   const { written: _, ...plain } = v as NonNullable<Value> & { written?: Written };
@@ -27,9 +25,9 @@ function writtenAs(v: Value, as: Written | undefined): Value {
 
 export const withoutText = (v: Value): Value => writtenAs(v, undefined);
 
-export function textOnly(v: Value): Value {
+export function notInACopy(v: Value): Value {
   const as = written(v);
-  return writtenAs(v, as && { ...as, textOnly: true });
+  return writtenAs(v, as && { ...as, stays: true });
 }
 
 const decimalsOf = (text: string): number => text.split('.')[1]?.length ?? 0;
@@ -71,14 +69,12 @@ export function savedField(v: Value, scale: number | undefined): Value {
 }
 
 export function sameText(from: Value, to: Value, scale: number | undefined): Value {
-  if (!written(from)) return withoutText(to);
+  if (!written(from) || written(from)!.stays) return withoutText(to);
   const { savedField: _, ...as } = written(from)!;
   return writtenAs(to, scale === undefined || as.scale <= scale ? as : undefined);
 }
 
-export function sum(before: Value, after: Value, scale: number | undefined): Value | undefined {
-  if (before?.t !== 'Decimal' || after?.t !== 'Decimal' || !written(before) || !written(after)?.savedField) return undefined;
-  const [a, b, most] = Decimal.align(before.v, after.v);
-  const total = atDeclaredScale(decimal(new Decimal(a + b, most)), scale);
-  return written(after)!.scale === scale && written(total) ? textOnly(total) : undefined;
+export function sumText(before: Value, after: Value, total: Value, scale: number | undefined): Value {
+  const [held, added] = [written(before), written(after)];
+  return held && !held.stays && added?.savedField && added.scale === scale ? notInACopy(atDeclaredScale(total, scale)) : withoutText(total);
 }
