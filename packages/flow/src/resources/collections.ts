@@ -7,12 +7,14 @@ export const kindOf = (v: Value): string => temporalOf(v)?.kind ?? v?.t ?? 'null
 export function recordsIn(v: Value): ApexObject[] {
   if (v?.t !== 'Ref') return [];
   if (sobjectOf(v.v)) return [v.v];
-  return ((v.v.native as { items?: Value[] }).items ?? []).flatMap((item) => (item?.t === 'Ref' ? [item.v] : []));
+  return itemsOf(v).flatMap((item) => (item?.t === 'Ref' ? [item.v] : []));
 }
 
-export function itemsOf(v: Value): Value[] {
-  return v?.t === 'Ref' ? ((v.v.native as { items?: Value[] } | undefined)?.items ?? []) : [];
-}
+const heldItems = (v: Value): Value[] | undefined => (v?.t === 'Ref' ? (v.v.native as { items?: Value[] } | undefined)?.items : undefined);
+
+export const itemsOf = (v: Value): Value[] => heldItems(v) ?? [];
+
+export const isCollection = (v: Value): boolean => heldItems(v) !== undefined;
 
 const given = new WeakSet<ApexObject>();
 
