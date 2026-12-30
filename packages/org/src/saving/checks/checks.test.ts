@@ -149,6 +149,28 @@ describe('a check is a function of the row and the schema', () => {
     expect(recordTypeRefusal(d, rowOf(d, {}), view)).toBeNull();
   });
 
+  it('record types: an Id that is no record type, in a flow', () => {
+    const d = schemaOf('Typed__c', 'a08', [field('RecordTypeId', 'reference')], { recordTypes: [{ developerName: 'Own', name: 'Own', id: '012000000000001AAA', active: true }] });
+    const view = (described: SObjectDescribe) => described;
+    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: '005000000000001AAA' }), view, true)?.code).toBe('INVALID_CROSS_REFERENCE_KEY');
+    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: '012000000000002AAA' }), view, true)?.code).toBe('INVALID_CROSS_REFERENCE_KEY');
+    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: '012000000000001AAA' }), view, true)).toBeNull();
+    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: 'nope' }), view, true)?.code).toBe('MALFORMED_ID');
+    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: '012000000000002AAA' }), view)).toBeNull();
+  });
+
+  it('lookups: a text that is no Id', () => {
+    const d = schemaOf('Item__c', 'a05', [field('Box__c', 'reference', { referenceTo: ['Box__c'] })]);
+    const row = sobjectOf(rowOf(d, { Box__c: 'nope' }))!;
+    expect(fieldErrors(orgOf([d, box]), row)?.code).toBe('MALFORMED_ID');
+  });
+
+  it('lookups: an empty text, which only a flow that creates the record is recorded to save', () => {
+    const d = schemaOf('Item__c', 'a05', [field('Box__c', 'reference', { referenceTo: ['Box__c'] })]);
+    const row = sobjectOf(rowOf(d, { Box__c: '' }))!;
+    expect(() => fieldErrors(orgOf([d, box]), row)).toThrow("lookup Box__c set to '', which is no 18-character Id");
+  });
+
   it('restricted deletes: a case that names the record', () => {
     const parent = schemaOf('Account', '001', [field('Name', 'string')], { childRelationships: [{ childSObject: 'Case', field: 'AccountId', restrictedDelete: true }] });
     const child = schemaOf('Case', '500', [field('AccountId', 'reference'), field('CaseNumber', 'string')]);

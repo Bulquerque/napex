@@ -58,11 +58,12 @@ interface SaveTerms {
   allOrNone: boolean;
   options?: SaveOptions;
   entry?: Entry;
-  refusalStops?: true;
+  ofFlow?: true;
 }
 
 export interface SaveCall extends SaveTerms {
   now: Value;
+  writesOneTwice?: true;
 }
 
 export interface SaveRequest extends SaveTerms {
@@ -102,7 +103,6 @@ export interface Attempt extends SaveCall {
   refused: Set<number>;
   sameCall: Set<string>;
   checked?: AttemptRow[];
-  stop: boolean;
   abandoned?: true;
   saveParents: (changes: ChildChange[]) => Map<number, RowError[]>;
   priorFields?: ReadonlyMap<string, StoredRecord['fields']>;

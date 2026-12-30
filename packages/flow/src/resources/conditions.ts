@@ -8,7 +8,9 @@ import type { Build, Frame } from '../running/compiled.ts';
 import type { FlowHost } from '../running/host.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileFailedCreatorName } from './created-id.ts';
-import { compileComparedValue, compileRead, compileValue } from './references.ts';
+import { compileRead, compileValue } from './references.ts';
+import { elementNamed } from './names.ts';
+import { compileComparedValue } from './constants.ts';
 
 export type Test = (fr: Frame) => boolean;
 
@@ -16,23 +18,31 @@ const number = (v: Value): number | undefined => (v?.t === 'Integer' || v?.t ===
 
 const blank = (v: Value): boolean => v === null || (v.t === 'String' && v.v === '');
 
+function measure(v: NonNullable<Value>): { unit: 'number' | 'instant'; at: number } | undefined {
+  const n = number(v);
+  if (n !== undefined) return { unit: 'number', at: n };
+  const time = temporalOf(v);
+  if (time?.kind === 'Date') return { unit: 'instant', at: time.key * MS_PER_DAY };
+  return time?.kind === 'Datetime' ? { unit: 'instant', at: time.key } : undefined;
+}
+
 type Gap = (detail: string) => Error;
 export type Operator = (left: Value, right: Value, gap: Gap) => boolean;
 
 function equality(l: Value, r: Value, gap: Gap): boolean {
   if (l === null || r === null) return l === null && r === null;
-  const [ln, rn] = [number(l), number(r)];
-  if (ln !== undefined && rn !== undefined) return ln === rn;
+  const [lm, rm] = [measure(l), measure(r)];
+  if (lm && rm && lm.unit === rm.unit) return lm.at === rm.at;
   if (l.t === 'String' && r.t === 'String') return l.v.toLowerCase() === r.v.toLowerCase();
   if (l.t === 'Boolean' && r.t === 'Boolean') return l.v === r.v;
   throw gap(`on a ${l.t} and a ${r.t}`);
 }
 
 const ordered = (holds: (difference: number) => boolean): Operator => (l, r, gap) => {
-  if (l === null || r === null) return false;
-  const [ln, rn] = [number(l), number(r)];
-  if (ln !== undefined && rn !== undefined) return holds(ln - rn);
-  throw gap(`on a ${[l, r].filter((v) => number(v) === undefined).map((v) => v!.t).join(' and a ')}`);
+  const [lm, rm] = [l, r].map((v) => (v === null ? null : measure(v)));
+  if (lm === undefined || rm === undefined || (lm && rm && lm.unit !== rm.unit)) throw gap(`on a ${[l, r].flatMap((v) => (v === null || number(v) !== undefined ? [] : [v.t])).join(' and a ')}`);
+  if (lm && rm) return holds(lm.at - rm.at);
+  return holds(Number(!!lm) - Number(!!rm));
 };
 
 function wanted(r: Value, gap: Gap): boolean {
@@ -84,7 +94,7 @@ export const OPERATORS: Record<string, Operator> = {
   },
   IsBlank(l, r, gap) {
     const expected = wanted(r, gap);
-    if (l !== null && l.t !== 'String' && l.t !== 'Boolean') throw gap(`on a ${l.t}`);
+    if (l !== null && l.t !== 'String' && l.t !== 'Boolean' && measure(l)?.unit !== 'instant') throw gap(`on a ${l.t}`);
     return (l === null || (l.t === 'String' && l.v.trim() === '')) === expected;
   },
 };
@@ -113,8 +123,7 @@ export function joined<E>(join: Join, tests: ((over: E) => boolean)[]): (over: E
 }
 
 function isFoundCollection(b: Build, reference: string): boolean {
-  const lower = reference.toLowerCase();
-  const el = [...b.def.elements.values()].find((e) => e.name.toLowerCase() === lower);
+  const el = elementNamed(b, reference);
   return el?.kind === 'recordLookups' && !childText(el.node, 'outputReference') && childText(el.node, 'getFirstRecordOnly') !== 'true';
 }
 
@@ -128,9 +137,9 @@ function compileCondition(b: Build, element: string, node: XmlNode): Test {
   const found = operator === 'IsNull' && isFoundCollection(b, leftName);
   if (operator === 'IsChanged') return compileIsChanged(b, element, leftName, left, right);
   const test = Object.hasOwn(OPERATORS, operator) ? OPERATORS[operator] : undefined;
+  if (!test) return b.gap(element, `condition ${operator}`);
   return (fr) => {
     const gap = (detail: string) => flowGap(fr, element, `condition ${operator} ${detail}`);
-    if (!test) throw flowGap(fr, element, `condition ${operator}`);
     const failed = failedCreate?.(fr);
     if (failed) throw gap(`on the record that ${failed} failed to create`);
     const l = left(fr);
@@ -140,7 +149,7 @@ function compileCondition(b: Build, element: string, node: XmlNode): Test {
 
 function compileIsChanged(b: Build, element: string, reference: string, current: (fr: Frame) => Value, right: (fr: Frame) => Value): Test {
   const field = /^\$Record\.([^.]+)$/i.exec(reference)?.[1];
-  if (!field) return (fr) => { throw flowGap(fr, element, `condition IsChanged on ${reference}`); };
+  if (!field) return b.gap(element, `condition IsChanged on ${reference}`);
   const stored = compileRead(b, element, `$Record__Prior.${field}`);
   return (fr) => {
     const r = right(fr);
@@ -153,5 +162,5 @@ export function compileConditions(b: Build, element: string, rule: XmlNode): Tes
   const tests = childrenNamed(rule, 'conditions').map((c) => compileCondition(b, element, c));
   const logic = childText(rule, 'conditionLogic') ?? 'and';
   const join = joinOf(logic, tests.length);
-  return join ? joined(join, tests) : (fr) => { throw flowGap(fr, element, `condition logic ${logic}`); };
+  return join ? joined(join, tests) : b.gap(element, `condition logic ${logic}`);
 }

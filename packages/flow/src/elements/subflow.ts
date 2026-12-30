@@ -1,9 +1,10 @@
 // Flow runner: the Subflow element, which starts an interview of another flow of the source with its inputs and hands its outputs back; the subflow runs in the caller's transaction, and the interviews that reach the element together run their subflows in step.
 
-import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
+import { childText, childrenNamed, hasChild, type FlowDefinition, type FlowElement } from '@napex/schema';
 import type { Batch, Build, Element, Frame, Read, Write } from '../running/compiled.ts';
-import { flowGap } from '../running/gap.ts';
+import { flowGap, gapElement } from '../running/gap.ts';
 import { interviewFrame, outputsToCaller } from '../running/frame.ts';
+import { storeSubflowOutputs, storesAutomatically } from '../resources/automatic-output.ts';
 import { givenToSubflow, originOf } from '../resources/converted-text.ts';
 import { compileValue, compileWrite } from '../resources/references.ts';
 import { named } from '../resources/resources.ts';
@@ -14,10 +15,18 @@ interface Call {
   callee: Frame;
 }
 
+function refusalOf(flowName: string, callee: FlowDefinition | undefined, unbuilt: string | undefined): string | undefined {
+  if (!callee) return `subflow ${flowName} is not in the source`;
+  if (unbuilt) return `Subflow with ${unbuilt}`;
+  if (callee.processType !== undefined && callee.processType !== 'AutoLaunchedFlow') return `subflow ${flowName} of the process type ${callee.processType}, which the org does not deploy`;
+  return callee.start.triggerType === undefined ? undefined : `subflow ${flowName} is a ${callee.start.triggerType} flow, which the org does not deploy`;
+}
+
 export function compileSubflow(b: Build, el: FlowElement): Element {
   const flowName = childText(el.node, 'flowName') ?? '';
   const callee = b.resolveFlow(flowName);
-  const unbuilt = ['faultConnector', 'storeOutputAutomatically'].find((tag) => hasChild(el.node, tag));
+  const automatic = storesAutomatically(el);
+  const unbuilt = hasChild(el.node, 'faultConnector') ? 'faultConnector' : automatic && hasChild(el.node, 'outputAssignments') ? 'storeOutputAutomatically and outputAssignments' : undefined;
   const inputs: { name: string; read: Read }[] = childrenNamed(el.node, 'inputAssignments').map((a) => {
     const name = (childText(a, 'name') ?? '').toLowerCase();
     const value = a.children.find((c) => c.name === 'value');
@@ -38,16 +47,15 @@ export function compileSubflow(b: Build, el: FlowElement): Element {
       for (const { frame, request } of entries) {
         const out = outputsToCaller(request.callee);
         for (const { name, write } of outputs) write(frame, out.get(name) ?? null);
+        if (automatic) storeSubflowOutputs(b, el.name, frame, out);
       }
     },
   };
+  const reason = refusalOf(flowName, callee?.def, unbuilt);
+  if (!callee || reason) return gapElement(b, el.name, reason!);
   return {
     name: el.name,
     run(fr) {
-      if (!callee) throw flowGap(fr, el.name, `subflow ${flowName} is not in the source`);
-      if (unbuilt) throw flowGap(fr, el.name, `Subflow with ${unbuilt}`);
-      if (callee.def.processType !== undefined && callee.def.processType !== 'AutoLaunchedFlow') throw flowGap(fr, el.name, `subflow ${flowName} of the process type ${callee.def.processType}, which the org does not deploy`);
-      if (callee.def.start.triggerType !== undefined) throw flowGap(fr, el.name, `subflow ${flowName} is a ${callee.def.start.triggerType} flow, which the org does not deploy`);
       const given = new Map(inputs.map(({ name, read }) => [name, read(fr)]));
       const call: Call = { callee: interviewFrame(fr.host, callee.compiled(), given, fr) };
       return { batch, request: call, then: next() };

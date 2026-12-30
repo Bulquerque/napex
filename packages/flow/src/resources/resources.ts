@@ -1,27 +1,32 @@
 // Flow runner: the formulas and text templates a flow defines, as readers of their value (case dml/172).
 
-import { childText, type FlowFormula, type FlowTextTemplate, type FlowVariable } from '@napex/schema';
-import { Decimal, MS_PER_DAY, temporalOf, findField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
+import { childText, type FlowElement, type FlowFormula, type FlowTextTemplate, type FlowVariable } from '@napex/schema';
+import { Decimal, isGivenToFormula, MS_PER_DAY, temporalOf, findField, getField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormula as EvaluatedFormula, type FlowFormulaType, type RecordFlowRow, type SObjectDescribe } from '@napex/apex-model';
 import { formatPattern, formatScaled, setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileCreatedId, compileFailedCreatorName } from './created-id.ts';
+import { elementNamed } from './names.ts';
 
 export function named<T extends { name: string }>(table: ReadonlyMap<string, T>, name: string): T | undefined {
   return table.get(name) ?? [...table.values()].find((x) => x.name.toLowerCase() === name.toLowerCase());
 }
 
-const MERGE_FIELD = /\{!\s*([^}]*?)\s*\}/g;
+export const GROUPED_FROM = 1000;
+
+export const MERGE_FIELD = /\{!\s*([^}]*?)\s*\}/g;
 
 export function compileFormula(b: Build, element: string, formula: FlowFormula): Read {
   const type = RESULT_TYPE[formula.dataType];
-  const { lookups, textSlots, createdIdReads, readsRecord, hasCase } = lookupsRead(b, element, formula);
+  const { lookups, variableReads, createdIdReads, readsRecord, hasCase, hasBegins } = lookupsRead(b, element, formula);
   const failedCreatorName = compileFailedCreatorName(b, hasCase ? [...createdIdReads.keys()] : []);
   return (fr) => {
     const what = `flow ${fr.flow.def.name}.${element}, formula ${formula.name}`;
     const failed = failedCreatorName(fr);
     if (failed) throw flowGap(fr, element, `formula ${formula.name} with a CASE and the record that ${failed} failed to create`);
-    const texts = heldTexts(fr, textSlots, createdIdReads);
+    const held = heldValues(fr, variableReads, createdIdReads);
+    const blank = hasBegins ? [...variableReads.keys()].find((name) => held[name]?.type === 'string' && !held[name].value()?.v) : undefined;
+    if (blank) throw flowGap(fr, element, `formula ${formula.name} with BEGINS and ${blank}, which holds no text`);
     if (lookups.length && type) {
       const elements: Record<string, { object: SObjectDescribe; record?: ApexObject }> = {};
       for (const l of lookups) {
@@ -33,58 +38,109 @@ export function compileFormula(b: Build, element: string, formula: FlowFormula):
       }
       const own = fr.record && sobjectOf(fr.record)?.describe;
       const object = own ?? Object.values(elements)[0]!.object;
-      return fr.host.evaluateFormula({ object, expression: atItsScale(formula), type, formulas: formulasOf(fr.flow.def.formulas), texts, elements, ...(own && { record: fr.record! }), ...(fr.prior && { prior: fr.prior }), what });
+      return fr.host.evaluateFormula({ object, expression: atItsScale(formula), type, formulas: formulasOf(fr.flow.def.formulas), held, elements, ...(own && { record: fr.record! }), ...(fr.prior && { prior: fr.prior }), what });
     }
     const object = fr.record && sobjectOf(fr.record)?.describe;
     if (!type || (readsRecord && !object)) throw flowGap(fr, element, `formula ${formula.name} ${!type ? `of data type ${formula.dataType}` : 'in a flow that runs for no record'}`);
-    return fr.host.evaluateFormula({ ...(object && { object }), expression: atItsScale(formula), type, formulas: formulasOf(fr.flow.def.formulas), texts, ...(fr.record && { record: fr.record }), ...(fr.prior && { prior: fr.prior }), what });
+    return fr.host.evaluateFormula({ ...(object && { object }), expression: atItsScale(formula), type, formulas: formulasOf(fr.flow.def.formulas), held, ...(fr.record && { record: fr.record }), ...(fr.prior && { prior: fr.prior }), what });
   };
 }
 
-function heldTexts(fr: Frame, slots: ReadonlyMap<string, number>, createdIdReads: ReadonlyMap<string, Read>): Record<string, () => string> {
-  const held = [...slots].flatMap(([name, slot]): [string, () => string][] => {
-    const v = fr.slots[slot]!;
-    return v?.t === 'String' && v.v !== '' ? [[name, () => v.v]] : [];
-  });
-  const created = [...createdIdReads].map(([name, read]) => [name, () => { const id = read(fr); return id === null ? '' : fr.host.textOf(id); }] as const);
-  return Object.fromEntries([...held, ...created]);
+type Held = NonNullable<EvaluatedFormula['held']>;
+
+type HeldRead = (fr: Frame) => Held[string] | undefined;
+
+const textHeld = (text: () => string): Held[string] => ({ type: 'string', value: () => string(text()) });
+
+const textRead = (slot: number): HeldRead => (fr) => {
+  const v = fr.slots[slot]!;
+  return v === null || v.t === 'String' ? textHeld(() => v?.v ?? '') : undefined;
+};
+
+const valueRead = (slot: number, type: FlowFormulaType): HeldRead => (fr) => ({ type, value: () => fr.slots[slot]! });
+
+const READABLE: Readonly<Record<string, { type: FlowFormulaType; results: readonly string[] }>> = {
+  Number: { type: 'number', results: ['Number', 'String'] },
+  Date: { type: 'date', results: ['DateTime'] },
+};
+
+function compileVariableRead(b: Build, result: string, lower: string): HeldRead | undefined {
+  const variable = [...b.def.variables.values()].find((v) => v.name.toLowerCase() === lower);
+  if (!variable || variable.isCollection) return undefined;
+  if (variable.dataType === 'String') return textRead(b.slotNamed(lower)!);
+  const readable = READABLE[variable.dataType];
+  return readable?.results.includes(result) ? valueRead(b.slotNamed(lower)!, readable.type) : undefined;
 }
 
-function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups: { name: string; object: string; slot: number }[]; textSlots: Map<string, number>; createdIdReads: Map<string, Read>; readsRecord: boolean; hasCase: boolean } {
+function compileItemRead(b: Build, element: string, formula: FlowFormula, lower: string): HeldRead | undefined {
+  const loop = elementNamed(b, lower);
+  const collection = loop?.kind === 'loops' ? childText(loop.node, 'collectionReference') : undefined;
+  const items = collection ? named(b.def.variables, collection) : undefined;
+  if (formula.dataType !== 'String' || !items?.isCollection || items.dataType !== 'String') return undefined;
+  const read = textRead(b.slotOf(loop!.name));
+  const position = b.slotOf(`$position:${loop!.name}`);
+  return (fr) => {
+    if (!fr.slots[position]) throw flowGap(fr, element, `formula ${formula.name} reading ${loop!.name} outside its loop`);
+    return read(fr);
+  };
+}
+
+function heldValues(fr: Frame, variableReads: ReadonlyMap<string, HeldRead>, createdIdReads: ReadonlyMap<string, Read>): Held {
+  const variables = [...variableReads].flatMap(([name, read]): [string, Held[string]][] => {
+    const held = read(fr);
+    return held ? [[name, held]] : [];
+  });
+  const created = [...createdIdReads].map(([name, read]) => [name, textHeld(() => { const id = read(fr); return id === null ? '' : fr.host.textOf(id); })] as const);
+  return Object.fromEntries([...variables, ...created]);
+}
+
+function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups: { name: string; object: string; slot: number }[]; variableReads: Map<string, HeldRead>; createdIdReads: Map<string, Read>; readsRecord: boolean; hasCase: boolean; hasBegins: boolean } {
   const heads = new Set<string>();
-  const textSlots = new Map<string, number>();
+  const variableReads = new Map<string, HeldRead>();
   const createdIdReads = new Map<string, Read>();
-  const textVariables = new Set([...b.def.variables.values()].filter((v) => v.dataType === 'String' && !v.isCollection).map((v) => v.name.toLowerCase()));
   let readsRecord = false;
   let hasCase = false;
-  const scan = (expression: string, seen: readonly string[]): void => {
-    hasCase ||= /\bCASE\s*\(/i.test(expression);
-    for (const m of expression.matchAll(MERGE_FIELD)) {
+  let hasBegins = false;
+  const unread = (ref: string) => void b.gap(element, `formula ${formula.name} reading ${ref}`);
+  const scan = (reading: FlowFormula, seen: readonly string[]): void => {
+    hasCase ||= /\bCASE\s*\(/i.test(reading.expression);
+    hasBegins ||= /\bBEGINS\s*\(/i.test(reading.expression);
+    for (const m of reading.expression.matchAll(MERGE_FIELD)) {
       const [head, ...path] = m[1]!.split('.');
       const lower = head!.toLowerCase();
       const other = path.length === 0 ? named(b.def.formulas, head!) : undefined;
       if (other) {
-        if (!seen.includes(lower)) scan(other.expression, [...seen, lower]);
+        if (!seen.includes(lower)) scan(other, [...seen, lower]);
       } else if (lower.startsWith('$record')) readsRecord = true;
-      else if (path.length && !lower.startsWith('$')) heads.add(lower);
-      else if (textVariables.has(lower)) textSlots.set(lower, b.slotNamed(lower)!);
-      else if (!path.length) {
-        const createdId = compileCreatedId(b, element, lower);
-        if (createdId) createdIdReads.set(lower, createdId);
+      else if (lower.startsWith('$')) {
+        if (!isGivenToFormula(m[1]!, false)) unread(m[1]!);
+      } else if (path.length) {
+        if (getRecordsNamed(b, lower)) heads.add(lower);
+        else unread(m[1]!);
+      }
+      else {
+        const held = compileVariableRead(b, reading.dataType, lower) ?? compileItemRead(b, element, reading, lower);
+        const createdId = held ? undefined : compileCreatedId(b, element, lower);
+        if (held) variableReads.set(lower, held);
+        else if (createdId) createdIdReads.set(lower, createdId);
+        else unread(m[1]!);
       }
     }
   };
-  scan(formula.expression, [formula.name.toLowerCase()]);
+  scan(formula, [formula.name.toLowerCase()]);
   const lookups = [...heads].flatMap((lower) => {
     const el = getRecordsNamed(b, lower);
     const object = el && childText(el.node, 'object');
     const slot = el && b.slotNamed(lower);
     return el && object && slot !== undefined ? [{ name: el.name, object, slot }] : [];
   });
-  return { lookups, textSlots, createdIdReads, readsRecord, hasCase };
+  return { lookups, variableReads, createdIdReads, readsRecord, hasCase, hasBegins };
 }
 
-export const getRecordsNamed = (b: Build, lower: string) => [...b.def.elements.values()].find((e) => e.kind === 'recordLookups' && e.name.toLowerCase() === lower);
+export function getRecordsNamed(b: Build, name: string): FlowElement | undefined {
+  const el = elementNamed(b, name);
+  return el?.kind === 'recordLookups' ? el : undefined;
+}
 
 const FIELD_RESULT_TYPE: Record<string, FlowFormulaType> = { boolean: 'boolean', double: 'number', int: 'number', long: 'number', currency: 'number', percent: 'number', date: 'date', datetime: 'datetime' };
 
@@ -118,9 +174,33 @@ export function compileRelationshipRead(element: string, path: string, got?: Got
     if (!record) return null;
     const what = `flow ${fr.flow.def.name}.${element}, ${path}`;
     const reached = () => fr.host.evaluateFormula({ object, expression: `{!$Record.${[...parts.slice(0, -1), 'Id'].join('.')}}`, type: 'string', record, what });
-    if (type === 'boolean' && parts.length === 3 && reached() === null) return null;
+    if (type === 'boolean' && parts.length > 1 && reached() === null) return null;
     return fr.host.evaluateFormula({ object, expression, type, record, what });
   };
+}
+
+export function compilePriorRelationshipRead(b: Build, element: string, path: string): Read {
+  const { object } = b.def.start;
+  if (!object || path.includes(':')) return b.gap(element, `a relationship of $Record__Prior (${path})`);
+  const record = (fr: Frame) => {
+    const gap = (detail: string) => flowGap(fr, element, `a relationship of $Record__Prior (${path}) ${detail}`);
+    if (!fr.prior) throw gap('in a save that makes the record');
+    if (fr.savedBeside && parentAmong(fr, object, fr.prior, path, fr.savedBeside)) throw gap('after a save that saves that parent too');
+    return fr.prior;
+  };
+  return compileRelationshipRead(element, path, { object, record });
+}
+
+function parentAmong(fr: Frame, name: string, record: ApexObject, path: string, rows: readonly RecordFlowRow[]): boolean {
+  const object = fr.host.sobject(name);
+  if (!object) return false;
+  const own = findField(object, 'Id')!;
+  const saved = new Set(rows.map((r) => (getField(sobjectOf(r.record)!, own) as { v: string } | null)?.v));
+  const lookups = path.split('.').slice(1, -1);
+  return lookups.some((_, i) => {
+    const id = fr.host.evaluateFormula({ object, expression: `{!$Record.${[...lookups.slice(0, i + 1), 'Id'].join('.')}}`, type: 'string', record, what: `flow ${fr.flow.def.name}, ${path}` });
+    return id !== null && saved.has((id as { v: string }).v);
+  });
 }
 
 export const isNumberFormula = (f: FlowFormula): boolean => f.dataType === 'Number' || f.dataType === 'Currency';
@@ -155,11 +235,11 @@ function variableText(fr: Frame, element: string, v: FlowVariable, d: Decimal): 
 }
 
 export function compileTemplate(b: Build, element: string, template: FlowTextTemplate, readRef: (b: Build, element: string, name: string) => Read): Read {
-  const parts: (string | { read: Read; variable: FlowVariable | undefined })[] = [];
+  const parts: (string | { read: Read; variable: FlowVariable | undefined; ofParent: boolean })[] = [];
   let at = 0;
   for (const m of template.text.matchAll(MERGE_FIELD)) {
     parts.push(template.text.slice(at, m.index));
-    parts.push({ read: readRef(b, element, m[1]!), variable: named(b.def.variables, m[1]!) });
+    parts.push({ read: readRef(b, element, m[1]!), variable: named(b.def.variables, m[1]!), ofParent: m[1]!.split('.').length > 2 });
     at = m.index + m[0].length;
   }
   parts.push(template.text.slice(at));
@@ -172,6 +252,7 @@ export function compileTemplate(b: Build, element: string, template: FlowTextTem
           if (p.variable && v?.t === 'Decimal') return variableText(fr, element, p.variable, v.v);
           if (v?.t === 'Decimal' && v.v.scale < 0) throw flowGap(fr, element, 'a number with a negative scale in a text template');
           if (v === null) return '';
+          if (p.ofParent && v.t === 'Decimal' && Math.abs(v.v.toNumber()) >= GROUPED_FROM) throw flowGap(fr, element, 'a number of a thousand or more of a parent record in a text template');
           const t = temporalOf(v);
           if (t?.kind === 'Date') return dateText(fr, element, t.key);
           return v.t === 'Decimal' ? plain(v.v.toString()) : fr.host.textOf(v);

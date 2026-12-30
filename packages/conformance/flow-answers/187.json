@@ -38,10 +38,6 @@
     "Profile_Name_value/other": "gap",
     "Profile_Name_text/me": "gap",
     "Profile_Name_text/other": "gap",
-    "Profile_Name_formula/me": "gap",
-    "Profile_Name_formula/other": "gap",
-    "Profile_Name_formulaBlank/me": "gap",
-    "Profile_Name_formulaBlank/other": "gap",
     "Profile_Name_isNull/me": "gap",
     "Profile_Name_isNull/other": "gap",
     "Profile_Name_equals/me": "gap",
@@ -501,6 +497,456 @@
       "key": "29cc0102e661ea3e",
       "asked": "2026-12-30T17:39:17.084Z",
       "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "UserId_value/me": {
+      "key": "169cdfa012f0990c",
+      "asked": "2026-12-30T20:27:43.954Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\n005HF000006Z2LF 15"
+    },
+    "UserId_value/other": {
+      "key": "3b4c374fe6f0ecc9",
+      "asked": "2026-12-30T20:27:43.954Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\n005HF000006djMn 15"
+    },
+    "UserId_value/readOnly": {
+      "key": "125bd217641cfff4",
+      "asked": "2026-12-30T20:27:43.954Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\n005HF000006djMo 15"
+    },
+    "UserId_text/me": {
+      "key": "5a42af1b7fbd1881",
+      "asked": "2026-12-30T20:27:43.954Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\n[005HF000006Z2LF]"
+    },
+    "UserId_text/other": {
+      "key": "bf344fad35ab332a",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\n[005HF000006djOP]"
+    },
+    "UserId_text/readOnly": {
+      "key": "f98cb23ec58e748c",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\n[005HF000006djOQ]"
+    },
+    "UserId_record_variable/me": {
+      "key": "34414bcdfb384729",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrunning user 005HF000006Z2LF"
+    },
+    "UserId_record_variable/other": {
+      "key": "f4e00fceec4549e0",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrunning user 005HF000006djOe"
+    },
+    "UserId_record_variable/readOnly": {
+      "key": "683224c1be266782",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrunning user 005HF000006djOm"
+    },
+    "UserId_created_field/me": {
+      "key": "b13545360277ac20",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrunning user 005HF000006Z2LF"
+    },
+    "UserId_created_field/other": {
+      "key": "965a25922c53a581",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrunning user 005HF000006djOn"
+    },
+    "UserId_created_field/readOnly": {
+      "key": "dcac2e75d14122f9",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrunning user 005HF000006djOo"
+    },
+    "UserId_record_field/me": {
+      "key": "bfe0ebfdd8b34d71",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "005HF000006Z2LF 005HF000006Z2LF\n005HF000006Z2LF 005HF000006Z2LF"
+    },
+    "UserId_record_field/other": {
+      "key": "ade8aa3887aa8be8",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "005HF000006djOp 005HF000006djOp\n005HF000006djOp 005HF000006djOp"
+    },
+    "UserId_record_field/readOnly": {
+      "key": "1cd20afb3f84b913",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "005HF000006djOR 005HF000006djOR\n005HF000006djOR 005HF000006djOR"
+    },
+    "UserId_found/me": {
+      "key": "c9a95cec4c4f08ec",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = User\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "UserId_found/other": {
+      "key": "d970d69cc8f7dbc2",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = hq\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "UserId_found/readOnly": {
+      "key": "36428074097844b1",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = hq\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "UserId_condition_EqualTo/me": {
+      "key": "70867034804cce3e",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "UserId_condition_EqualTo/other": {
+      "key": "6fe880b54df3317b",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "UserId_condition_EqualTo/readOnly": {
+      "key": "4723b470fb1b67d7",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "UserId_condition_IsNull/me": {
+      "key": "e105924aa7cb4eb4",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "UserId_condition_IsNull/other": {
+      "key": "051d8ae7d22fca61",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "UserId_condition_IsNull/readOnly": {
+      "key": "c26a8a0e639e5c01",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_admin/me": {
+      "key": "a6ad13033871e926",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_admin/other": {
+      "key": "0738da9dab89a18e",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_admin/readOnly": {
+      "key": "bfbeeb3d4f733d78",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_standard/me": {
+      "key": "8f5b12917eae4a83",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_standard/other": {
+      "key": "1379cdce2087e845",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_standard/readOnly": {
+      "key": "44c79ff9e71a51d2",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_case/me": {
+      "key": "2302acf09eba453c",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_case/other": {
+      "key": "847ae1c26c2fa7c3",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_case/readOnly": {
+      "key": "4b3ee924e8d7b8e4",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_contains/me": {
+      "key": "cb6e1456375b1e7a",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_contains/other": {
+      "key": "7b6d4d27a5b6b6ac",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_contains/readOnly": {
+      "key": "64994368c653e264",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_not/me": {
+      "key": "4fa0303502ce7f09",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_not/other": {
+      "key": "2bf4abc2b2a08be9",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_not/readOnly": {
+      "key": "91f7a976f2dee574",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_or/me": {
+      "key": "abb4bfeb946aa11d",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_or/other": {
+      "key": "1bbc87d65ed8a4f4",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_or/readOnly": {
+      "key": "bf3ff9f45b69a59f",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_id/me": {
+      "key": "864d00c8b8f82c21",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_id/other": {
+      "key": "7d10bc9e0756b25c",
+      "asked": "2026-12-30T20:27:48.390Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_id/readOnly": {
+      "key": "527ad49434901e78",
+      "asked": "2026-12-30T20:27:56.061Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Profile_check_record/me": {
+      "key": "23380427c74953e4",
+      "asked": "2026-12-30T20:27:56.061Z",
+      "said": "not"
+    },
+    "Profile_check_record/other": {
+      "key": "496edb11a08ff3b2",
+      "asked": "2026-12-30T20:27:56.061Z",
+      "said": "standard"
+    },
+    "Profile_check_record/readOnly": {
+      "key": "a3c3a452985aed52",
+      "asked": "2026-12-30T20:27:56.061Z",
+      "said": "not"
+    },
+    "P_owner_is_user/me": {
+      "key": "2b2e9aafcc7e9e58",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "no"
+    },
+    "P_owner_is_user/other": {
+      "key": "bc584625a8fd3dcc",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "no"
+    },
+    "P_owner_is_user/readOnly": {
+      "key": "fa408331ec013ed4",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "no"
+    },
+    "P_user_is_creator/me": {
+      "key": "4646a006b575c35d",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "no"
+    },
+    "P_user_is_creator/other": {
+      "key": "ba30dfafb3f81bc0",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "no"
+    },
+    "P_user_is_creator/readOnly": {
+      "key": "0fff6b28ec84d860",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "no"
+    },
+    "P_owner_not_user/me": {
+      "key": "d8155fc6e6a2cd6a",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "yes"
+    },
+    "P_owner_not_user/other": {
+      "key": "cca71e7dcb7e4584",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "yes"
+    },
+    "P_owner_not_user/readOnly": {
+      "key": "9a4197409303326c",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "yes"
+    },
+    "P_owner_formula/me": {
+      "key": "4d2aae96747b6492",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "no"
+    },
+    "P_owner_formula/other": {
+      "key": "e6770631b5cffa11",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "no"
+    },
+    "P_owner_formula/readOnly": {
+      "key": "75ae39e3a4360ba2",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "no"
+    },
+    "P_id_length/me": {
+      "key": "8c6e570c675e1854",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "refused": "field integrity exception: unknown (The scale of \"vOut\" can't be null.)"
+    },
+    "P_id_length/other": {
+      "key": "bce974c19d06d048",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "refused": "field integrity exception: unknown (The scale of \"vOut\" can't be null.)"
+    },
+    "P_id_length/marketing": {
+      "key": "2f46733abed8b79c",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "refused": "field integrity exception: unknown (The scale of \"vOut\" can't be null.)"
+    },
+    "P_id_text/me": {
+      "key": "bd5fcd70b9825e76",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\n<ME15>"
+    },
+    "P_id_text/other": {
+      "key": "8d86aaa308118130",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "threw System.QueryException: List has no rows for assignment to SObject"
+    },
+    "P_id_text/marketing": {
+      "key": "8038130d8739323c",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\n<ME15>"
+    },
+    "P_id_equals/me": {
+      "key": "0e61d905b974916d",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\ntrue"
+    },
+    "P_id_equals/other": {
+      "key": "e17e74116f3ca24e",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "threw System.QueryException: List has no rows for assignment to SObject"
+    },
+    "P_id_equals/marketing": {
+      "key": "ccdf19c2d30417a1",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\ntrue"
+    },
+    "P_name_text/me": {
+      "key": "861483f7f14fb6c6",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nSystem Administrator/20"
+    },
+    "P_name_text/other": {
+      "key": "898a9c636ab758fc",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "threw System.QueryException: List has no rows for assignment to SObject"
+    },
+    "P_name_text/marketing": {
+      "key": "65bb828b5fb2b150",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nMarketing User/14"
+    },
+    "P_name_begins/me": {
+      "key": "fe761f249b4701ad",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nfalse"
+    },
+    "P_name_begins/other": {
+      "key": "4a809da3de98b7a1",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "threw System.QueryException: List has no rows for assignment to SObject"
+    },
+    "P_name_begins/marketing": {
+      "key": "fa2547ef915b1dbb",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nfalse"
+    },
+    "P_name_is/me": {
+      "key": "038662816da9e4d1",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nfalse"
+    },
+    "P_name_is/other": {
+      "key": "cf0b928a7b4b8aa8",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "threw System.QueryException: List has no rows for assignment to SObject"
+    },
+    "P_name_is/marketing": {
+      "key": "76df8379524600e5",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\ntrue"
+    },
+    "P_found_by_owner/me": {
+      "key": "082b9a4e90627a03",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "vOut = hq P_found_by_owner\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "P_found_by_owner/other": {
+      "key": "07c38bb3f5c04425",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "threw System.QueryException: List has no rows for assignment to SObject"
+    },
+    "P_found_by_owner/marketing": {
+      "key": "909555e8bb237e9b",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "vOut = hq P_found_by_owner\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "P_found_then_compared/me": {
+      "key": "a577a8a833f7c9c2",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "vOut = false\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "P_found_then_compared/other": {
+      "key": "0a4611e214285afd",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "threw System.QueryException: List has no rows for assignment to SObject"
+    },
+    "P_found_then_compared/marketing": {
+      "key": "ca8c2bba4a67ed7b",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "vOut = false\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "P_task_variable/me": {
+      "key": "29c2907d86540753",
+      "asked": "2026-12-30T21:23:17.138Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrunning user 15"
+    },
+    "P_task_variable/other": {
+      "key": "8eded4bc7734b518",
+      "asked": "2026-12-30T21:23:37.308Z",
+      "said": "threw System.QueryException: List has no rows for assignment to SObject"
+    },
+    "P_task_variable/marketing": {
+      "key": "ba58f2455e861e2e",
+      "asked": "2026-12-30T21:23:37.308Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrunning user 15"
+    },
+    "P_updated_field/me": {
+      "key": "0a727ffa2b47a602",
+      "asked": "2026-12-30T21:23:37.308Z",
+      "said": "true 18"
+    },
+    "P_updated_field/other": {
+      "key": "4ea39d9ff3a21c47",
+      "asked": "2026-12-30T21:23:37.308Z",
+      "said": "threw System.QueryException: List has no rows for assignment to SObject"
+    },
+    "P_updated_field/marketing": {
+      "key": "6a2e36fd37bb933f",
+      "asked": "2026-12-30T21:23:37.308Z",
+      "said": "true 18"
     }
   }
 }

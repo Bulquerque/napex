@@ -49,7 +49,7 @@ export const mapValue = (entries: Record<string, Value>): Value => ref({ type: {
 
 const textOf = (value: Value) => (value === null ? 'null' : String((value as { v: unknown }).v));
 
-export const textsGiven = (f: FlowFormula): Value => string(JSON.stringify(Object.fromEntries(Object.entries(f.texts ?? {}).map(([name, text]) => [name, text()]))));
+export const textsGiven = (f: FlowFormula): Value => string(JSON.stringify(Object.fromEntries(Object.entries(f.held ?? {}).map(([name, h]) => [name, h.value() === null ? null : textOf(h.value())]))));
 
 export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHost> = {}, objects: SObjectDescribe[] = [widget]) {
   const saved: { statement: Statement; rows: ApexObject[] }[] = [];
@@ -58,17 +58,22 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
   const host: FlowHost = {
     loc: undefined as never,
     census: undefined,
-    save: (statement, rows) => void saved.push({ statement, rows }),
+    save: (statement, rows) => {
+      saved.push({ statement, rows });
+      return [];
+    },
     queryMany: (queries) => {
       queried.push([...queries]);
       return queries.map(() => []);
     },
     hasOrgWideAddress: () => false,
+    idsOf: () => [],
     evaluateFormula: () => null,
     clock: () => ({ date: null, datetime: null }),
     timeZone: () => 'GMT',
     userLocale: () => ({ locale: 'en_US', language: 'en_US' }),
     companyCurrency: () => 'USD',
+    userId: () => null,
     userRoleField: () => null,
     sobject: (name) => objects.find((d) => d.name.toLowerCase() === name.toLowerCase()),
     sobjectByKeyPrefix: (prefix) => objects.find((d) => d.keyPrefix === prefix),
@@ -77,13 +82,15 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
     logEmail: () => null,
     renderEmailTemplate: () => ({ subject: null, plainTextBody: null, htmlBody: null }),
     listOf: (_object, rows) => listValue(rows.map(ref)),
-    scalarList: (_type, items) => listValue(items),
+    typedList: (_type, items) => listValue(items),
     entriesOf: (map) => (map as { v: { native: [Value, Value][] } }).v.native,
     textOf,
     equals: (a, b) => textOf(a) === textOf(b),
     undoneIfItFails: (work) => work(),
     warn: (message) => void warnings.push(message),
     runningTest: () => false,
+    countDml: () => {},
+    countDmlRows: () => {},
     ...stated,
   };
   const runner = new FlowRunner(new Map(definitions.map((d) => [d.name.toLowerCase(), d])), () => host);

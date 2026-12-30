@@ -1,17 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { ApexException, findField, setField, sobjectOf, string, type ApexObject } from '@napex/apex-model';
+import { findField, setField, sobjectOf, string, type ApexObject } from '@napex/apex-model';
 import type { FlowHost } from '../running/host.ts';
-import { assign, fakeFlows, flow, literal, read, record, recordStart, reference, startAt, textsGiven, to, variable, widget } from '../running/fake-flow-host.ts';
+import { assign, fakeFlows, flow, literal, read, record, recordStart, reference, startAt, sobjectNamed, textsGiven, to, variable, widget } from '../running/fake-flow-host.ts';
 
 const ID = 'a01000000000001AAA';
 const WAS_FALSE = 'Value of class java.lang.Boolean is not a ValueType: STRING';
 
 const setId = (row: ApexObject) => setField(sobjectOf(row)!, findField(widget, 'Id')!, string(ID));
-const works = { save: (_: string, rows: ApexObject[]) => rows.forEach(setId) } as Partial<FlowHost>;
+const works: Partial<FlowHost> = { save: (_, rows) => (rows.forEach(setId), []) };
 const fails: Partial<FlowHost> = {
-  save: () => {
-    throw Object.assign(new ApexException('System.DmlException', 'refused'), { data: [{ index: 0, code: 'REQUIRED_FIELD_MISSING', message: 'refused' }] });
-  },
+  save: () => [{ index: 0, code: 'REQUIRED_FIELD_MISSING', message: 'refused' }],
 };
 
 const make = `<recordCreates><name>Make</name><object>Widget__c</object><storeOutputAutomatically>true</storeOutputAutomatically>${to('Use')}${to('Use', 'faultConnector')}</recordCreates>`;
@@ -47,7 +45,7 @@ describe('the element that created a record, read by its name', () => {
   it('goes into a field of the next record', () => {
     const child = `<recordCreates><name>Use</name><object>Widget__c</object><inputAssignments><field>Tag__c</field><value>${reference('Make')}</value></inputAssignments></recordCreates>`;
     const tags: unknown[] = [];
-    run(child, { save: (_, rows) => rows.forEach((row) => { tags.push(read(row, 'Tag__c')); setId(row); }) });
+    run(child, { save: (_, rows) => (rows.forEach((row) => { tags.push(read(row, 'Tag__c')); setId(row); }), []) });
     expect(tags).toEqual([null, ID]);
   });
 
@@ -72,5 +70,24 @@ describe('the element that created a record, read by its name', () => {
   it('is a Gap after the fault path in a flow that runs for a record', () => {
     const triggered = flow('Makes', make + vOut + assign('Use', 'vOut', reference('Make')) + recordStart('Make'));
     expect(() => fakeFlows([triggered], fails).save([record(widget)])).toThrow('flow Makes.Use: the record that Make failed to create, in a flow that runs for a record');
+  });
+});
+
+describe('the element that published a platform event, which holds no Id', () => {
+  const event = { ...sobjectNamed('Ping__e'), fields: sobjectNamed('Ping__e').fields.slice(1) };
+  const publish = (extra: string) => `<recordCreates><name>Make</name><object>Ping__e</object>${extra}${to('Use')}</recordCreates>`;
+  const published = (body: string, extra = '<storeOutputAutomatically>true</storeOutputAutomatically>') =>
+    fakeFlows([flow('Pings', publish(extra) + vOut + body + startAt('Make'))], {}, [event]);
+
+  it('runs when nothing reads it', () => {
+    expect(published(assign('Use', 'vOut', literal('sent'))).invoke()).toEqual({ vOut: 'sent' });
+  });
+
+  it('is a Gap where the flow reads it', () => {
+    expect(() => published(assign('Use', 'vOut', reference('Make'))).invoke()).toThrow('flow Pings.Use: the record that Make published as a platform event');
+  });
+
+  it('is a Gap where the flow assigns its Id', () => {
+    expect(() => published(assign('Use', 'vOut', literal('sent')), '<assignRecordIdToReference>vOut</assignRecordIdToReference>').invoke()).toThrow('flow Pings.Make: the Id of a published platform event');
   });
 });

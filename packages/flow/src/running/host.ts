@@ -4,13 +4,20 @@ import type { ApexObject, Census, FlowFormula, InvocableAction, LoggedEmail, Log
 
 export type Statement = 'insert' | 'update' | 'delete';
 
+export interface FailedRow {
+  index: number;
+  code: string;
+  message: string;
+}
+
 interface FlowSaving {
-  save(statement: Statement, rows: ApexObject[]): void;
+  save(statement: Statement, rows: ApexObject[]): FailedRow[];
 }
 
 interface FlowQuerying {
   queryMany(queries: readonly Query[]): ApexObject[][];
   hasOrgWideAddress(address: string): boolean;
+  idsOf(object: string): string[];
 }
 
 interface FlowFormulas {
@@ -19,6 +26,7 @@ interface FlowFormulas {
   timeZone(): string;
   userLocale(): { locale: string; language: string };
   companyCurrency(): string;
+  userId(): Value;
   userRoleField(field: string): Value;
 }
 
@@ -32,7 +40,9 @@ export interface FlowHost extends FlowSaving, FlowQuerying, FlowFormulas {
   logEmail(mail: LoggedEmail): LogRefusal | null;
   renderEmailTemplate(templateId: string, whoId: string | null, whatId: string | null): RenderedEmail;
   listOf(object: string, rows: ApexObject[]): Value;
-  scalarList(type: 'String' | 'Date' | 'Datetime' | 'Boolean', items: Value[]): Value;
+  typedList(type: string, items: Value[]): Value;
+  countDml(rows: number): void;
+  countDmlRows(rows: number): void;
   entriesOf(map: Value): [Value, Value][];
   textOf(value: Value): string;
   equals(a: Value, b: Value): boolean;

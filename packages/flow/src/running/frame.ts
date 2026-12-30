@@ -14,13 +14,14 @@ import { startVariables } from './variable-start.ts';
 export interface FrameStart {
   record?: ApexObject;
   prior?: ApexObject;
+  savedBeside?: Frame['savedBeside'];
   recordWritable?: boolean;
   recordIsCopy?: boolean;
   onEvent?: true;
 }
 
 export function newFrame(host: FlowHost, flow: CompiledFlow, start: FrameStart = {}, inputs?: ReadonlyMap<string, Value>): Frame {
-  const frame: Frame = { host, flow, slots: new Array(flow.slots).fill(null), record: start.record, prior: start.prior, recordWritable: start.recordWritable ?? false, recordIsCopy: start.recordIsCopy ?? false, ...(start.onEvent && { onEvent: true as const }) };
+  const frame: Frame = { host, flow, slots: new Array(flow.slots).fill(null), record: start.record, prior: start.prior, recordWritable: start.recordWritable ?? false, recordIsCopy: start.recordIsCopy ?? false, ...(start.savedBeside && { savedBeside: start.savedBeside }), ...(start.onEvent && { onEvent: true as const }) };
   startVariables(frame, inputs);
   return frame;
 }
@@ -44,8 +45,9 @@ const inLowerCase = (v: FlowVariable): string => v.name.toLowerCase();
 const asReadByApex = (v: Value): Value => (v?.t === 'Decimal' ? decimal(doubleForm(v.v)) : v);
 
 function handedOut(frame: Frame, v: FlowVariable, value: Value): Value {
+  if (v.isCollection && v.objectType && value !== null) return frame.host.typedList(v.objectType, [...itemsOf(value)]);
   if (v.dataType !== 'String') return withoutText(value);
-  return v.isCollection && value !== null ? frame.host.scalarList('String', itemsOf(value).map(asString)) : asString(value);
+  return v.isCollection && value !== null ? frame.host.typedList('String', itemsOf(value).map(asString)) : asString(value);
 }
 
 export const declaredOutputs = (frame: Frame): Map<string, Value> => outputsBy(frame, (v) => v.name, asReadByApex);

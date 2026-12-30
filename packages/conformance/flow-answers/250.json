@@ -1,10 +1,6 @@
 {
   "open": {
-    "Write_item/two": "differs",
-    "Write_item_and_read/two": "differs",
-    "Write_item_add_back/two": "gap",
-    "Write_item_add_back/empty": "differs",
-    "Write_item_add_back/nothing": "differs"
+    "Prove_parent/two": "gap"
   },
   "answers": {
     "Write_item/two": {
@@ -51,6 +47,101 @@
       "key": "ccde882bdcd3b6d4",
       "asked": "2026-12-30T17:38:47.047Z",
       "said": "vRows = []\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_write_then_update/two": {
+      "key": "f07911b7afca7919",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vOut = \nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_write_add_then_update/two": {
+      "key": "9a4d706e9745b3b1",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq1 hq looped\nhq2 hq looped\nhq3 other null"
+    },
+    "Write_read_again/two": {
+      "key": "17b5adb5237fb1fd",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOut = changedchangedba\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nsame list false, same first true"
+    },
+    "Write_read_again/empty": {
+      "key": "ca34c95a94bb4586",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vRows = []\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0"
+    },
+    "Write_read_again/nothing": {
+      "key": "31636961e4454e65",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vRows = null\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Contact_write/given": {
+      "key": "bbbf2e7b4aedc5a8",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vRows = [{\"LastName\":\"a\",\"Department\":\"old\"},{\"LastName\":\"b\"}]\nvOut = setset\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller [{\"LastName\":\"a\",\"Department\":\"old\"},{\"LastName\":\"b\"}]"
+    },
+    "Contact_write/lateAdd": {
+      "key": "03d90361e5b6d996",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "[{\"LastName\":\"edited\"},{\"LastName\":\"late\"}]\nsetset\ncaller [{\"LastName\":\"edited\"},{\"LastName\":\"late\"}]"
+    },
+    "Prove_count/two": {
+      "key": "41a5bc24db9938af",
+      "asked": "2026-12-30T20:59:29.461Z",
+      "said": "vRows = [{\"LastName\":\"u\",\"Company\":\"c\",\"NumberOfEmployees\":5},{\"LastName\":\"w\",\"Company\":\"c\"}]\nvNew = [{\"LastName\":\"w\",\"Company\":\"c\",\"NumberOfEmployees\":5},{\"LastName\":\"u\",\"Company\":\"c\",\"NumberOfEmployees\":10}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller [{\"LastName\":\"u\",\"Company\":\"c\",\"NumberOfEmployees\":5},{\"LastName\":\"w\",\"Company\":\"c\"}]\n2 apex"
+    },
+    "Prove_handed_on/two": {
+      "key": "5f9da74af4965e34",
+      "asked": "2026-12-30T20:59:29.461Z",
+      "said": "vRows = [{\"LastName\":\"m\",\"Title\":\"t1\"},{\"LastName\":\"n\",\"Title\":\"t2\"}]\nvKept = {\"LastName\":\"n\",\"Title\":\"first\"}\nvOut = firstfirstsecondfirstfirstsecond\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller m/t1 n/t2"
+    },
+    "Prove_own_list/two": {
+      "key": "656b8527891ed31a",
+      "asked": "2026-12-30T20:59:29.461Z",
+      "said": "vRows = [{\"LastName\":\"m\",\"Title\":\"t1\"},{\"LastName\":\"n\",\"Title\":\"t2\"}]\nvNew = [{\"LastName\":\"m\",\"Title\":\"t1\"},{\"LastName\":\"n\",\"Title\":\"t2\"}]\nvOut = t1t2\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller m/t1 n/t2"
+    },
+    "Prove_parent/two": {
+      "key": "3dea2f0dbc14ae92",
+      "asked": "2026-12-30T20:59:29.461Z",
+      "said": "vOut = parnewparnewpars1pars2\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller s1s2"
+    },
+    "Prove_update_item/two": {
+      "key": "23352d547399d9f8",
+      "asked": "2026-12-30T20:59:29.461Z",
+      "said": "vOut = donet1t2\nlimits: queries 1, query rows 2, dml 2, dml rows 2\nm one null\nn one null"
+    },
+    "Prove_update_item_then_list/two": {
+      "key": "a21f769c36edfc92",
+      "asked": "2026-12-30T20:59:29.461Z",
+      "said": "limits: queries 1, query rows 2, dml 3, dml rows 4\nm t1 null\nn t2 null"
+    },
+    "Prove_var_write/two": {
+      "key": "be281b4f180f6ec0",
+      "asked": "2026-12-30T20:59:29.461Z",
+      "said": "vCur = {\"LastName\":\"n\",\"Title\":\"w\"}\nvOut = t1wt2w\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfirst false\ncaller m/t1 n/t2"
+    },
+    "Prove_var_first_written/two": {
+      "key": "038dcd5075692f3b",
+      "asked": "2026-12-30T20:59:29.461Z",
+      "said": "vCur = {\"LastName\":\"m\",\"Title\":\"w\"}\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfirst false\ncaller m/t1 n/t2"
+    },
+    "Prove_var_left_early/two": {
+      "key": "d31ffa78ee8b757d",
+      "asked": "2026-12-30T20:59:29.461Z",
+      "said": "vCur = {\"LastName\":\"m\",\"Title\":\"t1\"}\nvOut = t1.\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfirst true\ncaller m/t1 n/t2"
+    },
+    "Prove_var_and_name/two": {
+      "key": "13d9e1371f8f9492",
+      "asked": "2026-12-30T20:59:29.460Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"L.Title\".)"
+    },
+    "Prove_var_given/two": {
+      "key": "139fe66c3dbf8aa4",
+      "asked": "2026-12-30T20:59:29.461Z",
+      "said": "vCur = {\"LastName\":\"z\"}\nvOut = t1t2\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfirst false\ncaller m/t1 n/t2"
+    },
+    "Prove_types/untyped": {
+      "key": "0d1e9004cfc0f1d7",
+      "asked": "2026-12-30T20:59:29.461Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsame false\nthrew System.TypeException: Collection store exception adding Account to List<Contact>\ncaller 1 null"
     }
   }
 }

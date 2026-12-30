@@ -12,18 +12,10 @@
     "BeforeSave_custom/no": "gap",
     "BeforeSave_custom/maybe": "gap",
     "BeforeSave_custom/nothing": "gap",
-    "AfterSave_one/yes": "gap",
-    "AfterSave_one/no": "gap",
-    "AfterSave_one/maybe": "gap",
-    "AfterSave_one/nothing": "gap",
-    "AfterSave_or/yes": "gap",
-    "AfterSave_or/no": "gap",
-    "AfterSave_or/maybe": "gap",
-    "AfterSave_or/nothing": "gap",
-    "AfterSave_custom/yes": "gap",
-    "AfterSave_custom/no": "gap",
-    "AfterSave_custom/maybe": "gap",
-    "AfterSave_custom/nothing": "gap"
+    "Prove_Stale/bare": "gap",
+    "Prove_Stale/preset": "gap",
+    "Prove_Twice/bare": "gap",
+    "Prove_Twice/two": "gap"
   },
   "answers": {
     "BeforeSave_one/yes": {
@@ -145,6 +137,411 @@
       "key": "29496b329cc5fa7b",
       "asked": "2026-12-30T17:39:38.424Z",
       "said": "[{\"LastName\":\"x\",\"Id\":\"0039O000048HMANQA4\"}]"
+    },
+    "Own_isNull/yes": {
+      "key": "83adc5ce6219a9f7",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 1, rows 1\nk0 yes null null"
+    },
+    "Own_isNull/no": {
+      "key": "4cb4f5f9f1f4f55c",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 1\nk0 no null null"
+    },
+    "Own_isNull/nothing": {
+      "key": "acb7797694b53bd8",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 null null updated"
+    },
+    "Own_isNull/mixed": {
+      "key": "bcaf469078ef06d2",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 4\nk0 yes null null\nk1 no null null\nk2 null null updated"
+    },
+    "Own_isNull/otherCase": {
+      "key": "ae5e96592c7dc031",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 1\nk0 YES null null"
+    },
+    "Own_isNull/none": {
+      "key": "6bf33c344a7727a7",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 2\nk0 yes d null\nk1 yes d null"
+    },
+    "Own_notNull/yes": {
+      "key": "78b0e721b1c9ff04",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 yes null updated"
+    },
+    "Own_notNull/no": {
+      "key": "064776e5063c0aba",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 no null updated"
+    },
+    "Own_notNull/nothing": {
+      "key": "83ea9cf5837d8756",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 1\nk0 null null null"
+    },
+    "Own_notNull/mixed": {
+      "key": "8684443375d597a3",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 5\nk0 yes null updated\nk1 no null updated\nk2 null null null"
+    },
+    "Own_notNull/otherCase": {
+      "key": "c93499470173b4cb",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 YES null updated"
+    },
+    "Own_notNull/none": {
+      "key": "297e2dcceecad9c6",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 4\nk0 yes d updated\nk1 yes d updated"
+    },
+    "Own_notEqual/yes": {
+      "key": "8d179e92fc92c279",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 1\nk0 yes null null"
+    },
+    "Own_notEqual/no": {
+      "key": "b96c9a5bb4f1412e",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 no null updated"
+    },
+    "Own_notEqual/nothing": {
+      "key": "7febfd0ad25d8703",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 null null updated"
+    },
+    "Own_notEqual/mixed": {
+      "key": "41e7bae119f3bfe6",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 5\nk0 yes null null\nk1 no null updated\nk2 null null updated"
+    },
+    "Own_notEqual/otherCase": {
+      "key": "3e42245dd94c2486",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 1\nk0 YES null null"
+    },
+    "Own_notEqual/none": {
+      "key": "e707f34a34706aad",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 2\nk0 yes d null\nk1 yes d null"
+    },
+    "Own_notEmpty/yes": {
+      "key": "ab4f19e0f8dbfe4a",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 yes null updated"
+    },
+    "Own_notEmpty/no": {
+      "key": "608448ba79fa2023",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 no null updated"
+    },
+    "Own_notEmpty/nothing": {
+      "key": "c2de8c39b1eb87bd",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 null null updated"
+    },
+    "Own_notEmpty/mixed": {
+      "key": "29e1f9ea447d7675",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 6\nk0 yes null updated\nk1 no null updated\nk2 null null updated"
+    },
+    "Own_notEmpty/otherCase": {
+      "key": "871fa7ec504826e4",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 YES null updated"
+    },
+    "Own_notEmpty/none": {
+      "key": "de109ad9a659f62d",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 4\nk0 yes d updated\nk1 yes d updated"
+    },
+    "Own_both/yes": {
+      "key": "c4367bce4f178685",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 yes null updated"
+    },
+    "Own_both/no": {
+      "key": "46e14ec22dd48d64",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 1\nk0 no null null"
+    },
+    "Own_both/nothing": {
+      "key": "820272d21ca18fe9",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 1\nk0 null null null"
+    },
+    "Own_both/mixed": {
+      "key": "d369bbb9235e818f",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 4\nk0 yes null updated\nk1 no null null\nk2 null null null"
+    },
+    "Own_both/otherCase": {
+      "key": "ba32bf9deb6e3b1e",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 YES null updated"
+    },
+    "Own_both/none": {
+      "key": "9f001e3d9edf04a8",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 4\nk0 yes d updated\nk1 yes d updated"
+    },
+    "Own_prior/yes": {
+      "key": "05373a65af645c89",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 yes null updated"
+    },
+    "Own_prior/no": {
+      "key": "918825f8b1a58bf5",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 1\nk0 no null null"
+    },
+    "Own_prior/nothing": {
+      "key": "e47df6521b55026f",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 null null updated"
+    },
+    "Own_prior/mixed": {
+      "key": "a44895f27638ab1f",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 5\nk0 yes null updated\nk1 no null null\nk2 null null updated"
+    },
+    "Own_prior/otherCase": {
+      "key": "ad7b29b95a2adb14",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nk0 YES null updated"
+    },
+    "Own_prior/none": {
+      "key": "46e1e294b4c2115d",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 2\nk0 yes d null\nk1 yes d null"
+    },
+    "Deleted_ticked/holds": {
+      "key": "c23e7fc90897e6bb",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 2\nboss gone true\nother old false\nleft 0"
+    },
+    "Deleted_ticked/fails": {
+      "key": "614efc53e8695ef6",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 1\nboss old true\nother old false\nleft 0"
+    },
+    "Deleted_ticked/empty": {
+      "key": "582af6f0a27f902c",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 1, rows 1\nboss old true\nother old false\nleft 0"
+    },
+    "Deleted_ticked/mixed": {
+      "key": "7724c153ab0b62c8",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 4\nboss gone true\nother old false\nleft 0"
+    },
+    "Deleted_ticked/sameParent": {
+      "key": "4385d4340fd34b5d",
+      "asked": "2026-12-30T20:29:15.795Z",
+      "said": "dml 2, rows 3\nboss gone true\nother old false\nleft 0"
+    },
+    "Deleted_ticked_bare/holds": {
+      "key": "3eb49d82f7d7f237",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Deleted_ticked_bare/fails": {
+      "key": "028c1b8895688ac3",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Deleted_ticked_bare/empty": {
+      "key": "e2b6f9132a90439b",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Deleted_ticked_bare/mixed": {
+      "key": "3951883614ea1d11",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Deleted_ticked_bare/sameParent": {
+      "key": "16bb8f8d401a3223",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Deleted_unticked/holds": {
+      "key": "dcd1ff4c2bb05add",
+      "asked": "2026-12-30T20:29:24.903Z",
+      "said": "dml 1, rows 1\nboss old true\nother old false\nleft 0"
+    },
+    "Deleted_unticked/fails": {
+      "key": "335e134d4ef13f0f",
+      "asked": "2026-12-30T20:29:24.903Z",
+      "said": "dml 2, rows 2\nboss old true\nother gone false\nleft 0"
+    },
+    "Deleted_unticked/empty": {
+      "key": "9633f4197dde8098",
+      "asked": "2026-12-30T20:29:24.903Z",
+      "said": "dml 1, rows 1\nboss old true\nother old false\nleft 0"
+    },
+    "Deleted_unticked/mixed": {
+      "key": "11214ed6b42c8e7c",
+      "asked": "2026-12-30T20:29:24.903Z",
+      "said": "dml 2, rows 4\nboss old true\nother gone false\nleft 0"
+    },
+    "Deleted_unticked/sameParent": {
+      "key": "4f898912359fc4b3",
+      "asked": "2026-12-30T20:29:24.903Z",
+      "said": "dml 1, rows 2\nboss old true\nother old false\nleft 0"
+    },
+    "Deleted_unticked_bare/holds": {
+      "key": "057ebf299cfd5224",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Deleted_unticked_bare/fails": {
+      "key": "3c20ddd4c31b4d67",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Deleted_unticked_bare/empty": {
+      "key": "b2573af13752ddd1",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Deleted_unticked_bare/mixed": {
+      "key": "adf6f72a93f97a02",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Deleted_unticked_bare/sameParent": {
+      "key": "8019f5270a27fdf7",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Master/holds": {
+      "key": "980c739ca100269f",
+      "asked": "2026-12-30T20:29:24.903Z",
+      "said": "dml 2, rows 2\ngone"
+    },
+    "Master/fails": {
+      "key": "437519b21dec87c2",
+      "asked": "2026-12-30T20:29:24.903Z",
+      "said": "dml 1, rows 1\nstandard"
+    },
+    "Prove_Looked/differs": {
+      "key": "d48cc7adc12028cb",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nx North null null"
+    },
+    "Prove_Looked/otherCase": {
+      "key": "cd5b2c053e88213e",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 1\nx NORTH null null"
+    },
+    "Prove_Looked/bare": {
+      "key": "e5229d0089593f63",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nx North null null"
+    },
+    "Prove_Looked/emptySource": {
+      "key": "e9453faf7f8849c7",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nx null null null"
+    },
+    "Prove_Looked/notFound": {
+      "key": "bc883386701e34b1",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nx null null null"
+    },
+    "Prove_Looked/bothEmpty": {
+      "key": "b1d9ed7c5805d06e",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 1\nx null null null"
+    },
+    "Prove_Looked/updated": {
+      "key": "256235a301974146",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nx North null null"
+    },
+    "Prove_Parent_value/bare": {
+      "key": "68a50382281bbbef",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 3\nx North null hq acme"
+    },
+    "Prove_Parent_value/preset": {
+      "key": "d7ed619a9fb69991",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 1\nx mine null here"
+    },
+    "Prove_Parent_value/noAccount": {
+      "key": "7f77e8dc7a29a642",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 3\nx null null null"
+    },
+    "Prove_Parent_value/three": {
+      "key": "20fabeb3133cbeed",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 3\nk0 North null hq acme\nk1 mine null hq acme\nk2 mine null here"
+    },
+    "Prove_Stale/bare": {
+      "key": "1968a48ff8f85004",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 2\nx first null null"
+    },
+    "Prove_Stale/preset": {
+      "key": "0f4ead474770c717",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 2\nx first null null"
+    },
+    "Prove_Twice/bare": {
+      "key": "23bb21f02732a724",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 2\nx a null null"
+    },
+    "Prove_Twice/two": {
+      "key": "e8492ef874de687d",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 2\nk0 a null null\nk1 a null null"
+    },
+    "Prove_Quiet/holds": {
+      "key": "401c7b95df80a676",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nloud old\nquiet Hq_176_Prove_Quiet"
+    },
+    "Prove_Quiet/fails": {
+      "key": "1318692913502a00",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 1\nloud old\nquiet old"
+    },
+    "Prove_Quiet/none": {
+      "key": "1af1610c314e0ee8",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 1\nloud old\nquiet old"
+    },
+    "Prove_Quiet/mixed": {
+      "key": "e7de69c1867bb40f",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nloud old\nquiet Hq_176_Prove_Quiet"
+    },
+    "Prove_Loud/holds": {
+      "key": "0a07ee998ce5147c",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 1\nloud old\nquiet old"
+    },
+    "Prove_Loud/fails": {
+      "key": "01dc6229914db94f",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nloud Hq_176_Prove_Loud\nquiet old"
+    },
+    "Prove_Loud/none": {
+      "key": "70efdd46f1669ea0",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 1\nloud old\nquiet old"
+    },
+    "Prove_Loud/mixed": {
+      "key": "c6b69a0affa7370a",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nloud Hq_176_Prove_Loud\nquiet old"
     }
   }
 }

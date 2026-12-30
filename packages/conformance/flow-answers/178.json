@@ -1,53 +1,5 @@
 {
   "open": {
-    "vDay_EqualTo_date/before": "gap",
-    "vDay_EqualTo_date/same": "gap",
-    "vDay_EqualTo_date/later": "gap",
-    "vDay_NotEqualTo_date/before": "gap",
-    "vDay_NotEqualTo_date/same": "gap",
-    "vDay_NotEqualTo_date/later": "gap",
-    "vDay_GreaterThan_date/before": "gap",
-    "vDay_GreaterThan_date/same": "gap",
-    "vDay_GreaterThan_date/later": "gap",
-    "vDay_GreaterThan_date/rightNull": "differs",
-    "vDay_LessThan_date/before": "gap",
-    "vDay_LessThan_date/same": "gap",
-    "vDay_LessThan_date/later": "gap",
-    "vDay_LessThan_date/leftNull": "differs",
-    "vDay_GreaterThanOrEqualTo_date/before": "gap",
-    "vDay_GreaterThanOrEqualTo_date/same": "gap",
-    "vDay_GreaterThanOrEqualTo_date/later": "gap",
-    "vDay_GreaterThanOrEqualTo_date/rightNull": "differs",
-    "vDay_GreaterThanOrEqualTo_date/bothNull": "differs",
-    "vDay_LessThanOrEqualTo_date/before": "gap",
-    "vDay_LessThanOrEqualTo_date/same": "gap",
-    "vDay_LessThanOrEqualTo_date/later": "gap",
-    "vDay_LessThanOrEqualTo_date/leftNull": "differs",
-    "vDay_LessThanOrEqualTo_date/bothNull": "differs",
-    "vDay_EqualTo_datetime/before": "gap",
-    "vDay_EqualTo_datetime/same": "gap",
-    "vDay_EqualTo_datetime/later": "gap",
-    "vDay_NotEqualTo_datetime/before": "gap",
-    "vDay_NotEqualTo_datetime/same": "gap",
-    "vDay_NotEqualTo_datetime/later": "gap",
-    "vDay_GreaterThan_datetime/before": "gap",
-    "vDay_GreaterThan_datetime/same": "gap",
-    "vDay_GreaterThan_datetime/later": "gap",
-    "vDay_GreaterThan_datetime/rightNull": "differs",
-    "vDay_LessThan_datetime/before": "gap",
-    "vDay_LessThan_datetime/same": "gap",
-    "vDay_LessThan_datetime/later": "gap",
-    "vDay_LessThan_datetime/leftNull": "differs",
-    "vDay_GreaterThanOrEqualTo_datetime/before": "gap",
-    "vDay_GreaterThanOrEqualTo_datetime/same": "gap",
-    "vDay_GreaterThanOrEqualTo_datetime/later": "gap",
-    "vDay_GreaterThanOrEqualTo_datetime/rightNull": "differs",
-    "vDay_GreaterThanOrEqualTo_datetime/bothNull": "differs",
-    "vDay_LessThanOrEqualTo_datetime/before": "gap",
-    "vDay_LessThanOrEqualTo_datetime/same": "gap",
-    "vDay_LessThanOrEqualTo_datetime/later": "gap",
-    "vDay_LessThanOrEqualTo_datetime/leftNull": "differs",
-    "vDay_LessThanOrEqualTo_datetime/bothNull": "differs",
     "vDay_EqualTo_dateLit/before": "gap",
     "vDay_EqualTo_dateLit/same": "gap",
     "vDay_EqualTo_dateLit/later": "gap",
@@ -120,82 +72,6 @@
     "vDay_LessThanOrEqualTo_datetimeLit/leftNull": "gap",
     "vDay_LessThanOrEqualTo_datetimeLit/rightNull": "gap",
     "vDay_LessThanOrEqualTo_datetimeLit/bothNull": "gap",
-    "vDay_EqualTo_today/before": "gap",
-    "vDay_EqualTo_today/today": "gap",
-    "vDay_NotEqualTo_today/before": "gap",
-    "vDay_NotEqualTo_today/today": "gap",
-    "vDay_GreaterThan_today/before": "gap",
-    "vDay_GreaterThan_today/today": "gap",
-    "vDay_LessThan_today/before": "gap",
-    "vDay_LessThan_today/today": "gap",
-    "vDay_LessThan_today/nothing": "differs",
-    "vDay_GreaterThanOrEqualTo_today/before": "gap",
-    "vDay_GreaterThanOrEqualTo_today/today": "gap",
-    "vDay_LessThanOrEqualTo_today/before": "gap",
-    "vDay_LessThanOrEqualTo_today/today": "gap",
-    "vDay_LessThanOrEqualTo_today/nothing": "differs",
-    "vDay_EqualTo_now/before": "gap",
-    "vDay_EqualTo_now/today": "gap",
-    "vDay_NotEqualTo_now/before": "gap",
-    "vDay_NotEqualTo_now/today": "gap",
-    "vDay_GreaterThan_now/before": "gap",
-    "vDay_GreaterThan_now/today": "gap",
-    "vDay_LessThan_now/before": "gap",
-    "vDay_LessThan_now/today": "gap",
-    "vDay_LessThan_now/nothing": "differs",
-    "vDay_GreaterThanOrEqualTo_now/before": "gap",
-    "vDay_GreaterThanOrEqualTo_now/today": "gap",
-    "vDay_LessThanOrEqualTo_now/before": "gap",
-    "vDay_LessThanOrEqualTo_now/today": "gap",
-    "vDay_LessThanOrEqualTo_now/nothing": "differs",
-    "vAt_EqualTo_date/before": "gap",
-    "vAt_EqualTo_date/same": "gap",
-    "vAt_EqualTo_date/later": "gap",
-    "vAt_NotEqualTo_date/before": "gap",
-    "vAt_NotEqualTo_date/same": "gap",
-    "vAt_NotEqualTo_date/later": "gap",
-    "vAt_GreaterThan_date/before": "gap",
-    "vAt_GreaterThan_date/same": "gap",
-    "vAt_GreaterThan_date/later": "gap",
-    "vAt_GreaterThan_date/rightNull": "differs",
-    "vAt_LessThan_date/before": "gap",
-    "vAt_LessThan_date/same": "gap",
-    "vAt_LessThan_date/later": "gap",
-    "vAt_LessThan_date/leftNull": "differs",
-    "vAt_GreaterThanOrEqualTo_date/before": "gap",
-    "vAt_GreaterThanOrEqualTo_date/same": "gap",
-    "vAt_GreaterThanOrEqualTo_date/later": "gap",
-    "vAt_GreaterThanOrEqualTo_date/rightNull": "differs",
-    "vAt_GreaterThanOrEqualTo_date/bothNull": "differs",
-    "vAt_LessThanOrEqualTo_date/before": "gap",
-    "vAt_LessThanOrEqualTo_date/same": "gap",
-    "vAt_LessThanOrEqualTo_date/later": "gap",
-    "vAt_LessThanOrEqualTo_date/leftNull": "differs",
-    "vAt_LessThanOrEqualTo_date/bothNull": "differs",
-    "vAt_EqualTo_datetime/before": "gap",
-    "vAt_EqualTo_datetime/same": "gap",
-    "vAt_EqualTo_datetime/later": "gap",
-    "vAt_NotEqualTo_datetime/before": "gap",
-    "vAt_NotEqualTo_datetime/same": "gap",
-    "vAt_NotEqualTo_datetime/later": "gap",
-    "vAt_GreaterThan_datetime/before": "gap",
-    "vAt_GreaterThan_datetime/same": "gap",
-    "vAt_GreaterThan_datetime/later": "gap",
-    "vAt_GreaterThan_datetime/rightNull": "differs",
-    "vAt_LessThan_datetime/before": "gap",
-    "vAt_LessThan_datetime/same": "gap",
-    "vAt_LessThan_datetime/later": "gap",
-    "vAt_LessThan_datetime/leftNull": "differs",
-    "vAt_GreaterThanOrEqualTo_datetime/before": "gap",
-    "vAt_GreaterThanOrEqualTo_datetime/same": "gap",
-    "vAt_GreaterThanOrEqualTo_datetime/later": "gap",
-    "vAt_GreaterThanOrEqualTo_datetime/rightNull": "differs",
-    "vAt_GreaterThanOrEqualTo_datetime/bothNull": "differs",
-    "vAt_LessThanOrEqualTo_datetime/before": "gap",
-    "vAt_LessThanOrEqualTo_datetime/same": "gap",
-    "vAt_LessThanOrEqualTo_datetime/later": "gap",
-    "vAt_LessThanOrEqualTo_datetime/leftNull": "differs",
-    "vAt_LessThanOrEqualTo_datetime/bothNull": "differs",
     "vAt_EqualTo_dateLit/before": "gap",
     "vAt_EqualTo_dateLit/same": "gap",
     "vAt_EqualTo_dateLit/later": "gap",
@@ -268,38 +144,6 @@
     "vAt_LessThanOrEqualTo_datetimeLit/leftNull": "gap",
     "vAt_LessThanOrEqualTo_datetimeLit/rightNull": "gap",
     "vAt_LessThanOrEqualTo_datetimeLit/bothNull": "gap",
-    "vAt_EqualTo_today/before": "gap",
-    "vAt_EqualTo_today/today": "gap",
-    "vAt_NotEqualTo_today/before": "gap",
-    "vAt_NotEqualTo_today/today": "gap",
-    "vAt_GreaterThan_today/before": "gap",
-    "vAt_GreaterThan_today/today": "gap",
-    "vAt_LessThan_today/before": "gap",
-    "vAt_LessThan_today/today": "gap",
-    "vAt_LessThan_today/nothing": "differs",
-    "vAt_GreaterThanOrEqualTo_today/before": "gap",
-    "vAt_GreaterThanOrEqualTo_today/today": "gap",
-    "vAt_LessThanOrEqualTo_today/before": "gap",
-    "vAt_LessThanOrEqualTo_today/today": "gap",
-    "vAt_LessThanOrEqualTo_today/nothing": "differs",
-    "vAt_EqualTo_now/before": "gap",
-    "vAt_EqualTo_now/today": "gap",
-    "vAt_NotEqualTo_now/before": "gap",
-    "vAt_NotEqualTo_now/today": "gap",
-    "vAt_GreaterThan_now/before": "gap",
-    "vAt_GreaterThan_now/today": "gap",
-    "vAt_LessThan_now/before": "gap",
-    "vAt_LessThan_now/today": "gap",
-    "vAt_LessThan_now/nothing": "differs",
-    "vAt_GreaterThanOrEqualTo_now/before": "gap",
-    "vAt_GreaterThanOrEqualTo_now/today": "gap",
-    "vAt_LessThanOrEqualTo_now/before": "gap",
-    "vAt_LessThanOrEqualTo_now/today": "gap",
-    "vAt_LessThanOrEqualTo_now/nothing": "differs",
-    "vDay_IsBlank_true/filled": "gap",
-    "vDay_IsBlank_false/filled": "gap",
-    "vAt_IsBlank_true/filled": "gap",
-    "vAt_IsBlank_false/filled": "gap",
     "Entry_EqualTo/before": "gap",
     "Entry_EqualTo/same": "gap",
     "Entry_EqualTo/after": "gap",
@@ -323,7 +167,11 @@
     "Entry_LessThanOrEqualTo/before": "gap",
     "Entry_LessThanOrEqualTo/same": "gap",
     "Entry_LessThanOrEqualTo/after": "gap",
-    "Entry_LessThanOrEqualTo/nothing": "gap"
+    "Entry_LessThanOrEqualTo/nothing": "gap",
+    "Formula_date/past": "gap",
+    "Formula_date/edge": "gap",
+    "Formula_date/future": "gap",
+    "Formula_date/nothing": "gap"
   },
   "answers": {
     "vDay_EqualTo_date/before": {
@@ -2385,6 +2233,1276 @@
       "key": "63e0585774a1d26c",
       "asked": "2026-12-30T17:37:56.751Z",
       "said": "ran = yes"
+    },
+    "Prior_NotEqualTo_now_left_Update/later": {
+      "key": "b5a937e77a78a86d",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_now_left_Update/earlier": {
+      "key": "3f6be1a2595d00af",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_now_left_Update/same": {
+      "key": "2843a9658b31e467",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "no"
+    },
+    "Prior_NotEqualTo_now_left_Update/toNull": {
+      "key": "eb1c7daf00c02646",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_now_left_Update/fromNull": {
+      "key": "9bf9f9534df864d2",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_now_left_Update/bothNull": {
+      "key": "26616fb7e567d046",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "no"
+    },
+    "Prior_NotEqualTo_now_left_Update/inserted": {
+      "key": "806acc38ed054696",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": ""
+    },
+    "Prior_NotEqualTo_now_left_Update/several": {
+      "key": "e1244cc43d73e1b0",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes\nno\nno"
+    },
+    "Prior_NotEqualTo_now_left_CreateAndUpdate/later": {
+      "key": "f2c331992c653177",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_now_left_CreateAndUpdate/earlier": {
+      "key": "fcc822462bc5f42a",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_now_left_CreateAndUpdate/same": {
+      "key": "982cc58d48e92e86",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "no"
+    },
+    "Prior_NotEqualTo_now_left_CreateAndUpdate/toNull": {
+      "key": "1f95ec1dba170fa7",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_now_left_CreateAndUpdate/fromNull": {
+      "key": "5f9445bd6ecd4c0e",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_now_left_CreateAndUpdate/bothNull": {
+      "key": "f37d415f6443a649",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "no"
+    },
+    "Prior_NotEqualTo_now_left_CreateAndUpdate/inserted": {
+      "key": "f93ce131f15c0c0d",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes\nno"
+    },
+    "Prior_NotEqualTo_now_left_CreateAndUpdate/several": {
+      "key": "a151fe8fc77d3d09",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes\nno\nno"
+    },
+    "Prior_NotEqualTo_prior_left_Update/later": {
+      "key": "d738a4bba30cf07e",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_prior_left_Update/earlier": {
+      "key": "26d4b28812665591",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_prior_left_Update/same": {
+      "key": "6dc0ca6f38ec555a",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "no"
+    },
+    "Prior_NotEqualTo_prior_left_Update/toNull": {
+      "key": "db105185d920f7e2",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_prior_left_Update/fromNull": {
+      "key": "ce97adaacac1050f",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_prior_left_Update/bothNull": {
+      "key": "322fc05dd7faaa6f",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "no"
+    },
+    "Prior_NotEqualTo_prior_left_Update/inserted": {
+      "key": "edc3f1af4984c98e",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": ""
+    },
+    "Prior_NotEqualTo_prior_left_Update/several": {
+      "key": "c6d78ec2c05dc142",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes\nno\nno"
+    },
+    "Prior_NotEqualTo_prior_left_CreateAndUpdate/later": {
+      "key": "32de6bad1da31844",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_prior_left_CreateAndUpdate/earlier": {
+      "key": "3e1b108e410e65f0",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_prior_left_CreateAndUpdate/same": {
+      "key": "ed10cd41fe609d28",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_NotEqualTo_prior_left_CreateAndUpdate/toNull": {
+      "key": "5583802f3e9a03f5",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_prior_left_CreateAndUpdate/fromNull": {
+      "key": "a75325278217321a",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes"
+    },
+    "Prior_NotEqualTo_prior_left_CreateAndUpdate/bothNull": {
+      "key": "891d4d46f29df12a",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_NotEqualTo_prior_left_CreateAndUpdate/inserted": {
+      "key": "6ed4a9a053e4ff85",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes\nno"
+    },
+    "Prior_NotEqualTo_prior_left_CreateAndUpdate/several": {
+      "key": "723dd575b09ab9a5",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes\nno\nno"
+    },
+    "Prior_EqualTo_now_left_Update/later": {
+      "key": "dfe82a957b1589da",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_EqualTo_now_left_Update/earlier": {
+      "key": "8c8d010cc6197462",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_EqualTo_now_left_Update/same": {
+      "key": "ca55271711b0e9d3",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes"
+    },
+    "Prior_EqualTo_now_left_Update/toNull": {
+      "key": "0bb26be4df430769",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_EqualTo_now_left_Update/fromNull": {
+      "key": "385909258a79a236",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_EqualTo_now_left_Update/bothNull": {
+      "key": "e52f46a844a02a85",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes"
+    },
+    "Prior_EqualTo_now_left_Update/inserted": {
+      "key": "ca14abee268bf87b",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": ""
+    },
+    "Prior_EqualTo_now_left_Update/several": {
+      "key": "5c41117ed9e80b20",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no\nyes\nyes"
+    },
+    "Prior_EqualTo_prior_left_Update/later": {
+      "key": "b61f58d391788030",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_EqualTo_prior_left_Update/earlier": {
+      "key": "3a3c96dda17e5057",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_EqualTo_prior_left_Update/same": {
+      "key": "a867e0a3c7e2566e",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes"
+    },
+    "Prior_EqualTo_prior_left_Update/toNull": {
+      "key": "49f6b58f68a70604",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_EqualTo_prior_left_Update/fromNull": {
+      "key": "b51e983f15781fcd",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_EqualTo_prior_left_Update/bothNull": {
+      "key": "0b968c6f1cc0b3ce",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes"
+    },
+    "Prior_EqualTo_prior_left_Update/inserted": {
+      "key": "62dfb1427e05dd1c",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": ""
+    },
+    "Prior_EqualTo_prior_left_Update/several": {
+      "key": "97791363414ec17c",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no\nyes\nyes"
+    },
+    "Prior_GreaterThan_now_left_Update/later": {
+      "key": "df452ae0a0a21998",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes"
+    },
+    "Prior_GreaterThan_now_left_Update/earlier": {
+      "key": "ee6fb34bba623fd5",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_GreaterThan_now_left_Update/same": {
+      "key": "6d560439e9b1abc5",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_GreaterThan_now_left_Update/toNull": {
+      "key": "0c4cd7b836a900e0",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_GreaterThan_now_left_Update/fromNull": {
+      "key": "14e4afe7ddb45669",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes"
+    },
+    "Prior_GreaterThan_now_left_Update/bothNull": {
+      "key": "e28685c6e1e22d3a",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_GreaterThan_now_left_Update/inserted": {
+      "key": "1900ea4af1074eab",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": ""
+    },
+    "Prior_GreaterThan_now_left_Update/several": {
+      "key": "9be3684e86572f58",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes\nno\nno"
+    },
+    "Prior_GreaterThan_prior_left_Update/later": {
+      "key": "85fb60790f1819d3",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_GreaterThan_prior_left_Update/earlier": {
+      "key": "9bbdc20d065a2c62",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes"
+    },
+    "Prior_GreaterThan_prior_left_Update/same": {
+      "key": "68b81cdb8cd8f30b",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_GreaterThan_prior_left_Update/toNull": {
+      "key": "9411fd9128e751f0",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "yes"
+    },
+    "Prior_GreaterThan_prior_left_Update/fromNull": {
+      "key": "81ee6ccc15481ccf",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_GreaterThan_prior_left_Update/bothNull": {
+      "key": "9e9339bd0a435353",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_GreaterThan_prior_left_Update/inserted": {
+      "key": "36bcda9d4dbe62d1",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": ""
+    },
+    "Prior_GreaterThan_prior_left_Update/several": {
+      "key": "be852b58b181f27e",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no\nno\nno"
+    },
+    "Prior_LessThanOrEqualTo_now_left_Update/later": {
+      "key": "06c06df05bb00ed1",
+      "asked": "2026-12-30T20:28:29.886Z",
+      "said": "no"
+    },
+    "Prior_LessThanOrEqualTo_now_left_Update/earlier": {
+      "key": "f7db19529190bd75",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Prior_LessThanOrEqualTo_now_left_Update/same": {
+      "key": "6b1b4eca1966afab",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Prior_LessThanOrEqualTo_now_left_Update/toNull": {
+      "key": "e4d2cfeb830a1b80",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Prior_LessThanOrEqualTo_now_left_Update/fromNull": {
+      "key": "ead3ffa8029ee766",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Prior_LessThanOrEqualTo_now_left_Update/bothNull": {
+      "key": "fc0fc4bad4eae9a0",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Prior_LessThanOrEqualTo_now_left_Update/inserted": {
+      "key": "06dfd0988982589d",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": ""
+    },
+    "Prior_LessThanOrEqualTo_now_left_Update/several": {
+      "key": "87ec5b71e6fd10e5",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no\nyes\nyes"
+    },
+    "Prior_LessThanOrEqualTo_prior_left_Update/later": {
+      "key": "45e1fa3a073904c1",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Prior_LessThanOrEqualTo_prior_left_Update/earlier": {
+      "key": "3a3a9b6c50f8b6c9",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Prior_LessThanOrEqualTo_prior_left_Update/same": {
+      "key": "a5d17838eeef38a7",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Prior_LessThanOrEqualTo_prior_left_Update/toNull": {
+      "key": "145d28bb82cb9de3",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Prior_LessThanOrEqualTo_prior_left_Update/fromNull": {
+      "key": "a7cad956453c1c89",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Prior_LessThanOrEqualTo_prior_left_Update/bothNull": {
+      "key": "dcc6cf2b82d181aa",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Prior_LessThanOrEqualTo_prior_left_Update/inserted": {
+      "key": "3974f26ce7132f8a",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": ""
+    },
+    "Prior_LessThanOrEqualTo_prior_left_Update/several": {
+      "key": "8328e791e8955a81",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes\nyes\nyes"
+    },
+    "Field_GreaterThanOrEqualTo_now/past": {
+      "key": "87ab1852c6c37b3f",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Field_GreaterThanOrEqualTo_now/aMinuteAgo": {
+      "key": "d3f48619271356a2",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Field_GreaterThanOrEqualTo_now/now": {
+      "key": "81f888ce404ecad5",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Field_GreaterThanOrEqualTo_now/inAMinute": {
+      "key": "239789bbd0ec5034",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Field_GreaterThanOrEqualTo_now/future": {
+      "key": "3a55b3b03cfe3bef",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Field_GreaterThanOrEqualTo_now/nothing": {
+      "key": "d847fe766af649ac",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Now_GreaterThanOrEqualTo_field/past": {
+      "key": "58664b173a222c41",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Now_GreaterThanOrEqualTo_field/aMinuteAgo": {
+      "key": "85218e25f148bfa2",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Now_GreaterThanOrEqualTo_field/now": {
+      "key": "d33d27c0b502f9e3",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Now_GreaterThanOrEqualTo_field/inAMinute": {
+      "key": "7a31940732343e18",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Now_GreaterThanOrEqualTo_field/future": {
+      "key": "1ce0bfe4e71597e3",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Now_GreaterThanOrEqualTo_field/nothing": {
+      "key": "db89edbf926b0ff1",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Field_LessThan_now/past": {
+      "key": "e7016f4900d6a6ee",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Field_LessThan_now/aMinuteAgo": {
+      "key": "ed4ca2bbefb8ca70",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Field_LessThan_now/now": {
+      "key": "345b586c90948741",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Field_LessThan_now/inAMinute": {
+      "key": "26f3980cd5332f40",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Field_LessThan_now/future": {
+      "key": "7848fafee5bf23bc",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Field_LessThan_now/nothing": {
+      "key": "013ce8ff599dd6fb",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Now_LessThan_field/past": {
+      "key": "10a3f3190dd87361",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Now_LessThan_field/aMinuteAgo": {
+      "key": "53337e4ae282677f",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Now_LessThan_field/now": {
+      "key": "116ed81e6fcaf922",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Now_LessThan_field/inAMinute": {
+      "key": "a1fea4de91cb1a4d",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Now_LessThan_field/future": {
+      "key": "c7d20d1d40636df1",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Now_LessThan_field/nothing": {
+      "key": "e5cf434568eb023d",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "no"
+    },
+    "Field_NotEqualTo_now/past": {
+      "key": "4fd0b34f9f6b998a",
+      "asked": "2026-12-30T20:28:40.998Z",
+      "said": "yes"
+    },
+    "Field_NotEqualTo_now/aMinuteAgo": {
+      "key": "36ce5e152215fe3d",
+      "asked": "2026-12-30T20:28:54.553Z",
+      "said": "yes"
+    },
+    "Field_NotEqualTo_now/now": {
+      "key": "18592cc16e99d134",
+      "asked": "2026-12-30T20:28:54.553Z",
+      "said": "yes"
+    },
+    "Field_NotEqualTo_now/inAMinute": {
+      "key": "f766d6226f86dba4",
+      "asked": "2026-12-30T20:28:54.553Z",
+      "said": "yes"
+    },
+    "Field_NotEqualTo_now/future": {
+      "key": "55741eea7dfd3e81",
+      "asked": "2026-12-30T20:28:54.553Z",
+      "said": "yes"
+    },
+    "Field_NotEqualTo_now/nothing": {
+      "key": "c62f8c1ab6e9848e",
+      "asked": "2026-12-30T20:28:54.553Z",
+      "said": "yes"
+    },
+    "Now_NotEqualTo_field/past": {
+      "key": "2b1445a31c06835e",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "yes"
+    },
+    "Now_NotEqualTo_field/aMinuteAgo": {
+      "key": "13d96ab4261c6299",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "yes"
+    },
+    "Now_NotEqualTo_field/now": {
+      "key": "26577ff598213216",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "yes"
+    },
+    "Now_NotEqualTo_field/inAMinute": {
+      "key": "09fe69abd4274fe7",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "yes"
+    },
+    "Now_NotEqualTo_field/future": {
+      "key": "2ddccfd57bc9cb7a",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "yes"
+    },
+    "Now_NotEqualTo_field/nothing": {
+      "key": "8f9e4cfd386914bb",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "yes"
+    },
+    "Field_EqualTo_now/past": {
+      "key": "e5af420f308842ba",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Field_EqualTo_now/aMinuteAgo": {
+      "key": "87a458af81f9d611",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Field_EqualTo_now/now": {
+      "key": "30547e8ed3770263",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Field_EqualTo_now/inAMinute": {
+      "key": "59d2ad4b89ce0133",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Field_EqualTo_now/future": {
+      "key": "0c60f431c47910c1",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Field_EqualTo_now/nothing": {
+      "key": "2cd730690844105b",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Now_EqualTo_field/past": {
+      "key": "560cde6acee17b08",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Now_EqualTo_field/aMinuteAgo": {
+      "key": "e06c63d75b8224b9",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Now_EqualTo_field/now": {
+      "key": "472e88108a903ae8",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Now_EqualTo_field/inAMinute": {
+      "key": "321d821aeeb60d4d",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Now_EqualTo_field/future": {
+      "key": "9c9b985d11c4430f",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Now_EqualTo_field/nothing": {
+      "key": "35f45468b987ab6b",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Opportunity_prior/changed": {
+      "key": "5baa4b065727d8ad",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "yes"
+    },
+    "Opportunity_prior/same": {
+      "key": "589841400b0bb956",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Opportunity_prior/toToday": {
+      "key": "10b45472269beb29",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "yes"
+    },
+    "Opportunity_today/changed": {
+      "key": "73510c23295b4ac3",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "yes"
+    },
+    "Opportunity_today/same": {
+      "key": "c209815185f1e59c",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "yes"
+    },
+    "Opportunity_today/toToday": {
+      "key": "4b83109eeae84af5",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "no"
+    },
+    "Zone_EqualTo/midnight": {
+      "key": "2edaeff7a1220f81",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "America/Los_Angeles\nvOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_EqualTo/oneBefore": {
+      "key": "a2f1af26372d1d43",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_EqualTo/oneAfter": {
+      "key": "925f222810f3cc45",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_EqualTo/under": {
+      "key": "309681e3f0baf44f",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_EqualTo/over": {
+      "key": "33da2fbc91addbb0",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_EqualTo/leftNull": {
+      "key": "9a5ce79192d4e63d",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_EqualTo/rightNull": {
+      "key": "401e0549bfd9868b",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_EqualTo/bothNull": {
+      "key": "2e30499e977c4edb",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_EqualTo/nothing": {
+      "key": "60884173cb77f7c1",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_EqualTo/same": {
+      "key": "8943ae8cb66264fd",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_EqualTo/over": {
+      "key": "11a656d896acaa26",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_NotEqualTo/midnight": {
+      "key": "987f91fd6b5260b0",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "America/Los_Angeles\nvOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_NotEqualTo/oneBefore": {
+      "key": "b039a614dbb55869",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_NotEqualTo/oneAfter": {
+      "key": "d0b6075079d5a916",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_NotEqualTo/under": {
+      "key": "fa8b5d4f0a089c91",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_NotEqualTo/over": {
+      "key": "c7a70b0bceedea13",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_NotEqualTo/leftNull": {
+      "key": "8b622aa4d6cef9ca",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_NotEqualTo/rightNull": {
+      "key": "f60b5c71f943461b",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_NotEqualTo/bothNull": {
+      "key": "ff25c0d7de6ff2de",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_NotEqualTo/nothing": {
+      "key": "d0173cb6a428266e",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_NotEqualTo/same": {
+      "key": "a26f8c7864ab0dd3",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_NotEqualTo/over": {
+      "key": "c16514a8697d4a6a",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_GreaterThan/midnight": {
+      "key": "df4c36410ada7059",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "America/Los_Angeles\nvOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_GreaterThan/oneBefore": {
+      "key": "0eb43d09f4dfdc59",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_GreaterThan/oneAfter": {
+      "key": "124798674f2bf748",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThan/under": {
+      "key": "da260403430301a8",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThan/over": {
+      "key": "15e9171fbcbf9563",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThan/leftNull": {
+      "key": "7991bdcdcbc590dd",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThan/rightNull": {
+      "key": "ca05c8bfc1a9e34f",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThan/bothNull": {
+      "key": "1d0d5b1ad4d775a2",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_GreaterThan/nothing": {
+      "key": "9048a783275989f7",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_GreaterThan/same": {
+      "key": "06c44d6174a95837",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_GreaterThan/over": {
+      "key": "8d412fb8992b0100",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_LessThan/midnight": {
+      "key": "3271965c71e27064",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "America/Los_Angeles\nvOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_LessThan/oneBefore": {
+      "key": "e521761701e801be",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_LessThan/oneAfter": {
+      "key": "9b8318d99697be1c",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThan/under": {
+      "key": "7e0545d55aeeb76d",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThan/over": {
+      "key": "fbf4cc7237c9fa01",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThan/leftNull": {
+      "key": "479f66ad35f5ee57",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThan/rightNull": {
+      "key": "37ed727a3f5b9cd7",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThan/bothNull": {
+      "key": "e06c62bdd5dd80cb",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_LessThan/nothing": {
+      "key": "58dafc8e3f92f0e6",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_LessThan/same": {
+      "key": "44ab268b9bc42f15",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_LessThan/over": {
+      "key": "5ec6a7c39d6ff59f",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_GreaterThanOrEqualTo/midnight": {
+      "key": "68e3a78290206dfc",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "America/Los_Angeles\nvOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_GreaterThanOrEqualTo/oneBefore": {
+      "key": "8eff3d534794441a",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_GreaterThanOrEqualTo/oneAfter": {
+      "key": "c27ddb904aac0f87",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThanOrEqualTo/under": {
+      "key": "62a95069605c992b",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThanOrEqualTo/over": {
+      "key": "da8234b9f6e5ebe3",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThanOrEqualTo/leftNull": {
+      "key": "85d11f1f40786963",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThanOrEqualTo/rightNull": {
+      "key": "f7d833d3afba927a",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThanOrEqualTo/bothNull": {
+      "key": "fe106fbcdc117b01",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_GreaterThanOrEqualTo/nothing": {
+      "key": "962b277fc80751ed",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_GreaterThanOrEqualTo/same": {
+      "key": "8a014a2275e4a3db",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_GreaterThanOrEqualTo/over": {
+      "key": "648b46306e4b0a31",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_LessThanOrEqualTo/midnight": {
+      "key": "930f43d791c59c5a",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "America/Los_Angeles\nvOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_LessThanOrEqualTo/oneBefore": {
+      "key": "702bf854ed011c68",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_LessThanOrEqualTo/oneAfter": {
+      "key": "60ddc8ebea65c59a",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThanOrEqualTo/under": {
+      "key": "6bbead31d41d5428",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThanOrEqualTo/over": {
+      "key": "6fd7709f1c742dcd",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThanOrEqualTo/leftNull": {
+      "key": "168ade656bac5878",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThanOrEqualTo/rightNull": {
+      "key": "9e50233c680a14ba",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThanOrEqualTo/bothNull": {
+      "key": "610777122af7bc6f",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_LessThanOrEqualTo/nothing": {
+      "key": "f414fcd06999db78",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_LessThanOrEqualTo/same": {
+      "key": "60a262540604907f",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_LessThanOrEqualTo/over": {
+      "key": "5e24db083c6b5eec",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_IsNull/filled": {
+      "key": "9ebf559d97cbbcc1",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_IsNull/nothing": {
+      "key": "999aa241a5b4960c",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_IsBlank/filled": {
+      "key": "4d2f1e91adc111f5",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_IsBlank/nothing": {
+      "key": "f392b3d8042b082d",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_GreaterThan_null/both": {
+      "key": "27e53d29ff26e68c",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"vDay\" Greater than \"vText\". Remove the condition or ensure that the resource and value data types are compatible.)"
+    },
+    "Text_GreaterThan_null/day": {
+      "key": "67d888e8ad15209f",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"vDay\" Greater than \"vText\". Remove the condition or ensure that the resource and value data types are compatible.)"
+    },
+    "Formula_date/past": {
+      "key": "938de4379d9a7b35",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Formula_date/edge": {
+      "key": "cd3ba21dc8bc0c98",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Formula_date/future": {
+      "key": "7e39bf0a1c2f1eee",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Formula_date/nothing": {
+      "key": "78ba8dd582f6bdac",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Now_after_apex/now": {
+      "key": "6f690c882698d85f",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Now_after_apex/later": {
+      "key": "b73b93852f796500",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Task_GreaterThan/yesterday": {
+      "key": "2453963d664076bc",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "no"
+    },
+    "Task_GreaterThan/today": {
+      "key": "50c75cf18bc37303",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "no"
+    },
+    "Task_GreaterThan/tomorrow": {
+      "key": "7f61e2122261a4b4",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_GreaterThan/nothing": {
+      "key": "835a3dd7f9994e7f",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Task_LessThan/yesterday": {
+      "key": "ada342b57e6fe765",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_LessThan/today": {
+      "key": "0afb82c8647851de",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Task_LessThan/tomorrow": {
+      "key": "f52650fc141fef0c",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Task_LessThan/nothing": {
+      "key": "68cc9bb860cc98e6",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_GreaterThanOrEqualTo/yesterday": {
+      "key": "5784fc03c3c24486",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Task_GreaterThanOrEqualTo/today": {
+      "key": "f8a2b213e3cdf0e0",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_GreaterThanOrEqualTo/tomorrow": {
+      "key": "a8176842481f1bf8",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_GreaterThanOrEqualTo/nothing": {
+      "key": "ca6850a63e38cf34",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Task_LessThanOrEqualTo/yesterday": {
+      "key": "14da107e5800834f",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_LessThanOrEqualTo/today": {
+      "key": "e34fdc20133542fe",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_LessThanOrEqualTo/tomorrow": {
+      "key": "cda47e2107be0409",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Task_LessThanOrEqualTo/nothing": {
+      "key": "f5a4bf685fbe413f",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Account_GreaterThan/under": {
+      "key": "a590042117ec89f3",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_GreaterThan/leftNull": {
+      "key": "ab266001b74a62a8",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_GreaterThan/rightNull": {
+      "key": "cd20f4e78fe41923",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Account_GreaterThan/bothNull": {
+      "key": "dabd730702c1310b",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_LessThan/under": {
+      "key": "5c0e9970d09f5387",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Account_LessThan/leftNull": {
+      "key": "cb02f1f3de3ac925",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Account_LessThan/rightNull": {
+      "key": "9e87d3b268870aa9",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_LessThan/bothNull": {
+      "key": "f32b5e7650fcb861",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_GreaterThanOrEqualTo/under": {
+      "key": "4197e9f60f10c1a1",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_GreaterThanOrEqualTo/leftNull": {
+      "key": "1f0b06646d025706",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_GreaterThanOrEqualTo/rightNull": {
+      "key": "5a627210449b6707",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Account_GreaterThanOrEqualTo/bothNull": {
+      "key": "6f40313347829cca",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Account_LessThanOrEqualTo/under": {
+      "key": "d7a92c75a8970635",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes"
+    },
+    "Account_LessThanOrEqualTo/leftNull": {
+      "key": "527d65276dec5a56",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes"
+    },
+    "Account_LessThanOrEqualTo/rightNull": {
+      "key": "57a294e5306071cd",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "no"
+    },
+    "Account_LessThanOrEqualTo/bothNull": {
+      "key": "2cd97aad4fb9dcd4",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes"
+    },
+    "Event_NotEqualTo_prior/later": {
+      "key": "1b50af687ccfe0fc",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes\nyes"
+    },
+    "Event_NotEqualTo_prior/same": {
+      "key": "6ad604e7e204ffa0",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes\nno"
+    },
+    "Event_LessThan_prior/later": {
+      "key": "fb47f40cba26b655",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes\nyes"
+    },
+    "Event_LessThan_prior/same": {
+      "key": "356710d283b355df",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes\nno"
+    },
+    "Created_GreaterThan/yesterday": {
+      "key": "69311b511f17b706",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": ""
+    },
+    "Created_GreaterThan/today": {
+      "key": "042046fbd6b1b6b2",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": ""
+    },
+    "Created_GreaterThan/tomorrow": {
+      "key": "60b57fee91e93d6d",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": ""
+    },
+    "Created_LessThan/yesterday": {
+      "key": "a46a59c8f91a11d5",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": ""
+    },
+    "Created_LessThan/today": {
+      "key": "9ff9125a6ebf9da6",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": ""
+    },
+    "Created_LessThan/tomorrow": {
+      "key": "d842c81b53c1dc56",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": ""
     }
   }
 }

@@ -11,6 +11,15 @@ export interface RecordFlowRow {
 
 export type FlowFormulaType = 'boolean' | 'string' | 'number' | 'date' | 'datetime';
 
+const FORMULA_GLOBALS: ReadonlySet<string> = new Set(['$record', '$record__prior', '$flow', '$label', '$api', '$setup', '$user.id', '$profile.name']);
+
+export const isGivenToFormula = (ref: string, entry: boolean): boolean => FORMULA_GLOBALS.has(ref.split('.')[0]!.toLowerCase()) || (!entry && FORMULA_GLOBALS.has(ref.toLowerCase()));
+
+export function addressKind(entry: string): 'address' | 'wrong' | 'unrecorded' {
+  if (!entry.includes('@') || entry.includes(';')) return 'wrong';
+  return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(entry) ? 'address' : 'unrecorded';
+}
+
 export interface FlowFormula {
   object?: SObjectDescribe;
   expression: string;
@@ -20,7 +29,7 @@ export interface FlowFormula {
   prior?: ApexObject;
   entry?: boolean;
   formulas?: Readonly<Record<string, string>>;
-  texts?: Readonly<Record<string, () => string>>;
+  held?: Readonly<Record<string, { type: FlowFormulaType; value: () => Value }>>;
   what: string;
 }
 
@@ -30,6 +39,7 @@ export interface RecordFlowRun {
   event: 'insert' | 'update' | 'delete';
   flows: readonly string[];
   rows: readonly RecordFlowRow[];
+  writesOneTwice?: true;
 }
 
 export interface EventFlowRun {

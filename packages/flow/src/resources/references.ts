@@ -1,21 +1,22 @@
 // Flow runner: resources, reading and writing what a flow names: its variables, `$Record` and `$Record__Prior` fields, and the literal values of a `value` node.
 
 import { childText, childrenNamed, type XmlNode } from '@napex/schema';
-import { ApexException, Decimal, boolean, dateValue, datetimeValue, decimal, fieldApexType, findField, findRelationship, getField, getParent, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
+import { ApexException, boolean, dateValue, datetimeValue, fieldApexType, findField, findRelationship, getField, getParent, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import { parseIsoDate, parseIsoDatetime } from '@napex/apex-values';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
-import { compileAutomaticRead } from './automatic-output.ts';
+import { automaticOutput, compileAutomaticRead, compileTemplateOutput } from './automatic-output.ts';
 import { compileCreatedId } from './created-id.ts';
-import { compileFlowGlobal, compileLabel, compileUserRole } from './flow-global.ts';
+import { compileFlowGlobal, compileLabel, compileUser, compileUserRole } from './flow-global.ts';
 import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed, isNumberFormula, named } from './resources.ts';
-import { withCopy } from './collections.ts';
+import { compileFormula, compilePriorRelationshipRead, compileRelationshipRead, compileTemplate, getRecordsNamed, isNumberFormula, named } from './resources.ts';
+import { copyToCollect, withCopy } from './collections.ts';
 import { UNSET_CHECKBOX, UNSET_PARENT_CHECKBOX, formulaInTemplate, heldByVariable } from './converted-text.ts';
 import { dayOf, writeField, writeSavedField } from './field-write.ts';
-import { doubleForm, heldForm } from './number-scale.ts';
-import { atDeclaredScale, heldByFlow, sameText, savedField, withoutText } from './number-text.ts';
+import { heldForm } from './number-scale.ts';
+import { atDeclaredScale, sameText, savedField, withoutText, literalNumber } from './number-text.ts';
 import { isDate, isNumber } from './variable-types.ts';
+import { elementNamed, storesFirstRecord } from './names.ts';
 
 function pathOf(name: string): { head: string; field?: string; deep: boolean } {
   const parts = name.split('.');
@@ -93,7 +94,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
   const lower = head.toLowerCase();
   if (lower === '$record' || lower === '$record__prior') {
     if (deep && lower === '$record') return compileRelationshipRead(element, name);
-    if (deep) return (fr) => { throw flowGap(fr, element, `a relationship of ${head} (${name})`); };
+    if (deep) return compilePriorRelationshipRead(b, element, name);
     if (!field) return (fr) => { const o = recordOf(fr, lower); return o ? ref(o) : null; };
     const saved = readsSavedField(b, lower, name);
     return (fr) => {
@@ -105,9 +106,24 @@ export function compileRead(b: Build, element: string, name: string): Read {
       return fieldNumber(flowFieldValue(s, f), f, saved);
     };
   }
-  if (lower === '$flow') return compileFlowGlobal(element, field);
-  if (lower === '$userrole') return compileUserRole(element, field, deep);
-  if (lower === '$label') return compileLabel(element, field, deep);
+  if (lower === '$flow') return compileFlowGlobal(b, element, field);
+  if (lower === '$user') return compileUser(b, element, name, field, deep);
+  if (lower === '$userrole') return compileUserRole(b, element, field, deep);
+  if (lower === '$label') return compileLabel(b, element, field, deep);
+  const automatic = automaticOutput(b, name);
+  if (automatic) {
+    const [, output, inner, further] = name.split('.');
+    const read = compileAutomaticRead(b, automatic);
+    if (inner === undefined) return read;
+    if (further !== undefined) return b.gap(element, `a relationship of ${head} (${name})`);
+    const record = automatic.element.kind === 'actionCalls' ? failingUnqueried(b, element, name, inner, read) : read;
+    const value = compileFieldRead(element, `${head}.${output}`, inner, record, false);
+    return (fr) => {
+      const v = value(fr);
+      if (v === UNSET_CHECKBOX) throw flowGap(fr, element, `an empty checkbox of a record stored under an element's name (${name})`);
+      return v;
+    };
+  }
   if (deep && recordVariable(b, head)) {
     const read = compileParentRead(b, element, name);
     return (fr) => {
@@ -117,11 +133,9 @@ export function compileRead(b: Build, element: string, name: string): Read {
     };
   }
   if (deep) {
-    const el = getRecordsNamed(b, lower);
-    const one = el && childText(el.node, 'storeOutputAutomatically') === 'true' && childText(el.node, 'getFirstRecordOnly') === 'true';
-    const object = one ? childText(el.node, 'object') : undefined;
+    const object = foundRecordObject(b, head);
     const slot = object ? b.slotNamed(lower) : undefined;
-    if (!object || slot === undefined) return (fr) => { throw flowGap(fr, element, `a relationship of ${head} (${name})`); };
+    if (!object || slot === undefined) return b.gap(element, `a relationship of ${head} (${name})`);
     const lookup = name.split('.')[1]!.split(':')[0]!;
     const record = (fr: Frame) => {
       const v = fr.slots[slot]!;
@@ -139,16 +153,28 @@ export function compileRead(b: Build, element: string, name: string): Read {
   }
   const template = !field ? named(b.def.textTemplates, head) : undefined;
   if (template) return compileTemplate(b, element, template, compileTemplateRead);
-  const automatic = field ? compileAutomaticRead(b, head, field) : undefined;
-  if (automatic) return automatic;
   const createdId = !field ? compileCreatedId(b, element, head) : undefined;
   if (createdId) return createdId;
   const slot = b.slotNamed(lower);
-  if (slot === undefined) return (fr) => { throw flowGap(fr, element, `reference to ${name}`); };
+  if (slot === undefined) return b.gap(element, `reference to ${name}`);
   if (!field) return (fr) => fr.slots[slot]!;
-  const saved = readsSavedField(b, lower, name);
+  return compileFieldRead(element, head, field, (fr) => fr.slots[slot]!, readsSavedField(b, lower, name));
+}
+
+function failingUnqueried(b: Build, element: string, name: string, field: string, record: Read): Read {
+  const failsBare = [...b.def.elements.values()].some((el) => el.name === element && FAILS_BARE.has(el.kind));
   return (fr) => {
-    const v = fr.slots[slot]!;
+    const v = record(fr);
+    const s = sobjectIn(v);
+    if (!s?.queried || !findField(s.describe, field) || isKnown(s, field)) return v;
+    if (fr.record || !failsBare) throw flowGap(fr, element, `a field that was not queried (${name}) ${fr.record ? 'in a flow that runs for a record' : 'in an element that words the fault itself'}`);
+    throw new ApexException('System.FlowException', `The flow failed to access the value for ${name} because it hasn't been set or assigned.`);
+  };
+}
+
+function compileFieldRead(element: string, head: string, field: string, record: Read, saved: boolean): Read {
+  return (fr) => {
+    const v = record(fr);
     if (v === null) return null;
     const s = v.t === 'Ref' ? sobjectOf(v.v) : undefined;
     const f = s && findField(s.describe, field);
@@ -159,6 +185,8 @@ export function compileRead(b: Build, element: string, name: string): Read {
 
 export function compileTemplateRead(b: Build, element: string, name: string): Read {
   const read = compileRead(b, element, name);
+  const stored = automaticOutput(b, name);
+  if (stored) return compileTemplateOutput(element, stored, read, name.split('.').length > 2);
   const formula = named(b.def.formulas, name);
   if (!formula || !isNumberFormula(formula)) return read;
   return (fr) => formulaInTemplate({ frame: fr, element }, formula, read(fr));
@@ -166,26 +194,26 @@ export function compileTemplateRead(b: Build, element: string, name: string): Re
 
 const NONE: ReadonlySet<string> = new Set();
 
+const RECORD_WRITING: ReadonlySet<string> = new Set(['RecordBeforeSave', 'RecordAfterSave', 'RecordBeforeDelete']);
+
+function foundRecordObject(b: Build, name: string): string | undefined {
+  const el = elementNamed(b, name);
+  return el && storesFirstRecord(el) ? childText(el.node, 'object') : undefined;
+}
+
 export function recordVariable(b: Build, name: string): string | undefined {
   const variable = named(b.def.variables, name);
   return variable?.isCollection ? undefined : variable?.objectType;
 }
 
-function numberConstant(b: Build, lower: string): Value | undefined {
-  const node = childrenNamed(b.def.node, 'constants').find((c) => childText(c, 'name')?.toLowerCase() === lower);
-  const held = node && childText(node, 'dataType') === 'Number' ? node.children.find((c) => c.name === 'value')?.children[0] : undefined;
-  return held?.name === 'numberValue' ? literalNumber(held.text) : undefined;
-}
-
-const literalNumber = (text: string): Value => heldByFlow(decimal(doubleForm(Decimal.parse(text))), text);
-
 export function compileWrite(b: Build, element: string, name: string, startsRecord: ReadonlySet<string> = NONE): Write {
   const { head, field, deep } = pathOf(name);
   const lower = head.toLowerCase();
   if (lower === '$record' && field && !deep) {
+    if (!RECORD_WRITING.has(b.def.start.triggerType ?? '')) return b.gap(element, `assignment to ${name} in a flow that runs for a delete or a platform event`);
     return (fr, v, origin) => {
-      if (!fr.recordWritable) throw flowGap(fr, element, `assignment to ${name} in a flow that runs for a delete or a platform event`);
-      const s = sobjectOf(fr.record!)!;
+      if (!fr.record) throw flowGap(fr, element, `assignment to ${name} in a flow without a triggering record`);
+      const s = sobjectOf(fr.record)!;
       const f = findField(s.describe, field);
       if (!f) throw flowGap(fr, element, `field ${field} of ${head}`);
       writeSavedField({ frame: fr, element, origin }, s, f, v);
@@ -200,20 +228,24 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
   }
   if (slot !== undefined && !deep) {
     const object = recordVariable(b, head);
+    const found = foundRecordObject(b, head);
+    const loopItem = elementNamed(b, head)?.kind === 'loops';
     return (fr, v, origin) => {
       const at = { frame: fr, element, origin };
       const held = fr.slots[slot]!;
       const s = held?.t === 'Ref' ? sobjectOf(held.v) : undefined;
-      const describe = s?.describe ?? (held === null && object ? fr.host.sobject(object) : undefined);
+      const started = held === null ? (object ?? found) : undefined;
+      const describe = s?.describe ?? (started ? fr.host.sobject(started) : undefined);
       const f = describe && findField(describe, field!);
       if (!f || (!s && !startsRecord.has(f.type))) throw flowGap(fr, element, `assignment to ${name}`);
-      if (s && !object) return writeField(at, s, f, v);
-      const own = held?.t === 'Ref' ? withCopy(held.v) : newSObject(describe);
-      writeField(at, sobjectOf(own)!, f, v);
-      fr.slots[slot] = ref(own);
+      if (s && !object && !loopItem) return writeField(at, s, f, v);
+      const own = held?.t !== 'Ref' ? ref(newSObject(describe)) : loopItem ? copyToCollect(held) : ref(withCopy(held.v));
+      const emptyConstant = started && f.type === 'reference' && v === null && origin?.from === 'constant';
+      writeField(at, sobjectOf((own as { v: ApexObject }).v)!, f, emptyConstant ? string('') : v);
+      fr.slots[slot] = own;
     };
   }
-  return (fr) => { throw flowGap(fr, element, `assignment to ${name}`); };
+  return b.gap(element, `assignment to ${name}`);
 }
 
 export function compileValue(b: Build, element: string, node: XmlNode | undefined): Read {
@@ -235,7 +267,7 @@ export function compileValue(b: Build, element: string, node: XmlNode | undefine
     case 'elementReference':
       return compileRead(b, element, lit.text);
     default:
-      return (fr) => { throw flowGap(fr, element, `${lit.name} as a value`); };
+      return b.gap(element, `${lit.name} as a value`);
   }
 }
 
@@ -247,11 +279,4 @@ export function compileWrittenValue(b: Build, element: string, node: XmlNode | u
   if (days === undefined && ms === undefined) return compileValue(b, element, node);
   const v = days === undefined ? datetimeValue(ms!) : dateValue(days);
   return () => v;
-}
-
-export function compileComparedValue(b: Build, element: string, node: XmlNode | undefined): Read {
-  const lit = node?.children[0];
-  const lower = lit?.name === 'elementReference' ? lit.text.toLowerCase() : undefined;
-  const constant = lower === undefined ? undefined : numberConstant(b, lower);
-  return constant ? () => constant : compileValue(b, element, node);
 }
