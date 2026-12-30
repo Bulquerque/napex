@@ -86,4 +86,4 @@ Baselines and known gaps only shrink, except for a case recorded ahead of its bu
 
 ## Pull requests
 
-Always open a pull request with the `/mattpocock-skills:pr` skill: it holds the template for the body.
+Always open a pull request with the `/mattpocock-skills:pr` skill: it holds the template for the body. Open a PR when you're done implementing. Watch the checks in a background command and not in the main context.
