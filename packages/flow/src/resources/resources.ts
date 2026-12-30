@@ -2,7 +2,7 @@
 
 import { childText, type FlowFormula, type FlowTextTemplate, type FlowVariable } from '@napex/schema';
 import { Decimal, MS_PER_DAY, temporalOf, findField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
-import { formatPattern, setScale } from '@napex/apex-values';
+import { formatPattern, formatScaled, setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 
@@ -29,11 +29,11 @@ export function compileFormula(b: Build, element: string, formula: FlowFormula):
       }
       const own = fr.record && sobjectOf(fr.record)?.describe;
       const object = own ?? Object.values(elements)[0]!.object;
-      return fr.host.evaluateFormula({ object, expression: formula.expression, type, formulas: formulasOf(fr.flow.def.formulas), texts, elements, ...(own && { record: fr.record! }), ...(fr.prior && { prior: fr.prior }), what });
+      return fr.host.evaluateFormula({ object, expression: atItsScale(formula), type, formulas: formulasOf(fr.flow.def.formulas), texts, elements, ...(own && { record: fr.record! }), ...(fr.prior && { prior: fr.prior }), what });
     }
     const object = fr.record && sobjectOf(fr.record)?.describe;
     if (!type || (readsRecord && !object)) throw flowGap(fr, element, `formula ${formula.name} ${!type ? `of data type ${formula.dataType}` : 'in a flow that runs for no record'}`);
-    return fr.host.evaluateFormula({ ...(object && { object }), expression: formula.expression, type, formulas: formulasOf(fr.flow.def.formulas), texts, ...(fr.record && { record: fr.record }), ...(fr.prior && { prior: fr.prior }), what });
+    return fr.host.evaluateFormula({ ...(object && { object }), expression: atItsScale(formula), type, formulas: formulasOf(fr.flow.def.formulas), texts, ...(fr.record && { record: fr.record }), ...(fr.prior && { prior: fr.prior }), what });
   };
 }
 
@@ -110,7 +110,11 @@ export function compileRelationshipRead(element: string, path: string, got?: Got
   };
 }
 
-const formulasOf = (formulas: ReadonlyMap<string, FlowFormula>): Record<string, string> => Object.fromEntries([...formulas.values()].map((f) => [f.name.toLowerCase(), f.expression]));
+export const isNumberFormula = (f: FlowFormula): boolean => f.dataType === 'Number' || f.dataType === 'Currency';
+
+const atItsScale = (f: FlowFormula): string => (isNumberFormula(f) && f.scale !== undefined ? `ROUND(${f.expression}, ${f.scale})` : f.expression);
+
+const formulasOf = (formulas: ReadonlyMap<string, FlowFormula>): Record<string, string> => Object.fromEntries([...formulas.values()].map((f) => [f.name.toLowerCase(), atItsScale(f)]));
 
 const RESULT_TYPE: Record<string, FlowFormulaType> = { String: 'string', Boolean: 'boolean', Number: 'number', Currency: 'number', Date: 'date', DateTime: 'datetime' };
 
@@ -125,17 +129,13 @@ function dateText(fr: Frame, element: string, days: number): string {
 
 const plain = (text: string): string => (text.includes('.') ? text.replace(/\.?0+$/, '') : text);
 
-const THOUSANDS = /\B(?=(\d{3})+$)/g;
-
 function variableText(fr: Frame, element: string, v: FlowVariable, d: Decimal): string {
   const gap = (detail: string) => flowGap(fr, element, `the variable ${v.name} in a text template, ${detail}`);
   if (v.dataType !== 'Number') throw gap(`a ${v.dataType}`);
   if (v.scale === undefined) throw gap('a number with no scale');
   const { unscaled } = setScale(d, v.scale, 'HALF_UP');
   if (unscaled !== setScale(d, v.scale, 'HALF_EVEN').unscaled) throw gap('a number halfway between two of its scale');
-  const digits = (unscaled < 0n ? -unscaled : unscaled).toString().padStart(v.scale + 1, '0');
-  const whole = digits.length - v.scale;
-  const text = `${d.unscaled < 0n ? '-' : ''}${digits.slice(0, whole).replace(THOUSANDS, ',')}${v.scale ? `.${digits.slice(whole)}` : ''}`;
+  const text = formatScaled(d, v.scale, 'en_US', fr.host.loc);
   const { locale } = fr.host.userLocale();
   if (locale !== 'en_US' && /[.,]/.test(text)) throw gap(`for a user of the locale ${locale}`);
   return text;
