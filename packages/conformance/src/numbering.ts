@@ -3,8 +3,8 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-const NUMBERED = /^(\d{3})-(?!.*\.(?:expected|coverage)\.json$)/;
-const CITED = /\bcases? ([a-z]+)\/(\d{3})(?:-(\d{3}))?\b/g;
+const NUMBERED = /^(\d{3,})-(?!.*\.(?:expected|coverage)\.json$)/;
+const CITED = /\bcases? ([a-z]+)\/(\d{3,})(?:-(\d{3,}))?\b/g;
 const SOURCE_FOLDERS = ['packages', 'docs'];
 
 export const areaDirs = (casesDir: string): string[] => readdirSync(casesDir).filter((n) => statSync(join(casesDir, n)).isDirectory());
