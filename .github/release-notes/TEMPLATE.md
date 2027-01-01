@@ -10,7 +10,7 @@ The standard for the notes of every release. Copy this file to `v<version>.md` i
 
 To release:
 1. No open issue has the label `blocks-release`.
-2. In one pull request: `npm version <version> --no-git-tag-version` (a breaking change raises the middle number), these notes, `npm run coverage`, `npm run benchmark -- <clones>`, `npm run demo -- <NPSP clone>`, the text in `website/src/lib/platform.ts` and the NPSP seconds in `README.md`.
+2. In one pull request: `npm version <version> --no-git-tag-version` (a breaking change raises the middle number), these notes, `npm run coverage`, `npm run benchmark -- <clones>`, `npm run demo -- <NPSP clone>`, the text in `website/src/lib/platform.ts`, the NPSP seconds in `README.md`, and the version in `docs/how-to/run-in-ci.md` (twice) and `.github/ISSUE_TEMPLATE/not-implemented.yml`.
 3. Merge it, then tag that commit on `main`: `git tag v<version> && git push origin v<version>`. `release.yml` tests, publishes to npm and updates the website.
 A dry run is `gh workflow run release.yml`; a beta is the same with `-f beta=true`.
 -->
