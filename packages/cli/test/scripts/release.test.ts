@@ -29,6 +29,38 @@ describe('the tag of a release', () => {
     expect(r.status).toBe(1);
   });
 
+  const ciPage = 'docs/how-to/run-in-ci.md';
+  const issueTemplate = '.github/ISSUE_TEMPLATE/not-implemented.yml';
+
+  function checkPins(action: string, cli: string, placeholder: string) {
+    const dir = mkdtempSync(join(tmpdir(), 'napex-release-pins-'));
+    mkdirSync(join(dir, 'scripts'));
+    mkdirSync(join(dir, 'docs/how-to'), { recursive: true });
+    mkdirSync(join(dir, '.github/release-notes'), { recursive: true });
+    mkdirSync(join(dir, '.github/ISSUE_TEMPLATE'), { recursive: true });
+    cpSync(`${repo}/scripts/check-tag.mjs`, join(dir, 'scripts/check-tag.mjs'));
+    writeFileSync(join(dir, 'package.json'), '{"version":"9.9.9"}');
+    writeFileSync(join(dir, '.github/release-notes/v9.9.9.md'), 'Release notes.');
+    writeFileSync(join(dir, ciPage), `          version: ${action}\nnpm install --prefix ../napex-ci @napex/cli@${cli} --omit=optional\n`);
+    writeFileSync(join(dir, issueTemplate), `      placeholder: "Approval.isLocked(String)"\n      placeholder: ${placeholder}\n`);
+    return spawnSync(process.execPath, [join(dir, 'scripts/check-tag.mjs'), 'v9.9.9'], { encoding: 'utf8' });
+  }
+
+  it('lets the release through when all examples name its version', () => {
+    expect(checkPins('9.9.9', '9.9.9', '9.9.9').status).toBe(0);
+  });
+
+  it.each([
+    ['the GitHub Action example', '9.9.8', '9.9.9', '9.9.9', ciPage],
+    ['the npm install example', '9.9.9', '9.9.8', '9.9.9', ciPage],
+    ['the issue template', '9.9.9', '9.9.9', '9.9.8', issueTemplate],
+  ])('stops the release when %s names an older version', (_, action, cli, placeholder, file) => {
+    const r = checkPins(action, cli, placeholder);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(file);
+    expect(r.stderr).toContain('9.9.9');
+  });
+
   it('stops the release when none is named', () => {
     expect(checkTag().status).toBe(1);
   });
