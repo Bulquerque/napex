@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { SchemaStore, diskTree, openStandardSchema, rulesOnDescribe, type SchemaIndex, type OrgSettings, type SObjectSchema, type SourceFolder } from '@napex/schema';
 import type { CustomMetadataRecord, OrgSchema, SObjectDescribe, SObjectLookup, SeedRecord } from '@napex/apex-model';
 import { addPackageGrants, builtInObjectPermissions, installGrantsOf, projectSchema, setupRecords, variantRecordTypes, withRunningUser, type InstallGrants, type SetupBuilder } from '@napex/project';
-import { RUNNING_USER_ID, readSetupRecords } from '@napex/org/records';
+import { HOLIDAY_HOURS, RUNNING_USER_ID, readSetupRecords } from '@napex/org/records';
 import { SOURCE_PROFILE } from '@napex/org/access';
 import { variantInstall, variantNamespace } from '../scratch-orgs/variants.ts';
 
@@ -14,7 +14,7 @@ export const CONFORMANCE_API_VERSION = '68.0';
 
 export const ORG_SOURCE_DIR = fileURLToPath(new URL('../../org/main', import.meta.url));
 export const VARIANT_SOURCE_DIR = fileURLToPath(new URL('../../org/variant-source', import.meta.url));
-const ORG_DATA_DIR = fileURLToPath(new URL('../../org-data', import.meta.url));
+export const ORG_DATA_DIR = fileURLToPath(new URL('../../org-data', import.meta.url));
 
 const ORG_ASSIGNED = JSON.parse(readFileSync(join(ORG_DATA_DIR, 'org-assigned.json'), 'utf8')) as { keyPrefixes: Record<string, string>; recordTypeIds: Record<string, string>; hiddenFields: string[] };
 const KEY_PREFIXES: Record<string, string> = Object.fromEntries(Object.entries(ORG_ASSIGNED.keyPrefixes).map(([n, p]) => [n.toLowerCase(), p]));
@@ -134,7 +134,7 @@ export function scratchSchema(variant: string, classesDir: string, settings: Par
   };
   const exported = variantInstall(variant) ? withoutOwnProfiles(data.setupRecords(RUNNING_USER_ID)) : data.setupRecords(RUNNING_USER_ID);
   const fromSource = withRunningUser(setupRecords(sourceFolders(variant)), RUNNING_USER_ID);
-  return { org, setup: readSetupRecords([...exported, ...rowsOnlyInSource(fromSource), ...conformanceGrants(exported, fromSource), profileGrants(exported), ...packageRows(exported, variant, installGrantsOf(packaged))], (n) => org.sobject(n)).records };
+  return { org, setup: readSetupRecords([...withHolidayHours(exported, fromSource), ...rowsOnlyInSource(fromSource), ...conformanceGrants(exported, fromSource), profileGrants(exported), ...packageRows(exported, variant, installGrantsOf(packaged))], (n) => org.sobject(n)).records };
 }
 
 function withOrgRecordTypeIds(o: SObjectDescribe, rows: readonly CustomMetadataRecord[]): SObjectDescribe {
@@ -196,6 +196,11 @@ function withoutOwnProfiles(exported: Rows[]): Rows[] {
     if (s.sobject === 'Profile') return { sobject: s.sobject, rows: s.rows.filter((r) => !own.has(r.Id)) };
     return s.sobject === 'PermissionSet' ? { sobject: s.sobject, rows: s.rows.filter((r) => !own.has(r.ProfileId)) } : s;
   });
+}
+
+function withHolidayHours(exported: Rows[], fromSource: ReturnType<typeof setupRecords>): Rows[] {
+  const linked = new Map((fromSource.find((s) => s.sobject === 'Holiday')?.rows ?? []).map((r) => [r.Name, r[HOLIDAY_HOURS]]));
+  return exported.map((s) => (s.sobject === 'Holiday' ? { ...s, rows: s.rows.map((r) => ({ ...r, [HOLIDAY_HOURS]: linked.get(r.Name as string) ?? '[]' }) as CustomMetadataRecord) } : s));
 }
 
 function rowsOnlyInSource(fromSource: ReturnType<typeof setupRecords>): { sobject: string; rows: CustomMetadataRecord[] }[] {

@@ -1,5 +1,6 @@
 // Seed data: CSV exports and setup records read from an org that a run sees as the org's existing data (tests only with SeeAllData=true).
 import { UNHELD } from './unheld.ts';
+import { HOLIDAY_HOURS, setupHoliday } from './holiday-hours.ts';
 import {
   DECIMAL_FIELD_TYPES,
   blobValue,
@@ -148,7 +149,8 @@ export function readSetupRecords(sets: { sobject: string; rows: Record<string, s
       for (const field of describe.fields) {
         if (field.type === 'boolean' && !held.has(field.name)) fields.push({ name: field.name, value: field.defaultValue === true ? TRUE : FALSE });
       }
-      records.push({ sobject: describe.name, id, fields: [{ name: 'Id', value: string(id) }, ...fields] });
+      const read = describe.name === 'Holiday' ? setupHoliday(fields, row[HOLIDAY_HOURS]) : { fields };
+      records.push({ sobject: describe.name, id, ...read, fields: [{ name: 'Id', value: string(id) }, ...read.fields] });
     }
   }
   const warnings = [...unread].map(([object, names]) => `${object} records: ${[...names].join(', ')} hold values that are not read; a query that reads one stops with a Gap`);

@@ -10,6 +10,8 @@ import { sobjectDescribe } from '../database/soql.ts';
 import { exceptionBase } from '../classes/declarations.ts';
 import { kindOfValue, knowsEveryParent, mayImplement, refusedKind } from './conversions.ts';
 
+export const classOfObjectName = <T>(natives: { findClass(name: string): T | undefined }, name: string, isObject: boolean): T | undefined => (isObject ? natives.findClass(`System.${name}`) : undefined);
+
 export function isInvalidType(ck: Checker, t: A.TypeRef, from: UserClass | undefined): boolean {
   if (!ck.orgTypes || ck.invalid.has(t)) return false;
   const parts = t.name.split('.');
@@ -75,6 +77,14 @@ export function parseSig(ck: Checker, s: string, bind: (v: string) => StaticType
   if (native) return named(native.name, args);
   const sobject = sobjectDescribe(ck, m[1]!);
   return sobject ? sobjectType(sobject) : UNKNOWN;
+}
+
+const TYPE_ARGUMENTS: Record<string, number> = { List: 1, Set: 1, Map: 2 };
+
+export function valueOfSig(ck: Checker, s: string, bind: (v: string) => StaticType | undefined = () => undefined): StaticType {
+  const t = parseSig(ck, s, bind);
+  const erased = t.kind === 'named' && !t.user && !t.args.length ? TYPE_ARGUMENTS[t.name] : undefined;
+  return erased ? named((t as Named).name, Array<StaticType>(erased).fill(UNKNOWN)) : t;
 }
 
 export function genericInterfaceMismatch(ck: Checker, from: StaticType, to: StaticType): boolean {
@@ -166,9 +176,11 @@ export function elementFits(ck: Checker, from: StaticType, to: StaticType, inLis
 }
 
 export function genericFits(ck: Checker, from: StaticType, to: StaticType): boolean | undefined {
-  if (from.kind !== 'named' || to.kind !== 'named' || hasUnknown(from) || hasUnknown(to)) return undefined;
+  if (from.kind !== 'named' || to.kind !== 'named') return undefined;
   const source = kindOf(from);
   const target = kindOf(to);
+  if (isCollection(source) && isCollection(target) && source !== target) return false;
+  if (hasUnknown(from) || hasUnknown(to)) return undefined;
   if (isObject(to)) return true;
   if (!target) return source && to.user ? false : undefined;
   if (from.user) {
