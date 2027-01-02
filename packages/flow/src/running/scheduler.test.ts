@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { integer } from '@napex/apex-model';
 import type { Batch, CompiledFlow, Element, Frame } from './compiled.ts';
+import type { FlowHost } from './host.ts';
 import { advance } from './scheduler.ts';
 
-const frame = (id: number): Frame => ({ host: undefined as never, flow: undefined as never, slots: [integer(id)], record: undefined, prior: undefined, recordWritable: true, recordIsCopy: false });
+const frame = (id: number): Frame => ({ host: { checkStop: () => {} } as FlowHost, flow: undefined as never, slots: [integer(id)], record: undefined, prior: undefined, recordWritable: true, recordIsCopy: false });
 const idOf = (fr: Frame): number => (fr.slots[0] as { v: number }).v;
 
 describe('the in-step scheduler', () => {
@@ -25,6 +26,13 @@ describe('the in-step scheduler', () => {
     const wait: Element = { name: 'Wait', run: (fr) => (idOf(fr) === 2 ? { batch, request: null, then: null } : { batch, request: null, then: end }) };
     advance([frame(1), frame(2)], { def: undefined as never, slots: 1, start: wait, outcomes: [], entry: null, bindings: new Map(), unbuilt: [] });
     expect(trace).toEqual(['end 1']);
+  });
+
+  it('asks at each step whether to stop, so steps that lead back to themselves can end', () => {
+    let steps = 0;
+    const fr = { ...frame(1), host: { checkStop: () => { if (++steps > 5) throw new Error('stopped'); } } as FlowHost };
+    const round: Element = { name: 'Round', run: () => round };
+    expect(() => advance([fr], { def: undefined as never, slots: 1, start: round, outcomes: [], entry: null, bindings: new Map(), unbuilt: [] })).toThrow('stopped');
   });
 
   describe('a fault of a batch', () => {
